@@ -16,9 +16,12 @@ Set the direction on the document:
 <html lang="ar" dir="rtl"></html>
 ```
 
-That is the whole feature for a page that is entirely right-to-left. For a
-subtree — a preview, a quoted message, a settings panel in another language —
-add the `direction` component:
+That mirrors the layout of a page that is entirely right-to-left. The arrow
+keys of the Radix and Reka primitives do not read it, so a fully right-to-left
+app also wraps its root in `DirectionProvider`. Then the keyboard handling
+follows the direction too. The same component sets the direction of a subtree,
+such as a preview, a quoted message or a settings panel in another language.
+Add the `direction` component:
 
 <PmTabs cmd="newtui@latest add direction" />
 
