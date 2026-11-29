@@ -59,6 +59,10 @@ const slots = defineSlots<{
 
 const model = defineModel<string | number>()
 const attrs = useAttrs()
+/* `hidden` reaches the native element, and the box hides with it. */
+const boxHidden = computed(
+  () => attrs.hidden !== undefined && attrs.hidden !== false
+)
 const field = useFieldContext()
 
 const wiring = computed(() =>
@@ -82,7 +86,7 @@ const wiring = computed(() =>
   />
   <div
     v-else
-    :hidden="attrs.hidden"
+    :hidden="boxHidden"
     :data-invalid="wiring.invalid || undefined"
     :data-disabled="disabled || undefined"
     :class="
