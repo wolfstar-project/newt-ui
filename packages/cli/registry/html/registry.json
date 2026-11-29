@@ -72,6 +72,7 @@
       "title": "Tooltip",
       "rootClass": "newt-tooltip",
       "files": ["tooltip.css", "tooltip.html"],
+      "js": "tooltip.js",
       "uses": ["button"]
     },
     {

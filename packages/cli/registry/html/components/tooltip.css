@@ -57,6 +57,16 @@
 }
 
 /*
+ * `tooltip.js` sets `data-dismissed` when Escape hides an open tooltip. It
+ * beats hover and focus until the pointer or focus leaves the wrapper.
+ */
+.newt-tooltip[data-dismissed] .newt-tooltip__bubble {
+  opacity: 0;
+  scale: 0.95;
+  transition-delay: 0ms;
+}
+
+/*
  * The arrow is two triangles on the edge that faces the trigger. The first is
  * the edge colour over the surface, as on the bubble's own edge; the second,
  * 1px further in, is the surface. It covers the bubble's 1px edge where they
