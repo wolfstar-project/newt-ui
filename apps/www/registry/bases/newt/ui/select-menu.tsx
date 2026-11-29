@@ -40,6 +40,9 @@ export interface SelectMenuOption {
  */
 export const SELECT_MENU_MAX_OPTIONS = 25
 
+/* The name a menu gets when nothing else names it. */
+const DEFAULT_LABEL = "Select an option"
+
 /**
  * Where the menu is: in a message, or in a settings panel. The two are not the
  * same control — a message select caps its list, shows the scrollbar it needs
@@ -88,7 +91,11 @@ export interface SelectMenuProps extends Omit<
    * field's help and error lines.
    */
   invalid?: boolean
-  /** Accessible name of the trigger and the listbox. */
+  /**
+   * Accessible name of the trigger and the listbox. Outside a `Field` it
+   * defaults to "Select an option". Inside a `Field` the trigger takes its
+   * name from the field's `Label` unless you pass one.
+   */
   label?: string
   /**
    * The element the panel is portalled into. Defaults to `document.body`;
@@ -174,7 +181,7 @@ const SelectMenu = React.forwardRef<HTMLDivElement, SelectMenuProps>(
       disabled = false,
       size,
       invalid,
-      label = "Select an option",
+      label,
       container,
       side = "bottom",
       align = "start",
@@ -217,6 +224,11 @@ const SelectMenu = React.forwardRef<HTMLDivElement, SelectMenuProps>(
 
     /* Inside a `Field`, the trigger is the field's control. */
     const wiring = useControlWiring({ invalid })
+    /*
+     * An `aria-label` wins over the field's visible `Label`, so inside a field
+     * the default name stays off the trigger.
+     */
+    const triggerLabel = label ?? (wiring.inField ? undefined : DEFAULT_LABEL)
 
     return (
       <SelectPrimitive.Root
@@ -238,7 +250,7 @@ const SelectMenu = React.forwardRef<HTMLDivElement, SelectMenuProps>(
           <SelectPrimitive.Trigger
             data-slot="select-menu-trigger"
             id={wiring.id}
-            aria-label={label}
+            aria-label={triggerLabel}
             aria-invalid={wiring.ariaInvalid}
             aria-describedby={wiring.describedBy}
             data-invalid={wiring.invalid || undefined}
@@ -295,7 +307,7 @@ const SelectMenu = React.forwardRef<HTMLDivElement, SelectMenuProps>(
             side={side}
             align={align}
             sideOffset={4}
-            aria-label={label}
+            aria-label={label ?? DEFAULT_LABEL}
             className={cn(contentClassName, contentClassNameProp)}
           >
             <SelectPrimitive.Viewport

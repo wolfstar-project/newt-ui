@@ -130,6 +130,8 @@ function useControlWiring({
 
   return {
     id: id ?? field?.controlId,
+    /* A field's `Label` names its control, so the control needs no other name. */
+    inField: field !== null,
     invalid: isInvalid,
     ariaInvalid: isInvalid ? true : passThrough,
     describedBy: ids.length > 0 ? ids.join(" ") : undefined,

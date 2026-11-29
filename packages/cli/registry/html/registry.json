@@ -374,7 +374,8 @@
       "title": "Select Menu",
       "rootClass": "newt-select-menu",
       "files": ["select-menu.css", "select-menu.html"],
-      "js": "select-menu.js"
+      "js": "select-menu.js",
+      "uses": ["form-fields"]
     },
     {
       "name": "entity-select",

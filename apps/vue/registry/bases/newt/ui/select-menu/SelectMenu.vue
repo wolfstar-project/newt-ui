@@ -46,7 +46,7 @@ const {
   size,
   /* `undefined` means "let the field decide", as on `Input`. */
   invalid = undefined,
-  label = "Select an option",
+  label,
   container,
   side = "bottom",
   align = "start",
@@ -69,7 +69,11 @@ const {
    * field's help and error lines.
    */
   invalid?: boolean
-  /** Accessible name of the trigger and the listbox. */
+  /**
+   * Accessible name of the trigger and the listbox. Outside a `Field` it
+   * defaults to "Select an option". Inside a `Field` the trigger takes its
+   * name from the field's `Label` unless you pass one.
+   */
   label?: string
   /**
    * The element the panel is portalled into. Defaults to `body`; pass the
@@ -157,6 +161,16 @@ const open = ref(false)
 const field = useFieldContext()
 const wiring = computed(() => controlWiring(field, { invalid }))
 
+/* The name a menu gets when nothing else names it. */
+const DEFAULT_LABEL = "Select an option"
+/*
+ * An `aria-label` wins over the field's visible `Label`, so inside a field
+ * the default name stays off the trigger.
+ */
+const triggerLabel = computed(
+  () => label ?? (field === undefined ? DEFAULT_LABEL : undefined)
+)
+
 /*
  * The trigger is the box of `Input`: the same height, edge, hover, inset
  * focus ring, invalid edge and disabled dimming. An open list keeps the ring,
@@ -198,7 +212,7 @@ const itemClassName =
       <SelectTrigger
         :id="wiring.id"
         data-slot="select-menu-trigger"
-        :aria-label="label"
+        :aria-label="triggerLabel"
         :aria-invalid="wiring.ariaInvalid"
         :aria-describedby="wiring.describedBy"
         :data-invalid="wiring.invalid || undefined"
@@ -251,7 +265,7 @@ const itemClassName =
         :side="side"
         :align="align"
         :side-offset="4"
-        :aria-label="label"
+        :aria-label="label ?? DEFAULT_LABEL"
         :class="cn(contentClassName, contentClass)"
       >
         <!--
