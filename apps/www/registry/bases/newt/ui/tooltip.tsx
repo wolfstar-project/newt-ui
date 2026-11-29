@@ -114,8 +114,13 @@ function TooltipArrow() {
   )
 }
 
-type TooltipContentProps = React.ComponentPropsWithoutRef<
-  typeof TooltipPrimitive.Content
+/*
+ * No `asChild`: the content holds the label and the arrow, and Radix merges
+ * `asChild` onto a single child only.
+ */
+type TooltipContentProps = Omit<
+  React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Content>,
+  "asChild"
 > & {
   /**
    * The element the tooltip is portalled into. Defaults to `document.body`;

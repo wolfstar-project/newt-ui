@@ -18,8 +18,12 @@ defineOptions({ inheritAttrs: false })
  * bubble sits 8px, the arrow's height, from the trigger.
  */
 const props = withDefaults(
+  /*
+   * No `asChild`: the content holds the label and the arrow, and a slot
+   * merges onto a single child only.
+   */
   defineProps<
-    TooltipContentProps & {
+    Omit<TooltipContentProps, "asChild"> & {
       class?: HTMLAttributes["class"]
       /**
        * The element it is portalled into. Defaults to `body`; pass the

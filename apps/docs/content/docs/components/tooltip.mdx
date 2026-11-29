@@ -27,7 +27,7 @@ The usual place for a tooltip: a button that shows only an icon. Give the button
 
 ### With a shortcut
 
-`TooltipContent` is a slot. Add `Kbd` after the label to teach the keys that do the same thing.
+`TooltipContent` is a slot. Add `Kbd` after the label to teach the keys that do the same thing. It takes no `asChild` (`as-child` in Vue): it holds both your label and the arrow, so there is no single child to merge onto.
 
 <ComponentPreview name="tooltip" variant="shortcut" />
 
