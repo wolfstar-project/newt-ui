@@ -60,6 +60,7 @@ const wiring = computed(() =>
 
 <template>
   <div
+    :hidden="attrs.hidden"
     :data-invalid="wiring.invalid || undefined"
     :data-disabled="disabled || undefined"
     :class="cn(controlVariants({ size }), className)"

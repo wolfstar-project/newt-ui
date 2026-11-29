@@ -10,6 +10,8 @@ import { computed, type HTMLAttributes } from "vue"
 
 import { cn } from "@/lib/utils"
 
+import { useFieldContext } from "."
+
 /*
  * Reka owns the behaviour: the role, the checked state, the space bar and the
  * hidden input a form reads when the checkbox carries a `name`. A 20px box,
@@ -26,6 +28,9 @@ const delegated = computed(() => {
 })
 const forwarded = useForwardPropsEmits(delegated, emits)
 
+/* Inside a `Field`, it takes the id the field's `Label` points at. */
+const field = useFieldContext()
+
 /*
  * The tick and the dash are drawn along their length. Each path carries
  * `pathLength="1"`: a dash of 1 covers it, and an offset of 1.25 parks it in
@@ -39,6 +44,7 @@ const markClassName =
 <template>
   <CheckboxRoot
     v-bind="forwarded"
+    :id="props.id ?? field?.controlId"
     :class="
       cn(
         'group box-border inline-flex size-[var(--newt-space-5)] shrink-0 cursor-pointer items-center justify-center rounded-[var(--newt-radius-sm)] border border-solid border-newt-border-strong bg-newt-bg-input p-0 text-newt-on-accent transition-[background-color,border-color] duration-instant ease-newt-in hover:duration-base hover:ease-newt-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-newt-focus-ring disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none enabled:hover:border-newt-text-muted',

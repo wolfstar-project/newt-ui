@@ -72,7 +72,17 @@ const wiring = computed(() =>
 </script>
 
 <template>
+  <!-- A hidden input holds a form value and draws nothing, so it has no box. -->
+  <input
+    v-if="type === 'hidden'"
+    v-bind="attrs"
+    v-model="model"
+    type="hidden"
+    :id="id"
+  />
   <div
+    v-else
+    :hidden="attrs.hidden"
     :data-invalid="wiring.invalid || undefined"
     :data-disabled="disabled || undefined"
     :class="
