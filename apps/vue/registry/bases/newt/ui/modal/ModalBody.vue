@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 /*
  * The part that scrolls when the panel reaches the viewport height. The header
  * and the footer keep their size. A form that wraps the body and the footer
- * takes `class="contents"`, so they stay parts of the panel.
+ * needs nothing: a form child of the panel is `display: contents`.
  */
 
 const props = defineProps<{

@@ -98,6 +98,13 @@ function animateClose(selector: string) {
   document.head.append(sheet)
 }
 
+/* An animation event that names its animation, as the browser's does. */
+function animationEvent(type: string, animationName = "newt-test-out") {
+  const event = new Event(type, { bubbles: true })
+  Object.defineProperty(event, "animationName", { value: animationName })
+  return event
+}
+
 function overlay() {
   return document.querySelector<HTMLElement>("[data-newt-modal]")
 }
@@ -123,7 +130,7 @@ describe("modal.js close animation", () => {
     expect(overlay()?.dataset.state).toBe("closed")
     expect(dialog()?.dataset.state).toBe("closed")
     expect(document.activeElement).toBe(opener)
-    overlay()?.dispatchEvent(new Event("animationend", { bubbles: true }))
+    overlay()?.dispatchEvent(animationEvent("animationend"))
     expect(overlay()).toBeNull()
   })
 
@@ -131,16 +138,16 @@ describe("modal.js close animation", () => {
     animateClose("[data-state='closed']")
     press("Escape")
     const shown = overlay()
-    dialog()?.dispatchEvent(new Event("animationend", { bubbles: true }))
+    dialog()?.dispatchEvent(animationEvent("animationend"))
     expect(shown?.isConnected).toBe(true)
-    shown?.dispatchEvent(new Event("animationend", { bubbles: true }))
+    shown?.dispatchEvent(animationEvent("animationend"))
     expect(shown?.isConnected).toBe(false)
   })
 
   it("removes the overlay when an animation is cancelled", () => {
     animateClose("[data-newt-modal][data-state='closed']")
     press("Escape")
-    overlay()?.dispatchEvent(new Event("animationcancel", { bubbles: true }))
+    overlay()?.dispatchEvent(animationEvent("animationcancel"))
     expect(overlay()).toBeNull()
   })
 
@@ -160,5 +167,25 @@ describe("modal.js close animation", () => {
     other.focus()
     button("Cancel").click()
     expect(document.activeElement).toBe(other)
+  })
+
+  it("waits for the exit animation when a close cancels the enter one", () => {
+    animateClose("[data-state='closed']")
+    press("Escape")
+    const shown = overlay()
+    shown?.dispatchEvent(
+      animationEvent("animationcancel", "newt-modal-overlay-in")
+    )
+    dialog()?.dispatchEvent(animationEvent("animationcancel", "newt-modal-in"))
+    expect(shown?.isConnected).toBe(true)
+    dialog()?.dispatchEvent(animationEvent("animationend"))
+    shown?.dispatchEvent(animationEvent("animationend"))
+    expect(shown?.isConnected).toBe(false)
+  })
+
+  it("takes the closing dialog out of the tab order", () => {
+    animateClose("[data-newt-modal][data-state='closed']")
+    press("Escape")
+    expect(overlay()?.hasAttribute("inert")).toBe(true)
   })
 })

@@ -39,7 +39,11 @@ export default function ModalCloseButtonDemo() {
             aria-label="Close"
             className="absolute end-[var(--newt-space-2)] top-[var(--newt-space-3)]"
           >
-            <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4">
+            <svg
+              viewBox="0 0 16 16"
+              aria-hidden="true"
+              className="size-[var(--newt-space-4)]"
+            >
               <path
                 fill="none"
                 stroke="currentColor"

@@ -43,7 +43,11 @@ import {
           aria-label="Close"
           class="absolute end-[var(--newt-space-2)] top-[var(--newt-space-3)]"
         >
-          <svg viewBox="0 0 16 16" aria-hidden="true" class="size-4">
+          <svg
+            viewBox="0 0 16 16"
+            aria-hidden="true"
+            class="size-[var(--newt-space-4)]"
+          >
             <path
               fill="none"
               stroke="currentColor"

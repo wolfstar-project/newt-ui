@@ -37,7 +37,11 @@
   inline-size: 100%;
   max-inline-size: 480px;
   max-block-size: min(800px, 100%);
-  overflow: hidden;
+  /*
+   * The body is the part that scrolls. If a wrapper keeps it from shrinking,
+   * the whole panel scrolls instead, so nothing is cut off.
+   */
+  overflow-y: auto;
   /* With no footer, this and the body's own 8px make the 24px bottom inset. */
   padding-block-end: var(--newt-space-4, 16px);
   background: var(--newt-bg-floating);
@@ -53,6 +57,10 @@
 .newt-modal[data-state="closed"] {
   animation: newt-modal-out var(--newt-duration-fast)
     var(--newt-ease-overlay, cubic-bezier(0.2, 0, 0, 1)) forwards;
+}
+/* A form around the body and the footer leaves them parts of the panel. */
+.newt-modal > form {
+  display: contents;
 }
 .newt-modal--sm {
   max-inline-size: 400px;

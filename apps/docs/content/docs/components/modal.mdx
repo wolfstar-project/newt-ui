@@ -27,7 +27,7 @@ The panel floats on `--newt-bg-floating` with a 1px `--newt-border-subtle` edge,
 
 ### With a form
 
-Wrap the body and the footer in a form, so Enter in a field submits it. Give the form `className="contents"` (`class` in Vue), so the body and the footer stay parts of the panel and the body can still scroll. The field is the dialog's first control, which is where focus lands when it opens; the submit button stays disabled until there is a name.
+Wrap the body and the footer in a form, so Enter in a field submits it. A form that is a direct child of `ModalContent` lays out as `display: contents`, so the body still scrolls and the footer stays in view; it needs no class. Another wrapper element keeps the body from shrinking: then the whole panel scrolls instead, and nothing is cut off. Give that wrapper `contents` to keep the header and the footer fixed. The field is the dialog's first control, which is where focus lands when it opens; the submit button stays disabled until there is a name.
 
 <ComponentPreview name="modal" variant="form" />
 
@@ -114,7 +114,7 @@ The dialog carries `role="dialog"` and `aria-modal="true"`, and closes on `Escap
 
 The page behind cannot scroll while the dialog is open; the body of the dialog can. Under `prefers-reduced-motion: reduce` the dialog and the overlay appear and leave at once, with no fade or scale. The close control and the footer actions are `Button`s, so they keep its `--newt-focus-ring` outline.
 
-In the plain HTML and CSS distribution, `modal.js` gives an overlay marked `data-newt-modal` the same keyboard behaviour. `.newt-modal--sm`, `--md` and `--lg` set the size; `.newt-modal` alone is `md`. The overlay and the dialog carry `data-state`; when the modal closes, the script releases the keyboard and returns focus at once, then removes the overlay when its close animation ends. A `.newt-modal__close` class places a close control in the corner, and `.newt-modal__header--dismissable` leaves room for it.
+In the plain HTML and CSS distribution, `modal.js` gives an overlay marked `data-newt-modal` the same keyboard behaviour. `.newt-modal--sm`, `--md` and `--lg` set the size; `.newt-modal` alone is `md`. The overlay and the dialog carry `data-state`; when the modal closes, the script releases the keyboard, makes the overlay `inert` and returns focus at once, then removes the overlay when its close animation ends. Give the `.newt-modal__title` element `role="heading"` and `aria-level="2"` when it is not a heading element, as the reference markup does. A `.newt-modal__close` class places a close control in the corner, and `.newt-modal__header--dismissable` leaves room for it.
 
 ## Tokens
 

@@ -22,7 +22,7 @@ import {
 
 /*
  * The form wraps the body and the footer, so Enter in the field submits it.
- * `contents` keeps them parts of the panel, so the body can still scroll.
+ * A form child of the panel lays out as `contents`, so the body still scrolls.
  * The field is the dialog's first control, which is where focus lands.
  */
 export default function ModalFormDemo() {
@@ -39,7 +39,6 @@ export default function ModalFormDemo() {
           <ModalTitle>Create channel</ModalTitle>
         </ModalHeader>
         <form
-          className="contents"
           onSubmit={(e) => {
             e.preventDefault()
             setOpen(false)

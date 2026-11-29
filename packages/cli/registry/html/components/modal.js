@@ -6,8 +6,10 @@
  * hands focus back to the element that held it before.
  *
  * The overlay and the dialog carry `data-state="open"` or `"closed"`.
- * Closing lets go of the keyboard and returns focus at once, then plays the
- * close animation and removes the overlay when every animated part has ended.
+ * Closing lets go of the keyboard, makes the overlay `inert` and returns focus
+ * at once, then plays the close animation and removes the overlay when every
+ * part's close animation has ended. An open animation it cuts short does not
+ * count.
  * With no animation (reduced motion, or a stylesheet without one) it goes at
  * once. A second close request while it is leaving does nothing.
  */
@@ -49,9 +51,9 @@
       part.dataset.state = "open"
     })
 
-    function animated(part) {
+    function exitAnimation(part) {
       const name = getComputedStyle(part).animationName
-      return Boolean(name) && name !== "none"
+      return name && name !== "none" ? name : null
     }
 
     function close() {
@@ -61,13 +63,20 @@
       parts.forEach((part) => {
         part.dataset.state = "closed"
       })
+      overlay.setAttribute("inert", "")
       if (opener instanceof HTMLElement && opener.isConnected) opener.focus()
-      const pending = new Set(parts.filter(animated))
+      /* Each part waits for its own close animation, named after the switch. */
+      const pending = new Map()
+      parts.forEach((part) => {
+        const name = exitAnimation(part)
+        if (name) pending.set(part, name)
+      })
       if (pending.size === 0) {
         overlay.remove()
         return
       }
       const settle = (event) => {
+        if (pending.get(event.target) !== event.animationName) return
         pending.delete(event.target)
         if (pending.size > 0) return
         overlay.removeEventListener("animationend", settle)
