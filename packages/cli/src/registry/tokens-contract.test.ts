@@ -69,12 +69,14 @@ const RESTYLE_TOKENS = [
   "newt-border-subtle",
   "newt-border-strong",
   "newt-text-danger",
+  "newt-text-brand",
 ]
 const THEMED_TOKENS = [
   "newt-focus-ring",
   "newt-border-subtle",
   "newt-border-strong",
   "newt-text-danger",
+  "newt-text-brand",
 ]
 const TEXT_TOKENS = [
   "newt-text-primary",
@@ -83,13 +85,18 @@ const TEXT_TOKENS = [
   "newt-text-muted",
   "newt-text-link",
   "newt-text-danger",
+  "newt-text-brand",
 ]
 const SURFACE_TOKENS = ["newt-bg-base", "newt-bg-surface", "newt-bg-elevated"]
 /*
  * An error line also shows inside floating surfaces such as a modal form, so
- * the danger text is held to the same ratio there.
+ * the danger text is held to the same ratio there; so is the brand colour a
+ * tab indicator draws there.
  */
-const FLOATING_TEXT_PAIRS = [["newt-text-danger", "newt-bg-floating"]] as const
+const FLOATING_TEXT_PAIRS = [
+  ["newt-text-danger", "newt-bg-floating"],
+  ["newt-text-brand", "newt-bg-floating"],
+] as const
 
 /*
  * Custom properties a parent component or the consumer sets on purpose, such

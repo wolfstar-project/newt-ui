@@ -26,6 +26,7 @@
   --color-newt-text-muted: var(--newt-text-muted);
   --color-newt-text-link: var(--newt-text-link);
   --color-newt-text-danger: var(--newt-text-danger);
+  --color-newt-text-brand: var(--newt-text-brand);
 
   /* Brand */
   --color-newt-brand: var(--newt-brand);
@@ -92,6 +93,7 @@
     --newt-text-muted: #abacb2;
     --newt-text-link: #76aff6;
     --newt-text-danger: #ffa09b;
+    --newt-text-brand: #94a8ff;
 
     /* Brand */
     --newt-brand: #5865f2;
