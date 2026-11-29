@@ -1005,6 +1005,17 @@
     margin: 0 !important;
   }
 
+  /*
+   * The modal's overlay is the box its dialog is sized against. Fixed to the
+   * stage, it would be only as tall as the stage's padding. Its viewport
+   * margin is too wide for a tile.
+   */
+  .thumb .newt-modal-overlay {
+    position: static !important;
+    inline-size: 100%;
+    padding: var(--newt-space-2) !important;
+  }
+
   .thumb .newt-popover {
     flex-direction: column;
     align-items: center;
