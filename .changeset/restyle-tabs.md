@@ -2,10 +2,11 @@
 "newtui": minor
 ---
 
-Restyle the tabs: the default `line` variant draws a 2px brand bar under the active tab over a 2px rail, and a new `variant="pill"` on `TabsList` fills the active tab with a pill instead. Hover brightens a label, keyboard focus draws a 2px `--newt-focus-ring` outline 2px outside the tab, and the bar and colours stop moving under reduced motion. A list that overflows scrolls sideways without a scrollbar, and a focused tab scrolls fully into view.
+Restyle the tabs: the default `line` variant draws a 2px bar in the new `--newt-text-brand` token under the active tab over a 2px rail, and a new `variant="pill"` on `TabsList` fills the active tab with a pill and a 1px `--newt-border-strong` inset edge instead. Hover brightens a label, keyboard focus draws a 2px `--newt-focus-ring` outline 2px outside the tab, and the bar and colours stop moving under reduced motion. A list that overflows scrolls sideways without a scrollbar, and a tab that takes keyboard focus scrolls fully into view.
 
 Breaking changes:
 
+- New token `--newt-text-brand` (#94a8ff dark, #525fe0 light): the brand colour for text and thin marks on a surface; `--newt-brand` stays for fills. Projects with their own `tokens.css` need the new line; the HTML tabs fall back to the dark value.
 - The default look is the `line` variant: tabs no longer sit in a dark track with an elevated active tab.
 - Tab labels are 14px medium instead of 13px, and `line` tabs sit 32px apart with 16px under the label.
 - `TabsList` has 4px of padding and a matching negative margin, so a focus ring is never cut off; a `line` list fills its container.

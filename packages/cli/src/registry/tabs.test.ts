@@ -43,6 +43,16 @@ const press = (target: HTMLElement, key: string) => {
 /** jsdom lays nothing out and has no scrollIntoView; record the calls. */
 const scrolled = vi.fn()
 
+/** jsdom cannot tell keyboard focus from a press; state it per tab. */
+const focusVisible = (tab: HTMLElement, visible: boolean) => {
+  const matches = tab.matches.bind(tab)
+  Object.defineProperty(tab, "matches", {
+    configurable: true,
+    value: (selector: string) =>
+      selector === ":focus-visible" ? visible : matches(selector),
+  })
+}
+
 beforeEach(() => {
   Element.prototype.scrollIntoView = function (options) {
     scrolled(this, options)
@@ -105,14 +115,23 @@ describe("tabs.js", () => {
     expect(openTab(pill)).toEqual(["All"])
   })
 
-  it("scrolls a tab that takes focus just far enough to show it", () => {
+  it("scrolls a tab that takes keyboard focus just far enough to show it", () => {
     const [line] = lists()
     const [overview, roles] = tabsOf(line!)
+    focusVisible(roles!, true)
     press(overview!, "ArrowRight")
     expect(scrolled).toHaveBeenCalledWith(roles, {
       block: "nearest",
       inline: "nearest",
     })
+  })
+
+  it("does not scroll for focus that is not shown, such as a press", () => {
+    const [line] = lists()
+    const roles = tabsOf(line!)[1]!
+    focusVisible(roles, false)
+    roles.focus()
+    expect(scrolled).not.toHaveBeenCalled()
   })
 
   it("leaves other keys alone", () => {

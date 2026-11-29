@@ -39,11 +39,13 @@ document.querySelectorAll(".newt-tabs").forEach((list) => {
 
   /*
    * The browser leaves a half-hidden tab where it is when it takes focus;
-   * scroll the list just far enough to show all of it.
+   * scroll the list just far enough to show all of it. Only for keyboard
+   * focus, so a press with the mouse does not move the page.
    */
   list.addEventListener("focusin", (event) => {
     const tab = event.target.closest(".newt-tab")
-    if (tab) tab.scrollIntoView({ block: "nearest", inline: "nearest" })
+    if (tab && tab.matches(":focus-visible"))
+      tab.scrollIntoView({ block: "nearest", inline: "nearest" })
   })
 
   list.addEventListener("keydown", (event) => {

@@ -64,7 +64,10 @@
   transition-timing-function: var(--newt-ease-in, ease-in);
 }
 
-/* The line indicator: each tab draws its own and grows it when it opens. */
+/*
+ * The line indicator: each tab draws its own and grows it when it opens. It
+ * takes the brand colour made for text on a surface, not the fill colour.
+ */
 .newt-tab::after {
   content: "";
   position: absolute;
@@ -72,7 +75,7 @@
   inset-block-end: 0;
   block-size: 2px;
   border-radius: var(--newt-radius-full);
-  background: var(--newt-brand);
+  background: var(--newt-text-brand, #94a8ff);
   opacity: 0;
   transform: scaleX(0);
   transition-property: transform, opacity;
@@ -104,7 +107,10 @@
   opacity: 0.5;
 }
 
-/* Pill: the active tab is filled, the others fill lightly on hover. */
+/*
+ * Pill: the active tab is filled and edged, the others fill lightly on hover.
+ * The edge is an inset shadow, so it does not change the tab's size.
+ */
 .newt-tabs--pill {
   gap: var(--newt-space-2);
   inline-size: fit-content;
@@ -125,6 +131,8 @@
 }
 .newt-tabs--pill .newt-tab--active {
   background: var(--newt-bg-active);
+  box-shadow: inset 0 0 0 1px
+    var(--newt-border-strong, rgba(151, 151, 159, 0.439));
 }
 
 /* The panel a tab opens. It sits after the list, not inside it. */

@@ -5,7 +5,7 @@ description: "Discord-inspired tabs that switch between panels, with a line vari
 
 A tab group built on [Radix Tabs](https://www.radix-ui.com/primitives/docs/components/tabs) in React and [Reka UI Tabs](https://reka-ui.com/docs/components/tabs) in Vue. The primitive owns the behaviour; newt/ui owns the look. The panel is only rendered for the active tab, so a tab whose content is expensive does not cost anything until it is opened.
 
-The default `line` variant draws a 2px bar under the active tab, over a 2px rail as wide as the list. The bar grows in when its tab opens. Hover brightens the label, and keyboard focus draws a 2px ring in `--newt-focus-ring`.
+The default `line` variant draws a 2px `--newt-text-brand` bar under the active tab, over a 2px rail as wide as the list. The bar grows in when its tab opens. Hover brightens the label, and keyboard focus draws a 2px ring in `--newt-focus-ring`.
 
 <ComponentPreview name="tabs" />
 
@@ -21,7 +21,7 @@ The default `line` variant draws a 2px bar under the active tab, over a 2px rail
 
 ### Pill
 
-Set `variant="pill"` on `TabsList` to fill the active tab with a pill instead of underlining it. The list then is only as wide as its tabs. The same prop has the same name in React and Vue.
+Set `variant="pill"` on `TabsList` to fill the active tab with a pill, edged with a 1px `--newt-border-strong` line, instead of underlining it. The list then is only as wide as its tabs. The same prop has the same name in React and Vue.
 
 <ComponentPreview name="tabs" variant="pill" />
 
@@ -139,7 +139,9 @@ Every part also accepts the native attributes of the element it renders, and a `
 It implements the tabs pattern: `TabsList` is the `role="tablist"`, `aria-selected` on the triggers, `aria-controls` and `aria-labelledby` linking each pair. Only the active trigger is in the tab order; `Left` and `Right` move between triggers, `Home` and `End` jump to the ends. Pass `dir="rtl"` to `Tabs` in a right-to-left layout, and `Left` and `Right` swap.
 
 - A focused trigger draws a 2px `--newt-focus-ring` outline 2px outside its edge. The list keeps 4px of padding, so the ring is not cut off when the list scrolls.
-- The active tab is marked by its label colour as well as by the bar or the pill, so the state does not depend on the indicator alone.
+- Screen readers get the active tab from `aria-selected`, not from how it looks.
+- In `line`, the active tab has a 2px bar in `--newt-text-brand`. In the default palette the bar measures at least 4.5:1 against `--newt-bg-surface` in both themes, and 4.63:1 (dark) and 3.88:1 (light) against the rail under it. The active label also turns `--newt-text-primary`.
+- In `pill`, the active tab is filled with `--newt-bg-active` and edged with a 1px inset `--newt-border-strong` line. Both are faint: in the default palette the edge measures 1.98:1 (dark) and 1.63:1 (light) against `--newt-bg-surface`. The active label also turns `--newt-text-primary`. Where the active tab must stand out on its own, use `line`.
 - A disabled trigger is dimmed to half opacity and does not react to hover.
 - Under `prefers-reduced-motion: reduce`, the indicator and the colours change without a transition.
 - In the HTML version, `tabs.js` gives the same keyboard behaviour: it moves the tab order with the active tab and shows the panel a tab names in `aria-controls`.

@@ -36,16 +36,18 @@ const tabsListVariants = cva(
 /*
  * Leaving a hover is quick (`duration-instant`, ease-in); arriving is a little
  * slower (`duration-base`, ease-out). In `line` each trigger draws its own
- * 2px indicator and grows it when it opens. The text size comes before the
- * line height: `cn` drops a `leading-*` that comes before a text size class.
+ * 2px indicator in the brand text colour and grows it when it opens. The
+ * active pill is filled and edged with an inset shadow. The text size comes
+ * before the line height: `cn` drops a `leading-*` that comes before a text
+ * size class.
  */
 const tabsTriggerVariants = cva(
   "relative box-border inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-[var(--newt-space-2)] whitespace-nowrap border-0 bg-transparent font-[family-name:var(--newt-font-sans)] text-[length:var(--newt-font-size-sm)] font-medium leading-[var(--newt-line-height-tight)] text-newt-text-muted transition-[color,background-color] duration-instant ease-newt-in hover:duration-base hover:ease-newt-out enabled:data-[state=inactive]:hover:text-newt-text-secondary data-[state=active]:text-newt-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-newt-focus-ring disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none",
   {
     variants: {
       variant: {
-        line: "rounded-[var(--newt-radius-sm)] px-0 pb-[var(--newt-space-4)] pt-0 after:absolute after:bottom-0 after:end-0 after:start-0 after:h-[2px] after:scale-x-0 after:rounded-[var(--newt-radius-full)] after:bg-newt-brand after:opacity-0 after:transition-[transform,scale,opacity] after:duration-instant after:ease-newt-in data-[state=active]:after:scale-x-100 data-[state=active]:after:opacity-100 data-[state=active]:after:duration-base data-[state=active]:after:ease-newt-out motion-reduce:after:transition-none",
-        pill: "min-h-newt-control-sm rounded-[var(--newt-radius-full)] px-[var(--newt-space-3)] py-[var(--newt-space-1)] enabled:data-[state=inactive]:hover:bg-newt-bg-hover data-[state=active]:bg-newt-bg-active",
+        line: "rounded-[var(--newt-radius-sm)] px-0 pb-[var(--newt-space-4)] pt-0 after:absolute after:bottom-0 after:end-0 after:start-0 after:h-[2px] after:scale-x-0 after:rounded-[var(--newt-radius-full)] after:bg-newt-text-brand after:opacity-0 after:transition-[transform,scale,opacity] after:duration-instant after:ease-newt-in data-[state=active]:after:scale-x-100 data-[state=active]:after:opacity-100 data-[state=active]:after:duration-base data-[state=active]:after:ease-newt-out motion-reduce:after:transition-none",
+        pill: "min-h-newt-control-sm rounded-[var(--newt-radius-full)] px-[var(--newt-space-3)] py-[var(--newt-space-1)] enabled:data-[state=inactive]:hover:bg-newt-bg-hover data-[state=active]:bg-newt-bg-active data-[state=active]:shadow-[inset_0_0_0_1px_var(--newt-border-strong)]",
       },
     },
     defaultVariants: { variant: "line" },
@@ -82,19 +84,41 @@ TabsList.displayName = "TabsList"
 const TabsTrigger = React.forwardRef<
   React.ComponentRef<typeof TabsPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof TabsPrimitive.Trigger>
->(({ className, onFocus, ...props }, ref) => {
+>(({ className, onFocus, onPointerDown, onPointerUp, ...props }, ref) => {
   const variant = React.useContext(TabsVariantContext)
+  /*
+   * Radix focuses a trigger from script on a mouse press, and Chrome then
+   * counts that focus as `:focus-visible`. A press therefore marks itself,
+   * so its focus does not scroll the page.
+   */
+  const pressed = React.useRef(false)
   return (
     <TabsPrimitive.Trigger
       ref={ref}
       className={cn(tabsTriggerVariants({ variant }), className)}
+      onPointerDown={(event) => {
+        pressed.current = true
+        onPointerDown?.(event)
+      }}
+      onPointerUp={(event) => {
+        pressed.current = false
+        onPointerUp?.(event)
+      }}
       onFocus={(event) => {
+        const fromPress = pressed.current
+        pressed.current = false
         onFocus?.(event)
         /*
          * The browser leaves a half-hidden trigger where it is when it takes
-         * focus; scroll the list just far enough to show all of it.
+         * focus; scroll the list just far enough to show all of it. Only for
+         * keyboard focus, so a press with the mouse does not move the page,
+         * and not when your own `onFocus` prevented the default.
          */
-        if (!event.defaultPrevented)
+        if (
+          !event.defaultPrevented &&
+          !fromPress &&
+          event.currentTarget.matches(":focus-visible")
+        )
           event.currentTarget.scrollIntoView({
             block: "nearest",
             inline: "nearest",

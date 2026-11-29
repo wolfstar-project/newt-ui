@@ -10,16 +10,26 @@ const { class: className, ...delegated } = defineProps<
   TabsTriggerProps & { class?: HTMLAttributes["class"] }
 >()
 
+const emit = defineEmits<{ focus: [event: FocusEvent] }>()
+
 const forwarded = useForwardProps(delegated)
 const variant = inject(tabsVariantKey, ref("line"))
 
 /*
  * The browser leaves a half-hidden trigger where it is when it takes focus;
- * scroll the list just far enough to show all of it.
+ * scroll the list just far enough to show all of it. Only for keyboard
+ * focus, so a press with the mouse does not move the page, and not when your
+ * own `@focus` handler, which runs first, prevented the default.
  */
 const reveal = (event: FocusEvent) => {
-  if (event.currentTarget instanceof HTMLElement)
-    event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" })
+  emit("focus", event)
+  const trigger = event.currentTarget
+  if (
+    !event.defaultPrevented &&
+    trigger instanceof HTMLElement &&
+    trigger.matches(":focus-visible")
+  )
+    trigger.scrollIntoView({ block: "nearest", inline: "nearest" })
 }
 </script>
 
