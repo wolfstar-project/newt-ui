@@ -207,7 +207,7 @@ const ToastTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <ToastPrimitive.Title
     ref={ref}
-    className={cn("[font-weight:var(--newt-font-weight-medium)]", className)}
+    className={cn("font-[number:var(--newt-font-weight-medium)]", className)}
     {...props}
   />
 ))

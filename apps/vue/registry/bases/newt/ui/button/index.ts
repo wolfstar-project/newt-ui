@@ -8,7 +8,7 @@ export { default as Button } from "./Button.vue"
  * colour, but a forced-colours mode draws it, so the button keeps an edge.
  */
 export const buttonVariants = cva(
-  "relative box-border inline-flex max-w-full cursor-pointer select-none items-center justify-center gap-[var(--newt-space-1)] whitespace-nowrap border border-solid border-transparent font-[family-name:var(--newt-font-sans)] font-medium no-underline transition-[background-color,color,border-color,opacity] duration-instant ease-newt-in hover:duration-base hover:ease-newt-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-newt-focus-ring disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:cursor-not-allowed aria-disabled:opacity-50 motion-reduce:transition-none [&>*]:transition-opacity [&>*]:duration-slow [&>*]:ease-newt-out motion-reduce:[&>*]:transition-none",
+  "relative box-border inline-flex max-w-full cursor-pointer select-none items-center justify-center gap-[var(--newt-space-1)] whitespace-nowrap border border-solid border-transparent font-[family-name:var(--newt-font-sans)] font-[number:var(--newt-font-weight-medium)] no-underline transition-[background-color,color,border-color,opacity] duration-instant ease-newt-in hover:duration-base hover:ease-newt-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-newt-focus-ring disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:cursor-not-allowed aria-disabled:opacity-50 motion-reduce:transition-none [&>*]:transition-opacity [&>*]:duration-slow [&>*]:ease-newt-out motion-reduce:[&>*]:transition-none",
   {
     variants: {
       variant: {

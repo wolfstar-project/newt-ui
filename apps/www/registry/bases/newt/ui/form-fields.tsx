@@ -153,7 +153,7 @@ const Label = React.forwardRef<
       ref={ref}
       htmlFor={htmlFor ?? field?.controlId}
       className={cn(
-        "font-[family-name:var(--newt-font-sans)] text-[length:var(--newt-font-size-md)] font-medium leading-[var(--newt-line-height-tight)] text-newt-text-primary",
+        "font-[family-name:var(--newt-font-sans)] text-[length:var(--newt-font-size-md)] font-[number:var(--newt-font-weight-medium)] leading-[var(--newt-line-height-tight)] text-newt-text-primary",
         className
       )}
       {...props}
@@ -169,7 +169,7 @@ Label.displayName = "Label"
  * edge, the hover and the ring alike.
  */
 const controlBoxClassName =
-  "box-border w-full rounded-[var(--newt-radius-md)] border border-solid border-newt-border bg-newt-bg-input font-[family-name:var(--newt-font-sans)] text-[length:var(--newt-font-size-md)] font-normal text-newt-text-primary transition-[border-color,outline-color] duration-instant ease-newt-in hover:duration-base hover:ease-newt-out motion-reduce:transition-none [&:not([data-invalid]):not([data-disabled]):not(:focus-within):hover]:border-newt-border-strong focus-within:border-newt-focus-ring focus-within:outline focus-within:outline-2 focus-within:outline-offset-[-2px] focus-within:outline-newt-focus-ring data-[invalid]:border-newt-text-danger data-[invalid]:focus-within:border-newt-text-danger data-[invalid]:focus-within:outline-newt-text-danger data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 leading-[var(--newt-line-height-tight)]"
+  "box-border w-full rounded-[var(--newt-radius-md)] border border-solid border-newt-border bg-newt-bg-input font-[family-name:var(--newt-font-sans)] text-[length:var(--newt-font-size-md)] font-[number:var(--newt-font-weight-normal)] text-newt-text-primary transition-[border-color,outline-color] duration-instant ease-newt-in hover:duration-base hover:ease-newt-out motion-reduce:transition-none [&:not([data-invalid]):not([data-disabled]):not(:focus-within):hover]:border-newt-border-strong focus-within:border-newt-focus-ring focus-within:outline focus-within:outline-2 focus-within:outline-offset-[-2px] focus-within:outline-newt-focus-ring data-[invalid]:border-newt-text-danger data-[invalid]:focus-within:border-newt-text-danger data-[invalid]:focus-within:outline-newt-text-danger data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 leading-[var(--newt-line-height-tight)]"
 
 const controlVariants = cva(
   cn(controlBoxClassName, "relative flex items-center"),
@@ -438,7 +438,7 @@ const FieldHelp = React.forwardRef<HTMLSpanElement, FieldHelpProps>(
         id={ownId}
         role={variant === "error" ? "alert" : undefined}
         className={cn(
-          "text-[length:var(--newt-font-size-xs)] font-normal leading-[var(--newt-line-height-tight)]",
+          "text-[length:var(--newt-font-size-xs)] font-[number:var(--newt-font-weight-normal)] leading-[var(--newt-line-height-tight)]",
           variant === "error"
             ? "text-newt-text-danger"
             : "text-newt-text-secondary",

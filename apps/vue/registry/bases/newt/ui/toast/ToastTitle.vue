@@ -18,7 +18,7 @@ const forwarded = useForwardProps(delegated)
 <template>
   <ToastTitle
     v-bind="forwarded"
-    :class="cn('[font-weight:var(--newt-font-weight-medium)]', props.class)"
+    :class="cn('font-[number:var(--newt-font-weight-medium)]', props.class)"
   >
     <slot />
   </ToastTitle>

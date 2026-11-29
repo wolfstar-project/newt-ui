@@ -112,17 +112,17 @@ function onUpdate(next: CheckboxOptionChecked) {
       class="disabled:opacity-100"
       @update:model-value="onUpdate"
     />
-    <span class="flex min-w-0 flex-col gap-0.5 [overflow-wrap:anywhere]">
+    <span class="flex min-w-0 flex-col gap-[2px] [overflow-wrap:anywhere]">
       <span
         :id="labelId"
-        class="text-[length:var(--newt-font-size-sm)] font-medium leading-5 text-newt-text-primary"
+        class="text-[length:var(--newt-font-size-sm)] font-[number:var(--newt-font-weight-medium)] leading-[20px] text-newt-text-primary"
       >
         <slot />
       </span>
       <span
         v-if="description"
         :id="descriptionId"
-        class="text-[length:var(--newt-font-size-xs)] font-normal leading-4 text-newt-text-muted"
+        class="text-[length:var(--newt-font-size-xs)] font-[number:var(--newt-font-weight-normal)] leading-[16px] text-newt-text-muted"
       >
         {{ description }}
       </span>
