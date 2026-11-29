@@ -1,11 +1,13 @@
 ---
 title: "Toast"
-description: "A transient notification with a status icon that auto-dismisses after a timeout or when closed."
+description: "A Discord-inspired transient notification in four variants, info, success, warning and danger, that slides in, wraps long text and dismisses itself after a timeout, on a swipe or when closed."
 ---
 
-A transient notification with a status icon, built on [Radix Toast](https://www.radix-ui.com/primitives/docs/components/toast) in React and [Reka UI Toast](https://reka-ui.com/docs/components/toast) in Vue. The primitive owns the behaviour; newt/ui owns the look. It dismisses itself after a timeout, on a swipe, or when the reader closes it.
+A Discord-inspired transient notification with a status icon, built on [Radix Toast](https://www.radix-ui.com/primitives/docs/components/toast) in React and [Reka UI Toast](https://reka-ui.com/docs/components/toast) in Vue. The primitive owns the behaviour; newt/ui owns the look. It dismisses itself after a timeout, on a swipe, or when the reader closes it.
 
 <ComponentPreview name="toast" />
+
+A toast is a floating surface at most 280px wide, with 12px of padding, a 12px radius, a subtle edge and the high shadow. It holds an 18px icon, a 14px title and an optional description, and a close control. It fades in and slides from the inline-end edge, where the viewport sits, in `--newt-duration-slow`; it leaves the same way in `--newt-duration-fast`. The slide mirrors in a right-to-left page.
 
 ## Installation
 
@@ -15,7 +17,7 @@ A transient notification with a status icon, built on [Radix Toast](https://www.
 
 <Usage name="toast" />
 
-Wrap the application in one `ToastProvider` and put one `ToastViewport` inside it. Every `Toast` below the provider is rendered into the viewport, wherever you write the toast. The viewport floats at the bottom inline-end corner of the screen.
+Wrap the application in one `ToastProvider` and put one `ToastViewport` inside it. Every `Toast` below the provider is rendered into the viewport, wherever you write the toast. The viewport floats at the bottom inline-end corner of the screen, 16px from both edges, with 8px between toasts. If you move it, set `--newt-toast-slide` on it to the offset a toast enters from: `className="top-[var(--newt-space-4)] bottom-auto [--newt-toast-slide:0_-100%]"` puts the viewport at the top and slides each toast down from above.
 
 The previews on this page pass `static items-start` to `ToastViewport`. Those classes keep the viewport in the page flow, so each toast shows inside its preview.
 
@@ -23,9 +25,15 @@ The previews on this page pass `static items-start` to `ToastViewport`. Those cl
 
 ### Variants
 
-`variant` is `success` or `error`, and changes the icon's colour and glyph. Both toasts here set `duration` to `0` and leave out `ToastClose`, so they stay on screen.
+`variant` is `info`, `success` (the default), `warning` or `danger`. It picks the glyph and colour of `ToastIcon`, and how a screen reader hears the toast: a `danger` toast interrupts, the others wait. Write a title that says what happened, so the colour is never the only cue. These toasts set `duration` to `0` and leave out `ToastClose`, so they stay on screen.
 
 <ComponentPreview name="toast" variant="variants" />
+
+### Long text
+
+A toast never grows wider than 280px. A long title or description wraps, and a long word such as a link breaks anywhere, so the toast stays inside a 320px screen.
+
+<ComponentPreview name="toast" variant="long" />
 
 ### Controlled
 
@@ -35,7 +43,7 @@ Hold `open` yourself to raise a toast in answer to an action. The timer and the 
 
 ### With an action
 
-Wrap a `Button` in `ToastAction` to offer a way back. The action closes the toast after its own click handler runs. Set `duration` to `0` on a toast like this one: an undo that disappears after five seconds is one most readers miss.
+Wrap a `Button` in `ToastAction` to offer a way back. It goes inside `ToastContent`, under the text. The action closes the toast after its own click handler runs. Set `duration` to `0` on a toast like this one: an undo that disappears after five seconds is one most readers miss.
 
 <ComponentPreview name="toast" variant="action" />
 
@@ -90,8 +98,9 @@ Wrap a `Button` in `ToastAction` to offer a way back. The action closes the toas
   rows={[
     {
       name: "variant",
-      type: '"success" | "error"',
-      description: "The colour and glyph of `ToastIcon`.",
+      type: '"info" | "success" | "warning" | "danger"',
+      description:
+        "The glyph and colour of `ToastIcon`, and the default `type`: `foreground` for `danger`, `background` for the others.",
       default: '"success"',
     },
     {
@@ -116,8 +125,8 @@ Wrap a `Button` in `ToastAction` to offer a way back. The action closes the toas
       name: "type",
       type: '"background" | "foreground"',
       description:
-        "`background` is announced politely. `foreground` interrupts the screen reader; use it only for urgent failures.",
-      default: '"background"',
+        "`background` is announced politely. `foreground` interrupts the screen reader. Leave it out: it follows `variant`.",
+      default: '"foreground" for danger, else "background"',
     },
   ]}
 />
@@ -134,11 +143,13 @@ Wrap a `Button` in `ToastAction` to offer a way back. The action closes the toas
   ]}
 />
 
-`ToastAction` and `ToastClose` render a button. Pass `asChild` (`as-child` in Vue) to put the behaviour on your own element, such as a `Button`. `ToastIcon` and `ToastContent` are plain elements. `ToastTitle` and `ToastDescription` hold the text a screen reader announces. Every part also accepts the native attributes of the element it renders, and a `className` that is merged rather than replaced.
+`ToastAction` renders a button with no look of its own; pass `asChild` (`as-child` in Vue) to put the behaviour on a `Button`. `ToastClose` renders the secondary icon `Button` with a cross, pulled 4px into the padding so a one-line toast keeps its height; pass your own glyph as its children, or `asChild` to put the behaviour on your own element. `ToastIcon` and `ToastContent` are plain elements. `ToastTitle` and `ToastDescription` hold the text a screen reader announces. Every part also accepts the native attributes of the element it renders, and a `className` that is merged rather than replaced.
 
 ## Accessibility
 
-The primitive announces each toast through a live region, so a screen reader reads the title and the description without a move of focus. The default `type` is `background`, which waits for the screen reader to finish its sentence. The timer pauses while the pointer is over the viewport, while focus is inside it, and while the window is in the background. `F8` moves focus to the viewport, `Tab` then reaches each toast and its buttons, and `Escape` closes the focused toast. A focused toast shows a focus ring. `ToastClose` has the accessible name "Dismiss"; pass `aria-label` to translate it. Do not put the only route to an action in a toast: give `ToastAction` an `altText` that names another route.
+The primitive announces each toast through a live region, so a screen reader reads the title and the description without a move of focus. A `danger` toast is announced as `foreground`, which interrupts the screen reader; every other variant is `background`, which waits for it to finish its sentence. In React, Radix reads the toast through a `role="status"` region whose `aria-live` is `assertive` for `foreground` and `polite` for `background`. In Vue, Reka uses a `role="alert"` region with the same `aria-live` values. The icon is decorative and hidden from assistive technology, so the title must name what happened. The timer pauses while the pointer is over the viewport, while focus is inside it, and while the window is in the background. `F8` moves focus to the viewport, `Tab` then reaches each toast and its buttons, and `Escape` closes the focused toast. A focused toast shows the focus ring. A swipe moves the toast with `transform`, and the enter and exit animations use `translate`, so a toast can be swiped while it slides in. The swipe direction stays `swipeDirection` on `ToastProvider`, `"right"` by default; in a right-to-left page, pass `"left"` so the swipe leaves toward the same edge the toast came from. With reduced motion, toasts appear and leave without animation. `ToastClose` has the accessible name "Dismiss"; pass `aria-label` to translate it. Do not put the only route to an action in a toast: give `ToastAction` an `altText` that names another route.
+
+In plain HTML, `showToast({ title, description, variant, duration })` from `toast.js` creates the viewport the first time, adds a close control, pauses its timer while the pointer is over the toast or focus is inside it, closes on Escape, and makes a closing toast `inert` until its exit animation ends. A `danger` toast there is a `role="alert"`; the others are `role="status"` with `aria-live="polite"`.
 
 [Translating labels](/docs/translating-labels) lists every English default.
 
