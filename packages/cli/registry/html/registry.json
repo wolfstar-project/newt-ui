@@ -70,7 +70,8 @@
       "name": "tooltip",
       "title": "Tooltip",
       "rootClass": "newt-tooltip",
-      "files": ["tooltip.css", "tooltip.html"]
+      "files": ["tooltip.css", "tooltip.html"],
+      "uses": ["button"]
     },
     {
       "name": "modal",

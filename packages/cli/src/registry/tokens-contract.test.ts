@@ -91,9 +91,10 @@ const SURFACE_TOKENS = ["newt-bg-base", "newt-bg-surface", "newt-bg-elevated"]
 /*
  * An error line also shows inside floating surfaces such as a modal form, so
  * the danger text is held to the same ratio there; so is the brand colour a
- * tab indicator draws there.
+ * tab indicator draws there, and the label text of a tooltip bubble.
  */
 const FLOATING_TEXT_PAIRS = [
+  ["newt-text-primary", "newt-bg-floating"],
   ["newt-text-danger", "newt-bg-floating"],
   ["newt-text-brand", "newt-bg-floating"],
 ] as const

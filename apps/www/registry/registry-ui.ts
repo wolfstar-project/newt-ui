@@ -1285,7 +1285,7 @@ export const ui: Registry = [
     type: "registry:ui",
     title: "Tooltip",
     description:
-      "A small floating label that appears above an element on hover or focus.",
+      "A Discord-inspired floating label with an arrow that points at its element, shown on hover or keyboard focus.",
     dependencies: ["radix-ui"],
     files: [
       {

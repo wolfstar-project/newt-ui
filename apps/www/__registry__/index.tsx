@@ -3607,14 +3607,26 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
-    "tooltip-below-demo",
+    "tooltip-sides-demo",
     {
-      name: "tooltip-below-demo",
+      name: "tooltip-sides-demo",
       type: "registry:example",
       registryDependencies: ["tooltip", "button"],
-      files: ["registry/bases/newt/examples/tooltip-below-demo.tsx"],
+      files: ["registry/bases/newt/examples/tooltip-sides-demo.tsx"],
       component: React.lazy(
-        () => import("@/registry/bases/newt/examples/tooltip-below-demo")
+        () => import("@/registry/bases/newt/examples/tooltip-sides-demo")
+      ),
+    },
+  ],
+  [
+    "tooltip-long-demo",
+    {
+      name: "tooltip-long-demo",
+      type: "registry:example",
+      registryDependencies: ["tooltip", "button"],
+      files: ["registry/bases/newt/examples/tooltip-long-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/tooltip-long-demo")
       ),
     },
   ],

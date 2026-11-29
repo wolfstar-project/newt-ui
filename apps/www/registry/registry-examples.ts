@@ -2209,12 +2209,23 @@ export const examples: Registry = [
     ],
   },
   {
-    name: "tooltip-below-demo",
+    name: "tooltip-sides-demo",
     type: "registry:example",
     registryDependencies: ["tooltip", "button"],
     files: [
       {
-        path: "examples/tooltip-below-demo.tsx",
+        path: "examples/tooltip-sides-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "tooltip-long-demo",
+    type: "registry:example",
+    registryDependencies: ["tooltip", "button"],
+    files: [
+      {
+        path: "examples/tooltip-long-demo.tsx",
         type: "registry:example",
       },
     ],

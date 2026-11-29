@@ -3979,14 +3979,26 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
-    "TooltipBelowDemo",
+    "TooltipSidesDemo",
     {
-      name: "TooltipBelowDemo",
+      name: "TooltipSidesDemo",
       type: "registry:example",
       registryDependencies: ["tooltip", "button"],
-      files: ["registry/bases/newt/examples/TooltipBelowDemo.vue"],
+      files: ["registry/bases/newt/examples/TooltipSidesDemo.vue"],
       component: defineAsyncComponent(
-        () => import("~~/registry/bases/newt/examples/TooltipBelowDemo.vue")
+        () => import("~~/registry/bases/newt/examples/TooltipSidesDemo.vue")
+      ),
+    },
+  ],
+  [
+    "TooltipLongDemo",
+    {
+      name: "TooltipLongDemo",
+      type: "registry:example",
+      registryDependencies: ["tooltip", "button"],
+      files: ["registry/bases/newt/examples/TooltipLongDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/TooltipLongDemo.vue")
       ),
     },
   ],
