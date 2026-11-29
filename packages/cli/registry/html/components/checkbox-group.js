@@ -29,5 +29,14 @@ document.querySelectorAll(".newt-checkgroup").forEach((group) => {
     sync()
   })
 
+  /*
+   * A form reset restores the rows without a `change` event. The `reset`
+   * event fires before the browser restores them, so the sync waits for the
+   * next task: a microtask would still run before a reset the user clicked.
+   */
+  group.closest("form")?.addEventListener("reset", () => {
+    setTimeout(sync, 0)
+  })
+
   sync()
 })
