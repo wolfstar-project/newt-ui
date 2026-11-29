@@ -10,7 +10,8 @@ import { toastCloseGlyph } from "."
 /*
  * The secondary icon Button, pulled 4px into the toast's padding so a
  * one-line toast keeps its height. Its accessible name is "Dismiss". With
- * `as-child`, the close behaviour goes on your own element instead.
+ * `as-child`, the close behaviour and the "Dismiss" name go on your own element
+ * instead; an `aria-label` on that element or on ToastClose wins.
  */
 const {
   class: className,
@@ -22,7 +23,13 @@ const forwarded = useForwardProps(delegated)
 </script>
 
 <template>
-  <ToastClose v-if="asChild" v-bind="forwarded" as-child :class="className">
+  <ToastClose
+    v-if="asChild"
+    aria-label="Dismiss"
+    v-bind="forwarded"
+    as-child
+    :class="className"
+  >
     <slot />
   </ToastClose>
   <ToastClose v-else aria-label="Dismiss" v-bind="forwarded" as-child>

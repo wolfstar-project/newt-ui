@@ -60,6 +60,13 @@ function closeButton(toast: HTMLElement) {
   return found
 }
 
+/* The role sits on the content, so the close control's name is not read. */
+function liveRegion(toast: HTMLElement) {
+  const found = toast.querySelector<HTMLElement>("[role]")
+  if (!found) throw new Error("Missing live region")
+  return found
+}
+
 beforeEach(() => {
   vi.useFakeTimers()
   document.head.innerHTML = ""
@@ -92,12 +99,23 @@ describe("toast.js showToast", () => {
 
   it("announces a danger toast at once and the others politely", () => {
     const danger = showToast({ title: "Failed", variant: "danger" })
-    expect(danger.getAttribute("role")).toBe("alert")
+    expect(liveRegion(danger).getAttribute("role")).toBe("alert")
     for (const variant of ["info", "success", "warning"]) {
       const toast = showToast({ title: variant, variant })
-      expect(toast.getAttribute("role")).toBe("status")
-      expect(toast.getAttribute("aria-live")).toBe("polite")
+      expect(liveRegion(toast).getAttribute("role")).toBe("status")
+      expect(liveRegion(toast).getAttribute("aria-live")).toBe("polite")
       expect(toast.classList.contains(`newt-toast--${variant}`)).toBe(true)
+    }
+  })
+
+  it("keeps the close control out of the announcement", () => {
+    for (const variant of ["success", "danger"]) {
+      const toast = showToast({ title: "Saved", description: "Done.", variant })
+      const region = liveRegion(toast)
+      expect(toast.hasAttribute("role")).toBe(false)
+      expect(region.classList.contains("newt-toast__content")).toBe(true)
+      expect(region.textContent).toBe("SavedDone.")
+      expect(region.contains(closeButton(toast))).toBe(false)
     }
   })
 
@@ -144,6 +162,19 @@ describe("toast.js showToast", () => {
     expect(toast.isConnected).toBe(true)
     vi.advanceTimersByTime(1)
     expect(toast.isConnected).toBe(false)
+  })
+
+  it("stays open with a duration it cannot time", () => {
+    const toasts = [Infinity, 2 ** 31, Number.NaN, -5].map((duration) =>
+      showToast({ title: String(duration), duration })
+    )
+    vi.advanceTimersByTime(60_000)
+    expect(toasts.map((toast) => toast.isConnected)).toEqual([
+      true,
+      true,
+      true,
+      true,
+    ])
   })
 
   it("takes its own duration, and 0 keeps it", () => {

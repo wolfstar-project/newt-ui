@@ -5,9 +5,11 @@
  *
  * - `variant` is `info`, `success` (the default), `warning` or `danger`. A
  *   danger toast is an alert, which a screen reader reads at once; the others
- *   are polite status messages.
- * - `duration` is the time in ms before it closes itself: 5000 by default,
- *   0 to keep it. The timer pauses while the pointer is over the toast or
+ *   are polite status messages. The role sits on the text, so the close
+ *   control's name is not read with it.
+ * - `duration` is the time in ms before it closes itself: 5000 by default.
+ *   0, a negative number, or a value no timer can hold (`Infinity`, more
+ *   than 2^31 - 1 ms) keeps it. The timer pauses while the pointer is over the toast or
  *   focus is inside it.
  * - The close control, and Escape while focus is inside, close it at once.
  *
@@ -19,6 +21,8 @@
 
 const SVG_NS = "http://www.w3.org/2000/svg"
 const EXIT_ANIMATION = "newt-toast-out"
+/* The longest delay `setTimeout` accepts; a longer one fires at once. */
+const MAX_DELAY = 2 ** 31 - 1
 
 /* Each glyph on a 24px grid: the outline first, then the marks inside. */
 const RING = "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18Z"
@@ -73,19 +77,21 @@ export function showToast({
   duration = 5000,
 }) {
   const toast = element("div", `newt-toast newt-toast--${variant}`)
-  if (variant === "danger") {
-    toast.setAttribute("role", "alert")
-  } else {
-    toast.setAttribute("role", "status")
-    toast.setAttribute("aria-live", "polite")
-  }
   toast.dataset.state = "open"
+  const timed =
+    Number.isFinite(duration) && duration > 0 && duration <= MAX_DELAY
 
   const glyph = element("div", "newt-toast__icon")
   glyph.setAttribute("aria-hidden", "true")
   glyph.append(icon(ICONS[variant] ?? ICONS.info))
 
   const content = element("div", "newt-toast__content")
+  if (variant === "danger") {
+    content.setAttribute("role", "alert")
+  } else {
+    content.setAttribute("role", "status")
+    content.setAttribute("aria-live", "polite")
+  }
   content.append(element("div", "newt-toast__title", title))
   if (description) {
     content.append(element("div", "newt-toast__desc", description))
@@ -137,7 +143,7 @@ export function showToast({
   }
 
   function start() {
-    if (closed || duration <= 0 || hovered || focused) return
+    if (closed || !timed || hovered || focused) return
     clearTimeout(timer)
     startedAt = Date.now()
     timer = setTimeout(dismiss, remaining)

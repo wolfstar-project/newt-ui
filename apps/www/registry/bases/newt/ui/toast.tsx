@@ -236,14 +236,21 @@ const ToastAction = ToastPrimitive.Action
 /*
  * The secondary icon Button, pulled 4px into the toast's padding so a
  * one-line toast keeps its height. Its accessible name is "Dismiss". With
- * `asChild`, the close behaviour goes on your own element instead.
+ * `asChild`, the close behaviour and the "Dismiss" name go on your own element
+ * instead; an `aria-label` on that element or on ToastClose wins.
  */
 const ToastClose = React.forwardRef<
   React.ComponentRef<typeof ToastPrimitive.Close>,
   React.ComponentPropsWithoutRef<typeof ToastPrimitive.Close>
 >(({ className, children, asChild = false, ...props }, ref) =>
   asChild ? (
-    <ToastPrimitive.Close ref={ref} asChild className={className} {...props}>
+    <ToastPrimitive.Close
+      ref={ref}
+      aria-label="Dismiss"
+      asChild
+      className={className}
+      {...props}
+    >
       {children}
     </ToastPrimitive.Close>
   ) : (

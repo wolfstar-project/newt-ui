@@ -11,9 +11,19 @@ Breaking changes:
 - A `danger` toast is announced as `foreground`, which interrupts a screen reader; the other variants stay `background`. `type` still overrides this.
 - The title is 14px medium instead of 14px semibold, the description is 14px instead of 13px, and both have an 18px line height.
 - Long text wraps inside the toast, and a long word breaks anywhere instead of overflowing.
-- `ToastClose` renders the secondary icon `Button` with a cross instead of a bare `×`, so the toast component now depends on `button`. With `asChild`, it puts the close behaviour on your own element.
-- The viewport keeps 8px between toasts instead of 12px.
+- `ToastClose` is now the 32px secondary icon `Button` with a cross instead of a bare `×`.
+- The toast now depends on the `button` registry item, so `add toast` installs the button too.
+- With `asChild`, `ToastClose` puts the close behaviour and the default "Dismiss" name on your own element; an `aria-label` you give wins.
+- The gap between toasts in the viewport is 8px instead of 12px.
+- The focus ring of a toast and of the viewport uses `--newt-focus-ring` instead of `--newt-text-link`.
 - A `long` example shows a toast with long text.
-- In HTML, `.newt-toast--error` is renamed `.newt-toast--danger`, and `.newt-toast--info` and `.newt-toast--warning` are added. New parts: `.newt-toast__content`, `.newt-toast__action`, `.newt-toast__close`, `.newt-toast-viewport` and `.newt-toast-viewport--inline`.
-- In HTML, `showToast` puts each toast in a fixed viewport at the bottom inline-end corner, adds a close control, takes a `duration` (0 keeps the toast), pauses while the pointer is over the toast or focus is inside it, and closes on Escape. A danger toast is a `role="alert"`. A closing toast is `inert` until its exit animation ends. The title and the description are written as text, not HTML.
+- In HTML, the class `.newt-toast--error` is now `.newt-toast--danger`.
+- In HTML, `.newt-toast--info` and `.newt-toast--warning` are added, with the new parts `.newt-toast__content`, `.newt-toast__action`, `.newt-toast__close`, `.newt-toast-viewport` and `.newt-toast-viewport--inline`.
+- In HTML, the live region is `.newt-toast__content` instead of `.newt-toast`, so the close control is not announced; a danger toast is still `role="alert"` and the others `role="status"`.
+- In HTML, `showToast` now creates a fixed `.newt-toast-viewport` at the bottom inline-end corner and puts each toast in it, instead of appending the toast to `body`.
+- In HTML, `showToast` adds a close control to each toast.
+- In HTML, `showToast` accepts `duration`: 5000 by default, and 0, a negative number or `Infinity` keeps the toast open.
+- In HTML, a toast pauses its timer while the pointer is over it or focus is inside it, and closes on Escape.
+- In HTML, a closing toast is `inert` until its exit animation ends.
+- In HTML, `showToast` writes the title and the description as text, not HTML.
 - The HTML registry lists `button` as a dependency of `toast`, so the HTML CLI copies the button files with it.
