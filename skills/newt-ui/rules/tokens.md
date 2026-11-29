@@ -54,13 +54,24 @@ to the light palette gets a dark card with unreadable text.
 }
 ```
 
-The library ships no transitions: state is carried by colour, border and shape.
+The duration and the easing are literal values, and nothing stops the
+transition under reduced motion.
 
 ## Correct
 
 ```css
+.channel-header {
+  transition: background-color var(--newt-duration-base) var(--newt-ease-out);
+}
+
 .channel-header:hover {
   background: var(--newt-bg-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .channel-header {
+    transition: none;
+  }
 }
 ```
 

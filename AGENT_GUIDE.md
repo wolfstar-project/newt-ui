@@ -71,18 +71,23 @@ a raw hex code.
 
 ## 3. Reference palette (dark theme)
 
-| Token                                              | Value                                         | Use for                           |
-| -------------------------------------------------- | --------------------------------------------- | --------------------------------- |
-| `--newt-bg-base`                                   | `#2c2d32`                                     | App background, deepest layer     |
-| `--newt-bg-surface`                                | `#323339`                                     | Sidebars, channel lists           |
-| `--newt-bg-elevated`                               | `#36373e`                                     | Cards, main content, modals       |
-| `--newt-border`                                    | `rgba(151, 151, 159, 0.2)`                    | Hairlines, dividers               |
-| `--newt-text-primary`                              | `#ffffff`                                     | Headings, primary text            |
-| `--newt-text-secondary`                            | `#c5c6ca`                                     | Body text                         |
-| `--newt-text-muted`                                | `#abacb2`                                     | Captions, placeholders            |
-| `--newt-brand`                                     | `#5865f2`                                     | Primary actions, links-as-buttons |
-| `--newt-online` / `--idle` / `--dnd` / `--offline` | `#23a55a` / `#f0b232` / `#f23f43` / `#80848e` | Presence states                   |
-| `--newt-danger`                                    | `#d22d39`                                     | Destructive actions               |
+| Token                                              | Value                                         | Use for                            |
+| -------------------------------------------------- | --------------------------------------------- | ---------------------------------- |
+| `--newt-bg-base`                                   | `#2c2d32`                                     | App background, deepest layer      |
+| `--newt-bg-surface`                                | `#323339`                                     | Sidebars, channel lists            |
+| `--newt-bg-elevated`                               | `#36373e`                                     | Cards, main content, modals        |
+| `--newt-border`                                    | `rgba(151, 151, 159, 0.2)`                    | Hairlines, dividers                |
+| `--newt-border-subtle`                             | `rgba(151, 151, 159, 0.122)`                  | Edges of floating lists and menus  |
+| `--newt-border-strong`                             | `rgba(151, 151, 159, 0.439)`                  | Hovered control edges              |
+| `--newt-focus-ring`                                | `#6aa8f4`                                     | Keyboard focus outline             |
+| `--newt-text-primary`                              | `#ffffff`                                     | Headings, primary text             |
+| `--newt-text-secondary`                            | `#c5c6ca`                                     | Body text                          |
+| `--newt-text-muted`                                | `#abacb2`                                     | Captions, placeholders             |
+| `--newt-text-danger`                               | `#ffa09b`                                     | Error text and error edges         |
+| `--newt-text-brand`                                | `#94a8ff`                                     | Brand colour drawn as text or line |
+| `--newt-brand`                                     | `#5865f2`                                     | Primary actions, links-as-buttons  |
+| `--newt-online` / `--idle` / `--dnd` / `--offline` | `#23a55a` / `#f0b232` / `#f23f43` / `#80848e` | Presence states                    |
+| `--newt-danger`                                    | `#d22d39`                                     | Destructive actions                |
 
 If Discord changes a brand color, update only this table and `:root` — never
 chase down hardcoded hex values across components.
@@ -112,8 +117,11 @@ Every component file/section includes, in order:
       body text, 3:1 for large text). The muted text (`#abacb2` on
       `#36373e`, about 5.2:1) is the floor for body copy: never go below it.
 - [ ] All interactive elements are reachable via `Tab` and have a visible
-      `:focus-visible` style (reuse `.newt-btn:focus-visible` pattern: 2px
-      `--newt-focus-ring` outline, 2px offset).
+      focus style in `--newt-focus-ring`. Text controls (input, textarea,
+      select trigger) draw a 2px outline inset by 2px
+      (`outline-offset: -2px`). Buttons and selection controls draw a 2px
+      outline outside the edge (`outline-offset: 2px`), as
+      `.newt-btn:focus-visible` does.
 - [ ] Icon-only controls have `aria-label` or visually-hidden text.
 - [ ] Status/presence indicators expose state in words, not color alone:
       visually hidden text inside the dot (`label` on `StatusDot`,
@@ -166,8 +174,9 @@ token. Every transition and animation stops under
   appearance — e.g. a filled background, a border, or a shape change (the idle
   crescent and DND bar on `.newt-status__dot` are good examples: state is
   encoded in the shape, not motion).
-- "Live" indicators (typing, in-progress, streaming) should use a static
-  marker (icon, dot, label text) rather than a pulse or shimmer effect.
+- "Live" indicators (typing, in-progress, streaming) carry a marker that
+  reads without motion (icon, dot, label text). A pulse or a moving dot may
+  play on top of it, but it stops under `prefers-reduced-motion: reduce`.
 - If a future component seems to need motion to communicate state, prefer an
   additional visual cue (icon, badge, label) instead.
 
@@ -210,7 +219,7 @@ token. Every transition and animation stops under
 | Audit log             | `.newt-audit-log`                                                                                                     | entries as `<details>`, kind `--create` / `--update` / `--delete`          |
 | Reaction pill         | `.newt-reaction`                                                                                                      | clickable, `--active` state, `aria-pressed`                                |
 | Reply preview         | `.newt-reply`                                                                                                         | "replying to" bar above a message                                          |
-| Typing indicator      | `.newt-typing`                                                                                                        | static three-dot marker, paired with `aria-label`                          |
+| Typing indicator      | `.newt-typing`                                                                                                        | three dots that bounce, still under reduced motion; `aria-label`           |
 | Progress bar          | `.newt-progress` / `.newt-progress__fill`                                                                             | success/danger fill modifiers                                              |
 | Member list row       | `.newt-member`                                                                                                        | presence dot + role tag                                                    |
 | Role tag              | `.newt-role-tag`                                                                                                      | colored dot + label                                                        |
@@ -254,7 +263,8 @@ and `packages/cli/registry/html/components/` for `.newt-channel-topic*`. Not fou
 `.newt-channel-topic__divider`, `.newt-channel-topic__desc`. No state
 modifiers needed for a v1.
 
-**Step 3 — Write styles using only tokens, with no motion (per §6):**
+**Step 3 — Write styles using only tokens. This bar needs no motion; if a
+component does, follow §6:**
 
 ```css
 .newt-channel-topic {
