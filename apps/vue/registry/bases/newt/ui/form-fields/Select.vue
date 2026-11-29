@@ -69,7 +69,7 @@ const wiring = computed(() =>
       v-model="model"
       :id="wiring.id"
       :disabled="disabled"
-      :aria-invalid="wiring.invalid || undefined"
+      :aria-invalid="wiring.ariaInvalid"
       :aria-describedby="wiring.describedBy"
       :class="
         cn(

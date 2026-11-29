@@ -7,7 +7,7 @@ Form fields are the inputs, textareas, selects, labels, helper text, switches an
 
 A `Field` wires the parts inside it. The `Label` points at the control, and the control lists its help line in `aria-describedby`, and its error line while it is invalid. You write no ids.
 
-`Input` and `Select` are 40px tall, the height of a medium button; `size="sm"` makes them 32px. Every text control takes a stronger edge on hover, a 2px `--newt-focus-ring` ring inside its edge on focus, the `--newt-danger` edge while invalid, and half opacity while disabled.
+`Input` and `Select` are 40px tall, the height of a medium button; `size="sm"` makes them 32px. Every text control takes a stronger edge on hover, a 2px `--newt-focus-ring` ring inside its edge on focus, the `--newt-text-danger` edge while invalid, and half opacity while disabled.
 
 Three parts are built on Radix primitives in React and Reka UI primitives in Vue. `Label` is on Label ([Radix](https://www.radix-ui.com/primitives/docs/components/label), [Reka UI](https://reka-ui.com/docs/components/label)). `Switch` is on Switch ([Radix](https://www.radix-ui.com/primitives/docs/components/switch), [Reka UI](https://reka-ui.com/docs/components/switch)). `Checkbox` is on Checkbox ([Radix](https://www.radix-ui.com/primitives/docs/components/checkbox), [Reka UI](https://reka-ui.com/docs/components/checkbox)). `Field`, `Input`, `Textarea`, `Select` and `FieldHelp` are native elements.
 
@@ -255,7 +255,7 @@ The HTML classes are `.newt-field`, `.newt-label`, `.newt-input`, `.newt-input--
 
 Associate every control with a visible label. `Label` renders a native `<label>`. Inside a `Field`, it points at the field's control by itself; outside one, or when you give the control an `id`, set `htmlFor` (`for` in Vue) to that `id`. Inside a `Field`, the control's `aria-describedby` names the help line and, while invalid, the error line, after any id you pass yourself. `invalid` sets `aria-invalid`, so the state does not depend on colour alone.
 
-Focus draws a 2px `--newt-focus-ring` ring inside the edge of a text control; an invalid control draws it in `--newt-danger`. The `leading` and `trailing` slots are not part of the control's name.
+Focus draws a 2px `--newt-focus-ring` ring inside the edge of a text control; an invalid control draws it in `--newt-text-danger`. Error text uses the same token, which keeps 4.5:1 on every surface. The `leading` and `trailing` slots are not part of the control's name.
 
 `Switch` is a button with `role="switch"`, and `Checkbox` is a button with `role="checkbox"`. Both carry `aria-checked`, and <kbd>Space</kbd> toggles them. Give each one a name with a `Label`, `aria-labelledby` or `aria-label`. A focused `Switch` or `Checkbox` draws a 2px `--newt-focus-ring` ring 2px outside its edge. The switch thumb slides with `--newt-duration-base` and follows the writing direction; with reduced motion it moves at once.
 

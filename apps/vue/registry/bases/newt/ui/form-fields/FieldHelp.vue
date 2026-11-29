@@ -58,7 +58,9 @@ onBeforeUnmount(() => unregister?.())
     :class="
       cn(
         'text-[length:var(--newt-font-size-xs)] font-normal leading-[var(--newt-line-height-tight)]',
-        variant === 'error' ? 'text-newt-danger' : 'text-newt-text-secondary',
+        variant === 'error'
+          ? 'text-newt-text-danger'
+          : 'text-newt-text-secondary',
         field && '-mt-[var(--newt-space-1)]',
         className
       )

@@ -62,6 +62,7 @@
   --color-newt-text-message: var(--newt-text-message);
   --color-newt-text-muted: var(--newt-text-muted);
   --color-newt-text-link: var(--newt-text-link);
+  --color-newt-text-danger: var(--newt-text-danger);
 
   /* Brand */
   --color-newt-brand: var(--newt-brand);
@@ -194,6 +195,7 @@
     --newt-text-message: #f3f3f4;
     --newt-text-muted: #abacb2;
     --newt-text-link: #76aff6;
+    --newt-text-danger: #ffa09b;
 
     /* Brand */
     --newt-brand: #5865f2;
@@ -302,6 +304,7 @@
     --newt-text-message: #2e2e34;
     --newt-text-muted: #6c6d76;
     --newt-text-link: #006dd4;
+    --newt-text-danger: #b92733;
 
     /* Brand */
     --newt-brand: #5865f2;

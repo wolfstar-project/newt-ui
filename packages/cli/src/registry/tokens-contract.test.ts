@@ -68,11 +68,13 @@ const RESTYLE_TOKENS = [
   "newt-focus-ring",
   "newt-border-subtle",
   "newt-border-strong",
+  "newt-text-danger",
 ]
 const THEMED_TOKENS = [
   "newt-focus-ring",
   "newt-border-subtle",
   "newt-border-strong",
+  "newt-text-danger",
 ]
 const TEXT_TOKENS = [
   "newt-text-primary",
@@ -80,8 +82,14 @@ const TEXT_TOKENS = [
   "newt-text-secondary",
   "newt-text-muted",
   "newt-text-link",
+  "newt-text-danger",
 ]
 const SURFACE_TOKENS = ["newt-bg-base", "newt-bg-surface", "newt-bg-elevated"]
+/*
+ * An error line also shows inside floating surfaces such as a modal form, so
+ * the danger text is held to the same ratio there.
+ */
+const FLOATING_TEXT_PAIRS = [["newt-text-danger", "newt-bg-floating"]] as const
 
 /*
  * Custom properties a parent component or the consumer sets on purpose, such
@@ -159,12 +167,18 @@ describe("tokens.css contract", () => {
     "keeps text readable on every surface (%s)",
     (theme) => {
       const values = themes[theme]
-      const failures = TEXT_TOKENS.flatMap((text) =>
-        SURFACE_TOKENS.map((surface) => ({
+      const pairs = [
+        ...TEXT_TOKENS.flatMap((text) =>
+          SURFACE_TOKENS.map((surface) => [text, surface] as const)
+        ),
+        ...FLOATING_TEXT_PAIRS,
+      ]
+      const failures = pairs
+        .map(([text, surface]) => ({
           pair: `${text} on ${surface}`,
           ratio: contrastRatio(values[text] ?? "", values[surface] ?? ""),
         }))
-      ).filter(({ ratio }) => ratio < 4.5)
+        .filter(({ ratio }) => ratio < 4.5)
       expect(failures).toEqual([])
     }
   )

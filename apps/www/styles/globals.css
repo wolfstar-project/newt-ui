@@ -49,6 +49,7 @@
     --newt-text-message: #f3f3f4;
     --newt-text-muted: #abacb2;
     --newt-text-link: #76aff6;
+    --newt-text-danger: #ffa09b;
 
     /* Brand */
     --newt-brand: #5865f2;
@@ -154,6 +155,7 @@
     --newt-text-message: #2e2e34;
     --newt-text-muted: #6c6d76;
     --newt-text-link: #006dd4;
+    --newt-text-danger: #b92733;
 
     /* Brand */
     --newt-brand: #5865f2;

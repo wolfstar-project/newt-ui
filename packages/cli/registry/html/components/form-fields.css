@@ -115,8 +115,8 @@
 .newt-textarea[aria-invalid="true"],
 .newt-select[aria-invalid="true"],
 .newt-input-group:has([aria-invalid="true"]) {
-  border-color: var(--newt-danger);
-  outline-color: var(--newt-danger);
+  border-color: var(--newt-text-danger, var(--newt-danger));
+  outline-color: var(--newt-text-danger, var(--newt-danger));
 }
 
 /*
@@ -222,7 +222,7 @@
 }
 
 .newt-field__help--error {
-  color: var(--newt-danger);
+  color: var(--newt-text-danger, var(--newt-danger));
 }
 
 /*

@@ -56,15 +56,29 @@ export function controlWiring(
     (ariaInvalid === true ||
       ariaInvalid === "true" ||
       field?.invalid.value === true)
+  /*
+   * Each id once, in order: the caller's first, then the field's. A form
+   * library may pass the id a help line also registers.
+   */
   const ids = [
-    describedBy,
-    field?.registered.description,
-    isInvalid ? field?.registered.error : undefined,
-  ].filter((value): value is string => Boolean(value))
+    ...new Set(
+      [
+        ...(describedBy ?? "").split(/\s+/),
+        field?.registered.description,
+        isInvalid ? field?.registered.error : undefined,
+      ].filter((value): value is string => Boolean(value))
+    ),
+  ]
+  /* `"grammar"` and `"spelling"` reach the element unchanged. */
+  const passThrough =
+    ariaInvalid === "grammar" || ariaInvalid === "spelling"
+      ? ariaInvalid
+      : undefined
 
   return {
     id: id ?? field?.controlId,
     invalid: isInvalid,
+    ariaInvalid: isInvalid ? true : passThrough,
     describedBy: ids.length > 0 ? ids.join(" ") : undefined,
   }
 }
@@ -76,7 +90,7 @@ export function controlWiring(
  * edge, the hover and the ring alike.
  */
 export const controlBoxClassName =
-  "box-border w-full rounded-[var(--newt-radius-md)] border border-solid border-newt-border bg-newt-bg-input font-[family-name:var(--newt-font-sans)] text-[length:var(--newt-font-size-md)] font-normal text-newt-text-primary transition-[border-color,outline-color] duration-instant ease-newt-in hover:duration-base hover:ease-newt-out motion-reduce:transition-none [&:not([data-invalid]):not([data-disabled]):not(:focus-within):hover]:border-newt-border-strong focus-within:border-newt-focus-ring focus-within:outline focus-within:outline-2 focus-within:outline-offset-[-2px] focus-within:outline-newt-focus-ring data-[invalid]:border-newt-danger data-[invalid]:focus-within:border-newt-danger data-[invalid]:focus-within:outline-newt-danger data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 leading-[var(--newt-line-height-tight)]"
+  "box-border w-full rounded-[var(--newt-radius-md)] border border-solid border-newt-border bg-newt-bg-input font-[family-name:var(--newt-font-sans)] text-[length:var(--newt-font-size-md)] font-normal text-newt-text-primary transition-[border-color,outline-color] duration-instant ease-newt-in hover:duration-base hover:ease-newt-out motion-reduce:transition-none [&:not([data-invalid]):not([data-disabled]):not(:focus-within):hover]:border-newt-border-strong focus-within:border-newt-focus-ring focus-within:outline focus-within:outline-2 focus-within:outline-offset-[-2px] focus-within:outline-newt-focus-ring data-[invalid]:border-newt-text-danger data-[invalid]:focus-within:border-newt-text-danger data-[invalid]:focus-within:outline-newt-text-danger data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 leading-[var(--newt-line-height-tight)]"
 
 export const controlVariants = cva(
   `${controlBoxClassName} relative flex items-center`,

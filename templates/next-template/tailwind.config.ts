@@ -27,6 +27,7 @@ const newtPreset: Omit<Config, "content"> = {
           "text-secondary": "var(--newt-text-secondary)",
           "text-muted": "var(--newt-text-muted)",
           "text-link": "var(--newt-text-link)",
+          "text-danger": "var(--newt-text-danger)",
           brand: "var(--newt-brand)",
           "brand-hover": "var(--newt-brand-hover)",
           "brand-active": "var(--newt-brand-active)",
