@@ -318,3 +318,42 @@ describe("appendThemeNames", () => {
     )
   })
 })
+
+describe("control heights", () => {
+  const heights = themeCatalogue({
+    cssVars: {
+      theme: { "--height-newt-control-md": "var(--newt-control-md)" },
+      dark: { "newt-control-md": "40px" },
+    },
+    tailwind: {
+      config: {
+        theme: {
+          extend: { height: { "newt-control-md": "var(--newt-control-md)" } },
+        },
+      },
+    },
+  })
+
+  it("reaches the height entry from h- and min-h- classes", () => {
+    for (const source of [
+      `class="h-newt-control-md"`,
+      `class="min-h-newt-control-md"`,
+    ]) {
+      expect(themeNameList(themeNamesUsed(heights, [source]))).toEqual([
+        "--height-newt-control-md",
+        "--newt-control-md",
+      ])
+    }
+  })
+
+  it("reports the height entry a v4 stylesheet lacks", () => {
+    const used = themeNamesUsed(heights, [`class="h-newt-control-md"`])
+    const missing = missingThemeNames(used, {
+      major: 4,
+      css: `@import "tailwindcss";\n\n:root {\n  --newt-control-md: 40px;\n}\n`,
+      config: null,
+    })
+
+    expect(themeNameList(missing)).toEqual(["--height-newt-control-md"])
+  })
+})

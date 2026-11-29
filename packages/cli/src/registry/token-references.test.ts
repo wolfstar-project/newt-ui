@@ -63,6 +63,30 @@ describe("isMotionGuarded", () => {
     ).toBe(false)
   })
 
+  it("fails when reduced motion is named only in a comment", () => {
+    expect(
+      isMotionGuarded(
+        ".a { animation: spin 1s; } /* TODO: prefers-reduced-motion */"
+      )
+    ).toBe(false)
+  })
+
+  it("fails a no-preference query alone", () => {
+    expect(
+      isMotionGuarded(
+        "@media (prefers-reduced-motion: no-preference) { .a { animation: spin 1s; } }"
+      )
+    ).toBe(false)
+  })
+
+  it("fails a negated reduce query", () => {
+    expect(
+      isMotionGuarded(
+        ".a { animation: spin 1s; } @media not (prefers-reduced-motion: reduce) { .b { color: red; } }"
+      )
+    ).toBe(false)
+  })
+
   it("passes an animation with a reduced-motion rule", () => {
     expect(
       isMotionGuarded(

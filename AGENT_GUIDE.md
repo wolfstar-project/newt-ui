@@ -69,7 +69,7 @@ a raw hex code.
 - Variant modifiers describe **state or intent**, not appearance:
   use `--danger`, `--success`, `--online`, not `--red`, `--green`.
 
-## 3. Reference palette (Discord-derived)
+## 3. Reference palette (dark theme)
 
 | Token                                              | Value                                         | Use for                           |
 | -------------------------------------------------- | --------------------------------------------- | --------------------------------- |
@@ -109,8 +109,8 @@ Every component file/section includes, in order:
 ## 5. Accessibility checklist (required for every component)
 
 - [ ] Color contrast of text against its background meets WCAG AA (4.5:1 for
-      body text, 3:1 for large text). Discord's own muted text (`#949ba4` on
-      `#313338`) is borderline — don't go darker than that for body copy.
+      body text, 3:1 for large text). The muted text (`#abacb2` on
+      `#36373e`, about 5.2:1) is the floor for body copy: never go below it.
 - [ ] All interactive elements are reachable via `Tab` and have a visible
       `:focus-visible` style (reuse `.newt-btn:focus-visible` pattern: 2px
       `--newt-text-link` outline, 2px offset).

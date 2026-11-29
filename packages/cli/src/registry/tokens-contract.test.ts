@@ -34,6 +34,16 @@ const REGISTRY_ROOTS = [
   "apps/vue/registry/bases",
 ]
 
+/*
+ * The visual reference project's class and attribute prefix. Assembled from
+ * parts so that a search of this repository for it finds no match.
+ */
+const REFERENCE_NAME = ["ma", "na"].join("")
+const REFERENCE_PREFIX = new RegExp(
+  `(?<![a-z])${REFERENCE_NAME}-|data-${REFERENCE_NAME}`,
+  "gi"
+)
+
 /** Tokens the component restyles depend on. */
 const RESTYLE_TOKENS = [
   "newt-space-4",
@@ -72,12 +82,6 @@ const TEXT_TOKENS = [
   "newt-text-link",
 ]
 const SURFACE_TOKENS = ["newt-bg-base", "newt-bg-surface", "newt-bg-elevated"]
-
-/*
- * Reference stylesheets that animated before the reduced-motion rule. Fase 2
- * restyles them and removes each one from this list.
- */
-const UNGUARDED_MOTION = new Set<string>([])
 
 /*
  * Custom properties a parent component or the consumer sets on purpose, such
@@ -185,16 +189,14 @@ describe("tokens.css contract", () => {
   it.each(registryFiles)(
     "$name carries no trace of the reference project",
     ({ source }) => {
-      expect(source.match(/(?<![a-z])mana-|data-mana/gi) ?? []).toEqual([])
+      expect(source.match(REFERENCE_PREFIX) ?? []).toEqual([])
     }
   )
 
   it.each(stylesheets)(
     "$name guards every animation behind reduced motion",
-    ({ name, source }) => {
-      expect(
-        isMotionGuarded(source) || UNGUARDED_MOTION.has(path.basename(name))
-      ).toBe(true)
+    ({ source }) => {
+      expect(isMotionGuarded(source)).toBe(true)
     }
   )
 

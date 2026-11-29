@@ -52,10 +52,18 @@ export function assignedTokens(source: string): Set<string> {
 }
 
 /**
- * Whether a stylesheet that animates also says what happens under
- * `prefers-reduced-motion`. A stylesheet with no animation passes.
+ * Whether a stylesheet that animates also has an
+ * `@media (prefers-reduced-motion: reduce)` rule. Comments do not count, nor
+ * does a `no-preference` or negated query. A stylesheet with no animation
+ * passes.
  */
 export function isMotionGuarded(css: string): boolean {
-  const animates = /(?<![\w-])animation\s*:|@keyframes/.test(css)
-  return !animates || css.includes("prefers-reduced-motion")
+  const code = css.replace(/\/\*[\s\S]*?\*\//g, "")
+  const animates = /(?<![\w-])animation\s*:|@keyframes/.test(code)
+  const guarded = [...code.matchAll(/@media\b([^{]*)\{/g)].some(
+    ([, prelude = ""]) =>
+      /\(\s*prefers-reduced-motion\s*:\s*reduce\s*\)/.test(prelude) &&
+      !/(?<![\w-])not(?![\w-])/.test(prelude)
+  )
+  return !animates || guarded
 }

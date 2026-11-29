@@ -84,6 +84,12 @@ const NAMESPACES = [
     utility: (name: string) => `ease-${name}`,
   },
   {
+    /* v4 `min-h-` reads `--height-*` too; v3 keeps the same names in `height` */
+    prefix: "--height-",
+    v3: "height",
+    utility: (name: string) => `(?:min-|max-)?h-${name}`,
+  },
+  {
     prefix: "--radius-",
     v3: "borderRadius",
     utility: (name: string) =>

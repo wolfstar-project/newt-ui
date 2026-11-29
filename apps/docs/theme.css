@@ -2236,13 +2236,17 @@
     border-radius: var(--newt-radius-full);
   }
 
-  /* The two surfaces as they are, whichever theme the page itself is in. */
+  /*
+   * The two surfaces as they are, whichever theme the page itself is in: the
+   * dark --newt-bg-base and the light --newt-bg-surface. A var() would follow
+   * the page theme, so these mirror tokens.css by hand.
+   */
   .picker-mode[data-mode="dark"] {
-    background: #1e1f22;
+    background: #2c2d32;
   }
 
   .picker-mode[data-mode="light"] {
-    background: #f2f3f5;
+    background: #fbfbfb;
   }
 
   .picker-popup {
