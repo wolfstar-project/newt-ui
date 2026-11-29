@@ -98,6 +98,17 @@ const FLOATING_TEXT_PAIRS = [
   ["newt-text-danger", "newt-bg-floating"],
   ["newt-text-brand", "newt-bg-floating"],
 ] as const
+/*
+ * Colours that carry meaning without being text, such as the variant icon of
+ * a toast on its floating surface. WCAG 1.4.11 asks 3:1 of them. The danger
+ * fill fails on the dark surface, so a danger icon takes the danger text colour.
+ */
+const FLOATING_GRAPHIC_PAIRS = [
+  ["newt-text-link", "newt-bg-floating"],
+  ["newt-online", "newt-bg-floating"],
+  ["newt-idle", "newt-bg-floating"],
+  ["newt-text-danger", "newt-bg-floating"],
+] as const
 
 /*
  * Custom properties a parent component or the consumer sets on purpose, such
@@ -170,6 +181,18 @@ describe("tokens.css contract", () => {
   it("gives every themed token a light value", () => {
     expect(THEMED_TOKENS.filter((name) => !(name in light))).toEqual([])
   })
+
+  it.each(["dark", "light"] as const)(
+    "keeps status graphics visible on floating surfaces (%s)",
+    (theme) => {
+      const values = themes[theme]
+      const failures = FLOATING_GRAPHIC_PAIRS.map(([graphic, surface]) => ({
+        pair: `${graphic} on ${surface}`,
+        ratio: contrastRatio(values[graphic] ?? "", values[surface] ?? ""),
+      })).filter(({ ratio }) => ratio < 3)
+      expect(failures).toEqual([])
+    }
+  )
 
   it.each(["dark", "light"] as const)(
     "keeps text readable on every surface (%s)",

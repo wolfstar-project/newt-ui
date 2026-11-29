@@ -86,7 +86,8 @@
       "title": "Toast",
       "rootClass": "newt-toast",
       "files": ["toast.css", "toast.html"],
-      "js": "toast.js"
+      "js": "toast.js",
+      "uses": ["button"]
     },
     {
       "name": "code-block",

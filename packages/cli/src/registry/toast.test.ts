@@ -1,0 +1,225 @@
+// @vitest-environment jsdom
+import { readFileSync } from "node:fs"
+import { resolve } from "node:path"
+import { runInThisContext } from "node:vm"
+
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+
+interface ToastOptions {
+  title: string
+  description?: string
+  variant?: string
+  duration?: number
+}
+
+interface ShowRequest {
+  options: ToastOptions
+  toast: HTMLElement | null
+}
+
+/*
+ * `toast.js` is an ES module with one export. The test runs its source as a
+ * script that answers a `newt-test-show` event: it calls `showToast` with the
+ * options in the event and writes the toast back into it. So each test calls
+ * the same `showToast` a page imports.
+ */
+const source = readFileSync(
+  resolve("registry/html/components/toast.js"),
+  "utf8"
+)
+runInThisContext(
+  `(() => { ${source.replace("export function showToast", "function showToast")}; document.addEventListener("newt-test-show", (event) => { event.detail.toast = showToast(event.detail.options) }) })()`
+)
+
+function showToast(options: ToastOptions): HTMLElement {
+  const request: ShowRequest = { options, toast: null }
+  document.dispatchEvent(new CustomEvent("newt-test-show", { detail: request }))
+  if (request.toast === null) throw new Error("showToast returned nothing")
+  return request.toast
+}
+
+/*
+ * jsdom reads `animation-name` from a stylesheet, so a rule stands in for the
+ * real exit animation. It never fires `animationend` itself; the tests do.
+ */
+function animateExit() {
+  const sheet = document.createElement("style")
+  sheet.textContent = `.newt-toast[data-state='closed'] { animation-name: newt-toast-out }`
+  document.head.append(sheet)
+}
+
+function animationEvent(type: string, animationName: string) {
+  const event = new Event(type, { bubbles: true })
+  Object.defineProperty(event, "animationName", { value: animationName })
+  return event
+}
+
+function closeButton(toast: HTMLElement) {
+  const found = toast.querySelector<HTMLButtonElement>(".newt-toast__close")
+  if (!found) throw new Error("Missing close button")
+  return found
+}
+
+beforeEach(() => {
+  vi.useFakeTimers()
+  document.head.innerHTML = ""
+  document.body.innerHTML = ""
+})
+
+afterEach(() => {
+  vi.useRealTimers()
+})
+
+describe("toast.js showToast", () => {
+  it("puts every toast in one labelled viewport", () => {
+    const first = showToast({ title: "One" })
+    const second = showToast({ title: "Two" })
+    const viewports = document.querySelectorAll(".newt-toast-viewport")
+    expect(viewports).toHaveLength(1)
+    expect(viewports[0]?.getAttribute("role")).toBe("region")
+    expect(viewports[0]?.getAttribute("aria-label")).toBe("Notifications")
+    expect([...(viewports[0]?.children ?? [])]).toEqual([first, second])
+  })
+
+  it("announces a danger toast at once and the others politely", () => {
+    const danger = showToast({ title: "Failed", variant: "danger" })
+    expect(danger.getAttribute("role")).toBe("alert")
+    for (const variant of ["info", "success", "warning"]) {
+      const toast = showToast({ title: variant, variant })
+      expect(toast.getAttribute("role")).toBe("status")
+      expect(toast.getAttribute("aria-live")).toBe("polite")
+      expect(toast.classList.contains(`newt-toast--${variant}`)).toBe(true)
+    }
+  })
+
+  it("defaults to the success variant", () => {
+    const toast = showToast({ title: "Saved" })
+    expect(toast.classList.contains("newt-toast--success")).toBe(true)
+  })
+
+  it("writes the title and description as text", () => {
+    const toast = showToast({
+      title: "<img src=x>",
+      description: "<b>bold</b>",
+    })
+    expect(toast.querySelector("img, b")).toBeNull()
+    expect(toast.querySelector(".newt-toast__title")?.textContent).toBe(
+      "<img src=x>"
+    )
+    expect(toast.querySelector(".newt-toast__desc")?.textContent).toBe(
+      "<b>bold</b>"
+    )
+  })
+
+  it("leaves the description out when there is none", () => {
+    const toast = showToast({ title: "Copied" })
+    expect(toast.querySelector(".newt-toast__desc")).toBeNull()
+  })
+
+  it("hides the icon from assistive technology", () => {
+    const toast = showToast({ title: "Saved" })
+    const icon = toast.querySelector(".newt-toast__icon")
+    expect(icon?.getAttribute("aria-hidden")).toBe("true")
+    expect(icon?.querySelector("svg")).not.toBeNull()
+  })
+
+  it("names the close control", () => {
+    const toast = showToast({ title: "Saved" })
+    expect(closeButton(toast).getAttribute("aria-label")).toBe("Dismiss")
+  })
+
+  it("starts open and dismisses itself after five seconds", () => {
+    const toast = showToast({ title: "Saved" })
+    expect(toast.dataset.state).toBe("open")
+    vi.advanceTimersByTime(4999)
+    expect(toast.isConnected).toBe(true)
+    vi.advanceTimersByTime(1)
+    expect(toast.isConnected).toBe(false)
+  })
+
+  it("takes its own duration, and 0 keeps it", () => {
+    const short = showToast({ title: "Short", duration: 1000 })
+    const kept = showToast({ title: "Kept", duration: 0 })
+    vi.advanceTimersByTime(1000)
+    expect(short.isConnected).toBe(false)
+    vi.advanceTimersByTime(60_000)
+    expect(kept.isConnected).toBe(true)
+  })
+
+  it("closes on its close control", () => {
+    const toast = showToast({ title: "Saved", duration: 0 })
+    closeButton(toast).click()
+    expect(toast.isConnected).toBe(false)
+  })
+
+  it("closes on Escape while focus is inside it", () => {
+    const toast = showToast({ title: "Saved", duration: 0 })
+    closeButton(toast).focus()
+    closeButton(toast).dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Escape", bubbles: true })
+    )
+    expect(toast.isConnected).toBe(false)
+  })
+
+  it("pauses its timer while the pointer is over it", () => {
+    const toast = showToast({ title: "Saved", duration: 1000 })
+    vi.advanceTimersByTime(600)
+    toast.dispatchEvent(new Event("pointerenter"))
+    vi.advanceTimersByTime(5000)
+    expect(toast.isConnected).toBe(true)
+    toast.dispatchEvent(new Event("pointerleave"))
+    vi.advanceTimersByTime(399)
+    expect(toast.isConnected).toBe(true)
+    vi.advanceTimersByTime(1)
+    expect(toast.isConnected).toBe(false)
+  })
+
+  it("pauses its timer while focus is inside it", () => {
+    const toast = showToast({ title: "Saved", duration: 1000 })
+    closeButton(toast).focus()
+    vi.advanceTimersByTime(5000)
+    expect(toast.isConnected).toBe(true)
+    closeButton(toast).blur()
+    vi.advanceTimersByTime(1000)
+    expect(toast.isConnected).toBe(false)
+  })
+})
+
+describe("toast.js exit animation", () => {
+  it("keeps the toast until its exit animation ends", () => {
+    animateExit()
+    const toast = showToast({ title: "Saved", duration: 0 })
+    closeButton(toast).click()
+    expect(toast.isConnected).toBe(true)
+    expect(toast.dataset.state).toBe("closed")
+    toast.dispatchEvent(animationEvent("animationend", "newt-toast-out"))
+    expect(toast.isConnected).toBe(false)
+  })
+
+  it("takes a closing toast out of the tab order", () => {
+    animateExit()
+    const toast = showToast({ title: "Saved", duration: 0 })
+    closeButton(toast).click()
+    expect(toast.hasAttribute("inert")).toBe(true)
+  })
+
+  it("ignores the enter animation it cuts short", () => {
+    animateExit()
+    const toast = showToast({ title: "Saved", duration: 0 })
+    closeButton(toast).click()
+    toast.dispatchEvent(animationEvent("animationcancel", "newt-toast-in"))
+    expect(toast.isConnected).toBe(true)
+    toast.dispatchEvent(animationEvent("animationcancel", "newt-toast-out"))
+    expect(toast.isConnected).toBe(false)
+  })
+
+  it("closes once when asked twice", () => {
+    animateExit()
+    const toast = showToast({ title: "Saved", duration: 1000 })
+    closeButton(toast).click()
+    vi.advanceTimersByTime(1000)
+    toast.dispatchEvent(animationEvent("animationend", "newt-toast-out"))
+    expect(toast.isConnected).toBe(false)
+    expect(document.querySelectorAll(".newt-toast")).toHaveLength(0)
+  })
+})

@@ -1,16 +1,174 @@
-export function showToast({ title, description, variant = "success" }) {
-  const toast = document.createElement("div")
-  toast.className = `newt-toast newt-toast--${variant}`
-  toast.setAttribute("role", "status")
-  toast.setAttribute("aria-live", "polite")
-  toast.innerHTML = `
-    <div class="newt-toast__icon">${variant === "success" ? "✓" : "!"}</div>
-    <div>
-      <div class="newt-toast__title">${title}</div>
-      <div class="newt-toast__desc">${description}</div>
-    </div>
-  `
-  document.body.appendChild(toast)
-  setTimeout(() => toast.remove(), 5000)
+/*
+ * `showToast` puts a toast in the page's toast viewport, which it creates the
+ * first time, and returns the toast element.
+ *
+ * - `variant` is `info`, `success` (the default), `warning` or `danger`. A
+ *   danger toast is an alert, which a screen reader reads at once; the others
+ *   are polite status messages.
+ * - `duration` is the time in ms before it closes itself: 5000 by default,
+ *   0 to keep it. The timer pauses while the pointer is over the toast or
+ *   focus is inside it.
+ * - The close control, and Escape while focus is inside, close it at once.
+ *
+ * Closing sets `data-state="closed"` and makes the toast `inert`, then removes
+ * it when its exit animation (`newt-toast-out`) ends. An enter animation it
+ * cuts short does not count. With no exit animation (reduced motion, or a
+ * stylesheet without one) it goes at once.
+ */
+
+const SVG_NS = "http://www.w3.org/2000/svg"
+const EXIT_ANIMATION = "newt-toast-out"
+
+/* Each glyph on a 24px grid: the outline first, then the marks inside. */
+const RING = "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18Z"
+const ICONS = {
+  info: [RING, "M12 11v5", "M12 8h.01"],
+  success: [RING, "M8.5 12.5l2.5 2.5l4.5-5"],
+  warning: ["M12 4L21 19.5H3Z", "M12 10v4", "M12 16.8h.01"],
+  danger: [RING, "M9.5 9.5l5 5", "M14.5 9.5l-5 5"],
+}
+const CROSS = ["M7 7l10 10", "M17 7L7 17"]
+
+function icon(paths) {
+  const svg = document.createElementNS(SVG_NS, "svg")
+  svg.setAttribute("viewBox", "0 0 24 24")
+  svg.setAttribute("fill", "none")
+  svg.setAttribute("stroke", "currentColor")
+  svg.setAttribute("stroke-width", "2")
+  svg.setAttribute("stroke-linecap", "round")
+  svg.setAttribute("stroke-linejoin", "round")
+  svg.setAttribute("focusable", "false")
+  for (const d of paths) {
+    const path = document.createElementNS(SVG_NS, "path")
+    path.setAttribute("d", d)
+    svg.append(path)
+  }
+  return svg
+}
+
+function element(tag, className, text) {
+  const node = document.createElement(tag)
+  node.className = className
+  if (text !== undefined) node.textContent = text
+  return node
+}
+
+function viewport() {
+  const found = document.querySelector(".newt-toast-viewport")
+  if (found) return found
+  const region = element("section", "newt-toast-viewport")
+  region.setAttribute("role", "region")
+  region.setAttribute("aria-label", "Notifications")
+  document.body.append(region)
+  return region
+}
+
+export function showToast({
+  title,
+  description,
+  variant = "success",
+  duration = 5000,
+}) {
+  const toast = element("div", `newt-toast newt-toast--${variant}`)
+  if (variant === "danger") {
+    toast.setAttribute("role", "alert")
+  } else {
+    toast.setAttribute("role", "status")
+    toast.setAttribute("aria-live", "polite")
+  }
+  toast.dataset.state = "open"
+
+  const glyph = element("div", "newt-toast__icon")
+  glyph.setAttribute("aria-hidden", "true")
+  glyph.append(icon(ICONS[variant] ?? ICONS.info))
+
+  const content = element("div", "newt-toast__content")
+  content.append(element("div", "newt-toast__title", title))
+  if (description) {
+    content.append(element("div", "newt-toast__desc", description))
+  }
+
+  const close = element(
+    "button",
+    "newt-toast__close newt-btn newt-btn--secondary newt-btn--icon"
+  )
+  close.type = "button"
+  close.setAttribute("aria-label", "Dismiss")
+  close.append(icon(CROSS))
+
+  toast.append(glyph, content, close)
+  viewport().append(toast)
+
+  let closed = false
+  let timer
+  let remaining = duration
+  let startedAt = 0
+  let hovered = false
+  let focused = false
+
+  function finish() {
+    toast.removeEventListener("animationend", settle)
+    toast.removeEventListener("animationcancel", settle)
+    toast.remove()
+  }
+
+  /* Only the exit animation ends the toast; a cut-short enter one does not. */
+  function settle(event) {
+    if (event.target === toast && event.animationName === EXIT_ANIMATION) {
+      finish()
+    }
+  }
+
+  function dismiss() {
+    if (closed) return
+    closed = true
+    clearTimeout(timer)
+    toast.dataset.state = "closed"
+    toast.setAttribute("inert", "")
+    if (getComputedStyle(toast).animationName !== EXIT_ANIMATION) {
+      finish()
+      return
+    }
+    toast.addEventListener("animationend", settle)
+    toast.addEventListener("animationcancel", settle)
+  }
+
+  function start() {
+    if (closed || duration <= 0 || hovered || focused) return
+    clearTimeout(timer)
+    startedAt = Date.now()
+    timer = setTimeout(dismiss, remaining)
+  }
+
+  function pause() {
+    if (timer === undefined) return
+    clearTimeout(timer)
+    timer = undefined
+    remaining -= Date.now() - startedAt
+  }
+
+  toast.addEventListener("pointerenter", () => {
+    hovered = true
+    pause()
+  })
+  toast.addEventListener("pointerleave", () => {
+    hovered = false
+    start()
+  })
+  toast.addEventListener("focusin", () => {
+    focused = true
+    pause()
+  })
+  toast.addEventListener("focusout", (event) => {
+    if (toast.contains(event.relatedTarget)) return
+    focused = false
+    start()
+  })
+  toast.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") dismiss()
+  })
+  close.addEventListener("click", dismiss)
+
+  start()
   return toast
 }
