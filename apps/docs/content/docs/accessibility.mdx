@@ -20,9 +20,10 @@ again in your own markup.
 - **State is never colour alone.** A presence dot exposes its state through
   `role="status"` and an `aria-label`, and through its shape — the idle crescent
   and the do-not-disturb bar are distinguishable in greyscale.
-- **Reduced motion.** Every animation uses the `--newt-duration-*` and
-  `--newt-ease-*` tokens and stops under `prefers-reduced-motion: reduce`.
-  Anything you add does the same.
+- **Reduced motion.** Entry and exit animations use the `--newt-duration-*`
+  and `--newt-ease-*` tokens. Loading and presence loops use fixed timings.
+  Every animation stops under `prefers-reduced-motion: reduce`. Anything you
+  add does the same.
 - **Dialogs.** A modal traps focus, returns it on close, and closes on
   <kbd>Esc</kbd>. A toast never traps focus. The screen reader announces an
   `info`, `success` or `warning` toast politely, through `role="status"`. It
