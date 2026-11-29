@@ -47,6 +47,13 @@
       "files": ["form-fields.css", "form-fields.html"]
     },
     {
+      "name": "checkbox-group",
+      "title": "Checkbox Group",
+      "rootClass": "newt-checkgroup",
+      "files": ["checkbox-group.css", "checkbox-group.html"],
+      "js": "checkbox-group.js"
+    },
+    {
       "name": "slash-command",
       "title": "Slash Command Tag",
       "rootClass": "newt-command",

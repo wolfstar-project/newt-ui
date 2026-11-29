@@ -134,6 +134,14 @@ export type CheckboxOptionProps = CheckboxOptionBaseProps &
       }
   )
 
+/* Each id once, in order: the caller's first, then the row's description. */
+function joinIds(...lists: readonly (string | undefined)[]) {
+  const ids = [
+    ...new Set(lists.flatMap((list) => (list ?? "").split(/\s+/))),
+  ].filter((entry) => entry !== "")
+  return ids.length > 0 ? ids.join(" ") : undefined
+}
+
 const CheckboxOption = React.forwardRef<
   React.ComponentRef<typeof Checkbox>,
   CheckboxOptionProps
@@ -147,6 +155,7 @@ const CheckboxOption = React.forwardRef<
       description,
       disabled,
       children,
+      "aria-describedby": describedBy,
       ...props
     },
     ref
@@ -180,7 +189,10 @@ const CheckboxOption = React.forwardRef<
           checked={checked}
           disabled={isDisabled}
           aria-labelledby={labelId}
-          aria-describedby={hasDescription ? descriptionId : undefined}
+          aria-describedby={joinIds(
+            describedBy,
+            hasDescription ? descriptionId : undefined
+          )}
           onCheckedChange={(next) => {
             if (checkedProp !== undefined) onCheckedChange?.(next === true)
             else if (value !== undefined) group.toggle(value)

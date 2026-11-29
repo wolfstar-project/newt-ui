@@ -16,6 +16,7 @@ const {
   description,
   disabled = false,
   required = false,
+  ariaDescribedby,
 } = defineProps<{
   class?: HTMLAttributes["class"]
   /**
@@ -33,6 +34,8 @@ const {
   description?: string
   disabled?: boolean
   required?: boolean
+  /** Ids of more lines that describe the row, listed before the description. */
+  ariaDescribedby?: string
 }>()
 
 const emit = defineEmits<{
@@ -57,6 +60,19 @@ const state = computed<CheckboxOptionChecked>(
   () => checked ?? (value !== undefined && group.values.value.includes(value))
 )
 const isDisabled = computed(() => group.disabled.value || disabled)
+
+/* Each id once, in order: the caller's first, then the row's description. */
+const describedBy = computed(() => {
+  const ids = [
+    ...new Set(
+      [
+        ...(ariaDescribedby ?? "").split(/\s+/),
+        description ? descriptionId : "",
+      ].filter((entry) => entry !== "")
+    ),
+  ]
+  return ids.length > 0 ? ids.join(" ") : undefined
+})
 
 function onUpdate(next: CheckboxOptionChecked) {
   if (checked !== undefined) emit("update:checked", next === true)
@@ -92,7 +108,7 @@ function onUpdate(next: CheckboxOptionChecked) {
       :disabled="isDisabled"
       :required="required"
       :aria-labelledby="labelId"
-      :aria-describedby="description ? descriptionId : undefined"
+      :aria-describedby="describedBy"
       class="disabled:opacity-100"
       @update:model-value="onUpdate"
     />
