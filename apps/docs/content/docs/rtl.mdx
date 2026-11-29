@@ -52,9 +52,16 @@ import { DirectionProvider } from "@/components/ui/direction"
 
 The provider sets `dir` on its wrapper and exposes the direction through
 context, for the few components that have to make a decision the CSS cannot —
-which side a panel flips to, which arrow key advances a list.
+which side a panel flips to, which arrow key advances a list. It also sets the
+direction provider of the primitives the components are built on: Radix
+`Direction.Provider` in React, Reka `ConfigProvider` in Vue. The primitives
+read their direction from that provider, not from `dir`, so inside an `rtl`
+provider <kbd>ArrowLeft</kbd> moves to the next tab. A `dir` attribute alone
+mirrors the layout, but the arrow keys keep their left-to-right meaning.
 
 <ComponentPreview name="direction" />
+
+<ComponentPreview name="direction" variant="tabs" />
 
 ## How it works [#how]
 
