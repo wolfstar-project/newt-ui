@@ -1,0 +1,209 @@
+import { readdirSync, readFileSync } from "node:fs"
+import path from "node:path"
+import { fileURLToPath } from "node:url"
+
+import { describe, expect, it } from "vitest"
+
+import { parseTokensCss } from "../utils/tokens"
+import { contrastRatio } from "./contrast"
+import {
+  assignedTokens,
+  isMotionGuarded,
+  tokenReferences,
+} from "./token-references"
+
+/*
+ * The contract between `tokens.css` and everything that reads it. The
+ * component restyles build on the tokens below; a project that installed
+ * `tokens.css` before they existed still has to render, so the reference
+ * stylesheets read them with a fallback.
+ */
+const REPO = fileURLToPath(new URL("../../../..", import.meta.url))
+const HTML_COMPONENTS = fileURLToPath(
+  new URL("../../registry/html/components", import.meta.url)
+)
+const SOURCE_ROOTS = [
+  "apps/www/registry/bases/newt/ui",
+  "apps/www/registry/bases/newt/blocks",
+  "apps/vue/registry/bases/newt/ui",
+  "apps/vue/registry/bases/newt/blocks",
+]
+const REGISTRY_ROOTS = [
+  "packages/cli/registry/html",
+  "apps/www/registry/bases",
+  "apps/vue/registry/bases",
+]
+
+/** Tokens the component restyles depend on. */
+const RESTYLE_TOKENS = [
+  "newt-space-4",
+  "newt-space-5",
+  "newt-space-6",
+  "newt-space-8",
+  "newt-radius-xl",
+  "newt-control-xs",
+  "newt-control-sm",
+  "newt-control-md",
+  "newt-font-size-md",
+  "newt-font-size-lg",
+  "newt-line-height-tight",
+  "newt-font-weight-normal",
+  "newt-font-weight-medium",
+  "newt-font-weight-semibold",
+  "newt-duration-instant",
+  "newt-duration-slow",
+  "newt-ease-in",
+  "newt-ease-out",
+  "newt-ease-overlay",
+  "newt-focus-ring",
+  "newt-border-subtle",
+  "newt-border-strong",
+]
+const THEMED_TOKENS = [
+  "newt-focus-ring",
+  "newt-border-subtle",
+  "newt-border-strong",
+]
+const TEXT_TOKENS = [
+  "newt-text-primary",
+  "newt-text-message",
+  "newt-text-secondary",
+  "newt-text-muted",
+  "newt-text-link",
+]
+const SURFACE_TOKENS = ["newt-bg-base", "newt-bg-surface", "newt-bg-elevated"]
+
+/*
+ * Reference stylesheets that animated before the reduced-motion rule. Fase 2
+ * restyles them and removes each one from this list.
+ */
+const UNGUARDED_MOTION = new Set<string>([])
+
+/*
+ * Custom properties a parent component or the consumer sets on purpose, such
+ * as a swatch colour or a scrollbar inset. They are not tokens, so tokens.css
+ * does not declare them.
+ */
+const COMPONENT_PROPERTIES = new Set([
+  "newt-app-launcher-sheet-height",
+  "newt-avatar-group-ring",
+  "newt-member-name-color",
+  "newt-message-group-avatar-size",
+  "newt-message-group-gap",
+  "newt-scrollbar-inset-end",
+  "newt-scrollbar-inset-start",
+  "newt-scrollbar-thumb",
+  "newt-scrollbar-thumb-hover",
+  "newt-scrollbar-thumb-max-height",
+  "newt-scrollbar-thumb-width",
+  "newt-slash-suggestions-max-width",
+  "newt-slider-at",
+  "newt-status-ring",
+  "newt-swatch",
+])
+
+function files(dir: string, extension: RegExp): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const target = path.join(dir, entry.name)
+    if (entry.isDirectory()) return files(target, extension)
+    return extension.test(entry.name) ? [target] : []
+  })
+}
+
+const relative = (file: string) => path.relative(REPO, file)
+
+const { dark, light } = parseTokensCss(
+  readFileSync(
+    fileURLToPath(new URL("../../registry/html/tokens.css", import.meta.url)),
+    "utf8"
+  )
+)
+const themes = { dark, light: { ...dark, ...light } }
+
+const stylesheets = files(HTML_COMPONENTS, /\.css$/).map((file) => ({
+  name: relative(file),
+  source: readFileSync(file, "utf8"),
+}))
+const componentSources = [
+  ...stylesheets,
+  ...SOURCE_ROOTS.flatMap((root) =>
+    files(path.join(REPO, root), /\.(tsx?|vue)$/)
+  ).map((file) => ({
+    name: relative(file),
+    source: readFileSync(file, "utf8"),
+  })),
+]
+const registryFiles = REGISTRY_ROOTS.flatMap((root) =>
+  files(path.join(REPO, root), /\.(css|html|js|tsx?|vue|json)$/)
+).map((file) => ({ name: relative(file), source: readFileSync(file, "utf8") }))
+
+describe("tokens.css contract", () => {
+  it("has sources to check", () => {
+    expect(stylesheets.length).toBeGreaterThan(40)
+    expect(componentSources.length).toBeGreaterThan(200)
+  })
+
+  it("declares every token the restyles use", () => {
+    expect(RESTYLE_TOKENS.filter((name) => !(name in dark))).toEqual([])
+  })
+
+  it("gives every themed token a light value", () => {
+    expect(THEMED_TOKENS.filter((name) => !(name in light))).toEqual([])
+  })
+
+  it.each(["dark", "light"] as const)(
+    "keeps text readable on every surface (%s)",
+    (theme) => {
+      const values = themes[theme]
+      const failures = TEXT_TOKENS.flatMap((text) =>
+        SURFACE_TOKENS.map((surface) => ({
+          pair: `${text} on ${surface}`,
+          ratio: contrastRatio(values[text] ?? "", values[surface] ?? ""),
+        }))
+      ).filter(({ ratio }) => ratio < 4.5)
+      expect(failures).toEqual([])
+    }
+  )
+
+  it.each(componentSources)(
+    "$name references only declared tokens",
+    ({ source }) => {
+      const local = assignedTokens(source)
+      const undeclared = tokenReferences(source)
+        .map(({ name }) => name)
+        .filter(
+          (name) =>
+            !(name in dark) &&
+            !(name in light) &&
+            !local.has(name) &&
+            !COMPONENT_PROPERTIES.has(name)
+        )
+      expect([...new Set(undeclared)]).toEqual([])
+    }
+  )
+
+  it.each(registryFiles)(
+    "$name carries no trace of the reference project",
+    ({ source }) => {
+      expect(source.match(/(?<![a-z])mana-|data-mana/gi) ?? []).toEqual([])
+    }
+  )
+
+  it.each(stylesheets)(
+    "$name guards every animation behind reduced motion",
+    ({ name, source }) => {
+      expect(
+        isMotionGuarded(source) || UNGUARDED_MOTION.has(path.basename(name))
+      ).toBe(true)
+    }
+  )
+
+  it.each(stylesheets)("$name survives a stale tokens file", ({ source }) => {
+    const unguarded = tokenReferences(source)
+      .filter(
+        ({ name, fallback }) => RESTYLE_TOKENS.includes(name) && !fallback
+      )
+      .map(({ name }) => name)
+    expect(unguarded).toEqual([])
+  })
+})

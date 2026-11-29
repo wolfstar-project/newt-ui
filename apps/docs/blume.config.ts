@@ -279,13 +279,16 @@ export default defineConfig({
   seo: {
     og: {
       logo: "/logo.svg",
-      /* The `--newt-*` dark palette, spelled out: the card has no cascade. */
+      /*
+       * The `--newt-*` dark palette, spelled out: the card has no cascade.
+       * The border token is translucent, so this is it laid over bg-base.
+       */
       palette: {
         accent: "#5865f2",
-        background: "#1e1f22",
-        foreground: "#f2f3f5",
-        muted: "#949ba4",
-        border: "#3f4147",
+        background: "#2c2d32",
+        foreground: "#ffffff",
+        muted: "#abacb2",
+        border: "#414248",
       },
       titles: {
         "/blocks": "Blocks",

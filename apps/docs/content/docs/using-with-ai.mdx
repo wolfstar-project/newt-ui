@@ -33,14 +33,18 @@ Rules:
   from a --newt-* custom property:
     surfaces  --newt-bg-base, --newt-bg-surface, --newt-bg-elevated,
               --newt-bg-floating, --newt-bg-input, --newt-bg-hover,
-              --newt-bg-active, --newt-border
+              --newt-bg-active
+    borders   --newt-border, --newt-border-subtle, --newt-border-strong,
+              --newt-focus-ring
     text      --newt-text-primary, --newt-text-secondary,
               --newt-text-muted, --newt-text-link
     brand     --newt-brand, --newt-brand-hover, --newt-brand-active
     status    --newt-online, --newt-idle, --newt-dnd, --newt-offline,
               --newt-danger
-    shape     --newt-radius-sm|md|lg|full
-    motion    --newt-duration-fast|base, --newt-ease
+    shape     --newt-radius-sm|md|lg|xl|full
+    size      --newt-control-xs|sm|md
+    motion    --newt-duration-instant|fast|base|slow,
+              --newt-ease, --newt-ease-in|out|overlay
 - Do not add transitions, animations or keyframes. State is carried by
   colour, border and shape.
 - Do not restyle a component by editing its file. Pass className, or

@@ -23,38 +23,63 @@ export interface NewtTokenMap {
 
 /** Raw token values, written to `:root` / the dark selector. */
 export const newtTokens: NewtTokenMap = {
-  "newt-bg-base": "#1e1f22",
-  "newt-bg-surface": "#2b2d31",
-  "newt-bg-elevated": "#313338",
-  "newt-bg-floating": "#1e1f22",
-  "newt-bg-input": "#1e1f22",
-  "newt-bg-input-elevated": "#383a40",
-  "newt-bg-hover": "rgba(78, 80, 88, 0.4)",
-  "newt-bg-active": "rgba(78, 80, 88, 0.6)",
+  "newt-space-1": "4px",
+  "newt-space-2": "8px",
+  "newt-space-3": "12px",
+  "newt-space-4": "16px",
+  "newt-space-5": "20px",
+  "newt-space-6": "24px",
+  "newt-space-8": "32px",
+  "newt-font-size-xs": "12px",
+  "newt-font-size-sm": "14px",
+  "newt-line-height-normal": "1.5",
+  "newt-font-size-md": "16px",
+  "newt-font-size-lg": "20px",
+  "newt-line-height-tight": "1.25",
+  "newt-font-weight-normal": "400",
+  "newt-font-weight-medium": "500",
+  "newt-font-weight-semibold": "600",
+  "newt-font-size-expression": "32px",
+  "newt-expressions-width": "512px",
+  "newt-expressions-height": "496px",
+  "newt-expressions-target-size": "48px",
+  "newt-expressions-preview-size": "96px",
+
+  "newt-bg-base": "#2c2d32",
+  "newt-bg-surface": "#323339",
+  "newt-bg-elevated": "#36373e",
+  "newt-bg-floating": "#393a41",
+  "newt-bg-input": "rgba(0, 0, 0, 0.078)",
+  "newt-bg-input-elevated": "#3c3d45",
+  "newt-bg-hover": "rgba(151, 151, 159, 0.122)",
+  "newt-bg-active": "rgba(151, 151, 159, 0.161)",
   "newt-bg-message-hover": "rgba(2, 2, 2, 0.06)",
-  "newt-border": "#3f4147",
-  "newt-text-primary": "#f2f3f5",
-  "newt-text-secondary": "#b5bac1",
-  "newt-text-message": "#dbdee1",
-  "newt-text-muted": "#949ba4",
-  "newt-text-link": "#00a8fc",
+  "newt-border": "rgba(151, 151, 159, 0.2)",
+  "newt-border-subtle": "rgba(151, 151, 159, 0.122)",
+  "newt-border-strong": "rgba(151, 151, 159, 0.439)",
+  "newt-focus-ring": "#6aa8f4",
+  "newt-text-primary": "#ffffff",
+  "newt-text-secondary": "#c5c6ca",
+  "newt-text-message": "#f3f3f4",
+  "newt-text-muted": "#abacb2",
+  "newt-text-link": "#76aff6",
   "newt-brand": "#5865f2",
-  "newt-brand-hover": "#4752c4",
-  "newt-brand-active": "#3c45a5",
+  "newt-brand-hover": "#4452bb",
+  "newt-brand-active": "#3a48a3",
   "newt-online": "#23a55a",
   "newt-idle": "#f0b232",
-  "newt-dnd": "#f23f42",
+  "newt-dnd": "#f23f43",
   "newt-offline": "#80848e",
   "newt-streaming": "#593695",
-  "newt-danger": "#da373c",
-  "newt-danger-hover": "#a12828",
-  "newt-mention-text": "#b3baff",
+  "newt-danger": "#d22d39",
+  "newt-danger-hover": "#a9232e",
+  "newt-mention-text": "#cdd7ff",
   "newt-mention-role": "#f3b95f",
   "newt-on-accent": "#ffffff",
   "newt-overlay": "rgba(0, 0, 0, 0.6)",
   "newt-spoiler": "#1a1a1e",
   "newt-spoiler-hover": "#232328",
-  "newt-code-bg": "#111214",
+  "newt-code-bg": "rgba(88, 101, 242, 0.078)",
   "newt-embed-bg": "rgba(255, 255, 255, 0.05)",
   "newt-embed-border": "rgba(255, 255, 255, 0.08)",
   "newt-code-keyword": "#569cd6",
@@ -69,17 +94,26 @@ export const newtTokens: NewtTokenMap = {
   "newt-radius-sm": "4px",
   "newt-radius-md": "8px",
   "newt-radius-lg": "12px",
+  "newt-radius-xl": "16px",
   "newt-radius-full": "9999px",
   "newt-embed-max-width": "520px",
+  "newt-control-xs": "24px",
+  "newt-control-sm": "32px",
+  "newt-control-md": "40px",
   "newt-shadow-elevation-low":
     "0 1px 0 rgba(0,0,0,0.2), 0 1.5px 0 rgba(0,0,0,0.05), 0 2px 0 rgba(0,0,0,0.05)",
   "newt-shadow-elevation-high": "0 8px 16px rgba(0,0,0,0.24)",
   "newt-ease": "cubic-bezier(0.3, 0.7, 0.4, 1)",
-  "newt-duration-fast": "100ms",
-  "newt-duration-base": "150ms",
   // Writing direction as a multiplier: 1 in LTR, -1 under [dir="rtl"]. A
   // sideways transform multiplies its offset by it instead of branching.
   "newt-dir": "1",
+  "newt-duration-fast": "100ms",
+  "newt-duration-base": "150ms",
+  "newt-duration-instant": "50ms",
+  "newt-duration-slow": "200ms",
+  "newt-ease-in": "ease-in",
+  "newt-ease-out": "ease-out",
+  "newt-ease-overlay": "cubic-bezier(0.2, 0, 0, 1)",
 }
 
 /**
@@ -88,36 +122,39 @@ export const newtTokens: NewtTokenMap = {
  * `:root`, and puts the dark values under the project's dark selector.
  */
 export const newtTokensLight: NewtTokenMap = {
-  "newt-bg-base": "#e3e5e8",
-  "newt-bg-surface": "#f2f3f5",
-  "newt-bg-elevated": "#ffffff",
+  "newt-bg-base": "#f3f3f4",
+  "newt-bg-surface": "#fbfbfb",
+  "newt-bg-elevated": "#fbfbfb",
   "newt-bg-floating": "#ffffff",
-  "newt-bg-input": "#ebedef",
+  "newt-bg-input": "rgba(0, 0, 0, 0.02)",
   "newt-bg-input-elevated": "#ffffff",
-  "newt-bg-hover": "rgba(6, 6, 7, 0.08)",
-  "newt-bg-active": "rgba(6, 6, 7, 0.12)",
+  "newt-bg-hover": "rgba(151, 151, 159, 0.122)",
+  "newt-bg-active": "rgba(151, 151, 159, 0.161)",
   "newt-bg-message-hover": "rgba(6, 6, 7, 0.03)",
-  "newt-border": "#d3d5d9",
-  "newt-text-primary": "#060607",
-  "newt-text-secondary": "#4e5058",
-  "newt-text-message": "#313338",
-  "newt-text-muted": "#5c5e66",
-  "newt-text-link": "#006ce7",
+  "newt-border": "rgba(151, 151, 159, 0.4)",
+  "newt-border-subtle": "rgba(151, 151, 159, 0.278)",
+  "newt-border-strong": "rgba(151, 151, 159, 0.522)",
+  "newt-focus-ring": "#408eec",
+  "newt-text-primary": "#28282d",
+  "newt-text-secondary": "#595a63",
+  "newt-text-message": "#2e2e34",
+  "newt-text-muted": "#6c6d76",
+  "newt-text-link": "#006dd4",
   "newt-brand": "#5865f2",
-  "newt-brand-hover": "#4752c4",
-  "newt-brand-active": "#3c45a5",
-  "newt-online": "#248046",
-  "newt-idle": "#b58500",
-  "newt-dnd": "#d83a3e",
+  "newt-brand-hover": "#4452bb",
+  "newt-brand-active": "#3a48a3",
+  "newt-online": "#24934e",
+  "newt-idle": "#af7615",
+  "newt-dnd": "#da373c",
   "newt-offline": "#80848e",
   "newt-streaming": "#593695",
-  "newt-danger": "#d83a3e",
-  "newt-danger-hover": "#a12828",
-  "newt-mention-text": "#505cdc",
+  "newt-danger": "#d22d39",
+  "newt-danger-hover": "#a9232e",
+  "newt-mention-text": "#2e3c88",
   "newt-mention-role": "#a06a00",
   "newt-spoiler": "#d4d7dc",
   "newt-spoiler-hover": "#c4c9ce",
-  "newt-code-bg": "#f8f9fa",
+  "newt-code-bg": "rgba(88, 101, 242, 0.039)",
   "newt-embed-bg": "rgba(6, 6, 7, 0.03)",
   "newt-embed-border": "rgba(6, 6, 7, 0.08)",
   "newt-code-keyword": "#0000ff",
@@ -141,6 +178,9 @@ const COLORS = [
   "bg-active",
   "bg-message-hover",
   "border",
+  "border-subtle",
+  "border-strong",
+  "focus-ring",
   "text-primary",
   "text-secondary",
   "text-message",
@@ -180,6 +220,8 @@ const COLORS = [
  */
 const FONTS = ["display"] as const
 const SHADOWS = ["elevation-low", "elevation-high"] as const
+/** Control heights, for `h-newt-control-*` and `min-h-newt-control-*`. */
+const CONTROLS = ["xs", "sm", "md"] as const
 
 /** Owner contract for the `@theme` entries below — same indexable shape as
  * `NewtTokenMap`, kept distinct to name the Tailwind v4 side of the contract. */
@@ -202,9 +244,20 @@ export const tailwindV4Theme: TailwindV4Theme = {
   ...Object.fromEntries(
     SHADOWS.map((name) => [`--shadow-${name}`, `var(--newt-shadow-${name})`])
   ),
+  ...Object.fromEntries(
+    CONTROLS.map((name) => [
+      `--height-newt-control-${name}`,
+      `var(--newt-control-${name})`,
+    ])
+  ),
   "--ease-newt": "var(--newt-ease)",
+  "--ease-newt-in": "var(--newt-ease-in)",
+  "--ease-newt-out": "var(--newt-ease-out)",
+  "--ease-newt-overlay": "var(--newt-ease-overlay)",
+  "--transition-duration-instant": "var(--newt-duration-instant)",
   "--transition-duration-fast": "var(--newt-duration-fast)",
   "--transition-duration-base": "var(--newt-duration-base)",
+  "--transition-duration-slow": "var(--newt-duration-slow)",
 }
 
 /**
@@ -216,6 +269,8 @@ export interface TailwindV3Theme {
   colors: { newt: Record<string, string> }
   fontFamily: Record<string, string>
   boxShadow: Record<string, string>
+  height: Record<string, string>
+  minHeight: Record<string, string>
   transitionTimingFunction: Record<string, string>
   transitionDuration: Record<string, string>
 }
@@ -239,9 +294,28 @@ export const tailwindV3Theme: TailwindV3Theme = {
   boxShadow: Object.fromEntries(
     SHADOWS.map((name) => [name, `var(--newt-shadow-${name})`])
   ),
-  transitionTimingFunction: { newt: "var(--newt-ease)" },
+  height: Object.fromEntries(
+    CONTROLS.map((name) => [
+      `newt-control-${name}`,
+      `var(--newt-control-${name})`,
+    ])
+  ),
+  minHeight: Object.fromEntries(
+    CONTROLS.map((name) => [
+      `newt-control-${name}`,
+      `var(--newt-control-${name})`,
+    ])
+  ),
+  transitionTimingFunction: {
+    newt: "var(--newt-ease)",
+    "newt-in": "var(--newt-ease-in)",
+    "newt-out": "var(--newt-ease-out)",
+    "newt-overlay": "var(--newt-ease-overlay)",
+  },
   transitionDuration: {
+    instant: "var(--newt-duration-instant)",
     fast: "var(--newt-duration-fast)",
     base: "var(--newt-duration-base)",
+    slow: "var(--newt-duration-slow)",
   },
 }

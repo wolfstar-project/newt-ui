@@ -32,10 +32,12 @@ apps and each app's root `registry.json` (shadcn registry schema).
 
 Tailwind token classes (both apps, see `tailwind.config.ts` → `newtPreset`):
 `bg-newt-bg-base|surface|elevated|floating|input|hover|active`,
-`border-newt-border`, `text-newt-text-primary|secondary|muted|link`,
+`border-newt-border|border-subtle|border-strong`, `outline-newt-focus-ring`,
+`text-newt-text-primary|secondary|muted|link`,
 `bg-newt-brand|brand-hover|brand-active`, `bg-newt-online|idle|dnd|offline|danger|danger-hover`,
 `rounded-full`, `font-display`, `shadow-elevation-low|high`,
-`ease-newt`, `duration-fast|base`.
+`h-newt-control-xs|sm|md`, `min-h-newt-control-xs|sm|md`,
+`ease-newt|newt-in|newt-out|newt-overlay`, `duration-instant|fast|base|slow`.
 
 Radii and the sans and mono stacks are read from the tokens, never from the
 host's Tailwind scale: `rounded-[var(--newt-radius-sm|md|lg)]` and
@@ -71,16 +73,16 @@ a raw hex code.
 
 | Token                                              | Value                                         | Use for                           |
 | -------------------------------------------------- | --------------------------------------------- | --------------------------------- |
-| `--newt-bg-base`                                   | `#1e1f22`                                     | App background, deepest layer     |
-| `--newt-bg-surface`                                | `#2b2d31`                                     | Sidebars, channel lists           |
-| `--newt-bg-elevated`                               | `#313338`                                     | Cards, main content, modals       |
-| `--newt-border`                                    | `#3f4147`                                     | Hairlines, dividers               |
-| `--newt-text-primary`                              | `#f2f3f5`                                     | Headings, primary text            |
-| `--newt-text-secondary`                            | `#b5bac1`                                     | Body text                         |
-| `--newt-text-muted`                                | `#949ba4`                                     | Captions, placeholders            |
+| `--newt-bg-base`                                   | `#2c2d32`                                     | App background, deepest layer     |
+| `--newt-bg-surface`                                | `#323339`                                     | Sidebars, channel lists           |
+| `--newt-bg-elevated`                               | `#36373e`                                     | Cards, main content, modals       |
+| `--newt-border`                                    | `rgba(151, 151, 159, 0.2)`                    | Hairlines, dividers               |
+| `--newt-text-primary`                              | `#ffffff`                                     | Headings, primary text            |
+| `--newt-text-secondary`                            | `#c5c6ca`                                     | Body text                         |
+| `--newt-text-muted`                                | `#abacb2`                                     | Captions, placeholders            |
 | `--newt-brand`                                     | `#5865f2`                                     | Primary actions, links-as-buttons |
-| `--newt-online` / `--idle` / `--dnd` / `--offline` | `#23a55a` / `#f0b232` / `#f23f42` / `#80848e` | Presence states                   |
-| `--newt-danger`                                    | `#da373c`                                     | Destructive actions               |
+| `--newt-online` / `--idle` / `--dnd` / `--offline` | `#23a55a` / `#f0b232` / `#f23f43` / `#80848e` | Presence states                   |
+| `--newt-danger`                                    | `#d22d39`                                     | Destructive actions               |
 
 If Discord changes a brand color, update only this table and `:root` — never
 chase down hardcoded hex values across components.

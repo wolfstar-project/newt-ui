@@ -33,6 +33,26 @@ function declarations(body: string) {
   return Object.fromEntries(entries)
 }
 
+/** Token name (without `--`) to value, for each theme of a `tokens.css`. */
+export interface TokenSets {
+  dark: Record<string, string>
+  light: Record<string, string>
+}
+
+/**
+ * The two token sets of a `tokens.css`: its `:root` block holds the dark
+ * values, its `.newt-light` block the light overrides. Names drop the leading
+ * `--`; values have their whitespace collapsed.
+ */
+export function parseTokensCss(raw: string): TokenSets {
+  return {
+    dark: declarations(raw.match(/:root\s*\{([\s\S]*?)\n\}/)?.[1] ?? ""),
+    light: declarations(
+      raw.match(/\.newt-light,[^{]*\{([\s\S]*?)\n\}/)?.[1] ?? ""
+    ),
+  }
+}
+
 /**
  * The token block written when the registry is unreachable, built from the
  * `tokens.css` shipped with this package: its `:root` holds the dark set and
@@ -43,11 +63,7 @@ function declarations(body: string) {
 export async function getTokensCssBlock(
   darkSelector?: string
 ): Promise<string> {
-  const raw = await readTextFile(getTokensPath())
-  const dark = declarations(raw.match(/:root\s*\{([\s\S]*?)\n\}/)?.[1] ?? "")
-  const light = declarations(
-    raw.match(/\.newt-light,[^{]*\{([\s\S]*?)\n\}/)?.[1] ?? ""
-  )
+  const { dark, light } = parseTokensCss(await readTextFile(getTokensPath()))
   const rendered = renderItemCss(
     { cssVars: Object.keys(light).length > 0 ? { dark, light } : { dark } },
     3,
