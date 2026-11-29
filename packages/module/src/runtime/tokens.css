@@ -1,12 +1,43 @@
+/*
+ * The `:root` tokens of `packages/cli/registry/html/tokens.css`, which a
+ * component copied by `newtui add` reads. `module-tokens.test.ts` in
+ * `packages/cli` fails when the two drift. The light set stays opt-in through
+ * `tokens.css` itself; this file carries the default dark set only.
+ */
 :root {
+  /* Expressions picker geometry and shared spacing. */
+  --newt-space-1: 4px;
+  --newt-space-2: 8px;
+  --newt-space-3: 12px;
+  --newt-space-4: 16px;
+  --newt-space-5: 20px;
+  --newt-space-6: 24px;
+  --newt-space-8: 32px;
+  --newt-font-size-xs: 12px;
+  --newt-font-size-sm: 14px;
+  --newt-line-height-normal: 1.5;
+  --newt-font-size-md: 16px;
+  --newt-font-size-lg: 20px;
+  --newt-line-height-tight: 1.25;
+  --newt-font-weight-normal: 400;
+  --newt-font-weight-medium: 500;
+  --newt-font-weight-semibold: 600;
+  --newt-font-size-expression: 32px;
+  --newt-expressions-width: 512px;
+  --newt-expressions-height: 496px;
+  --newt-expressions-target-size: 48px;
+  --newt-expressions-preview-size: 96px;
+
   /* Surfaces */
   --newt-bg-base: #2c2d32;
   --newt-bg-surface: #323339;
   --newt-bg-elevated: #36373e;
   --newt-bg-floating: #393a41;
   --newt-bg-input: rgba(0, 0, 0, 0.078);
+  --newt-bg-input-elevated: #3c3d45;
   --newt-bg-hover: rgba(151, 151, 159, 0.122);
   --newt-bg-active: rgba(151, 151, 159, 0.161);
+  --newt-bg-message-hover: rgba(2, 2, 2, 0.06);
   --newt-border: rgba(151, 151, 159, 0.2);
   --newt-border-subtle: rgba(151, 151, 159, 0.122);
   --newt-border-strong: rgba(151, 151, 159, 0.439);
@@ -35,6 +66,25 @@
   --newt-danger: #d22d39;
   --newt-danger-hover: #a9232e;
 
+  /* Accents */
+  --newt-mention-text: #cdd7ff;
+  --newt-mention-role: #f3b95f;
+  --newt-on-accent: #ffffff;
+  --newt-overlay: rgba(0, 0, 0, 0.6);
+
+  /* Spoiler (hidden state) */
+  --newt-spoiler: #1a1a1e;
+  --newt-spoiler-hover: #232328;
+
+  /* Code block surface and syntax */
+  --newt-code-bg: rgba(88, 101, 242, 0.078);
+  --newt-embed-bg: rgba(255, 255, 255, 0.05);
+  --newt-embed-border: rgba(255, 255, 255, 0.08);
+  --newt-code-keyword: #75aede;
+  --newt-code-string: #d39c85;
+  --newt-code-comment: #8ab477;
+  --newt-code-function: #dcdcaa;
+
   /* Type */
   --newt-font-sans:
     "Inter", "gg sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
@@ -49,6 +99,12 @@
   --newt-radius-xl: 16px;
   --newt-radius-full: 9999px;
 
+  /* Sizing */
+  --newt-embed-max-width: 520px;
+  --newt-control-xs: 24px;
+  --newt-control-sm: 32px;
+  --newt-control-md: 40px;
+
   /* Shadows */
   --newt-shadow-elevation-low:
     0 1px 0 rgba(0, 0, 0, 0.2), 0 1.5px 0 rgba(0, 0, 0, 0.05),
@@ -57,6 +113,14 @@
 
   /* Motion */
   --newt-ease: cubic-bezier(0.3, 0.7, 0.4, 1);
+
+  /*
+   * Writing direction, as a multiplier. A component that has to move something
+   * sideways multiplies its offset by this rather than branching on `dir`, so
+   * one declaration serves both directions:
+   *   transform: translateX(calc(var(--newt-dir) * 16px));
+   */
+  --newt-dir: 1;
   --newt-duration-fast: 100ms;
   --newt-duration-base: 150ms;
   --newt-duration-instant: 50ms;
@@ -64,21 +128,6 @@
   --newt-ease-in: ease-in;
   --newt-ease-out: ease-out;
   --newt-ease-overlay: cubic-bezier(0.2, 0, 0, 1);
-
-  /* Spacing, type and control sizes */
-  --newt-space-4: 16px;
-  --newt-space-5: 20px;
-  --newt-space-6: 24px;
-  --newt-space-8: 32px;
-  --newt-font-size-md: 16px;
-  --newt-font-size-lg: 20px;
-  --newt-line-height-tight: 1.25;
-  --newt-font-weight-normal: 400;
-  --newt-font-weight-medium: 500;
-  --newt-font-weight-semibold: 600;
-  --newt-control-xs: 24px;
-  --newt-control-sm: 32px;
-  --newt-control-md: 40px;
 }
 
 * {
@@ -89,4 +138,13 @@
   font-family: var(--newt-font-sans);
   color: var(--newt-text-primary);
   -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Every component is written with logical properties, so a right-to-left
+ * subtree needs no component-level override — only the sign of the sideways
+ * transforms, which physical `translateX` cannot express logically.
+ */
+[dir="rtl"] {
+  --newt-dir: -1;
 }
