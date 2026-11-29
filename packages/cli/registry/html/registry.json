@@ -77,7 +77,8 @@
       "title": "Modal",
       "rootClass": "newt-modal",
       "files": ["modal.css", "modal.html"],
-      "js": "modal.js"
+      "js": "modal.js",
+      "uses": ["button"]
     },
     {
       "name": "toast",

@@ -38,6 +38,8 @@
   max-inline-size: 480px;
   max-block-size: min(800px, 100%);
   overflow: hidden;
+  /* With no footer, this and the body's own 8px make the 24px bottom inset. */
+  padding-block-end: var(--newt-space-4, 16px);
   background: var(--newt-bg-floating);
   border: 1px solid var(--newt-border-subtle, rgba(151, 151, 159, 0.122));
   border-radius: var(--newt-radius-lg);
@@ -95,7 +97,7 @@
 /*
  * The header and the footer keep their size; the body takes what is left and
  * scrolls. The spacing is 24px at the top, at the sides and between the
- * parts, and 16px under the footer.
+ * parts, and 16px under the footer (24px under a body with no footer).
  */
 .newt-modal__header {
   flex-shrink: 0;
@@ -146,7 +148,7 @@
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--newt-space-2);
-  padding: var(--newt-space-4, 16px) var(--newt-space-6, 24px);
+  padding: var(--newt-space-4, 16px) var(--newt-space-6, 24px) 0;
 }
 /*
  * A close control in the top corner, outside the header so its label stays
