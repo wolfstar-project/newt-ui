@@ -2597,8 +2597,9 @@ export const ui: Registry = [
     type: "registry:ui",
     title: "Toast",
     description:
-      "A transient notification with a status icon that auto-dismisses after a timeout or when closed.",
+      "A Discord-inspired transient notification in four variants, info, success, warning and danger, that slides in, wraps long text and dismisses itself after a timeout, on a swipe or when closed.",
     dependencies: ["class-variance-authority", "reka-ui"],
+    registryDependencies: ["button"],
     files: [
       {
         path: "ui/toast/ToastProvider.vue",

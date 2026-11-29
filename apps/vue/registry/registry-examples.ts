@@ -2123,7 +2123,7 @@ export const examples: Registry = [
   {
     name: "ToastDemo",
     type: "registry:example",
-    registryDependencies: ["toast"],
+    registryDependencies: ["toast", "button"],
     files: [
       {
         path: "examples/ToastDemo.vue",
@@ -2138,6 +2138,17 @@ export const examples: Registry = [
     files: [
       {
         path: "examples/ToastVariantsDemo.vue",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "ToastLongDemo",
+    type: "registry:example",
+    registryDependencies: ["toast"],
+    files: [
+      {
+        path: "examples/ToastLongDemo.vue",
         type: "registry:example",
       },
     ],
