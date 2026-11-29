@@ -84,25 +84,33 @@ TabsList.displayName = "TabsList"
 const TabsTrigger = React.forwardRef<
   React.ComponentRef<typeof TabsPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof TabsPrimitive.Trigger>
->(({ className, onFocus, onPointerDown, onPointerUp, ...props }, ref) => {
+>(({ className, onFocus, onBlur, onMouseDown, onMouseUp, ...props }, ref) => {
   const variant = React.useContext(TabsVariantContext)
   /*
-   * Radix focuses a trigger from script on a mouse press, and Chrome then
-   * counts that focus as `:focus-visible`. A press therefore marks itself,
-   * so its focus does not scroll the page.
+   * Radix focuses a trigger from script in its own `onMouseDown`, and Chrome
+   * then counts that focus as `:focus-visible`. The press marks itself here,
+   * just before Radix runs (a touch tap reaches it as the mousedown that
+   * follows the tap), so its focus does not scroll the page. The mark only
+   * stands for the primary button without Ctrl, which is when Radix focuses,
+   * and the mouseup or a blur clears it when no focus follows.
    */
   const pressed = React.useRef(false)
   return (
     <TabsPrimitive.Trigger
       ref={ref}
       className={cn(tabsTriggerVariants({ variant }), className)}
-      onPointerDown={(event) => {
-        pressed.current = true
-        onPointerDown?.(event)
+      onMouseDown={(event) => {
+        onMouseDown?.(event)
+        pressed.current =
+          !event.defaultPrevented && event.button === 0 && !event.ctrlKey
       }}
-      onPointerUp={(event) => {
+      onMouseUp={(event) => {
         pressed.current = false
-        onPointerUp?.(event)
+        onMouseUp?.(event)
+      }}
+      onBlur={(event) => {
+        pressed.current = false
+        onBlur?.(event)
       }}
       onFocus={(event) => {
         const fromPress = pressed.current
