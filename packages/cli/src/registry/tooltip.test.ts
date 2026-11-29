@@ -83,6 +83,19 @@ describe("tooltip.js", () => {
     expect(reached).toBe(false)
   })
 
+  it("keeps a native dialog behind it open on that Escape", () => {
+    trigger().focus()
+    const event = press("Escape")
+    expect(event.defaultPrevented).toBe(true)
+  })
+
+  it("leaves the default of a pointer-opened Escape alone", () => {
+    movePointer(document.body, trigger())
+    outside().focus()
+    const event = press("Escape")
+    expect(event.defaultPrevented).toBe(false)
+  })
+
   it("shows it again when focus moves away", () => {
     trigger().focus()
     press("Escape")

@@ -2,8 +2,8 @@
 
 /*
  * The bubble shows while the pointer rests on the wrapper or while anything
- * inside it has focus. `--newt-tooltip-delay` is the hover wait; focus shows
- * it at once, as the React and Vue versions do.
+ * inside it has keyboard focus. `--newt-tooltip-delay` is the hover wait;
+ * focus shows it at once, as the React and Vue versions do.
  */
 .newt-tooltip {
   --newt-tooltip-delay: 0ms;
@@ -50,7 +50,12 @@
   transition-delay: var(--newt-tooltip-delay);
 }
 
-.newt-tooltip:focus-within .newt-tooltip__bubble {
+/*
+ * Keyboard focus only: a click on the trigger also focuses it, and the bubble
+ * would then stay open until the trigger blurs. React and Vue close it on
+ * pointer down.
+ */
+.newt-tooltip:has(:focus-visible) .newt-tooltip__bubble {
   opacity: 1;
   scale: 1;
   transition-delay: 0ms;
