@@ -964,6 +964,7 @@ export const ui: Registry = [
     description:
       "A Discord-inspired string select: combobox trigger, keyboard-driven listbox and a portalled panel.",
     dependencies: ["radix-ui"],
+    registryDependencies: ["form-fields"],
     files: [
       {
         path: "ui/select-menu.tsx",

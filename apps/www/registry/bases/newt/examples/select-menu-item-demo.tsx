@@ -27,7 +27,7 @@ export default function SelectMenuItemDemo() {
             className={`h-3 w-3 shrink-0 rounded-full ${ROLES[index]?.dot ?? ""}`}
           />
           <span className="min-w-0 flex-1 truncate">{option.label}</span>
-          <span className="shrink-0 text-xs text-newt-text-muted group-data-[highlighted]/item:text-newt-on-accent">
+          <span className="shrink-0 text-xs text-newt-text-muted">
             {ROLES[index]?.members} members
           </span>
         </>

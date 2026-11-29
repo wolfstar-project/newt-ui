@@ -2064,6 +2064,7 @@
       "title": "Select Menu",
       "description": "A Discord-inspired string select: combobox trigger, keyboard-driven listbox and a portalled panel.",
       "dependencies": ["reka-ui"],
+      "registryDependencies": ["form-fields"],
       "files": [
         {
           "path": "registry/bases/newt/ui/select-menu/SelectMenu.vue",

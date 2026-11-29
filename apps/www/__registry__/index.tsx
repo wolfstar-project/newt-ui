@@ -810,7 +810,7 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "select-menu",
       type: "registry:ui",
-      registryDependencies: [],
+      registryDependencies: ["form-fields"],
       files: ["registry/bases/newt/ui/select-menu.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/ui/select-menu")
@@ -2947,6 +2947,30 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       files: ["registry/bases/newt/examples/select-menu-demo.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/examples/select-menu-demo")
+      ),
+    },
+  ],
+  [
+    "select-menu-sizes-demo",
+    {
+      name: "select-menu-sizes-demo",
+      type: "registry:example",
+      registryDependencies: ["select-menu"],
+      files: ["registry/bases/newt/examples/select-menu-sizes-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/select-menu-sizes-demo")
+      ),
+    },
+  ],
+  [
+    "select-menu-invalid-demo",
+    {
+      name: "select-menu-invalid-demo",
+      type: "registry:example",
+      registryDependencies: ["select-menu", "form-fields"],
+      files: ["registry/bases/newt/examples/select-menu-invalid-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/select-menu-invalid-demo")
       ),
     },
   ],

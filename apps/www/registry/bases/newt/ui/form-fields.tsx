@@ -95,7 +95,9 @@ interface ControlWiringInput {
 /*
  * What a control inside a field sets on its native element: the field's id
  * unless the caller gave one, the description, the error while invalid, and
- * `aria-invalid` when the control or its field says so.
+ * `aria-invalid` when the control or its field says so. Exported for the
+ * registry controls that sit in a field without being one of these, such as
+ * `SelectMenu`.
  */
 function useControlWiring({
   id,
@@ -524,4 +526,5 @@ export {
   Switch,
   Checkbox,
   controlVariants,
+  useControlWiring,
 }

@@ -1626,6 +1626,28 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "SelectMenuSizesDemo",
+    type: "registry:example",
+    registryDependencies: ["select-menu"],
+    files: [
+      {
+        path: "examples/SelectMenuSizesDemo.vue",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "SelectMenuInvalidDemo",
+    type: "registry:example",
+    registryDependencies: ["select-menu", "form-fields"],
+    files: [
+      {
+        path: "examples/SelectMenuInvalidDemo.vue",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "SelectMenuPlaceholderDemo",
     type: "registry:example",
     registryDependencies: ["select-menu"],

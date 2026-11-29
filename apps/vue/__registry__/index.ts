@@ -1074,7 +1074,7 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "select-menu",
       type: "registry:ui",
-      registryDependencies: [],
+      registryDependencies: ["form-fields"],
       files: [
         "registry/bases/newt/ui/select-menu/SelectMenu.vue",
         "registry/bases/newt/ui/select-menu/index.ts",
@@ -3320,6 +3320,31 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       files: ["registry/bases/newt/examples/SelectMenuDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/SelectMenuDemo.vue")
+      ),
+    },
+  ],
+  [
+    "SelectMenuSizesDemo",
+    {
+      name: "SelectMenuSizesDemo",
+      type: "registry:example",
+      registryDependencies: ["select-menu"],
+      files: ["registry/bases/newt/examples/SelectMenuSizesDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/SelectMenuSizesDemo.vue")
+      ),
+    },
+  ],
+  [
+    "SelectMenuInvalidDemo",
+    {
+      name: "SelectMenuInvalidDemo",
+      type: "registry:example",
+      registryDependencies: ["select-menu", "form-fields"],
+      files: ["registry/bases/newt/examples/SelectMenuInvalidDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/SelectMenuInvalidDemo.vue")
       ),
     },
   ],

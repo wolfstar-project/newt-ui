@@ -5,6 +5,8 @@ description: "A Discord-inspired string select: combobox trigger, keyboard-drive
 
 A select for one value from a list: a trigger, a keyboard-driven listbox and a panel that flips when it runs out of room. This is the option picker from the client, not a styled `<select>`. Each option can carry an icon or an emoji, a description and a note.
 
+The trigger is the same box as [`Input`](/docs/components/form-fields): 40px tall, an 8px radius, a stronger edge on hover, an inset ring on focus and while the list is open, a danger edge when invalid. The panel fades in from 98% scale on the floating surface, and the highlighted row takes the hover background.
+
 It is built on [Radix Select](https://www.radix-ui.com/primitives/docs/components/select) in React and [Reka UI Select](https://reka-ui.com/docs/components/select) in Vue. The primitive owns the open state, the keyboard, typeahead and the placement. The component adds the look, the option model and the 25-option cap of a message select.
 
 <ComponentPreview name="select-menu" />
@@ -20,6 +22,18 @@ It is built on [Radix Select](https://www.radix-ui.com/primitives/docs/component
 Pass the choices as `options`. In React, control the value with `value` and `onValueChange`, or pass `defaultValue`. In Vue, bind `v-model`, or pass `default-value`.
 
 ## Examples
+
+### Sizes
+
+`size` sets the trigger height: `md` is 40px and `sm` is 32px, the same as `Input` and `Button`. The rows of the list keep their 40px height.
+
+<ComponentPreview name="select-menu" variant="sizes" />
+
+### Invalid
+
+Inside a `Field`, the menu reads the field's `invalid`. The trigger takes the danger edge and `aria-invalid`, and its `aria-describedby` lists the field's help line and, while invalid, its error line. Outside a field, set `invalid` on the menu. Pass `label` with the same text as the visible `Label`: `label` names the list as well as the trigger.
+
+<ComponentPreview name="select-menu" variant="invalid" />
 
 ### Placeholder
 
@@ -43,7 +57,7 @@ With no value, the trigger shows the `placeholder` in muted text until an option
 
 `side` names the side of the trigger the panel opens on. A select under a message sits close to the composer, so `side="top"` opens it upwards. The panel still flips when that side has no room. `align` lines up a panel that is not as wide as the trigger.
 
-The trigger here is 40px high. `triggerClassName` (`trigger-class` in Vue) merges classes onto the trigger. `contentClassName` (`content-class` in Vue) merges classes onto the panel.
+`triggerClassName` (`trigger-class` in Vue) merges classes onto the trigger. `contentClassName` (`content-class` in Vue) merges classes onto the panel.
 
 Each option carries an `emoji`: a unicode character drawn where the icon would be.
 
@@ -59,7 +73,7 @@ Each option carries an `emoji`: a unicode character drawn where the icon would b
 
 `renderItem` in React and the `#item` slot in Vue draw the whole content of a row. The menu keeps the row itself, its highlight, its keyboard handling and its tick. The trigger still shows the `label` of the option, and typeahead still matches it.
 
-The highlighted row has the brand colour behind it. Give muted text the class `group-data-[highlighted]/item:text-newt-on-accent` so it stays readable there.
+The highlighted row has the hover background behind it, so muted text in a custom row stays readable without a class of its own. The row is `group/item`: style a part of it for the highlighted row with `group-data-[highlighted]/item:`.
 
 <ComponentPreview name="select-menu" variant="item" />
 
@@ -102,6 +116,18 @@ The highlighted row has the brand colour behind it. Give muted text the class `g
       type: "string",
       description: "Shown on the trigger while nothing is selected.",
       default: '"Make a selection"',
+    },
+    {
+      name: "size",
+      type: '"sm" | "md"',
+      description: "The trigger height: 32px or 40px.",
+      default: '"md"',
+    },
+    {
+      name: "invalid",
+      type: "boolean",
+      description:
+        "Gives the trigger the danger edge and sets `aria-invalid`. Inside a `Field`, the field's `invalid` applies when this is not set.",
     },
     {
       name: "label",
@@ -166,7 +192,9 @@ The trigger carries `data-slot="select-menu-trigger"` and the panel carries `dat
 
 ## HTML and CSS
 
-Load `tokens.css`, `select-menu.css` and `select-menu.js` with the markup. Set `data-side="top"` on the root to open the panel above the trigger. Set `data-align` to `center` or `end` on the panel when it is not as wide as the trigger.
+Load `tokens.css`, `select-menu.css` and `select-menu.js` with the markup. Add `newt-select-menu--sm` to the root for the 32px trigger. Set `aria-invalid="true"` on the trigger, or `data-invalid` on an enclosing `newt-field`, for the danger edge. Set `data-side="top"` on the root to open the panel above the trigger. Set `data-align` to `center` or `end` on the panel when it is not as wide as the trigger.
+
+The panel carries `data-state="open"` or `"closed"`. The script hides it when the closing animation ends, or at once when there is no animation.
 
 Draw an emoji in a row with `newt-select-menu__option-emoji`. The script copies it to the trigger as `newt-select-menu__emoji`, and removes it when the chosen row has none. Mark the label of a row with `newt-select-menu__option-label`. The script copies that text to the trigger, so a row can hold more than its label.
 
@@ -181,6 +209,8 @@ The trigger is a `combobox` with `aria-expanded` and, while the panel is open, `
 While the list is open, the page behind it does not scroll and does not take pointer events. Inside a drawer or a modal, `Escape` closes the list first and the dialog on the next press.
 
 A row drawn with `renderItem` or `#item` names its option with all of its text, and no description is linked. Hide a decorative glyph in it with `aria-hidden`.
+
+The list opens and closes in 100ms. With `prefers-reduced-motion: reduce`, it appears and disappears at once, and the chevron and the row highlight change without a transition. Focus moves into the list as soon as it opens: the animation never delays it.
 
 ### Auditing an open list
 

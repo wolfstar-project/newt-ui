@@ -1626,6 +1626,28 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "select-menu-sizes-demo",
+    type: "registry:example",
+    registryDependencies: ["select-menu"],
+    files: [
+      {
+        path: "examples/select-menu-sizes-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "select-menu-invalid-demo",
+    type: "registry:example",
+    registryDependencies: ["select-menu", "form-fields"],
+    files: [
+      {
+        path: "examples/select-menu-invalid-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "select-menu-placeholder-demo",
     type: "registry:example",
     registryDependencies: ["select-menu"],
