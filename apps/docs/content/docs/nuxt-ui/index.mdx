@@ -105,10 +105,11 @@ newt/ui counterpart differs in more than colour:
 | `UInput`, `UTextarea`, `USelect`    | The input surface, a hairline border and the 4px control radius.                     |
 | `USelectMenu`, `USelect` options    | The highlighted row is the brand colour with white text.                             |
 | `UDropdownMenu`, `UContextMenu`     | A floating panel; rows light up in the brand colour.                                 |
-| `UPopover`, `UTooltip`, `UToast`    | The floating surface and the high elevation shadow; the tooltip is always dark.      |
+| `UPopover`, `UTooltip`, `UToast`    | The floating surface and the high elevation shadow, as newt/ui's own tooltip.        |
 | `UModal`, `USlideover`              | A raised panel over a black scrim, with a darker footer strip.                       |
 | `USwitch`                           | Green when on.                                                                       |
 | `UCard`, `UAlert`, `UBadge`, `UKbd` | Surface and radius.                                                                  |
+| `UFormField`, error colour          | Error text uses `--newt-text-danger`, which keeps 4.5:1 on every surface.            |
 
 Because every value in both layers is a token, overriding `--newt-brand`, or
 applying a [preset](/docs/create), restyles Nuxt UI along with newt/ui.

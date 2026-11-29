@@ -42,6 +42,19 @@ const field = {
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--newt-text-link)"
 
+/*
+ * Error text. `--ui-error` is the danger fill, which is too dark to read as
+ * text on a dark surface; `--newt-text-danger` keeps 4.5:1 on every one.
+ */
+const dangerText = "text-(--newt-text-danger)"
+
+/* The variants of a component that write the error colour as text. */
+const dangerTextIn = <Variant extends string, Class>(
+  variants: readonly Variant[],
+  css: Class
+) =>
+  variants.map((variant) => ({ color: "error" as const, variant, class: css }))
+
 export const newtNuxtUi = {
   button: {
     slots: {
@@ -63,6 +76,14 @@ export const newtNuxtUi = {
         variant: "solid" as const,
         class: `text-white ${focusRing}`,
       },
+      ...dangerTextIn(
+        ["outline", "soft", "subtle", "ghost"] as const,
+        dangerText
+      ),
+      ...dangerTextIn(
+        ["link"] as const,
+        `${dangerText} hover:text-(--newt-text-danger)/75 active:text-(--newt-text-danger)/75 disabled:text-(--newt-text-danger) aria-disabled:text-(--newt-text-danger)`
+      ),
       {
         /* The secondary button: a raised surface, not an inverted one. */
         color: "neutral" as const,
@@ -145,11 +166,18 @@ export const newtNuxtUi = {
     slots: { content: floating },
     variants: { active: { false: menuItem } },
   },
-  /* The bubble is near-black in both palettes, so its text is always light. */
+  /* The tooltip floats like a menu, with a hairline edge, as newt/ui's own. */
   tooltip: {
     slots: {
       content:
-        "bg-inverted text-white ring-0 rounded-(--newt-radius-sm) shadow-(--newt-shadow-elevation-high) font-medium",
+        "bg-(--newt-bg-floating) text-(--newt-text-primary) ring-(--newt-border-subtle) rounded-(--newt-radius-md) shadow-(--newt-shadow-elevation-high) font-medium",
+      arrow: "fill-(--newt-bg-floating) stroke-(--newt-border-subtle)",
+    },
+  },
+  formField: {
+    slots: { error: dangerText },
+    variants: {
+      required: { true: { label: "after:text-(--newt-text-danger)" } },
     },
   },
   toast: {
@@ -159,9 +187,16 @@ export const newtNuxtUi = {
   },
   alert: {
     slots: { root: "rounded-(--newt-radius-sm)" },
+    compoundVariants: dangerTextIn(["outline", "soft", "subtle"] as const, {
+      root: dangerText,
+    }),
   },
   badge: {
     slots: { base: "rounded-(--newt-radius-sm) font-semibold" },
+    compoundVariants: dangerTextIn(
+      ["outline", "soft", "subtle"] as const,
+      dangerText
+    ),
   },
   kbd: {
     base: "rounded-(--newt-radius-sm) font-mono font-semibold",
