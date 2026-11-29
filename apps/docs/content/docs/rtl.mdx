@@ -98,7 +98,15 @@ sign of a sideways transform. `tokens.css` carries it:
 [dir="rtl"] {
   --newt-dir: -1;
 }
+
+[dir="ltr"] {
+  --newt-dir: 1;
+}
 ```
+
+The `ltr` rule matters for a left-to-right subtree inside a right-to-left
+page: it inherits `-1` otherwise, so its switch thumbs and slides would move
+backward.
 
 A component that moves something sideways multiplies by it rather than
 branching:

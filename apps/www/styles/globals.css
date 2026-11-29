@@ -217,3 +217,7 @@
 [dir="rtl"] {
   --newt-dir: -1;
 }
+/* A left-to-right subtree inside a right-to-left page moves forward again. */
+[dir="ltr"] {
+  --newt-dir: 1;
+}
