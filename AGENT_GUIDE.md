@@ -121,7 +121,7 @@ Every component file/section includes, in order:
       never carry `role="status"`, which makes every row a live region.
 - [ ] Animations respect `prefers-reduced-motion: reduce`.
 - [ ] Modals trap focus and close on `Escape`; toasts are `role="status"` /
-      `aria-live="polite"` and never trap focus.
+      `aria-live="polite"` (a danger toast is assertive) and never trap focus.
 
 ## 5b. Direction (RTL)
 
@@ -186,7 +186,7 @@ token. Every transition and animation stops under
 | Tabs                  | `.newt-tabs` / `.newt-tab`                                                                                            | pill tab group                                                             |
 | Tooltip               | `.newt-tooltip`                                                                                                       | hover bubble                                                               |
 | Modal                 | `.newt-modal-overlay` / `.newt-modal`                                                                                 | dialog, requires focus trap in JS layer                                    |
-| Toast                 | `.newt-toast`                                                                                                         | success/error variants                                                     |
+| Toast                 | `.newt-toast`                                                                                                         | info, success, warning and danger variants                                 |
 | Code block            | `.newt-code`                                                                                                          | syntax token classes `.tok-*`                                              |
 | Expressions picker    | `.newt-expressions-picker`                                                                                            | searchable emoji, sticker and GIF dialog                                   |
 | Slider                | `.newt-slider`                                                                                                        | range control with fill, grabber and marks                                 |

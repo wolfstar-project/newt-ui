@@ -1,5 +1,6 @@
 /*
- * `showToast` puts a toast in the page's toast viewport, which it creates the
+ * `showToast` puts a toast in the page's floating toast viewport (an in-flow
+ * `.newt-toast-viewport--inline` one does not count), which it creates the
  * first time, and returns the toast element.
  *
  * - `variant` is `info`, `success` (the default), `warning` or `danger`. A
@@ -54,7 +55,9 @@ function element(tag, className, text) {
 }
 
 function viewport() {
-  const found = document.querySelector(".newt-toast-viewport")
+  const found = document.querySelector(
+    ".newt-toast-viewport:not(.newt-toast-viewport--inline)"
+  )
   if (found) return found
   const region = element("section", "newt-toast-viewport")
   region.setAttribute("role", "region")

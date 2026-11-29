@@ -71,6 +71,15 @@ afterEach(() => {
 })
 
 describe("toast.js showToast", () => {
+  it("leaves an in-flow viewport on the page alone", () => {
+    document.body.innerHTML = `<section class="newt-toast-viewport newt-toast-viewport--inline"></section>`
+    const toast = showToast({ title: "Saved" })
+    expect(
+      toast.parentElement?.classList.contains("newt-toast-viewport--inline")
+    ).toBe(false)
+    expect(document.querySelectorAll(".newt-toast-viewport")).toHaveLength(2)
+  })
+
   it("puts every toast in one labelled viewport", () => {
     const first = showToast({ title: "One" })
     const second = showToast({ title: "Two" })
