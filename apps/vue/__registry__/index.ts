@@ -407,7 +407,7 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "checkbox-group",
       type: "registry:ui",
-      registryDependencies: [],
+      registryDependencies: ["form-fields"],
       files: [
         "registry/bases/newt/ui/checkbox-group/CheckboxGroup.vue",
         "registry/bases/newt/ui/checkbox-group/CheckboxOption.vue",
@@ -2123,6 +2123,21 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       component: defineAsyncComponent(
         () =>
           import("~~/registry/bases/newt/examples/CheckboxGroupDescriptionsDemo.vue")
+      ),
+    },
+  ],
+  [
+    "CheckboxGroupIndeterminateDemo",
+    {
+      name: "CheckboxGroupIndeterminateDemo",
+      type: "registry:example",
+      registryDependencies: ["checkbox-group"],
+      files: [
+        "registry/bases/newt/examples/CheckboxGroupIndeterminateDemo.vue",
+      ],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/CheckboxGroupIndeterminateDemo.vue")
       ),
     },
   ],

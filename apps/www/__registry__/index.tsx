@@ -299,7 +299,7 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "checkbox-group",
       type: "registry:ui",
-      registryDependencies: [],
+      registryDependencies: ["form-fields"],
       files: ["registry/bases/newt/ui/checkbox-group.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/ui/checkbox-group")
@@ -1762,6 +1762,21 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       component: React.lazy(
         () =>
           import("@/registry/bases/newt/examples/checkbox-group-descriptions-demo")
+      ),
+    },
+  ],
+  [
+    "checkbox-group-indeterminate-demo",
+    {
+      name: "checkbox-group-indeterminate-demo",
+      type: "registry:example",
+      registryDependencies: ["checkbox-group"],
+      files: [
+        "registry/bases/newt/examples/checkbox-group-indeterminate-demo.tsx",
+      ],
+      component: React.lazy(
+        () =>
+          import("@/registry/bases/newt/examples/checkbox-group-indeterminate-demo")
       ),
     },
   ],

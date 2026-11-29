@@ -477,6 +477,15 @@ const Switch = React.forwardRef<
 ))
 Switch.displayName = "Switch"
 
+/*
+ * The tick and the dash are drawn along their length. Each path carries
+ * `pathLength="1"`: a dash of 1 covers it, and an offset of 1.25 parks it in
+ * the gap of 2, so a round cap leaves no dot. The mark draws in over
+ * `--newt-duration-fast` and leaves over `--newt-duration-instant`.
+ */
+const checkboxMarkClassName =
+  "[stroke-dasharray:1_2] [stroke-dashoffset:1.25] transition-[stroke-dashoffset] duration-instant ease-newt-in motion-reduce:transition-none"
+
 /* Checkbox: a 20px box, a 14px tick, a dash for the mixed state. */
 const Checkbox = React.forwardRef<
   React.ComponentRef<typeof CheckboxPrimitive.Root>,
@@ -491,7 +500,8 @@ const Checkbox = React.forwardRef<
     )}
     {...props}
   >
-    <CheckboxPrimitive.Indicator className="flex">
+    {/* Mounted in every state, so the mark can draw in and out. */}
+    <CheckboxPrimitive.Indicator forceMount className="flex">
       <svg
         aria-hidden="true"
         viewBox="0 0 16 16"
@@ -502,15 +512,24 @@ const Checkbox = React.forwardRef<
         strokeWidth="2.5"
         strokeLinecap="round"
         strokeLinejoin="round"
+        className="overflow-visible"
       >
         {/* A mixed state draws a dash, so a partial group does not read as full. */}
         <path
-          className="group-data-[state=indeterminate]:hidden"
+          className={cn(
+            checkboxMarkClassName,
+            "group-data-[state=checked]:duration-fast group-data-[state=checked]:ease-newt-out group-data-[state=checked]:[stroke-dashoffset:0]"
+          )}
           d="M3 8.5 6.5 12 13 4.5"
+          pathLength={1}
         />
         <path
-          className="hidden group-data-[state=indeterminate]:block"
+          className={cn(
+            checkboxMarkClassName,
+            "group-data-[state=indeterminate]:duration-fast group-data-[state=indeterminate]:ease-newt-out group-data-[state=indeterminate]:[stroke-dashoffset:0]"
+          )}
           d="M4 8h8"
+          pathLength={1}
         />
       </svg>
     </CheckboxPrimitive.Indicator>

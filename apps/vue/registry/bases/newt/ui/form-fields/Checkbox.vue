@@ -25,6 +25,15 @@ const delegated = computed(() => {
   return rest
 })
 const forwarded = useForwardPropsEmits(delegated, emits)
+
+/*
+ * The tick and the dash are drawn along their length. Each path carries
+ * `pathLength="1"`: a dash of 1 covers it, and an offset of 1.25 parks it in
+ * the gap of 2, so a round cap leaves no dot. The mark draws in over
+ * `--newt-duration-fast` and leaves over `--newt-duration-instant`.
+ */
+const markClassName =
+  "[stroke-dasharray:1_2] [stroke-dashoffset:1.25] transition-[stroke-dashoffset] duration-instant ease-newt-in motion-reduce:transition-none"
 </script>
 
 <template>
@@ -38,7 +47,8 @@ const forwarded = useForwardPropsEmits(delegated, emits)
       )
     "
   >
-    <CheckboxIndicator class="flex">
+    <!-- Mounted in every state, so the mark can draw in and out. -->
+    <CheckboxIndicator force-mount class="flex">
       <svg
         aria-hidden="true"
         viewBox="0 0 16 16"
@@ -49,15 +59,28 @@ const forwarded = useForwardPropsEmits(delegated, emits)
         stroke-width="2.5"
         stroke-linecap="round"
         stroke-linejoin="round"
+        class="overflow-visible"
       >
         <!-- A mixed state draws a dash, so a partial group does not read as full. -->
         <path
-          class="group-data-[state=indeterminate]:hidden"
+          :class="
+            cn(
+              markClassName,
+              'group-data-[state=checked]:duration-fast group-data-[state=checked]:ease-newt-out group-data-[state=checked]:[stroke-dashoffset:0]'
+            )
+          "
           d="M3 8.5 6.5 12 13 4.5"
+          pathLength="1"
         />
         <path
-          class="hidden group-data-[state=indeterminate]:block"
+          :class="
+            cn(
+              markClassName,
+              'group-data-[state=indeterminate]:duration-fast group-data-[state=indeterminate]:ease-newt-out group-data-[state=indeterminate]:[stroke-dashoffset:0]'
+            )
+          "
           d="M4 8h8"
+          pathLength="1"
         />
       </svg>
     </CheckboxIndicator>

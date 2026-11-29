@@ -338,8 +338,9 @@ export const ui: Registry = [
     type: "registry:ui",
     title: "Checkbox Group",
     description:
-      "Several answers out of a visible list, each with an optional description.",
+      "A Discord-inspired list of checkboxes for several answers, each with a label, an optional description and a mixed state.",
     dependencies: ["radix-ui"],
+    registryDependencies: ["form-fields"],
     files: [
       {
         path: "ui/checkbox-group.tsx",

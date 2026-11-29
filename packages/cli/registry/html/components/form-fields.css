@@ -344,11 +344,23 @@
 .newt-checkbox__box svg {
   inline-size: 14px;
   block-size: 14px;
-  visibility: hidden;
+  overflow: visible;
 }
 
+/*
+ * The tick and the dash are drawn along their length. Each path carries
+ * `pathLength="1"`: a dash of 1 then covers it, and an offset of 1.25 parks
+ * it in the gap of 2 with a margin, so a round cap leaves no dot behind. The
+ * mark draws in over `--newt-duration-fast` and leaves over
+ * `--newt-duration-instant`.
+ */
+.newt-checkbox__tick,
 .newt-checkbox__dash {
-  display: none;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.25;
+  transition-property: stroke-dashoffset;
+  transition-duration: var(--newt-duration-instant, 50ms);
+  transition-timing-function: var(--newt-ease-in, ease-in);
 }
 
 .newt-checkbox__input:checked + .newt-checkbox__box,
@@ -361,15 +373,13 @@
   background: var(--newt-brand-hover);
   border-color: var(--newt-border-subtle, var(--newt-border));
 }
-.newt-checkbox__input:checked + .newt-checkbox__box svg,
-.newt-checkbox__input:indeterminate + .newt-checkbox__box svg {
-  visibility: visible;
-}
-.newt-checkbox__input:indeterminate + .newt-checkbox__box .newt-checkbox__tick {
-  display: none;
-}
+.newt-checkbox__input:checked:not(:indeterminate)
+  + .newt-checkbox__box
+  .newt-checkbox__tick,
 .newt-checkbox__input:indeterminate + .newt-checkbox__box .newt-checkbox__dash {
-  display: inline;
+  stroke-dashoffset: 0;
+  transition-duration: var(--newt-duration-fast);
+  transition-timing-function: var(--newt-ease-out, ease-out);
 }
 
 .newt-checkbox:has(:disabled):hover .newt-checkbox__box {
@@ -383,7 +393,9 @@
   .newt-input-group,
   .newt-switch,
   .newt-switch__thumb,
-  .newt-checkbox__box {
-    transition: none;
+  .newt-checkbox__box,
+  .newt-checkbox__tick,
+  .newt-checkbox__dash {
+    transition-property: none;
   }
 }

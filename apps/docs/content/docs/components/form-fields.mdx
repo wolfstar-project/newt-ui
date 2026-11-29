@@ -257,7 +257,7 @@ Associate every control with a visible label. `Label` renders a native `<label>`
 
 Focus draws a 2px `--newt-focus-ring` ring inside the edge of a text control; an invalid control draws it in `--newt-text-danger`. Error text uses the same token, which keeps 4.5:1 on every surface. The `leading` and `trailing` slots are not part of the control's name.
 
-`Switch` is a button with `role="switch"`, and `Checkbox` is a button with `role="checkbox"`. Both carry `aria-checked`, and <kbd>Space</kbd> toggles them. Give each one a name with a `Label`, `aria-labelledby` or `aria-label`. A focused `Switch` or `Checkbox` draws a 2px `--newt-focus-ring` ring 2px outside its edge. The switch thumb slides with `--newt-duration-base` and follows the writing direction; with reduced motion it moves at once.
+`Switch` is a button with `role="switch"`, and `Checkbox` is a button with `role="checkbox"`. Both carry `aria-checked`, and <kbd>Space</kbd> toggles them. Give each one a name with a `Label`, `aria-labelledby` or `aria-label`. A focused `Switch` or `Checkbox` draws a 2px `--newt-focus-ring` ring 2px outside its edge. The switch thumb slides with `--newt-duration-base` and follows the writing direction. The checkbox tick, or the dash of the mixed state, draws itself along its length with `--newt-duration-fast`. With reduced motion, both change at once.
 
 ## Tokens
 

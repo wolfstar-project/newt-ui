@@ -548,6 +548,17 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "checkbox-group-indeterminate-demo",
+    type: "registry:example",
+    registryDependencies: ["checkbox-group"],
+    files: [
+      {
+        path: "examples/checkbox-group-indeterminate-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "checkbox-group-controlled-demo",
     type: "registry:example",
     registryDependencies: ["checkbox-group", "button"],

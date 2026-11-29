@@ -770,8 +770,9 @@
       "name": "checkbox-group",
       "type": "registry:ui",
       "title": "Checkbox Group",
-      "description": "Several answers out of a visible list, each with an optional description.",
+      "description": "A Discord-inspired list of checkboxes for several answers, each with a label, an optional description and a mixed state.",
       "dependencies": ["reka-ui"],
+      "registryDependencies": ["form-fields"],
       "files": [
         {
           "path": "registry/bases/newt/ui/checkbox-group/CheckboxGroup.vue",

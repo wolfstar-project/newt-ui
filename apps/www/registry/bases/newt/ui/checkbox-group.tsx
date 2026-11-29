@@ -1,14 +1,15 @@
 "use client"
 
-import { Checkbox as CheckboxPrimitive } from "radix-ui"
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import { Checkbox } from "@/registry/bases/newt/ui/form-fields"
 
 /*
  * Several answers out of a visible list, where a radio group takes one. The
- * group owns the set of chosen values; each row is a Radix Checkbox, which
- * owns the role, the space bar and the hidden input a form reads.
+ * group owns the set of chosen values; each row is the form-fields
+ * `Checkbox`, a Radix Checkbox that owns the role, the space bar and the
+ * hidden input a form reads.
  */
 interface CheckboxGroupContextValue {
   readonly values: readonly string[]
@@ -86,7 +87,7 @@ const CheckboxGroup = React.forwardRef<HTMLDivElement, CheckboxGroupProps>(
           ref={ref}
           role="group"
           aria-label={label}
-          className={cn("flex flex-col gap-2", className)}
+          className={cn("flex flex-col gap-[var(--newt-space-3)]", className)}
           {...props}
         >
           {children}
@@ -97,76 +98,121 @@ const CheckboxGroup = React.forwardRef<HTMLDivElement, CheckboxGroupProps>(
 )
 CheckboxGroup.displayName = "CheckboxGroup"
 
-export interface CheckboxOptionProps extends Omit<
-  React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root>,
+/** What a row shows: ticked, clear, or a mix of the rows it stands for. */
+export type CheckboxOptionChecked = boolean | "indeterminate"
+
+type CheckboxOptionBaseProps = Omit<
+  React.ComponentPropsWithoutRef<typeof Checkbox>,
   "checked" | "defaultChecked" | "onCheckedChange" | "value" | "name"
-> {
-  /** What this row stands for in the group's value. */
-  value: string
-  /** The quieter line under the label. */
+> & {
+  /** The quieter line under the label, linked with `aria-describedby`. */
   description?: React.ReactNode
 }
 
-const CheckboxOption = React.forwardRef<
-  React.ComponentRef<typeof CheckboxPrimitive.Root>,
-  CheckboxOptionProps
->(({ className, value, description, disabled, children, ...props }, ref) => {
-  const group = useCheckboxGroup("CheckboxOption")
-  const checked = group.values.includes(value)
-  const isDisabled = group.disabled || disabled === true
-
-  return (
-    /*
-     * The label wraps the box, so a press on the text reaches it and the text
-     * is its accessible name.
-     */
-    <label
-      className={cn(
-        "group flex items-start gap-3 text-[15px] leading-5 text-newt-text-secondary",
-        isDisabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",
-        checked && !isDisabled && "text-newt-text-primary",
-        className
-      )}
-    >
-      <CheckboxPrimitive.Root
-        ref={ref}
-        name={group.name}
-        value={value}
-        checked={checked}
-        disabled={isDisabled}
-        onCheckedChange={() => group.toggle(value)}
-        className={cn(
-          "mt-px flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-[var(--newt-radius-sm)] border-2 border-newt-text-muted bg-transparent p-0 transition-colors duration-fast ease-newt disabled:cursor-not-allowed",
-          "data-[state=checked]:border-newt-brand data-[state=checked]:bg-newt-brand",
-          "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-newt-text-link",
-          !isDisabled && "group-hover:border-newt-text-secondary"
-        )}
-        {...props}
-      >
-        {/* Mounted in both states, so the check can scale in and out. */}
-        <CheckboxPrimitive.Indicator
-          forceMount
-          className="flex scale-0 text-newt-on-accent transition-transform duration-fast ease-newt data-[state=checked]:scale-100"
-        >
-          <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5">
-            <path
-              fill="currentColor"
-              d="M6.2 11.6 3.1 8.5a1 1 0 0 1 1.4-1.4l1.7 1.7 4.3-4.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0Z"
-            />
-          </svg>
-        </CheckboxPrimitive.Indicator>
-      </CheckboxPrimitive.Root>
-      <span className="flex min-w-0 flex-col gap-0.5">
-        <span>{children}</span>
-        {description === undefined ? null : (
-          <span className="text-[13px] leading-[17px] text-newt-text-muted">
-            {description}
-          </span>
-        )}
-      </span>
-    </label>
+export type CheckboxOptionProps = CheckboxOptionBaseProps &
+  (
+    | {
+        /** What this row stands for in the group's value. */
+        value: string
+        checked?: never
+        onCheckedChange?: never
+      }
+    | {
+        /**
+         * Submitted under the group's `name` while the row is ticked. A row
+         * with `checked` stays out of the group's value.
+         */
+        value?: string
+        /**
+         * Sets the row's state yourself instead of the group. Pass
+         * `"indeterminate"` for a row that stands for others of which only
+         * some are ticked: it draws a dash and reads as mixed.
+         */
+        checked: CheckboxOptionChecked
+        /** Called with the state a press asks for. */
+        onCheckedChange?: (checked: boolean) => void
+      }
   )
-})
+
+const CheckboxOption = React.forwardRef<
+  React.ComponentRef<typeof Checkbox>,
+  CheckboxOptionProps
+>(
+  (
+    {
+      className,
+      value,
+      checked: checkedProp,
+      onCheckedChange,
+      description,
+      disabled,
+      children,
+      ...props
+    },
+    ref
+  ) => {
+    const group = useCheckboxGroup("CheckboxOption")
+    const id = React.useId()
+    const labelId = `${id}-label`
+    const descriptionId = `${id}-description`
+    const isDisabled = group.disabled || disabled === true
+    const checked =
+      checkedProp ?? (value !== undefined && group.values.includes(value))
+    const hasDescription = description !== undefined && description !== null
+
+    return (
+      /*
+       * The label wraps the box, so a press on the label or the description
+       * reaches it. `aria-labelledby` keeps the name to the label line: the
+       * description is linked as the description, not read as part of it.
+       */
+      <label
+        className={cn(
+          "flex min-w-0 items-start gap-[var(--newt-space-3)]",
+          isDisabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",
+          className
+        )}
+      >
+        <Checkbox
+          ref={ref}
+          name={value === undefined ? undefined : group.name}
+          value={value}
+          checked={checked}
+          disabled={isDisabled}
+          aria-labelledby={labelId}
+          aria-describedby={hasDescription ? descriptionId : undefined}
+          onCheckedChange={(next) => {
+            if (checkedProp !== undefined) onCheckedChange?.(next === true)
+            else if (value !== undefined) group.toggle(value)
+          }}
+          /*
+           * The row carries the dimming, not the box as well. A hovered
+           * label also hovers the control it labels, so the box lights up
+           * from anywhere on the row with the Checkbox's own hover rules.
+           */
+          className="disabled:opacity-100"
+          {...props}
+        />
+        <span className="flex min-w-0 flex-col gap-0.5 [overflow-wrap:anywhere]">
+          <span
+            id={labelId}
+            className="text-[length:var(--newt-font-size-sm)] font-medium leading-5 text-newt-text-primary"
+          >
+            {children}
+          </span>
+          {hasDescription ? (
+            <span
+              id={descriptionId}
+              className="text-[length:var(--newt-font-size-xs)] font-normal leading-4 text-newt-text-muted"
+            >
+              {description}
+            </span>
+          ) : null}
+        </span>
+      </label>
+    )
+  }
+)
 CheckboxOption.displayName = "CheckboxOption"
 
 export { CheckboxGroup, CheckboxOption }

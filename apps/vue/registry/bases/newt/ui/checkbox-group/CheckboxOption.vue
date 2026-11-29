@@ -1,88 +1,114 @@
 <script setup lang="ts">
-import { CheckboxIndicator, CheckboxRoot } from "reka-ui"
-import { computed, inject, type HTMLAttributes } from "vue"
+import { computed, inject, useId, type HTMLAttributes } from "vue"
+import { Checkbox } from "~~/registry/bases/newt/ui/form-fields"
 
 import { cn } from "@/lib/utils"
 
-import { checkboxGroupKey } from "."
+import { checkboxGroupKey, type CheckboxOptionChecked } from "."
 
 /* Attributes other than `class` land on the checkbox, not on the label. */
 defineOptions({ inheritAttrs: false })
 
-const props = withDefaults(
-  defineProps<{
-    class?: HTMLAttributes["class"]
-    /** What this row stands for in the group's value. */
-    value: string
-    /** The quieter line under the label. */
-    description?: string
-    disabled?: boolean
-    required?: boolean
-  }>(),
-  { disabled: false, required: false }
-)
+const {
+  class: className,
+  value,
+  checked = undefined,
+  description,
+  disabled = false,
+  required = false,
+} = defineProps<{
+  class?: HTMLAttributes["class"]
+  /**
+   * What this row stands for in the group's value. A row with `checked`
+   * stays out of the group's value and submits this while ticked.
+   */
+  value?: string
+  /**
+   * Sets the row's state yourself instead of the group (use with
+   * `v-model:checked`). Pass `"indeterminate"` for a row that stands for
+   * others of which only some are ticked: it draws a dash and reads as mixed.
+   */
+  checked?: CheckboxOptionChecked
+  /** The quieter line under the label, linked with `aria-describedby`. */
+  description?: string
+  disabled?: boolean
+  required?: boolean
+}>()
 
-const group = inject(checkboxGroupKey)
-if (group === undefined) {
+const emit = defineEmits<{
+  /** The state a press asks for, on a row with `checked`. */
+  (e: "update:checked", value: boolean): void
+}>()
+
+const injected = inject(checkboxGroupKey)
+if (injected === undefined) {
   throw new Error("<CheckboxOption> must be used inside a <CheckboxGroup>.")
 }
+const group = injected
+if (value === undefined && checked === undefined) {
+  throw new Error("<CheckboxOption> needs a `value` or a `checked`.")
+}
 
-const checked = computed(() => group.values.value.includes(props.value))
-const isDisabled = computed(() => group.disabled.value || props.disabled)
+const id = useId()
+const labelId = `${id}-label`
+const descriptionId = `${id}-description`
+
+const state = computed<CheckboxOptionChecked>(
+  () => checked ?? (value !== undefined && group.values.value.includes(value))
+)
+const isDisabled = computed(() => group.disabled.value || disabled)
+
+function onUpdate(next: CheckboxOptionChecked) {
+  if (checked !== undefined) emit("update:checked", next === true)
+  else if (value !== undefined) group.toggle(value)
+}
 </script>
 
 <template>
   <!--
-    The label wraps the box, so a press on the text reaches it and the text is
-    its accessible name.
+    The label wraps the box, so a press on the label or the description
+    reaches it. `aria-labelledby` keeps the name to the label line: the
+    description is linked as the description, not read as part of it.
   -->
   <label
     :class="
       cn(
-        'group flex items-start gap-3 text-[15px] leading-5 text-newt-text-secondary',
+        'flex min-w-0 items-start gap-[var(--newt-space-3)]',
         isDisabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer',
-        checked && !isDisabled && 'text-newt-text-primary',
-        props.class
+        className
       )
     "
   >
-    <CheckboxRoot
+    <!--
+      The row carries the dimming, not the box as well. A hovered label also
+      hovers the control it labels, so the box lights up from anywhere on the
+      row with the Checkbox's own hover rules.
+    -->
+    <Checkbox
       v-bind="$attrs"
-      :name="group.name.value"
-      :value="props.value"
-      :model-value="checked"
+      :name="value === undefined ? undefined : group.name.value"
+      :value="value"
+      :model-value="state"
       :disabled="isDisabled"
-      :required="props.required"
-      :class="
-        cn(
-          'mt-px flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-[var(--newt-radius-sm)] border-2 border-newt-text-muted bg-transparent p-0 transition-colors duration-fast ease-newt disabled:cursor-not-allowed',
-          'data-[state=checked]:border-newt-brand data-[state=checked]:bg-newt-brand',
-          'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-newt-text-link',
-          !isDisabled && 'group-hover:border-newt-text-secondary'
-        )
-      "
-      @update:model-value="group.toggle(props.value)"
-    >
-      <!-- Mounted in both states, so the check can scale in and out. -->
-      <CheckboxIndicator
-        force-mount
-        class="flex scale-0 text-newt-on-accent transition-transform duration-fast ease-newt data-[state=checked]:scale-100"
-      >
-        <svg aria-hidden="true" viewBox="0 0 16 16" class="h-3.5 w-3.5">
-          <path
-            fill="currentColor"
-            d="M6.2 11.6 3.1 8.5a1 1 0 0 1 1.4-1.4l1.7 1.7 4.3-4.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0Z"
-          />
-        </svg>
-      </CheckboxIndicator>
-    </CheckboxRoot>
-    <span class="flex min-w-0 flex-col gap-0.5">
-      <span><slot /></span>
+      :required="required"
+      :aria-labelledby="labelId"
+      :aria-describedby="description ? descriptionId : undefined"
+      class="disabled:opacity-100"
+      @update:model-value="onUpdate"
+    />
+    <span class="flex min-w-0 flex-col gap-0.5 [overflow-wrap:anywhere]">
       <span
-        v-if="props.description"
-        class="text-[13px] leading-[17px] text-newt-text-muted"
+        :id="labelId"
+        class="text-[length:var(--newt-font-size-sm)] font-medium leading-5 text-newt-text-primary"
       >
-        {{ props.description }}
+        <slot />
+      </span>
+      <span
+        v-if="description"
+        :id="descriptionId"
+        class="text-[length:var(--newt-font-size-xs)] font-normal leading-4 text-newt-text-muted"
+      >
+        {{ description }}
       </span>
     </span>
   </label>

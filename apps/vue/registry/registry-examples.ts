@@ -548,6 +548,17 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "CheckboxGroupIndeterminateDemo",
+    type: "registry:example",
+    registryDependencies: ["checkbox-group"],
+    files: [
+      {
+        path: "examples/CheckboxGroupIndeterminateDemo.vue",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "CheckboxGroupControlledDemo",
     type: "registry:example",
     registryDependencies: ["checkbox-group", "button"],
