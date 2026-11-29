@@ -20,6 +20,7 @@ import {
 
 /*
  * The form wraps the body and the footer, so Enter in the field submits it.
+ * `contents` keeps them parts of the panel, so the body can still scroll.
  * The field is the dialog's first control, which is where focus lands.
  */
 const open = ref(false)
@@ -40,7 +41,7 @@ function create() {
       <ModalHeader>
         <ModalTitle>Create channel</ModalTitle>
       </ModalHeader>
-      <form @submit.prevent="create">
+      <form class="contents" @submit.prevent="create">
         <ModalBody>
           <Field>
             <Label for="modal-form-channel-name">Channel name</Label>

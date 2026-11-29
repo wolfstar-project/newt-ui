@@ -2417,6 +2417,18 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "modal-sizes-demo",
+    {
+      name: "modal-sizes-demo",
+      type: "registry:example",
+      registryDependencies: ["modal", "button"],
+      files: ["registry/bases/newt/examples/modal-sizes-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/modal-sizes-demo")
+      ),
+    },
+  ],
+  [
     "modal-form-demo",
     {
       name: "modal-form-demo",

@@ -1624,8 +1624,8 @@ export const ui: Registry = [
     type: "registry:ui",
     title: "Modal",
     description:
-      "A centered dialog over a dimmed overlay that closes on Escape, overlay click or an explicit close control.",
-    dependencies: ["reka-ui"],
+      "A Discord-inspired centred dialog in three sizes, with a fixed header and footer around a body that scrolls, that closes on Escape, an overlay press or an explicit close control.",
+    dependencies: ["reka-ui", "class-variance-authority"],
     registryDependencies: ["button"],
     files: [
       {

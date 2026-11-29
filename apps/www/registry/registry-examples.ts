@@ -1136,6 +1136,17 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "modal-sizes-demo",
+    type: "registry:example",
+    registryDependencies: ["modal", "button"],
+    files: [
+      {
+        path: "examples/modal-sizes-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "modal-form-demo",
     type: "registry:example",
     registryDependencies: ["modal", "button", "form-fields"],

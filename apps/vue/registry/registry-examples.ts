@@ -1136,6 +1136,17 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "ModalSizesDemo",
+    type: "registry:example",
+    registryDependencies: ["modal", "button"],
+    files: [
+      {
+        path: "examples/ModalSizesDemo.vue",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "ModalFormDemo",
     type: "registry:example",
     registryDependencies: ["modal", "button", "form-fields"],

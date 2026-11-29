@@ -1,5 +1,6 @@
 "use client"
 
+import { cva, type VariantProps } from "class-variance-authority"
 import { Dialog as DialogPrimitive } from "radix-ui"
 import * as React from "react"
 
@@ -27,25 +28,68 @@ const ModalTrigger = DialogPrimitive.Trigger
  */
 const ModalClose = DialogPrimitive.Close
 
+/*
+ * The panel is centred with `inset-0` and `m-auto`, not with a transform, so
+ * the open and close animations can scale it freely. It keeps a 24px margin to
+ * the viewport and never grows past its height: `ModalBody` scrolls instead.
+ * Opening fades and scales up from 0.95 in `--newt-duration-slow`; closing
+ * plays it backwards in `--newt-duration-fast`, and the primitive keeps the
+ * panel mounted until the animation ends. Reduced motion turns both off.
+ */
+const modalContentVariants = cva(
+  "fixed inset-0 z-[100] m-auto box-border flex h-fit w-[calc(100%-2*var(--newt-space-6))] flex-col overflow-hidden rounded-[var(--newt-radius-lg)] border border-solid border-newt-border-subtle bg-newt-bg-floating text-newt-text-secondary shadow-elevation-high outline-none data-[state=open]:animate-[newt-modal-in_var(--newt-duration-slow)_var(--newt-ease-overlay)] data-[state=closed]:animate-[newt-modal-out_var(--newt-duration-fast)_var(--newt-ease-overlay)_forwards] motion-reduce:data-[state=open]:animate-none motion-reduce:data-[state=closed]:animate-none",
+  {
+    variants: {
+      /* Each width is a maximum; a narrower viewport gets a narrower panel. */
+      size: {
+        sm: "max-h-[min(720px,calc(100%-2*var(--newt-space-6)))] max-w-[400px]",
+        md: "max-h-[min(800px,calc(100%-2*var(--newt-space-6)))] max-w-[480px]",
+        lg: "max-h-[calc(100%-2*var(--newt-space-6))] max-w-[680px]",
+      },
+    },
+    defaultVariants: { size: "md" },
+  }
+)
+
+type ModalSize = NonNullable<VariantProps<typeof modalContentVariants>["size"]>
+
+const overlayClassName =
+  "fixed inset-0 z-[100] bg-newt-overlay data-[state=open]:animate-[newt-modal-overlay-in_var(--newt-duration-slow)_var(--newt-ease-overlay)] data-[state=closed]:animate-[newt-modal-overlay-out_var(--newt-duration-fast)_var(--newt-ease-overlay)_forwards] motion-reduce:data-[state=open]:animate-none motion-reduce:data-[state=closed]:animate-none"
+
+/* `scale` leaves `transform` free for a caller that positions the panel. */
+const keyframes = `
+@keyframes newt-modal-in { from { opacity: 0; scale: 0.95; } }
+@keyframes newt-modal-out { to { opacity: 0; scale: 0.95; } }
+@keyframes newt-modal-overlay-in { from { opacity: 0; } }
+@keyframes newt-modal-overlay-out { to { opacity: 0; } }`
+
+type ModalContentProps = React.ComponentPropsWithoutRef<
+  typeof DialogPrimitive.Content
+> & {
+  /**
+   * The panel's maximum width: `sm` 400px, `md` 480px, `lg` 680px.
+   * @default "md"
+   */
+  size?: ModalSize
+  /**
+   * The element the overlay and panel are portalled into. Defaults to
+   * `document.body`. A modal opened below a `DirectionProvider` or a themed
+   * wrapper passes that element, so it keeps the direction and the palette.
+   */
+  container?: React.ComponentProps<typeof DialogPrimitive.Portal>["container"]
+}
+
 const ModalContent = React.forwardRef<
   React.ComponentRef<typeof DialogPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & {
-    /**
-     * The element the overlay and panel are portalled into. Defaults to
-     * `document.body`. A modal opened below a `DirectionProvider` or a themed
-     * wrapper passes that element, so it keeps the direction and the palette.
-     */
-    container?: React.ComponentProps<typeof DialogPrimitive.Portal>["container"]
-  }
->(({ className, children, container, ...props }, ref) => (
+  ModalContentProps
+>(({ className, children, container, size = "md", ...props }, ref) => (
   <DialogPrimitive.Portal container={container}>
-    <DialogPrimitive.Overlay className="fixed inset-0 z-[100] bg-newt-overlay" />
+    <style>{keyframes}</style>
+    <DialogPrimitive.Overlay className={overlayClassName} />
     <DialogPrimitive.Content
       ref={ref}
-      className={cn(
-        "fixed start-1/2 top-1/2 z-[100] w-[440px] max-w-[90vw] -translate-y-1/2 translate-x-[calc(var(--newt-dir)*-50%)] rounded-[var(--newt-radius-lg)] bg-newt-bg-elevated shadow-elevation-high outline-none",
-        className
-      )}
+      data-size={size}
+      className={cn(modalContentVariants({ size }), className)}
       {...props}
     >
       {children}
@@ -58,7 +102,14 @@ const ModalHeader = React.forwardRef<
   HTMLDivElement,
   React.ComponentProps<"div">
 >(({ className, ...props }, ref) => (
-  <div ref={ref} className={cn("px-4 pt-4", className)} {...props} />
+  <div
+    ref={ref}
+    className={cn(
+      "flex shrink-0 flex-col gap-[var(--newt-space-2)] break-words px-[var(--newt-space-6)] pb-[var(--newt-space-2)] pt-[var(--newt-space-6)]",
+      className
+    )}
+    {...props}
+  />
 ))
 ModalHeader.displayName = "ModalHeader"
 
@@ -69,7 +120,10 @@ const ModalTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Title
     ref={ref}
-    className={cn("m-0 text-xl font-semibold", className)}
+    className={cn(
+      "m-0 text-[length:var(--newt-font-size-lg)] font-semibold leading-[var(--newt-line-height-tight)] text-newt-text-primary",
+      className
+    )}
     {...props}
   />
 ))
@@ -85,18 +139,26 @@ const ModalDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Description
     ref={ref}
-    className={cn("m-0 text-sm leading-5 text-newt-text-secondary", className)}
+    className={cn(
+      "m-0 text-[length:var(--newt-font-size-md)] font-normal leading-[var(--newt-line-height-tight)] text-newt-text-secondary",
+      className
+    )}
     {...props}
   />
 ))
 ModalDescription.displayName = "ModalDescription"
 
+/*
+ * The part that scrolls when the panel reaches the viewport height. The header
+ * and the footer keep their size. A form that wraps the body and the footer
+ * takes `className="contents"`, so they stay parts of the panel.
+ */
 const ModalBody = React.forwardRef<HTMLDivElement, React.ComponentProps<"div">>(
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
       className={cn(
-        "p-4 text-sm leading-5 text-newt-text-secondary",
+        "min-h-0 flex-[0_1_auto] overflow-y-auto overscroll-contain break-words px-[var(--newt-space-6)] pb-[var(--newt-space-2)] pt-[var(--newt-space-4)] text-[length:var(--newt-font-size-md)] leading-[var(--newt-line-height-tight)] text-newt-text-secondary",
         className
       )}
       {...props}
@@ -112,7 +174,7 @@ const ModalFooter = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "flex justify-end gap-2 rounded-b-[var(--newt-radius-lg)] bg-newt-bg-surface p-4",
+      "flex shrink-0 flex-wrap justify-end gap-[var(--newt-space-2)] px-[var(--newt-space-6)] py-[var(--newt-space-4)]",
       className
     )}
     {...props}
@@ -130,4 +192,6 @@ export {
   ModalBody,
   ModalFooter,
   ModalClose,
+  modalContentVariants,
 }
+export type { ModalContentProps, ModalSize }

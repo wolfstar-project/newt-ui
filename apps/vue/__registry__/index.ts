@@ -2782,6 +2782,18 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "ModalSizesDemo",
+    {
+      name: "ModalSizesDemo",
+      type: "registry:example",
+      registryDependencies: ["modal", "button"],
+      files: ["registry/bases/newt/examples/ModalSizesDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/ModalSizesDemo.vue")
+      ),
+    },
+  ],
+  [
     "ModalFormDemo",
     {
       name: "ModalFormDemo",
