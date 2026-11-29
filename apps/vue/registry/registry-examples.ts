@@ -289,6 +289,28 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "ButtonLoadingDemo",
+    type: "registry:example",
+    registryDependencies: ["button"],
+    files: [
+      {
+        path: "examples/ButtonLoadingDemo.vue",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "ButtonFullWidthDemo",
+    type: "registry:example",
+    registryDependencies: ["button"],
+    files: [
+      {
+        path: "examples/ButtonFullWidthDemo.vue",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "ButtonSlotsDemo",
     type: "registry:example",
     registryDependencies: ["button"],

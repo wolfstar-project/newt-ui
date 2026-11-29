@@ -1841,6 +1841,30 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "ButtonLoadingDemo",
+    {
+      name: "ButtonLoadingDemo",
+      type: "registry:example",
+      registryDependencies: ["button"],
+      files: ["registry/bases/newt/examples/ButtonLoadingDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/ButtonLoadingDemo.vue")
+      ),
+    },
+  ],
+  [
+    "ButtonFullWidthDemo",
+    {
+      name: "ButtonFullWidthDemo",
+      type: "registry:example",
+      registryDependencies: ["button"],
+      files: ["registry/bases/newt/examples/ButtonFullWidthDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/ButtonFullWidthDemo.vue")
+      ),
+    },
+  ],
+  [
     "ButtonSlotsDemo",
     {
       name: "ButtonSlotsDemo",

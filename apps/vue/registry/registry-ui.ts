@@ -428,7 +428,7 @@ export const ui: Registry = [
     type: "registry:ui",
     title: "Button",
     description:
-      "Displays a Discord-styled button with brand, secondary, success, danger, link and icon variants.",
+      "Displays a Discord-styled button with brand, secondary, success, danger, link and icon variants, five sizes, a loading state and a full-width option.",
     dependencies: ["class-variance-authority"],
     files: [
       {

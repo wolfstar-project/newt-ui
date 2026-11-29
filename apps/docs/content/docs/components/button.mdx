@@ -3,7 +3,7 @@ title: "Button"
 description: "Displays a Discord-styled button with brand, secondary, success, danger and link variants."
 ---
 
-The button carries six intents and five sizes. Which one you reach for is a statement about what the action does, not about how it should look — `danger` is destructive, `success` is confirming, `link` is navigation that happens to sit in a row of buttons.
+The button carries five intents, five sizes and an icon shape. Which one you reach for is a statement about what the action does, not about how it should look — `danger` is destructive, `success` is confirming, `link` is navigation that happens to sit in a row of buttons.
 
 <ComponentPreview name="button" />
 
@@ -19,9 +19,25 @@ The button carries six intents and five sizes. Which one you reach for is a stat
 
 ### Sizes
 
-`sm`, `message`, `default` and `lg` change the padding and the text size. `message` is 32px high, the size of a button in a message's action row. `icon` is a circle for a lone glyph. An icon button has no visible text, so give it an `aria-label`.
+`xs`, `sm` and `md` set a minimum height from the control tokens: 24px, 32px and 40px. `md` is the default. `lg` has more padding and larger text than `md`. A button with a label is at least 60px wide at `xs` and `sm`, and 100px at `md` and `lg`. `message` is a fixed 32px, the size of a button in a message's action row. `icon` is a 32px circle for a lone glyph. An icon button has no visible text, so give it an `aria-label`.
+
+In the HTML flavour, a bare `newt-btn` is the `md` size, and `newt-btn--xs`, `newt-btn--sm`, `newt-btn--md`, `newt-btn--message` and `newt-btn--lg` pick one.
 
 <ComponentPreview name="button" variant="sizes" />
+
+### Loading
+
+`loading` puts three pulsing dots over the label and ignores clicks until it is turned off. The label stays in place, invisible, so the button keeps its width and its accessible name. The button keeps focus and sets `aria-busy="true"`. Click the first button to see it load for two seconds.
+
+In the HTML flavour, add `newt-btn--loading` and `aria-busy="true"`, wrap the text in `newt-btn__label`, and put a `newt-btn__dots` span with three empty spans after it. Include `button.js` to stop the click.
+
+<ComponentPreview name="button" variant="loading" />
+
+### Full width
+
+`fullWidth` (`full-width` in Vue templates) makes the button fill its container, for a narrow form or a dialog footer on a phone. In the HTML flavour, add `newt-btn--full`.
+
+<ComponentPreview name="button" variant="full-width" />
 
 ### Leading and trailing content
 
@@ -54,10 +70,23 @@ Pass `href` and any variant renders an `<a>`, for an action that goes somewhere.
     },
     {
       name: "size",
-      type: '"default" | "sm" | "message" | "lg" | "icon"',
+      type: '"xs" | "sm" | "md" | "message" | "lg" | "icon"',
       description:
-        "Padding and text size. `message` is 32px high, the size of a button in a message. `icon` makes it a circle.",
-      default: '"default"',
+        "Height, padding and text size. `xs`, `sm` and `md` are at least 24px, 32px and 40px high. `message` is 32px high, the size of a button in a message. `icon` makes it a circle.",
+      default: '"md"',
+    },
+    {
+      name: "loading",
+      type: "boolean",
+      description:
+        "Show three dots over the label and ignore clicks. The width, the accessible name and focus stay. Sets `aria-busy`.",
+      default: "false",
+    },
+    {
+      name: "fullWidth",
+      type: "boolean",
+      description: "Fill the width of the container.",
+      default: "false",
     },
     {
       name: "emoji",
@@ -108,7 +137,9 @@ Every part also accepts the native attributes of the element it renders, and a `
 
 ## Accessibility
 
-It renders a real `<button>`, so `Enter` and `Space` activate it and `disabled` is honoured by the browser rather than emulated. An icon-only button (`size="icon"` with no text) has no visible text: give it an `aria-label`. The focus ring is a 2px `--newt-text-link` outline at 2px offset, and it is not removed on `:focus-visible`.
+It renders a real `<button>`, so `Enter` and `Space` activate it and `disabled` is honoured by the browser rather than emulated. An icon-only button (`size="icon"` with no text) has no visible text: give it an `aria-label`. The focus ring is a 2px `--newt-focus-ring` outline at 2px offset, and it is not removed on `:focus-visible`.
+
+A loading button is not disabled. It stays in the tab order and keeps focus, so a keyboard user does not lose their place. It sets `aria-busy="true"`, and its click handler does not run. The label stays in the accessibility tree, so the accessible name does not change. If the result of the action matters, announce it in a live region of your own. The dots stop pulsing when the user asks for reduced motion.
 
 ## Tokens
 

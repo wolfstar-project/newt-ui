@@ -289,6 +289,28 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "button-loading-demo",
+    type: "registry:example",
+    registryDependencies: ["button"],
+    files: [
+      {
+        path: "examples/button-loading-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "button-full-width-demo",
+    type: "registry:example",
+    registryDependencies: ["button"],
+    files: [
+      {
+        path: "examples/button-full-width-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "button-slots-demo",
     type: "registry:example",
     registryDependencies: ["button"],

@@ -1477,6 +1477,30 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "button-loading-demo",
+    {
+      name: "button-loading-demo",
+      type: "registry:example",
+      registryDependencies: ["button"],
+      files: ["registry/bases/newt/examples/button-loading-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/button-loading-demo")
+      ),
+    },
+  ],
+  [
+    "button-full-width-demo",
+    {
+      name: "button-full-width-demo",
+      type: "registry:example",
+      registryDependencies: ["button"],
+      files: ["registry/bases/newt/examples/button-full-width-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/button-full-width-demo")
+      ),
+    },
+  ],
+  [
     "button-slots-demo",
     {
       name: "button-slots-demo",

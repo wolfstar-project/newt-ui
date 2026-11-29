@@ -7,7 +7,7 @@
       "name": "button",
       "title": "Button",
       "rootClass": "newt-btn",
-      "files": ["button.css", "button.html"]
+      "files": ["button.css", "button.html", "button.js"]
     },
     {
       "name": "badge",

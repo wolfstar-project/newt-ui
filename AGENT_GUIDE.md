@@ -113,7 +113,7 @@ Every component file/section includes, in order:
       `#36373e`, about 5.2:1) is the floor for body copy: never go below it.
 - [ ] All interactive elements are reachable via `Tab` and have a visible
       `:focus-visible` style (reuse `.newt-btn:focus-visible` pattern: 2px
-      `--newt-text-link` outline, 2px offset).
+      `--newt-focus-ring` outline, 2px offset).
 - [ ] Icon-only controls have `aria-label` or visually-hidden text.
 - [ ] Status/presence indicators expose state in words, not color alone:
       visually hidden text inside the dot (`label` on `StatusDot`,
@@ -172,7 +172,7 @@ and border changes only. This is a deliberate constraint, not an oversight.
 
 | Component             | Root class                                                                     | Notes                                                                |
 | --------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
-| Button                | `.newt-btn`                                                                    | primary/secondary/success/danger/link/icon variants                  |
+| Button                | `.newt-btn`                                                                    | 5 intents; xs/sm/md/message/lg/icon sizes; loading; full width       |
 | Badge                 | `.newt-badge`                                                                  | brand/success/warning/danger, optional `--dot`                       |
 | Status indicator      | `.newt-status` / `.newt-status__dot`                                           | online/idle/dnd/offline/streaming, state encoded in shape not motion |
 | Avatar                | `.newt-avatar`                                                                 | xs/sm/md/default/lg sizes                                            |

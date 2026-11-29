@@ -1,31 +1,47 @@
 /* newt-ui · Button */
 
+/*
+ * `md` is the base size: a bare `.newt-btn` and `.newt-btn--md` look the same.
+ * The height is a minimum, so a long label in a narrow box can wrap the row
+ * around it instead of overflowing. Every token from the restyle carries a
+ * fallback, so a project with an older `tokens.css` keeps the same box.
+ *
+ * The border is transparent: it takes no colour, but a forced-colours mode
+ * draws it, so the button keeps an edge there. The padding is one pixel short
+ * of each space token, which the border makes up.
+ */
 .newt-btn {
+  position: relative;
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--newt-space-1);
+  min-block-size: var(--newt-control-md, 40px);
+  max-inline-size: 100%;
+  padding-block: calc(var(--newt-space-2) - 1px);
+  padding-inline: calc(var(--newt-space-4, 16px) - 1px);
+  border: 1px solid transparent;
+  border-radius: var(--newt-radius-md);
   font-family: var(--newt-font-sans);
-  font-weight: 500;
-  font-size: 14px;
-  line-height: 16px;
-  padding: 10px 16px;
-  border-radius: var(--newt-radius-sm);
-  border: none;
+  font-weight: var(--newt-font-weight-medium, 500);
+  font-size: var(--newt-font-size-sm);
+  line-height: var(--newt-line-height-tight, 1.25);
   cursor: pointer;
-  transition:
-    background-color var(--newt-duration-fast) var(--newt-ease),
-    color var(--newt-duration-fast) var(--newt-ease),
-    box-shadow var(--newt-duration-fast) var(--newt-ease);
   white-space: nowrap;
   text-decoration: none;
   user-select: none;
+  /* Leaving a hover is quick; arriving is a little slower. */
+  transition-property: background-color, color, border-color, opacity;
+  transition-duration: var(--newt-duration-instant, 50ms);
+  transition-timing-function: var(--newt-ease-in, ease-in);
 }
-.newt-btn:active {
-  transform: translateY(0.5px);
+.newt-btn:hover {
+  transition-duration: var(--newt-duration-base);
+  transition-timing-function: var(--newt-ease-out, ease-out);
 }
 .newt-btn:focus-visible {
-  outline: 2px solid var(--newt-text-link);
+  outline: 2px solid var(--newt-focus-ring, var(--newt-text-link));
   outline-offset: 2px;
 }
 
@@ -40,12 +56,16 @@
   background: var(--newt-brand-active);
 }
 
+/*
+ * A translucent fill, so the button shows on any surface it sits on: the
+ * page, a card or a modal.
+ */
 .newt-btn--secondary {
-  background: var(--newt-bg-elevated);
+  background: var(--newt-bg-hover);
   color: var(--newt-text-primary);
 }
 .newt-btn--secondary:hover {
-  background: var(--newt-bg-hover);
+  background: var(--newt-bg-active);
 }
 
 .newt-btn--danger {
@@ -67,15 +87,29 @@
 .newt-btn--link {
   background: transparent;
   color: var(--newt-text-link);
-  padding: 4px 0;
+  padding-inline: 0;
 }
 .newt-btn--link:hover {
   text-decoration: underline;
 }
 
+.newt-btn--xs {
+  gap: var(--newt-space-1);
+  min-block-size: var(--newt-control-xs, 24px);
+  padding-block: calc(var(--newt-space-1) - 1px);
+  padding-inline: calc(var(--newt-space-2) - 1px);
+  border-radius: var(--newt-radius-sm);
+  font-size: var(--newt-font-size-xs);
+}
 .newt-btn--sm {
-  padding: 6px 12px;
-  font-size: 13px;
+  min-block-size: var(--newt-control-sm, 32px);
+  padding-block: calc(var(--newt-space-1) - 1px);
+  padding-inline: calc(var(--newt-space-3) - 1px);
+}
+.newt-btn--md {
+  min-block-size: var(--newt-control-md, 40px);
+  padding-block: calc(var(--newt-space-2) - 1px);
+  padding-inline: calc(var(--newt-space-4, 16px) - 1px);
 }
 /*
  * 32px, the height of a button in a message's action row. The height is
@@ -84,20 +118,39 @@
  */
 .newt-btn--message {
   block-size: 32px;
+  min-block-size: 0;
   padding-block: 0;
-  padding-inline: 16px;
-}
-.newt-btn--link.newt-btn--message {
-  padding-inline: 0;
+  padding-inline: calc(var(--newt-space-4, 16px) - 1px);
 }
 .newt-btn--lg {
-  padding: 12px 24px;
-  font-size: 16px;
+  min-block-size: var(--newt-control-md, 40px);
+  padding-block: calc(var(--newt-space-3) - 1px);
+  padding-inline: calc(var(--newt-space-6, 24px) - 1px);
+  font-size: var(--newt-font-size-md, 16px);
 }
-
-.newt-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+/*
+ * A button is never narrower than this, so a row of short labels ("OK",
+ * "No") still reads as a row of buttons. The icon, message and link shapes
+ * size to their content.
+ */
+.newt-btn {
+  min-inline-size: 100px;
+}
+.newt-btn--xs,
+.newt-btn--sm {
+  min-inline-size: 60px;
+}
+.newt-btn:is(.newt-btn--icon, .newt-btn--message, .newt-btn--link) {
+  min-inline-size: 0;
+}
+.newt-btn--link:is(
+  .newt-btn--xs,
+  .newt-btn--sm,
+  .newt-btn--md,
+  .newt-btn--message,
+  .newt-btn--lg
+) {
+  padding-inline: 0;
 }
 
 /*
@@ -107,8 +160,89 @@
  * the rest.
  */
 .newt-btn--icon {
-  padding: 8px;
+  inline-size: var(--newt-control-sm, 32px);
+  block-size: var(--newt-control-sm, 32px);
+  min-block-size: 0;
+  padding: var(--newt-space-1);
   border-radius: var(--newt-radius-full);
+}
+
+.newt-btn--full {
+  inline-size: 100%;
+}
+
+.newt-btn:disabled,
+.newt-btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.newt-btn[aria-disabled="true"] {
+  pointer-events: none;
+}
+
+/*
+ * Loading keeps the label in place, invisible, so the button keeps its width
+ * and its accessible name. The dots sit over it. `button.js` stops the click.
+ */
+.newt-btn > * {
+  transition: opacity var(--newt-duration-slow, 200ms)
+    var(--newt-ease-out, ease-out);
+}
+.newt-btn--loading {
+  cursor: wait;
+}
+.newt-btn--loading > :not(.newt-btn__dots) {
+  opacity: 0;
+}
+.newt-btn__dots {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  animation: newt-btn-dots-in var(--newt-duration-slow, 200ms)
+    var(--newt-ease-out, ease-out);
+}
+.newt-btn__dots > span {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: var(--newt-radius-full);
+  background: currentColor;
+  animation: newt-btn-dot 1.4s ease-in-out infinite;
+}
+.newt-btn__dots > span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.newt-btn__dots > span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes newt-btn-dots-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes newt-btn-dot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.8);
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .newt-btn,
+  .newt-btn > *,
+  .newt-btn__dots,
+  .newt-btn__dots > span {
+    animation: none;
+    transition: none;
+  }
 }
 
 /*
