@@ -2099,6 +2099,43 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "form-fields-sizes-demo",
+    {
+      name: "form-fields-sizes-demo",
+      type: "registry:example",
+      registryDependencies: ["form-fields"],
+      files: ["registry/bases/newt/examples/form-fields-sizes-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/form-fields-sizes-demo")
+      ),
+    },
+  ],
+  [
+    "form-fields-accessories-demo",
+    {
+      name: "form-fields-accessories-demo",
+      type: "registry:example",
+      registryDependencies: ["form-fields"],
+      files: ["registry/bases/newt/examples/form-fields-accessories-demo.tsx"],
+      component: React.lazy(
+        () =>
+          import("@/registry/bases/newt/examples/form-fields-accessories-demo")
+      ),
+    },
+  ],
+  [
+    "form-fields-disabled-demo",
+    {
+      name: "form-fields-disabled-demo",
+      type: "registry:example",
+      registryDependencies: ["form-fields"],
+      files: ["registry/bases/newt/examples/form-fields-disabled-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/form-fields-disabled-demo")
+      ),
+    },
+  ],
+  [
     "form-fields-textarea-demo",
     {
       name: "form-fields-textarea-demo",

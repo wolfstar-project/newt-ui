@@ -1,38 +1,89 @@
 /* newt-ui · Input / Form Controls */
 
+/*
+ * A field stacks a label, one control and its help or error line. The label
+ * sits 8px above the control; the help line pulls itself up to 4px below it.
+ */
 .newt-field {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--newt-space-2);
+  min-inline-size: 0;
 }
 
 .newt-label {
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  color: var(--newt-text-secondary);
+  font-size: var(--newt-font-size-md, 16px);
+  font-weight: var(--newt-font-weight-medium, 500);
+  line-height: var(--newt-line-height-tight, 1.25);
+  color: var(--newt-text-primary);
+}
+
+/*
+ * The box of every text control. `.newt-input` and `.newt-select` are fixed
+ * at the control height; `.newt-input-group` is the same box around an input
+ * with accessories. Every token from the restyle carries a fallback, so a
+ * project with an older `tokens.css` keeps the same box.
+ *
+ * Leaving a hover is quick; arriving is a little slower. Focus draws a 2px
+ * ring inside the edge, so it never overlaps a neighbour.
+ */
+.newt-input,
+.newt-textarea,
+.newt-select,
+.newt-input-group {
+  box-sizing: border-box;
+  inline-size: 100%;
+  margin: 0;
+  background: var(--newt-bg-input);
+  border: 1px solid var(--newt-border);
+  border-radius: var(--newt-radius-md);
+  color: var(--newt-text-primary);
+  font-family: var(--newt-font-sans);
+  font-size: var(--newt-font-size-md, 16px);
+  font-weight: var(--newt-font-weight-normal, 400);
+  line-height: var(--newt-line-height-tight, 1.25);
+  transition-property: border-color, outline-color;
+  transition-duration: var(--newt-duration-instant, 50ms);
+  transition-timing-function: var(--newt-ease-in, ease-in);
 }
 
 .newt-input,
-.newt-textarea,
-.newt-select {
-  background: var(--newt-bg-input);
-  border: 1px solid var(--newt-border);
-  border-radius: var(--newt-radius-sm);
-  color: var(--newt-text-primary);
-  font-size: 14px;
-  font-family: var(--newt-font-sans);
-  padding: 10px 12px;
-  transition: border-color var(--newt-duration-fast) var(--newt-ease);
-  width: 100%;
+.newt-select,
+.newt-input-group {
+  block-size: var(--newt-control-md, 40px);
+  padding-block: 0;
+  padding-inline: var(--newt-space-3);
+}
+
+.newt-input--sm,
+.newt-select--sm,
+.newt-input-group--sm {
+  block-size: var(--newt-control-sm, 32px);
+}
+
+.newt-textarea {
+  display: block;
+  min-block-size: 80px;
+  padding: var(--newt-space-3);
+  resize: vertical;
+}
+
+.newt-input:hover,
+.newt-textarea:hover,
+.newt-select:hover,
+.newt-input-group:hover {
+  border-color: var(--newt-border-strong, var(--newt-border));
+  transition-duration: var(--newt-duration-base);
+  transition-timing-function: var(--newt-ease-out, ease-out);
 }
 
 .newt-input:focus,
 .newt-textarea:focus,
-.newt-select:focus {
-  outline: none;
-  border-color: var(--newt-brand);
+.newt-select:focus,
+.newt-input-group:focus-within {
+  border-color: var(--newt-focus-ring, var(--newt-text-link));
+  outline: 2px solid var(--newt-focus-ring, var(--newt-text-link));
+  outline-offset: -2px;
 }
 
 .newt-input::placeholder,
@@ -40,63 +91,299 @@
   color: var(--newt-text-muted);
 }
 
-.newt-textarea {
-  resize: vertical;
-  min-height: 80px;
-}
-
-.newt-help {
-  font-size: 12px;
-  color: var(--newt-text-muted);
-}
-
-/* Toggle / Switch */
-.newt-switch {
-  position: relative;
-  display: inline-flex;
-  width: 40px;
-  height: 24px;
-  border-radius: var(--newt-radius-full);
-  background: var(--newt-bg-elevated);
-  border: 1px solid var(--newt-border);
-  cursor: pointer;
-  transition: background var(--newt-duration-base) var(--newt-ease);
-  flex-shrink: 0;
-}
-.newt-switch__thumb {
-  position: absolute;
-  top: 2px;
-  inset-inline-start: 2px;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: var(--newt-text-muted);
-  transition:
-    transform var(--newt-duration-base) var(--newt-ease),
-    background var(--newt-duration-base) var(--newt-ease);
-}
-.newt-switch--on {
-  background: var(--newt-online);
-  border-color: var(--newt-online);
-}
-.newt-switch--on .newt-switch__thumb {
-  transform: translateX(calc(var(--newt-dir) * 16px));
-  background: var(--newt-on-accent);
+/* Disabled comes before invalid, so a disabled field keeps its error edge. */
+.newt-input:disabled,
+.newt-textarea:disabled,
+.newt-select:disabled,
+.newt-input-group:has(:disabled) {
+  border-color: var(--newt-border);
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 /*
  * Validation state lives on the field, not on each control: a form library
- * that knows only "this field failed" sets one attribute.
+ * that knows only "this field failed" sets one attribute. The error colour
+ * also replaces the hover and focus colours, so an invalid field never looks
+ * valid while it is in use.
  */
 .newt-field[data-invalid] .newt-input,
 .newt-field[data-invalid] .newt-textarea,
 .newt-field[data-invalid] .newt-select,
+.newt-field[data-invalid] .newt-input-group,
 .newt-input[aria-invalid="true"],
 .newt-textarea[aria-invalid="true"],
-.newt-select[aria-invalid="true"] {
+.newt-select[aria-invalid="true"],
+.newt-input-group:has([aria-invalid="true"]) {
   border-color: var(--newt-danger);
+  outline-color: var(--newt-danger);
+}
+
+/*
+ * Input with accessories: the group is the box, the input inside it is bare.
+ * The side that holds an accessory trades the 12px text inset for 4px around
+ * a square slot, as tall as the box less 4px on each side.
+ */
+.newt-input-group {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding-inline: 0;
+  cursor: text;
+}
+
+/* The input fills the box, so a press anywhere off the slots reaches it. */
+.newt-input-group .newt-input {
+  flex: 1;
+  min-inline-size: 0;
+  block-size: 100%;
+  padding-block: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+/* The group dims as a whole; the input inside must not dim a second time. */
+.newt-input-group .newt-input:disabled {
+  opacity: 1;
+}
+
+.newt-input-group:has(> .newt-input-group__leading) {
+  padding-inline-start: var(--newt-space-1);
+}
+.newt-input-group:has(> .newt-input-group__trailing) {
+  padding-inline-end: var(--newt-space-1);
+}
+.newt-input-group__leading + .newt-input {
+  padding-inline-start: 0;
+}
+.newt-input-group .newt-input:has(+ .newt-input-group__trailing) {
+  padding-inline-end: 0;
+}
+.newt-input-group__leading,
+.newt-input-group__trailing {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  block-size: calc(100% - 2 * var(--newt-space-1));
+  aspect-ratio: 1;
+  border-radius: var(--newt-radius-sm);
+  color: var(--newt-text-secondary);
+}
+
+/*
+ * Native select: the browser arrow is replaced by a 20px chevron, drawn over
+ * the end of the box. `.newt-select-group` holds the two.
+ */
+.newt-select-group {
+  position: relative;
+  display: flex;
+  inline-size: 100%;
+}
+
+.newt-select {
+  appearance: none;
+  padding-inline-end: calc(
+    var(--newt-space-3) + var(--newt-space-5, 20px) + var(--newt-space-1)
+  );
+  cursor: pointer;
+}
+
+.newt-select-group__chevron {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: var(--newt-space-3);
+  inline-size: var(--newt-space-5, 20px);
+  block-size: var(--newt-space-5, 20px);
+  margin-block-start: calc(var(--newt-space-5, 20px) / -2);
+  color: var(--newt-text-primary);
+  pointer-events: none;
+}
+
+.newt-select-group:has(:disabled) .newt-select-group__chevron {
+  opacity: 0.5;
+}
+
+/* Help and error lines sit 4px under the control. */
+.newt-help {
+  font-size: var(--newt-font-size-xs);
+  font-weight: var(--newt-font-weight-normal, 400);
+  line-height: var(--newt-line-height-tight, 1.25);
+  color: var(--newt-text-secondary);
+}
+
+.newt-field > .newt-help {
+  margin-block-start: calc(-1 * var(--newt-space-1));
 }
 
 .newt-field__help--error {
   color: var(--newt-danger);
+}
+
+/*
+ * Switch: a native checkbox with `role="switch"` inside the track. The input
+ * is visually hidden; the track reads its state. 48 x 24px, a 16px thumb 3px
+ * inside the border, 24px of travel times the writing direction.
+ */
+.newt-switch {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  inline-size: calc(2 * var(--newt-control-xs, 24px));
+  block-size: var(--newt-control-xs, 24px);
+  border: 1px solid var(--newt-border);
+  border-radius: var(--newt-radius-full);
+  background: var(--newt-bg-input);
+  cursor: pointer;
+  transition-property: background-color, border-color;
+  transition-duration: var(--newt-duration-base);
+  transition-timing-function: var(--newt-ease-out, ease-out);
+}
+
+.newt-switch__input,
+.newt-checkbox__input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.newt-switch:hover {
+  border-color: var(--newt-border-strong, var(--newt-border));
+}
+
+.newt-switch__thumb {
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-start: 3px;
+  inline-size: var(--newt-space-4, 16px);
+  block-size: var(--newt-space-4, 16px);
+  border-radius: var(--newt-radius-full);
+  background: var(--newt-text-secondary);
+  transition-property: transform, background-color;
+  transition-duration: var(--newt-duration-base);
+  transition-timing-function: var(--newt-ease-out, ease-out);
+}
+
+.newt-switch:has(:checked) {
+  background: var(--newt-brand);
+  border-color: var(--newt-border-subtle, var(--newt-border));
+}
+.newt-switch:has(:checked):hover {
+  background: var(--newt-brand-hover);
+}
+.newt-switch:has(:checked) .newt-switch__thumb {
+  transform: translateX(calc(var(--newt-dir) * var(--newt-space-6, 24px)));
+  background: var(--newt-on-accent);
+}
+
+.newt-switch:has(:focus-visible),
+.newt-checkbox__input:focus-visible + .newt-checkbox__box {
+  outline: 2px solid var(--newt-focus-ring, var(--newt-text-link));
+  outline-offset: 2px;
+}
+
+.newt-switch:has(:disabled),
+.newt-checkbox:has(:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.newt-switch:has(:disabled):hover {
+  border-color: var(--newt-border);
+}
+
+/*
+ * Checkbox: a label around a visually hidden native checkbox, a 20px box and
+ * the label text. The box draws the tick while checked and a dash while
+ * indeterminate.
+ */
+.newt-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--newt-space-3);
+  color: var(--newt-text-primary);
+  font-size: var(--newt-font-size-sm);
+  line-height: var(--newt-line-height-tight, 1.25);
+  cursor: pointer;
+}
+
+.newt-checkbox__box {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  inline-size: var(--newt-space-5, 20px);
+  block-size: var(--newt-space-5, 20px);
+  border: 1px solid var(--newt-border-strong, var(--newt-border));
+  border-radius: var(--newt-radius-sm);
+  background: var(--newt-bg-input);
+  color: var(--newt-on-accent);
+  transition-property: background-color, border-color;
+  transition-duration: var(--newt-duration-instant, 50ms);
+  transition-timing-function: var(--newt-ease-in, ease-in);
+}
+
+.newt-checkbox:hover .newt-checkbox__box {
+  border-color: var(--newt-text-muted);
+  transition-duration: var(--newt-duration-base);
+  transition-timing-function: var(--newt-ease-out, ease-out);
+}
+
+.newt-checkbox__box svg {
+  inline-size: 14px;
+  block-size: 14px;
+  visibility: hidden;
+}
+
+.newt-checkbox__dash {
+  display: none;
+}
+
+.newt-checkbox__input:checked + .newt-checkbox__box,
+.newt-checkbox__input:indeterminate + .newt-checkbox__box {
+  background: var(--newt-brand);
+  border-color: var(--newt-border-subtle, var(--newt-border));
+}
+.newt-checkbox:hover .newt-checkbox__input:checked + .newt-checkbox__box,
+.newt-checkbox:hover .newt-checkbox__input:indeterminate + .newt-checkbox__box {
+  background: var(--newt-brand-hover);
+  border-color: var(--newt-border-subtle, var(--newt-border));
+}
+.newt-checkbox__input:checked + .newt-checkbox__box svg,
+.newt-checkbox__input:indeterminate + .newt-checkbox__box svg {
+  visibility: visible;
+}
+.newt-checkbox__input:indeterminate + .newt-checkbox__box .newt-checkbox__tick {
+  display: none;
+}
+.newt-checkbox__input:indeterminate + .newt-checkbox__box .newt-checkbox__dash {
+  display: inline;
+}
+
+.newt-checkbox:has(:disabled):hover .newt-checkbox__box {
+  border-color: var(--newt-border-strong, var(--newt-border));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .newt-input,
+  .newt-textarea,
+  .newt-select,
+  .newt-input-group,
+  .newt-switch,
+  .newt-switch__thumb,
+  .newt-checkbox__box {
+    transition: none;
+  }
 }

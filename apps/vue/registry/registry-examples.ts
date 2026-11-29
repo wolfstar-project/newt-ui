@@ -850,6 +850,39 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "FormFieldsSizesDemo",
+    type: "registry:example",
+    registryDependencies: ["form-fields"],
+    files: [
+      {
+        path: "examples/FormFieldsSizesDemo.vue",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "FormFieldsAccessoriesDemo",
+    type: "registry:example",
+    registryDependencies: ["form-fields"],
+    files: [
+      {
+        path: "examples/FormFieldsAccessoriesDemo.vue",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "FormFieldsDisabledDemo",
+    type: "registry:example",
+    registryDependencies: ["form-fields"],
+    files: [
+      {
+        path: "examples/FormFieldsDisabledDemo.vue",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "FormFieldsTextareaDemo",
     type: "registry:example",
     registryDependencies: ["form-fields"],

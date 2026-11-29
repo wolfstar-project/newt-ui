@@ -154,11 +154,14 @@ not. `newtui migrate rtl` converts components installed before this change.
 
 ## 6. Motion rules
 
-newt/ui ships with **no CSS animations or transitions** — all states (hover,
-active, online/offline, loading) are communicated through static color, shape,
-and border changes only. This is a deliberate constraint, not an oversight.
+Components may use transitions and animations. Every duration comes from a
+`--newt-duration-*` token and every timing function from a `--newt-ease-*`
+token. Every transition and animation stops under
+`@media (prefers-reduced-motion: reduce)` (`motion-reduce:` in React and Vue).
 
-- Do not add `transition`, `animation`, or `@keyframes` to any component.
+- Use only the `--newt-duration-*` and `--newt-ease-*` tokens in `transition`,
+  `animation`, and `@keyframes` timing. Turn each one off under
+  `prefers-reduced-motion: reduce`.
 - Hover/active/focus states must be distinguishable purely by their resting
   appearance — e.g. a filled background, a border, or a shape change (the idle
   crescent and DND bar on `.newt-status__dot` are good examples: state is
@@ -170,72 +173,72 @@ and border changes only. This is a deliberate constraint, not an oversight.
 
 ## 7. Current component inventory
 
-| Component             | Root class                                                                     | Notes                                                                |
-| --------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
-| Button                | `.newt-btn`                                                                    | 5 intents; xs/sm/md/message/lg/icon sizes; loading; full width       |
-| Badge                 | `.newt-badge`                                                                  | brand/success/warning/danger, optional `--dot`                       |
-| Status indicator      | `.newt-status` / `.newt-status__dot`                                           | online/idle/dnd/offline/streaming, state encoded in shape not motion |
-| Avatar                | `.newt-avatar`                                                                 | xs/sm/md/default/lg sizes                                            |
-| Embed                 | `.newt-embed`                                                                  | Discord message embed card                                           |
-| Card                  | `.newt-card`                                                                   | generic panel                                                        |
-| Form fields           | `.newt-field`, `.newt-input`, `.newt-textarea`, `.newt-select`, `.newt-switch` | settings-modal styling                                               |
-| Slash command tag     | `.newt-command`                                                                | inline `/command` token                                              |
-| Tabs                  | `.newt-tabs` / `.newt-tab`                                                     | pill tab group                                                       |
-| Tooltip               | `.newt-tooltip`                                                                | hover bubble                                                         |
-| Modal                 | `.newt-modal-overlay` / `.newt-modal`                                          | dialog, requires focus trap in JS layer                              |
-| Toast                 | `.newt-toast`                                                                  | success/error variants                                               |
-| Code block            | `.newt-code`                                                                   | syntax token classes `.tok-*`                                        |
-| Expressions picker    | `.newt-expressions-picker`                                                     | searchable emoji, sticker and GIF dialog                             |
-| Slider                | `.newt-slider`                                                                 | range control with fill, grabber and marks                           |
-| Pin input             | `.newt-pin`                                                                    | one-character boxes for a short code                                 |
-| Tag input             | `.newt-tag-input`                                                              | text field that keeps entries as chips                               |
-| Number input          | `.newt-number`                                                                 | number field with stepper buttons                                    |
-| Color picker          | `.newt-color-picker`                                                           | swatch palette with a custom colour tile                             |
-| Accordion             | `.newt-accordion`                                                              | native `<details>` sections, one open at a time                      |
-| Breadcrumb            | `.newt-breadcrumb`                                                             | `<nav>` trail, last item `aria-current="page"`                       |
-| Stepper               | `.newt-stepper`                                                                | ordered steps, `--complete` / `--current` states                     |
-| Popover               | `.newt-popover`                                                                | panel anchored to its trigger, `hidden` when closed                  |
-| Drawer                | `.newt-drawer`                                                                 | native `<dialog>` side panel, open with `showModal()`                |
-| Command palette       | `.newt-command-palette`                                                        | `<dialog>` with a combobox over a filtered listbox                   |
-| Alert                 | `.newt-alert`                                                                  | inline notice, `--info` / `--success` / `--warning` / `--danger`     |
-| Avatar group          | `.newt-avatar-group`                                                           | overlapped avatars with a `+N` chip                                  |
-| Table                 | `.newt-table-wrap` / `.newt-table`                                             | native table, `aria-sort` headings, `aria-selected` rows             |
-| Tree                  | `.newt-tree`                                                                   | flat `role="tree"` rows with `aria-level`                            |
-| Calendar              | `.newt-calendar`                                                               | month `role="grid"`, dates as `YYYY-MM-DD`                           |
-| User panel            | `.newt-user-panel`                                                             | signed-in user strip, `aria-pressed` toggle buttons                  |
-| Side nav              | `.newt-side-nav`                                                               | grouped `<nav>` links, `aria-current="page"`                         |
-| Audit log             | `.newt-audit-log`                                                              | entries as `<details>`, kind `--create` / `--update` / `--delete`    |
-| Reaction pill         | `.newt-reaction`                                                               | clickable, `--active` state, `aria-pressed`                          |
-| Reply preview         | `.newt-reply`                                                                  | "replying to" bar above a message                                    |
-| Typing indicator      | `.newt-typing`                                                                 | static three-dot marker, paired with `aria-label`                    |
-| Progress bar          | `.newt-progress` / `.newt-progress__fill`                                      | success/danger fill modifiers                                        |
-| Member list row       | `.newt-member`                                                                 | presence dot + role tag                                              |
-| Role tag              | `.newt-role-tag`                                                               | colored dot + label                                                  |
-| Divider               | `.newt-divider`                                                                | labeled section divider (date separators, group headers)             |
-| Text display          | `.newt-text-display`                                                           | message text with kept line breaks and markdown sizes                |
-| Mention chip          | `.newt-mention`                                                                | user/channel/role variants                                           |
-| Spoiler               | `.newt-spoiler`                                                                | click-to-reveal text block                                           |
-| Voice channel row     | `.newt-voice-channel`                                                          | nested member rows with mic/headset icons                            |
-| Attachment card       | `.newt-attachment`                                                             | file icon + name + size + download                                   |
-| Timeline              | `.newt-timeline`                                                               | vertical event log, dot variants match status colors                 |
-| Permission row        | `.newt-permission`                                                             | deny/inherit/allow three-state group                                 |
-| Token field           | `.newt-token-field`                                                            | masked input wrapper (pairs with `.newt-input`)                      |
-| Dropdown menu         | `.newt-dropdown`                                                               | icon + label + description menu items                                |
-| Skeleton loader       | `.newt-skeleton`                                                               | flat placeholder block, text/avatar/title variants                   |
-| Empty state           | `.newt-empty-state`                                                            | icon + title + description pattern                                   |
-| Context menu          | `.newt-context-menu`                                                           | right-click style action menu, supports `--danger` items             |
-| Server banner         | `.newt-server-banner`                                                          | icon + name + live member counts + join button                       |
-| Keyboard shortcut tag | `.newt-kbd`                                                                    | key-cap style tag for shortcuts                                      |
-| Cooldown bar          | `.newt-cooldown`                                                               | rate-limit/cooldown progress variant, idle→ready color shift         |
-| Pagination            | `.newt-pagination` / `.newt-load-more`                                         | page-number controls and "load more" divider                         |
-| Stage banner          | `.newt-stage-banner`                                                           | thin announcement bar, optional `--dismissible`                      |
-| Scrollbar utility     | `.newt-scrollbar`                                                              | any scroll container; `--overlay` draws the thumb, `--auto-hide`     |
-| Channel topic bar     | `.newt-channel-topic`                                                          | channel name + topic description header                              |
-| Notification badge    | `.newt-notif-badge`                                                            | count bubble or unread dot, positioned on parent                     |
-| User profile popout   | `.newt-profile`                                                                | floating card with banner, avatar, bio, role tags                    |
-| Message group         | `.newt-message-group`                                                          | full composed message — avatar, header, content, reactions           |
-| Select menu           | `.newt-select-menu`                                                            | Discord-style option picker with search and selected-state           |
-| Bot command card      | `.newt-command-card`                                                           | command name, description, typed options list                        |
+| Component             | Root class                                                                                                            | Notes                                                                      |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Button                | `.newt-btn`                                                                                                           | 5 intents; xs/sm/md/message/lg/icon sizes; loading; full width             |
+| Badge                 | `.newt-badge`                                                                                                         | brand/success/warning/danger, optional `--dot`                             |
+| Status indicator      | `.newt-status` / `.newt-status__dot`                                                                                  | online/idle/dnd/offline/streaming, state encoded in shape not motion       |
+| Avatar                | `.newt-avatar`                                                                                                        | xs/sm/md/default/lg sizes                                                  |
+| Embed                 | `.newt-embed`                                                                                                         | Discord message embed card                                                 |
+| Card                  | `.newt-card`                                                                                                          | generic panel                                                              |
+| Form fields           | `.newt-field`, `.newt-input`, `.newt-input-group`, `.newt-textarea`, `.newt-select`, `.newt-switch`, `.newt-checkbox` | sm/md sizes; leading/trailing slots; field wires label, help and error ids |
+| Slash command tag     | `.newt-command`                                                                                                       | inline `/command` token                                                    |
+| Tabs                  | `.newt-tabs` / `.newt-tab`                                                                                            | pill tab group                                                             |
+| Tooltip               | `.newt-tooltip`                                                                                                       | hover bubble                                                               |
+| Modal                 | `.newt-modal-overlay` / `.newt-modal`                                                                                 | dialog, requires focus trap in JS layer                                    |
+| Toast                 | `.newt-toast`                                                                                                         | success/error variants                                                     |
+| Code block            | `.newt-code`                                                                                                          | syntax token classes `.tok-*`                                              |
+| Expressions picker    | `.newt-expressions-picker`                                                                                            | searchable emoji, sticker and GIF dialog                                   |
+| Slider                | `.newt-slider`                                                                                                        | range control with fill, grabber and marks                                 |
+| Pin input             | `.newt-pin`                                                                                                           | one-character boxes for a short code                                       |
+| Tag input             | `.newt-tag-input`                                                                                                     | text field that keeps entries as chips                                     |
+| Number input          | `.newt-number`                                                                                                        | number field with stepper buttons                                          |
+| Color picker          | `.newt-color-picker`                                                                                                  | swatch palette with a custom colour tile                                   |
+| Accordion             | `.newt-accordion`                                                                                                     | native `<details>` sections, one open at a time                            |
+| Breadcrumb            | `.newt-breadcrumb`                                                                                                    | `<nav>` trail, last item `aria-current="page"`                             |
+| Stepper               | `.newt-stepper`                                                                                                       | ordered steps, `--complete` / `--current` states                           |
+| Popover               | `.newt-popover`                                                                                                       | panel anchored to its trigger, `hidden` when closed                        |
+| Drawer                | `.newt-drawer`                                                                                                        | native `<dialog>` side panel, open with `showModal()`                      |
+| Command palette       | `.newt-command-palette`                                                                                               | `<dialog>` with a combobox over a filtered listbox                         |
+| Alert                 | `.newt-alert`                                                                                                         | inline notice, `--info` / `--success` / `--warning` / `--danger`           |
+| Avatar group          | `.newt-avatar-group`                                                                                                  | overlapped avatars with a `+N` chip                                        |
+| Table                 | `.newt-table-wrap` / `.newt-table`                                                                                    | native table, `aria-sort` headings, `aria-selected` rows                   |
+| Tree                  | `.newt-tree`                                                                                                          | flat `role="tree"` rows with `aria-level`                                  |
+| Calendar              | `.newt-calendar`                                                                                                      | month `role="grid"`, dates as `YYYY-MM-DD`                                 |
+| User panel            | `.newt-user-panel`                                                                                                    | signed-in user strip, `aria-pressed` toggle buttons                        |
+| Side nav              | `.newt-side-nav`                                                                                                      | grouped `<nav>` links, `aria-current="page"`                               |
+| Audit log             | `.newt-audit-log`                                                                                                     | entries as `<details>`, kind `--create` / `--update` / `--delete`          |
+| Reaction pill         | `.newt-reaction`                                                                                                      | clickable, `--active` state, `aria-pressed`                                |
+| Reply preview         | `.newt-reply`                                                                                                         | "replying to" bar above a message                                          |
+| Typing indicator      | `.newt-typing`                                                                                                        | static three-dot marker, paired with `aria-label`                          |
+| Progress bar          | `.newt-progress` / `.newt-progress__fill`                                                                             | success/danger fill modifiers                                              |
+| Member list row       | `.newt-member`                                                                                                        | presence dot + role tag                                                    |
+| Role tag              | `.newt-role-tag`                                                                                                      | colored dot + label                                                        |
+| Divider               | `.newt-divider`                                                                                                       | labeled section divider (date separators, group headers)                   |
+| Text display          | `.newt-text-display`                                                                                                  | message text with kept line breaks and markdown sizes                      |
+| Mention chip          | `.newt-mention`                                                                                                       | user/channel/role variants                                                 |
+| Spoiler               | `.newt-spoiler`                                                                                                       | click-to-reveal text block                                                 |
+| Voice channel row     | `.newt-voice-channel`                                                                                                 | nested member rows with mic/headset icons                                  |
+| Attachment card       | `.newt-attachment`                                                                                                    | file icon + name + size + download                                         |
+| Timeline              | `.newt-timeline`                                                                                                      | vertical event log, dot variants match status colors                       |
+| Permission row        | `.newt-permission`                                                                                                    | deny/inherit/allow three-state group                                       |
+| Token field           | `.newt-token-field`                                                                                                   | masked input wrapper (pairs with `.newt-input`)                            |
+| Dropdown menu         | `.newt-dropdown`                                                                                                      | icon + label + description menu items                                      |
+| Skeleton loader       | `.newt-skeleton`                                                                                                      | flat placeholder block, text/avatar/title variants                         |
+| Empty state           | `.newt-empty-state`                                                                                                   | icon + title + description pattern                                         |
+| Context menu          | `.newt-context-menu`                                                                                                  | right-click style action menu, supports `--danger` items                   |
+| Server banner         | `.newt-server-banner`                                                                                                 | icon + name + live member counts + join button                             |
+| Keyboard shortcut tag | `.newt-kbd`                                                                                                           | key-cap style tag for shortcuts                                            |
+| Cooldown bar          | `.newt-cooldown`                                                                                                      | rate-limit/cooldown progress variant, idle→ready color shift               |
+| Pagination            | `.newt-pagination` / `.newt-load-more`                                                                                | page-number controls and "load more" divider                               |
+| Stage banner          | `.newt-stage-banner`                                                                                                  | thin announcement bar, optional `--dismissible`                            |
+| Scrollbar utility     | `.newt-scrollbar`                                                                                                     | any scroll container; `--overlay` draws the thumb, `--auto-hide`           |
+| Channel topic bar     | `.newt-channel-topic`                                                                                                 | channel name + topic description header                                    |
+| Notification badge    | `.newt-notif-badge`                                                                                                   | count bubble or unread dot, positioned on parent                           |
+| User profile popout   | `.newt-profile`                                                                                                       | floating card with banner, avatar, bio, role tags                          |
+| Message group         | `.newt-message-group`                                                                                                 | full composed message — avatar, header, content, reactions                 |
+| Select menu           | `.newt-select-menu`                                                                                                   | Discord-style option picker with search and selected-state                 |
+| Bot command card      | `.newt-command-card`                                                                                                  | command name, description, typed options list                              |
 
 ## 8. Worked example: adding a new component
 

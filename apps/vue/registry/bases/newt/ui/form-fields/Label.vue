@@ -1,28 +1,33 @@
 <script setup lang="ts">
 import { Label, type LabelProps } from "reka-ui"
-import { computed, type HTMLAttributes } from "vue"
+import type { HTMLAttributes } from "vue"
 
 import { cn } from "@/lib/utils"
 
+import { useFieldContext } from "."
+
 /*
  * Reka Label is a native `<label>` that does not select its text on a double
- * press, so a quick second press on it only reaches the control.
+ * press, so a quick second press on it only reaches the control. Inside a
+ * field it points at the field's control unless given `for`.
  */
-const props = defineProps<LabelProps & { class?: HTMLAttributes["class"] }>()
+const {
+  class: className,
+  for: htmlFor,
+  ...rest
+} = defineProps<LabelProps & { class?: HTMLAttributes["class"] }>()
 
-const delegated = computed(() => {
-  const { class: _class, ...rest } = props
-  return rest
-})
+const field = useFieldContext()
 </script>
 
 <template>
   <Label
-    v-bind="delegated"
+    v-bind="rest"
+    :for="htmlFor ?? field?.controlId"
     :class="
       cn(
-        'text-xs font-bold uppercase tracking-[0.02em] text-newt-text-secondary',
-        props.class
+        'font-[family-name:var(--newt-font-sans)] text-[length:var(--newt-font-size-md)] font-medium leading-[var(--newt-line-height-tight)] text-newt-text-primary',
+        className
       )
     "
   >

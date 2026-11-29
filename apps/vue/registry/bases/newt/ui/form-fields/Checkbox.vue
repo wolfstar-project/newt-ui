@@ -12,7 +12,8 @@ import { cn } from "@/lib/utils"
 
 /*
  * Reka owns the behaviour: the role, the checked state, the space bar and the
- * hidden input a form reads when the checkbox carries a `name`.
+ * hidden input a form reads when the checkbox carries a `name`. A 20px box,
+ * a 14px tick, a dash for the mixed state.
  */
 const props = defineProps<
   CheckboxRootProps & { class?: HTMLAttributes["class"] }
@@ -31,8 +32,8 @@ const forwarded = useForwardPropsEmits(delegated, emits)
     v-bind="forwarded"
     :class="
       cn(
-        'group inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-[var(--newt-radius-sm)] border border-newt-border bg-newt-bg-input text-newt-on-accent transition-colors duration-fast ease-newt focus-visible:border-newt-brand focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50',
-        'data-[state=checked]:border-newt-brand data-[state=checked]:bg-newt-brand data-[state=indeterminate]:border-newt-brand data-[state=indeterminate]:bg-newt-brand',
+        'group box-border inline-flex size-[var(--newt-space-5)] shrink-0 cursor-pointer items-center justify-center rounded-[var(--newt-radius-sm)] border border-solid border-newt-border-strong bg-newt-bg-input p-0 text-newt-on-accent transition-[background-color,border-color] duration-instant ease-newt-in hover:duration-base hover:ease-newt-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-newt-focus-ring disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none enabled:hover:border-newt-text-muted',
+        'data-[state=checked]:border-newt-border-subtle data-[state=checked]:bg-newt-brand data-[state=indeterminate]:border-newt-border-subtle data-[state=indeterminate]:bg-newt-brand enabled:data-[state=checked]:hover:border-newt-border-subtle enabled:data-[state=checked]:hover:bg-newt-brand-hover enabled:data-[state=indeterminate]:hover:border-newt-border-subtle enabled:data-[state=indeterminate]:hover:bg-newt-brand-hover',
         props.class
       )
     "
@@ -41,8 +42,8 @@ const forwarded = useForwardPropsEmits(delegated, emits)
       <svg
         aria-hidden="true"
         viewBox="0 0 16 16"
-        width="12"
-        height="12"
+        width="14"
+        height="14"
         fill="none"
         stroke="currentColor"
         stroke-width="2.5"

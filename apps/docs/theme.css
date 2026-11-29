@@ -357,6 +357,14 @@
   .newt-root [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+
+  /*
+   * As in `tokens.css`: a right-to-left subtree, such as a demo frame with
+   * its direction toggle on, flips the sign of sideways transforms.
+   */
+  [dir="rtl"] {
+    --newt-dir: -1;
+  }
 }
 
 /* ------------------------------------------------------------------ *

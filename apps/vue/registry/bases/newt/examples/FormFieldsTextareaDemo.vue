@@ -14,9 +14,8 @@ const topic = ref("Patch notes, release dates and nothing else.")
 
 <template>
   <Field class="w-full max-w-sm">
-    <Label for="newt-textarea-example">Channel topic</Label>
+    <Label>Channel topic</Label>
     <Textarea
-      id="newt-textarea-example"
       v-model="topic"
       rows="3"
       :maxlength="LIMIT"

@@ -5,16 +5,180 @@
     id="newt-input-example"
     type="text"
     placeholder="Placeholder"
+    aria-describedby="newt-input-example-help"
   />
-  <span class="newt-help">Helper text</span>
+  <span class="newt-help" id="newt-input-example-help">Helper text</span>
+</div>
+
+<div class="newt-field">
+  <label class="newt-label" for="newt-input-sm-example">Small</label>
+  <input
+    class="newt-input newt-input--sm"
+    id="newt-input-sm-example"
+    type="text"
+    placeholder="32px tall"
+  />
+</div>
+
+<div class="newt-field">
+  <label class="newt-label" for="newt-input-group-example"
+    >Search members</label
+  >
+  <div class="newt-input-group">
+    <span class="newt-input-group__leading" aria-hidden="true">
+      <svg
+        viewBox="0 0 20 20"
+        width="16"
+        height="16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <circle cx="9" cy="9" r="5.5" />
+        <path d="m13 13 4 4" />
+      </svg>
+    </span>
+    <input
+      class="newt-input"
+      id="newt-input-group-example"
+      type="search"
+      placeholder="Username"
+    />
+    <span class="newt-input-group__trailing" aria-hidden="true">@</span>
+  </div>
+</div>
+
+<div class="newt-field" data-invalid>
+  <label class="newt-label" for="newt-input-error-example">Channel name</label>
+  <input
+    class="newt-input"
+    id="newt-input-error-example"
+    type="text"
+    value="Game Night!"
+    aria-invalid="true"
+    aria-describedby="newt-input-error-example-error"
+  />
+  <span
+    class="newt-help newt-field__help--error"
+    id="newt-input-error-example-error"
+    role="alert"
+  >
+    Use lowercase letters, numbers and hyphens only.
+  </span>
+</div>
+
+<div class="newt-field">
+  <label class="newt-label" for="newt-input-disabled-example">Server ID</label>
+  <input
+    class="newt-input"
+    id="newt-input-disabled-example"
+    type="text"
+    value="1234567890"
+    disabled
+  />
+</div>
+
+<div class="newt-field">
+  <label class="newt-label" for="newt-textarea-example">Channel topic</label>
+  <textarea
+    class="newt-textarea"
+    id="newt-textarea-example"
+    rows="3"
+    placeholder="Let everyone know what this channel is for"
+  ></textarea>
+</div>
+
+<div class="newt-field">
+  <label class="newt-label" for="newt-select-example"
+    >Hide after inactivity</label
+  >
+  <div class="newt-select-group">
+    <select class="newt-select" id="newt-select-example">
+      <option value="1h">1 hour</option>
+      <option value="1d" selected>24 hours</option>
+      <option value="3d">3 days</option>
+    </select>
+    <svg
+      class="newt-select-group__chevron"
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m5 8 5 5 5-5" />
+    </svg>
+  </div>
 </div>
 
 <div
   class="row"
   style="display: flex; align-items: center; justify-content: space-between"
 >
-  <span>Toggle label</span>
-  <div class="newt-switch" role="switch" aria-checked="false" tabindex="0">
-    <div class="newt-switch__thumb"></div>
-  </div>
+  <span id="newt-switch-example-label">Toggle label</span>
+  <label class="newt-switch">
+    <input
+      class="newt-switch__input"
+      type="checkbox"
+      role="switch"
+      aria-labelledby="newt-switch-example-label"
+    />
+    <span class="newt-switch__thumb"></span>
+  </label>
 </div>
+
+<div
+  class="row"
+  style="display: flex; align-items: center; justify-content: space-between"
+>
+  <span id="newt-switch-on-example-label">Switched on</span>
+  <label class="newt-switch">
+    <input
+      class="newt-switch__input"
+      type="checkbox"
+      role="switch"
+      checked
+      aria-labelledby="newt-switch-on-example-label"
+    />
+    <span class="newt-switch__thumb"></span>
+  </label>
+</div>
+
+<label class="newt-checkbox">
+  <input class="newt-checkbox__input" type="checkbox" checked />
+  <span class="newt-checkbox__box" aria-hidden="true">
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path class="newt-checkbox__tick" d="M3 8.5 6.5 12 13 4.5" />
+      <path class="newt-checkbox__dash" d="M4 8h8" />
+    </svg>
+  </span>
+  Remember this device
+</label>
+
+<label class="newt-checkbox">
+  <input class="newt-checkbox__input" type="checkbox" disabled />
+  <span class="newt-checkbox__box" aria-hidden="true">
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path class="newt-checkbox__tick" d="M3 8.5 6.5 12 13 4.5" />
+      <path class="newt-checkbox__dash" d="M4 8h8" />
+    </svg>
+  </span>
+  Join the beta (invite only)
+</label>

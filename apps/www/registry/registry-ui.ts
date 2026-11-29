@@ -569,8 +569,8 @@ export const ui: Registry = [
     type: "registry:ui",
     title: "Form Fields",
     description:
-      "Inputs, textareas, selects, labels, helper text, switches and checkboxes styled for the newt/ui dark theme.",
-    dependencies: ["radix-ui"],
+      "Inputs, textareas, selects, labels, helper and error text, switches and checkboxes, with two sizes, leading and trailing accessories, and ids wired by the field.",
+    dependencies: ["radix-ui", "class-variance-authority"],
     files: [
       {
         path: "ui/form-fields.tsx",

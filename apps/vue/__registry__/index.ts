@@ -2460,6 +2460,44 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "FormFieldsSizesDemo",
+    {
+      name: "FormFieldsSizesDemo",
+      type: "registry:example",
+      registryDependencies: ["form-fields"],
+      files: ["registry/bases/newt/examples/FormFieldsSizesDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/FormFieldsSizesDemo.vue")
+      ),
+    },
+  ],
+  [
+    "FormFieldsAccessoriesDemo",
+    {
+      name: "FormFieldsAccessoriesDemo",
+      type: "registry:example",
+      registryDependencies: ["form-fields"],
+      files: ["registry/bases/newt/examples/FormFieldsAccessoriesDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/FormFieldsAccessoriesDemo.vue")
+      ),
+    },
+  ],
+  [
+    "FormFieldsDisabledDemo",
+    {
+      name: "FormFieldsDisabledDemo",
+      type: "registry:example",
+      registryDependencies: ["form-fields"],
+      files: ["registry/bases/newt/examples/FormFieldsDisabledDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/FormFieldsDisabledDemo.vue")
+      ),
+    },
+  ],
+  [
     "FormFieldsTextareaDemo",
     {
       name: "FormFieldsTextareaDemo",

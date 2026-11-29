@@ -850,6 +850,39 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "form-fields-sizes-demo",
+    type: "registry:example",
+    registryDependencies: ["form-fields"],
+    files: [
+      {
+        path: "examples/form-fields-sizes-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "form-fields-accessories-demo",
+    type: "registry:example",
+    registryDependencies: ["form-fields"],
+    files: [
+      {
+        path: "examples/form-fields-accessories-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "form-fields-disabled-demo",
+    type: "registry:example",
+    registryDependencies: ["form-fields"],
+    files: [
+      {
+        path: "examples/form-fields-disabled-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "form-fields-textarea-demo",
     type: "registry:example",
     registryDependencies: ["form-fields"],

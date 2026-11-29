@@ -1278,8 +1278,8 @@
       "name": "form-fields",
       "type": "registry:ui",
       "title": "Form Fields",
-      "description": "Inputs, textareas, selects, labels, helper text, switches and checkboxes styled for the newt/ui dark theme.",
-      "dependencies": ["reka-ui"],
+      "description": "Inputs, textareas, selects, labels, helper and error text, switches and checkboxes, with two sizes, leading and trailing accessories, and ids wired by the field.",
+      "dependencies": ["reka-ui", "class-variance-authority"],
       "files": [
         {
           "path": "registry/bases/newt/ui/form-fields/Field.vue",
