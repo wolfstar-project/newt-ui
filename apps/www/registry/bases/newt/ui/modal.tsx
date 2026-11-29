@@ -40,7 +40,7 @@ const ModalClose = DialogPrimitive.Close
  * panel mounted until the animation ends. Reduced motion turns both off.
  */
 const modalContentVariants = cva(
-  "fixed inset-0 z-[100] m-auto box-border flex h-fit w-[calc(100%-2*var(--newt-space-6))] flex-col overflow-y-auto rounded-[var(--newt-radius-lg)] pb-[var(--newt-space-4)] border border-solid border-newt-border-subtle bg-newt-bg-floating text-newt-text-secondary shadow-elevation-high outline-none [&>form]:contents data-[state=open]:animate-[newt-modal-in_var(--newt-duration-slow)_var(--newt-ease-overlay)] data-[state=closed]:animate-[newt-modal-out_var(--newt-duration-fast)_var(--newt-ease-overlay)_forwards] motion-reduce:data-[state=open]:animate-none motion-reduce:data-[state=closed]:animate-none",
+  "fixed inset-0 z-[100] m-auto box-border flex h-fit w-[calc(100%-2*var(--newt-space-6))] flex-col overflow-y-auto overflow-x-hidden rounded-[var(--newt-radius-lg)] pb-[var(--newt-space-4)] border border-solid border-newt-border-subtle bg-newt-bg-floating text-newt-text-secondary shadow-elevation-high outline-none [&>form]:contents data-[state=open]:animate-[newt-modal-in_var(--newt-duration-slow)_var(--newt-ease-overlay)] data-[state=closed]:animate-[newt-modal-out_var(--newt-duration-fast)_var(--newt-ease-overlay)_forwards] motion-reduce:data-[state=open]:animate-none motion-reduce:data-[state=closed]:animate-none",
   {
     variants: {
       /* Each width is a maximum; a narrower viewport gets a narrower panel. */

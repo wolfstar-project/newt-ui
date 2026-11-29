@@ -50,6 +50,8 @@
     parts.forEach((part) => {
       part.dataset.state = "open"
     })
+    /* An overlay closed earlier and put back on the page is usable again. */
+    overlay.removeAttribute("inert")
 
     function exitAnimation(part) {
       const name = getComputedStyle(part).animationName

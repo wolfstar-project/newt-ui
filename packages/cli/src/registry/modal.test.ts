@@ -188,4 +188,18 @@ describe("modal.js close animation", () => {
     press("Escape")
     expect(overlay()?.hasAttribute("inert")).toBe(true)
   })
+
+  it("makes a closed overlay usable again when it opens once more", () => {
+    animateClose("[data-newt-modal][data-state='closed']")
+    press("Escape")
+    const shown = overlay()
+    if (!shown) throw new Error("Missing overlay")
+    shown.remove()
+    document.body.append(shown)
+    opener.focus()
+    runInThisContext(behavior)
+    expect(shown.dataset.state).toBe("open")
+    expect(shown.hasAttribute("inert")).toBe(false)
+    expect(document.activeElement).toBe(button("Cancel"))
+  })
 })
