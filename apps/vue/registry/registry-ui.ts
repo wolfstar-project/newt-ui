@@ -2444,8 +2444,9 @@ export const ui: Registry = [
     name: "tabs",
     type: "registry:ui",
     title: "Tabs",
-    description: "A pill-style tab list that switches the active tab on click.",
-    dependencies: ["reka-ui"],
+    description:
+      "Discord-inspired tabs that switch between panels, with a line variant that underlines the active tab and a pill variant that fills it.",
+    dependencies: ["reka-ui", "class-variance-authority"],
     files: [
       {
         path: "ui/tabs/Tabs.vue",

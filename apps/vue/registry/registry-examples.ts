@@ -2000,6 +2000,17 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "TabsPillDemo",
+    type: "registry:example",
+    registryDependencies: ["tabs"],
+    files: [
+      {
+        path: "examples/TabsPillDemo.vue",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "TabsControlledDemo",
     type: "registry:example",
     registryDependencies: ["tabs"],

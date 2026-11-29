@@ -3379,6 +3379,18 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "tabs-pill-demo",
+    {
+      name: "tabs-pill-demo",
+      type: "registry:example",
+      registryDependencies: ["tabs"],
+      files: ["registry/bases/newt/examples/tabs-pill-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/tabs-pill-demo")
+      ),
+    },
+  ],
+  [
     "tabs-controlled-demo",
     {
       name: "tabs-controlled-demo",

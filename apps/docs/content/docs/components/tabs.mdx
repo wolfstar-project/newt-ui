@@ -1,9 +1,11 @@
 ---
 title: "Tabs"
-description: "A pill-style tab list that switches the active tab on click."
+description: "Discord-inspired tabs that switch between panels, with a line variant that underlines the active tab and a pill variant that fills it."
 ---
 
-A pill tab group built on [Radix Tabs](https://www.radix-ui.com/primitives/docs/components/tabs) in React and [Reka UI Tabs](https://reka-ui.com/docs/components/tabs) in Vue. The primitive owns the behaviour; newt/ui owns the look. The panel is only rendered for the active tab, so a tab whose content is expensive does not cost anything until it is opened.
+A tab group built on [Radix Tabs](https://www.radix-ui.com/primitives/docs/components/tabs) in React and [Reka UI Tabs](https://reka-ui.com/docs/components/tabs) in Vue. The primitive owns the behaviour; newt/ui owns the look. The panel is only rendered for the active tab, so a tab whose content is expensive does not cost anything until it is opened.
+
+The default `line` variant draws a 2px bar under the active tab, over a 2px rail as wide as the list. The bar grows in when its tab opens. Hover brightens the label, and keyboard focus draws a 2px ring in `--newt-focus-ring`.
 
 <ComponentPreview name="tabs" />
 
@@ -16,6 +18,12 @@ A pill tab group built on [Radix Tabs](https://www.radix-ui.com/primitives/docs/
 <Usage name="tabs" />
 
 ## Examples
+
+### Pill
+
+Set `variant="pill"` on `TabsList` to fill the active tab with a pill instead of underlining it. The list then is only as wide as its tabs. The same prop has the same name in React and Vue.
+
+<ComponentPreview name="tabs" variant="pill" />
 
 ### Controlled
 
@@ -37,7 +45,7 @@ A trigger is a native button and takes `disabled`. The trigger dims itself and l
 
 ### Many tabs
 
-The list is never wider than its container. If the triggers do not fit, the list scrolls sideways and the triggers keep their width. An arrow key moves focus to the next trigger, and the browser scrolls that trigger into view.
+The list is never wider than its container. If the triggers do not fit, the list scrolls sideways and the triggers keep their width. The scrollbar is hidden, so the list keeps its height. An arrow key moves focus to the next trigger, and the browser scrolls that trigger into view with its focus ring.
 
 <ComponentPreview name="tabs" variant="overflow" />
 
@@ -84,6 +92,19 @@ The list is never wider than its container. If the triggers do not fit, the list
 />
 
 <PropsTable
+  of="TabsList"
+  rows={[
+    {
+      name: "variant",
+      type: '"line" | "pill"',
+      description:
+        "`line` draws a bar under the active tab; `pill` fills the active tab. The triggers in the list follow it.",
+      default: '"line"',
+    },
+  ]}
+/>
+
+<PropsTable
   of="TabsTrigger"
   rows={[
     {
@@ -115,7 +136,13 @@ Every part also accepts the native attributes of the element it renders, and a `
 
 ## Accessibility
 
-It implements the tabs pattern: `TabsList` is the `role="tablist"`, `aria-selected` on the triggers, `aria-controls` and `aria-labelledby` linking each pair. Only the active trigger is in the tab order; `Left` and `Right` move between triggers, `Home` and `End` jump to the ends.
+It implements the tabs pattern: `TabsList` is the `role="tablist"`, `aria-selected` on the triggers, `aria-controls` and `aria-labelledby` linking each pair. Only the active trigger is in the tab order; `Left` and `Right` move between triggers, `Home` and `End` jump to the ends. Pass `dir="rtl"` to `Tabs` in a right-to-left layout, and `Left` and `Right` swap.
+
+- A focused trigger draws a 2px `--newt-focus-ring` outline 2px outside its edge. The list keeps 4px of padding, so the ring is not cut off when the list scrolls.
+- The active tab is marked by its label colour as well as by the bar or the pill, so the state does not depend on the indicator alone.
+- A disabled trigger is dimmed to half opacity and does not react to hover.
+- Under `prefers-reduced-motion: reduce`, the indicator and the colours change without a transition.
+- In the HTML version, `tabs.js` gives the same keyboard behaviour: it moves the tab order with the active tab and shows the panel a tab names in `aria-controls`.
 
 ## Tokens
 

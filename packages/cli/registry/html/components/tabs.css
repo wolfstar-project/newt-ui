@@ -1,32 +1,145 @@
-/* newt-ui · Pill Tabs */
+/* newt-ui · Tabs */
 
+/*
+ * `.newt-tabs` is the tab list. The base class is the `line` variant: a 2px
+ * bar under the active tab, over a 2px rail as wide as the list.
+ * `.newt-tabs--pill` fills the active tab with a pill instead.
+ *
+ * A list whose tabs do not fit scrolls sideways, with its scrollbar hidden;
+ * a tab that takes focus scrolls into view. A scroll box clips at its padding
+ * edge, so the list carries 4px of padding, and the same negative margin so
+ * the tabs still line up with the content around them: a focus ring stays
+ * whole. The rail is a background, so it stays in place while the tabs
+ * scroll over it. Every token from the restyle carries a fallback, so a
+ * project with an older `tokens.css` keeps the same box.
+ */
 .newt-tabs {
+  box-sizing: border-box;
   display: flex;
-  gap: 4px;
-  background: var(--newt-bg-base);
-  padding: 4px;
-  border-radius: var(--newt-radius-md);
-  width: fit-content;
-  /* A row wider than its container scrolls instead of being clipped. */
-  max-width: 100%;
+  gap: var(--newt-space-8, 32px);
+  inline-size: calc(100% + 2 * var(--newt-space-1));
+  margin: calc(-1 * var(--newt-space-1));
+  padding: var(--newt-space-1);
   overflow-x: auto;
+  scroll-padding-inline: var(--newt-space-2);
+  scrollbar-width: none;
+  background-image: linear-gradient(
+    var(--newt-border-subtle, rgba(151, 151, 159, 0.122)),
+    var(--newt-border-subtle, rgba(151, 151, 159, 0.122))
+  );
+  background-repeat: no-repeat;
+  background-position: center bottom var(--newt-space-1);
+  background-size: calc(100% - 2 * var(--newt-space-1)) 2px;
 }
+.newt-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+/*
+ * Leaving a hover is quick (`--newt-duration-instant`, ease-in); arriving is
+ * a little slower (`--newt-duration-base`, ease-out).
+ */
 .newt-tab {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
   flex-shrink: 0;
-  padding: 6px 14px;
-  border-radius: var(--newt-radius-sm);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--newt-text-muted);
-  background: transparent;
+  align-items: center;
+  justify-content: center;
+  gap: var(--newt-space-2);
+  padding: 0 0 var(--newt-space-4, 16px);
   border: none;
+  border-radius: var(--newt-radius-sm);
+  background: transparent;
+  color: var(--newt-text-muted);
+  font-family: var(--newt-font-sans);
+  font-size: var(--newt-font-size-sm);
+  font-weight: var(--newt-font-weight-medium, 500);
+  line-height: var(--newt-line-height-tight, 1.25);
+  white-space: nowrap;
   cursor: pointer;
-  transition: all var(--newt-duration-fast) var(--newt-ease);
+  user-select: none;
+  transition-property: color, background-color;
+  transition-duration: var(--newt-duration-instant, 50ms);
+  transition-timing-function: var(--newt-ease-in, ease-in);
+}
+
+/* The line indicator: each tab draws its own and grows it when it opens. */
+.newt-tab::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 2px;
+  border-radius: var(--newt-radius-full);
+  background: var(--newt-brand);
+  opacity: 0;
+  transform: scaleX(0);
+  transition-property: transform, opacity;
+  transition-duration: var(--newt-duration-instant, 50ms);
+  transition-timing-function: var(--newt-ease-in, ease-in);
+}
+
+.newt-tab:hover:not(.newt-tab--active, :disabled, [aria-disabled="true"]) {
+  color: var(--newt-text-secondary);
+  transition-duration: var(--newt-duration-base);
+  transition-timing-function: var(--newt-ease-out, ease-out);
 }
 .newt-tab--active {
-  background: var(--newt-bg-elevated);
   color: var(--newt-text-primary);
 }
-.newt-tab:hover:not(.newt-tab--active) {
-  color: var(--newt-text-secondary);
+.newt-tab--active::after {
+  opacity: 1;
+  transform: scaleX(1);
+  transition-duration: var(--newt-duration-base);
+  transition-timing-function: var(--newt-ease-out, ease-out);
+}
+.newt-tab:focus-visible {
+  outline: 2px solid var(--newt-focus-ring, var(--newt-text-link));
+  outline-offset: 2px;
+}
+.newt-tab:disabled,
+.newt-tab[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Pill: the active tab is filled, the others fill lightly on hover. */
+.newt-tabs--pill {
+  gap: var(--newt-space-2);
+  inline-size: fit-content;
+  max-inline-size: calc(100% + 2 * var(--newt-space-1));
+  background-image: none;
+}
+.newt-tabs--pill .newt-tab {
+  min-block-size: var(--newt-control-sm, 32px);
+  padding: var(--newt-space-1) var(--newt-space-3);
+  border-radius: var(--newt-radius-full);
+}
+.newt-tabs--pill .newt-tab::after {
+  display: none;
+}
+.newt-tabs--pill
+  .newt-tab:hover:not(.newt-tab--active, :disabled, [aria-disabled="true"]) {
+  background: var(--newt-bg-hover);
+}
+.newt-tabs--pill .newt-tab--active {
+  background: var(--newt-bg-active);
+}
+
+/* The panel a tab opens. It sits after the list, not inside it. */
+.newt-tab-panel {
+  margin-block-start: var(--newt-space-4, 16px);
+  border-radius: var(--newt-radius-sm);
+}
+.newt-tab-panel:focus-visible {
+  outline: 2px solid var(--newt-focus-ring, var(--newt-text-link));
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .newt-tab,
+  .newt-tab::after {
+    transition-property: none;
+  }
 }

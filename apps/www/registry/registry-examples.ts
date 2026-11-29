@@ -2000,6 +2000,17 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "tabs-pill-demo",
+    type: "registry:example",
+    registryDependencies: ["tabs"],
+    files: [
+      {
+        path: "examples/tabs-pill-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "tabs-controlled-demo",
     type: "registry:example",
     registryDependencies: ["tabs"],

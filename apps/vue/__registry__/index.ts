@@ -3751,6 +3751,18 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "TabsPillDemo",
+    {
+      name: "TabsPillDemo",
+      type: "registry:example",
+      registryDependencies: ["tabs"],
+      files: ["registry/bases/newt/examples/TabsPillDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/TabsPillDemo.vue")
+      ),
+    },
+  ],
+  [
     "TabsControlledDemo",
     {
       name: "TabsControlledDemo",

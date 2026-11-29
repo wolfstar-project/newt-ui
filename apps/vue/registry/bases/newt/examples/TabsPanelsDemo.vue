@@ -22,20 +22,20 @@ import {
     </TabsList>
     <TabsContent
       value="overview"
-      class="px-2.5 pt-2 text-sm leading-5 text-newt-text-secondary"
+      class="text-sm leading-5 text-newt-text-secondary"
     >
       Rename the server, change its icon and pick the channel new members land
       in.
     </TabsContent>
     <TabsContent
       value="roles"
-      class="px-2.5 pt-2 text-sm leading-5 text-newt-text-secondary"
+      class="text-sm leading-5 text-newt-text-secondary"
     >
       Three roles. Drag one above another to give it precedence.
     </TabsContent>
     <TabsContent
       value="invites"
-      class="px-2.5 pt-2 text-sm leading-5 text-newt-text-secondary"
+      class="text-sm leading-5 text-newt-text-secondary"
     >
       One active invite link, used 12 times, expiring in 6 days.
     </TabsContent>
