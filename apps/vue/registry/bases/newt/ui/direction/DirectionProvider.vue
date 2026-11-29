@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ConfigProvider } from "reka-ui"
+import { ConfigProvider, injectConfigProviderContext } from "reka-ui"
 import { provide, toRef } from "vue"
 
 import { DIRECTION_KEY, type Direction } from "./useDirection"
@@ -11,14 +11,28 @@ import { DIRECTION_KEY, type Direction } from "./useDirection"
  * make a decision the CSS cannot: which arrow key advances a list. Reka
  * primitives read their direction from `ConfigProvider`, not from `dir`, so
  * this sets that provider too.
+ *
+ * A `ConfigProvider` does not inherit from the one above it: a prop it is not
+ * given falls back to its default. So the settings of an outer provider, such
+ * as the locale and id generator Nuxt UI's `UApp` sets, are passed on, and
+ * only `dir` changes. With no outer provider, Reka's defaults apply.
  */
 const props = defineProps<{ dir: Direction }>()
+
+const parent = injectConfigProviderContext(null)
 
 provide(DIRECTION_KEY, toRef(props, "dir"))
 </script>
 
 <template>
-  <ConfigProvider :dir="props.dir">
+  <ConfigProvider
+    :dir="props.dir"
+    :locale="parent?.locale?.value"
+    :scroll-body="parent?.scrollBody?.value"
+    :nonce="parent?.nonce?.value"
+    :teleport-to="parent?.teleportTo?.value"
+    :use-id="parent?.useId"
+  >
     <div :dir="props.dir">
       <slot />
     </div>
