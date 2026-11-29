@@ -1,39 +1,166 @@
 /* newt-ui · Modal */
 
+/*
+ * The overlay centres the dialog and keeps a 24px margin around it, so a
+ * dialog never touches the viewport edge and never grows past its height: the
+ * body scrolls instead.
+ */
 .newt-modal-overlay {
   position: fixed;
   inset: 0;
-  background: var(--newt-overlay);
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: var(--newt-space-6, 24px);
+  background: var(--newt-overlay);
   z-index: 100;
+  animation: newt-modal-overlay-in var(--newt-duration-slow, 200ms)
+    var(--newt-ease-overlay, cubic-bezier(0.2, 0, 0, 1));
 }
+/* Closing plays the opening backwards. The script removes it when it ends. */
+.newt-modal-overlay[data-state="closed"] {
+  animation: newt-modal-overlay-out var(--newt-duration-fast)
+    var(--newt-ease-overlay, cubic-bezier(0.2, 0, 0, 1)) forwards;
+  pointer-events: none;
+}
+
+/*
+ * `md` (480px) is the default size. `--sm` is 400px and `--lg` 680px. Each is
+ * a maximum: a narrower viewport gets a dialog as wide as the overlay allows.
+ */
 .newt-modal {
-  background: var(--newt-bg-elevated);
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  max-inline-size: 480px;
+  max-block-size: min(800px, 100%);
+  overflow: hidden;
+  background: var(--newt-bg-floating);
+  border: 1px solid var(--newt-border-subtle, rgba(151, 151, 159, 0.122));
   border-radius: var(--newt-radius-lg);
-  width: 440px;
-  max-width: 90vw;
   box-shadow: var(--newt-shadow-elevation-high);
+  color: var(--newt-text-secondary);
   /* It takes focus only when it has no control to give it to. */
   outline: none;
+  animation: newt-modal-in var(--newt-duration-slow, 200ms)
+    var(--newt-ease-overlay, cubic-bezier(0.2, 0, 0, 1));
 }
+.newt-modal[data-state="closed"] {
+  animation: newt-modal-out var(--newt-duration-fast)
+    var(--newt-ease-overlay, cubic-bezier(0.2, 0, 0, 1)) forwards;
+}
+.newt-modal--sm {
+  max-inline-size: 400px;
+  max-block-size: min(720px, 100%);
+}
+.newt-modal--md {
+  max-inline-size: 480px;
+  max-block-size: min(800px, 100%);
+}
+.newt-modal--lg {
+  max-inline-size: 680px;
+  max-block-size: 100%;
+}
+
+/*
+ * `scale` leaves `transform` free, so a stylesheet that positions the dialog
+ * with a transform keeps its position while it animates.
+ */
+@keyframes newt-modal-in {
+  from {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+@keyframes newt-modal-out {
+  to {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+@keyframes newt-modal-overlay-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes newt-modal-overlay-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/*
+ * The header and the footer keep their size; the body takes what is left and
+ * scrolls. The spacing is 24px at the top, at the sides and between the
+ * parts, and 16px under the footer.
+ */
 .newt-modal__header {
-  padding: 16px 16px 0;
-  font-size: 20px;
-  font-weight: 600;
+  flex-shrink: 0;
+  padding: var(--newt-space-6, 24px) var(--newt-space-6, 24px)
+    var(--newt-space-2);
+  font-size: var(--newt-font-size-lg, 20px);
+  font-weight: var(--newt-font-weight-semibold, 600);
+  line-height: var(--newt-line-height-tight, 1.25);
+  color: var(--newt-text-primary);
+  overflow-wrap: break-word;
+}
+/* Room for a `.newt-modal__close` control in the corner. */
+.newt-modal__header--dismissable {
+  padding-inline-end: calc(
+    var(--newt-space-2) + var(--newt-control-sm, 32px) + var(--newt-space-2)
+  );
+}
+.newt-modal__title {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+.newt-modal__description {
+  margin: var(--newt-space-2) 0 0;
+  font-size: var(--newt-font-size-md, 16px);
+  font-weight: var(--newt-font-weight-normal, 400);
+  line-height: var(--newt-line-height-tight, 1.25);
+  color: var(--newt-text-secondary);
 }
 .newt-modal__body {
-  padding: 16px;
-  font-size: 14px;
+  flex: 0 1 auto;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--newt-space-4, 16px) var(--newt-space-6, 24px)
+    var(--newt-space-2);
+  font-size: var(--newt-font-size-md, 16px);
+  line-height: var(--newt-line-height-tight, 1.25);
   color: var(--newt-text-secondary);
-  line-height: 20px;
+  overflow-wrap: break-word;
 }
 .newt-modal__footer {
-  padding: 16px;
-  background: var(--newt-bg-surface);
-  border-radius: 0 0 var(--newt-radius-lg) var(--newt-radius-lg);
+  flex-shrink: 0;
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 8px;
+  gap: var(--newt-space-2);
+  padding: var(--newt-space-4, 16px) var(--newt-space-6, 24px);
+}
+/*
+ * A close control in the top corner, outside the header so its label stays
+ * out of the dialog's name. It is a `.newt-btn .newt-btn--secondary
+ * .newt-btn--icon`; this rule only places it.
+ */
+.newt-modal__close {
+  position: absolute;
+  inset-block-start: var(--newt-space-3, 12px);
+  inset-inline-end: var(--newt-space-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .newt-modal-overlay,
+  .newt-modal-overlay[data-state="closed"],
+  .newt-modal,
+  .newt-modal[data-state="closed"] {
+    animation: none;
+  }
 }

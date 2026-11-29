@@ -4,6 +4,12 @@
  * itself when it has none), Tab and Shift+Tab cycle inside it, and Escape, a
  * press of the overlay or a `[data-newt-modal-close]` control removes it and
  * hands focus back to the element that held it before.
+ *
+ * The overlay and the dialog carry `data-state="open"` or `"closed"`.
+ * Closing lets go of the keyboard and returns focus at once, then plays the
+ * close animation and removes the overlay when every animated part has ended.
+ * With no animation (reduced motion, or a stylesheet without one) it goes at
+ * once. A second close request while it is leaving does nothing.
  */
 
 /* A block, so the script can be included twice without redeclaring. */
@@ -36,11 +42,40 @@
      * no outside element to hand focus back to. */
     const inside = dialog.contains(active)
     const opener = inside ? null : active
+    const parts = dialog === overlay ? [overlay] : [overlay, dialog]
+    let closed = false
+
+    parts.forEach((part) => {
+      part.dataset.state = "open"
+    })
+
+    function animated(part) {
+      const name = getComputedStyle(part).animationName
+      return Boolean(name) && name !== "none"
+    }
 
     function close() {
-      overlay.remove()
+      if (closed) return
+      closed = true
       document.removeEventListener("keydown", onKeyDown)
+      parts.forEach((part) => {
+        part.dataset.state = "closed"
+      })
       if (opener instanceof HTMLElement && opener.isConnected) opener.focus()
+      const pending = new Set(parts.filter(animated))
+      if (pending.size === 0) {
+        overlay.remove()
+        return
+      }
+      const settle = (event) => {
+        pending.delete(event.target)
+        if (pending.size > 0) return
+        overlay.removeEventListener("animationend", settle)
+        overlay.removeEventListener("animationcancel", settle)
+        overlay.remove()
+      }
+      overlay.addEventListener("animationend", settle)
+      overlay.addEventListener("animationcancel", settle)
     }
 
     function onKeyDown(event) {

@@ -87,3 +87,78 @@ describe("modal.js", () => {
     expect(document.activeElement).toBe(opener)
   })
 })
+
+/*
+ * jsdom reads `animation-name` from a stylesheet, so a rule stands in for the
+ * real close animation. It never fires `animationend` itself; the tests do.
+ */
+function animateClose(selector: string) {
+  const sheet = document.createElement("style")
+  sheet.textContent = `${selector} { animation-name: newt-test-out }`
+  document.head.append(sheet)
+}
+
+function overlay() {
+  return document.querySelector<HTMLElement>("[data-newt-modal]")
+}
+
+function dialog() {
+  return document.querySelector<HTMLElement>("[role='dialog']")
+}
+
+describe("modal.js close animation", () => {
+  beforeEach(() => {
+    document.head.innerHTML = ""
+  })
+
+  it("marks the overlay and the dialog open", () => {
+    expect(overlay()?.dataset.state).toBe("open")
+    expect(dialog()?.dataset.state).toBe("open")
+  })
+
+  it("keeps the overlay until its close animation ends", () => {
+    animateClose("[data-newt-modal][data-state='closed']")
+    press("Escape")
+    expect(overlay()).not.toBeNull()
+    expect(overlay()?.dataset.state).toBe("closed")
+    expect(dialog()?.dataset.state).toBe("closed")
+    expect(document.activeElement).toBe(opener)
+    overlay()?.dispatchEvent(new Event("animationend", { bubbles: true }))
+    expect(overlay()).toBeNull()
+  })
+
+  it("waits for the dialog's animation and the overlay's", () => {
+    animateClose("[data-state='closed']")
+    press("Escape")
+    const shown = overlay()
+    dialog()?.dispatchEvent(new Event("animationend", { bubbles: true }))
+    expect(shown?.isConnected).toBe(true)
+    shown?.dispatchEvent(new Event("animationend", { bubbles: true }))
+    expect(shown?.isConnected).toBe(false)
+  })
+
+  it("removes the overlay when an animation is cancelled", () => {
+    animateClose("[data-newt-modal][data-state='closed']")
+    press("Escape")
+    overlay()?.dispatchEvent(new Event("animationcancel", { bubbles: true }))
+    expect(overlay()).toBeNull()
+  })
+
+  it("lets go of the keyboard while it closes", () => {
+    animateClose("[data-newt-modal][data-state='closed']")
+    press("Escape")
+    const tab = press("Tab")
+    expect(tab.defaultPrevented).toBe(false)
+    expect(document.activeElement).toBe(opener)
+  })
+
+  it("closes once when asked twice during the animation", () => {
+    animateClose("[data-newt-modal][data-state='closed']")
+    button("Cancel").click()
+    const other = document.createElement("button")
+    document.body.append(other)
+    other.focus()
+    button("Cancel").click()
+    expect(document.activeElement).toBe(other)
+  })
+})
