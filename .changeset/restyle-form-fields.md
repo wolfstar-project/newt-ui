@@ -10,4 +10,8 @@ Breaking changes:
 - The `size` prop of `Input` and `Select` is now the `sm` or `md` variant. The native `size` attribute is no longer available.
 - Vue `controlClassName` is removed from `form-fields`.
 - The HTML switch needs a native `<input type="checkbox" role="switch" class="newt-switch__input">` inside `.newt-switch`. `.newt-switch--on` is removed; the state comes from `:checked`.
+- `Label` is 16px medium text in the primary colour, instead of 12px bold uppercase text in the secondary colour.
+- A switch that is on is the brand colour instead of green.
+- The text in an input, textarea and select is 16px instead of 14px.
+- The radius of an input, textarea and select is 8px instead of 4px.
 - A bare `<select class="newt-select">` shows no arrow. Wrap it in `.newt-select-group` with a `.newt-select-group__chevron` icon.
