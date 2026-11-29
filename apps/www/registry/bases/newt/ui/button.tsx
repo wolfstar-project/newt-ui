@@ -18,7 +18,7 @@ const buttonVariants = cva(
         secondary:
           "bg-newt-bg-hover text-newt-text-primary hover:bg-newt-bg-active",
         danger: "bg-newt-danger text-newt-on-accent hover:bg-newt-danger-hover",
-        success: "bg-newt-online text-newt-on-accent hover:brightness-90",
+        success: "bg-newt-success text-newt-on-accent hover:brightness-90",
         link: "bg-transparent text-newt-text-link hover:underline",
       },
       /*

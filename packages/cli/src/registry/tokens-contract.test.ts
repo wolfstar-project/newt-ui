@@ -70,6 +70,7 @@ const RESTYLE_TOKENS = [
   "newt-border-strong",
   "newt-text-danger",
   "newt-text-brand",
+  "newt-success",
 ]
 const THEMED_TOKENS = [
   "newt-focus-ring",
@@ -77,6 +78,7 @@ const THEMED_TOKENS = [
   "newt-border-strong",
   "newt-text-danger",
   "newt-text-brand",
+  "newt-success",
 ]
 const TEXT_TOKENS = [
   "newt-text-primary",
@@ -121,6 +123,13 @@ const SYNTAX_TOKENS = [
   "newt-code-function",
 ]
 const CODE_HOST_SURFACES = [...SURFACE_TOKENS, "newt-bg-floating"]
+
+/*
+ * Fills that carry `--newt-on-accent` label text: the primary, success and
+ * danger buttons. The status green stays a graphic colour; the success
+ * button has its own fill so its label stays readable.
+ */
+const ACCENT_FILLS = ["newt-brand", "newt-success", "newt-danger"]
 
 /*
  * Custom properties a parent component or the consumer sets on purpose, such
@@ -239,6 +248,21 @@ describe("tokens.css contract", () => {
           ),
         }))
       ).filter(({ ratio }) => ratio < 4.5)
+      expect(failures).toEqual([])
+    }
+  )
+
+  it.each(["dark", "light"] as const)(
+    "keeps label text readable on accent fills (%s)",
+    (theme) => {
+      const values = themes[theme]
+      const failures = ACCENT_FILLS.map((fill) => ({
+        pair: `newt-on-accent on ${fill}`,
+        ratio: contrastRatio(
+          values["newt-on-accent"] ?? "",
+          values[fill] ?? ""
+        ),
+      })).filter(({ ratio }) => !(ratio >= 4.5))
       expect(failures).toEqual([])
     }
   )

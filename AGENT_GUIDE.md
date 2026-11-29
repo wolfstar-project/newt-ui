@@ -71,23 +71,24 @@ a raw hex code.
 
 ## 3. Reference palette (dark theme)
 
-| Token                                              | Value                                         | Use for                            |
-| -------------------------------------------------- | --------------------------------------------- | ---------------------------------- |
-| `--newt-bg-base`                                   | `#2c2d32`                                     | App background, deepest layer      |
-| `--newt-bg-surface`                                | `#323339`                                     | Sidebars, channel lists            |
-| `--newt-bg-elevated`                               | `#36373e`                                     | Cards, main content, modals        |
-| `--newt-border`                                    | `rgba(151, 151, 159, 0.2)`                    | Hairlines, dividers                |
-| `--newt-border-subtle`                             | `rgba(151, 151, 159, 0.122)`                  | Edges of floating lists and menus  |
-| `--newt-border-strong`                             | `rgba(151, 151, 159, 0.439)`                  | Hovered control edges              |
-| `--newt-focus-ring`                                | `#6aa8f4`                                     | Keyboard focus outline             |
-| `--newt-text-primary`                              | `#ffffff`                                     | Headings, primary text             |
-| `--newt-text-secondary`                            | `#c5c6ca`                                     | Body text                          |
-| `--newt-text-muted`                                | `#abacb2`                                     | Captions, placeholders             |
-| `--newt-text-danger`                               | `#ffa09b`                                     | Error text and error edges         |
-| `--newt-text-brand`                                | `#94a8ff`                                     | Brand colour drawn as text or line |
-| `--newt-brand`                                     | `#5865f2`                                     | Primary actions, links-as-buttons  |
-| `--newt-online` / `--idle` / `--dnd` / `--offline` | `#23a55a` / `#f0b232` / `#f23f43` / `#80848e` | Presence states                    |
-| `--newt-danger`                                    | `#d22d39`                                     | Destructive actions                |
+| Token                                              | Value                                         | Use for                              |
+| -------------------------------------------------- | --------------------------------------------- | ------------------------------------ |
+| `--newt-bg-base`                                   | `#2c2d32`                                     | App background, deepest layer        |
+| `--newt-bg-surface`                                | `#323339`                                     | Sidebars, channel lists              |
+| `--newt-bg-elevated`                               | `#36373e`                                     | Cards, main content, modals          |
+| `--newt-border`                                    | `rgba(151, 151, 159, 0.2)`                    | Hairlines, dividers                  |
+| `--newt-border-subtle`                             | `rgba(151, 151, 159, 0.122)`                  | Edges of floating lists and menus    |
+| `--newt-border-strong`                             | `rgba(151, 151, 159, 0.439)`                  | Hovered control edges                |
+| `--newt-focus-ring`                                | `#6aa8f4`                                     | Keyboard focus outline               |
+| `--newt-text-primary`                              | `#ffffff`                                     | Headings, primary text               |
+| `--newt-text-secondary`                            | `#c5c6ca`                                     | Body text                            |
+| `--newt-text-muted`                                | `#abacb2`                                     | Captions, placeholders               |
+| `--newt-text-danger`                               | `#ffa09b`                                     | Error text and error edges           |
+| `--newt-text-brand`                                | `#94a8ff`                                     | Brand colour drawn as text or line   |
+| `--newt-brand`                                     | `#5865f2`                                     | Primary actions, links-as-buttons    |
+| `--newt-online` / `--idle` / `--dnd` / `--offline` | `#23a55a` / `#f0b232` / `#f23f43` / `#80848e` | Presence states                      |
+| `--newt-danger`                                    | `#d22d39`                                     | Destructive actions                  |
+| `--newt-success`                                   | `#1d8749`                                     | Success button fill under white text |
 
 If Discord changes a brand color, update only this table and `:root` — never
 chase down hardcoded hex values across components.
