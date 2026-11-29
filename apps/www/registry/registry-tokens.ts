@@ -78,9 +78,9 @@ export const newtTokens = {
   "newt-code-bg": "rgba(88, 101, 242, 0.078)",
   "newt-embed-bg": "rgba(255, 255, 255, 0.05)",
   "newt-embed-border": "rgba(255, 255, 255, 0.08)",
-  "newt-code-keyword": "#569cd6",
-  "newt-code-string": "#ce9178",
-  "newt-code-comment": "#6a9955",
+  "newt-code-keyword": "#75aede",
+  "newt-code-string": "#d39c85",
+  "newt-code-comment": "#8ab477",
   "newt-code-function": "#dcdcaa",
   "newt-font-sans":
     '"Inter", "gg sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
@@ -157,7 +157,7 @@ export const newtTokensLight = {
   "newt-embed-border": "rgba(6, 6, 7, 0.08)",
   "newt-code-keyword": "#0000ff",
   "newt-code-string": "#a31515",
-  "newt-code-comment": "#008000",
+  "newt-code-comment": "#007e00",
   "newt-code-function": "#795e26",
   "newt-shadow-elevation-low":
     "0 1px 0 rgba(6,6,7,0.1), 0 1.5px 0 rgba(6,6,7,0.025), 0 2px 0 rgba(6,6,7,0.025)",

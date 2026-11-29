@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
 
 import { parseTokensCss } from "../utils/tokens"
-import { contrastRatio } from "./contrast"
+import { composite, contrastRatio } from "./contrast"
 import {
   assignedTokens,
   isMotionGuarded,
@@ -111,6 +111,18 @@ const FLOATING_GRAPHIC_PAIRS = [
 ] as const
 
 /*
+ * Syntax colours draw on the code block surface, which is translucent and so
+ * takes the colour of whatever it sits on: a message, a card, or a modal.
+ */
+const SYNTAX_TOKENS = [
+  "newt-code-keyword",
+  "newt-code-string",
+  "newt-code-comment",
+  "newt-code-function",
+]
+const CODE_HOST_SURFACES = [...SURFACE_TOKENS, "newt-bg-floating"]
+
+/*
  * Custom properties a parent component or the consumer sets on purpose, such
  * as a swatch colour or a scrollbar inset. They are not tokens, so tokens.css
  * does not declare them.
@@ -210,6 +222,23 @@ describe("tokens.css contract", () => {
           ratio: contrastRatio(values[text] ?? "", values[surface] ?? ""),
         }))
         .filter(({ ratio }) => ratio < 4.5)
+      expect(failures).toEqual([])
+    }
+  )
+
+  it.each(["dark", "light"] as const)(
+    "keeps code syntax readable on the code surface (%s)",
+    (theme) => {
+      const values = themes[theme]
+      const failures = SYNTAX_TOKENS.flatMap((syntax) =>
+        CODE_HOST_SURFACES.map((surface) => ({
+          pair: `${syntax} on newt-code-bg over ${surface}`,
+          ratio: contrastRatio(
+            values[syntax] ?? "",
+            composite(values["newt-code-bg"] ?? "", values[surface] ?? "")
+          ),
+        }))
+      ).filter(({ ratio }) => ratio < 4.5)
       expect(failures).toEqual([])
     }
   )
