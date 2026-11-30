@@ -67,7 +67,7 @@ const wiring = computed(() =>
     :hidden="boxHidden"
     :data-invalid="wiring.invalid || undefined"
     :data-disabled="disabled || undefined"
-    :class="cn(controlVariants({ size }), className)"
+    :class="cn(controlVariants({ size }), boxHidden && 'hidden', className)"
   >
     <select
       v-bind="attrs"

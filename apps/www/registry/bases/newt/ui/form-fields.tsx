@@ -169,7 +169,7 @@ Label.displayName = "Label"
  * edge, the hover and the ring alike.
  */
 const controlBoxClassName =
-  "box-border w-full rounded-[var(--newt-radius-md)] border border-solid border-newt-border bg-newt-bg-input font-[family-name:var(--newt-font-sans)] text-[length:var(--newt-font-size-md)] font-[number:var(--newt-font-weight-normal)] text-newt-text-primary transition-[border-color,outline-color] duration-instant ease-newt-in hover:duration-base hover:ease-newt-out motion-reduce:transition-none [&:not([data-invalid]):not([data-disabled]):not(:disabled):not(:has(:disabled)):not(:focus-within):hover]:border-newt-border-strong focus-within:border-newt-focus-ring focus-within:outline focus-within:outline-2 focus-within:outline-offset-[-2px] focus-within:outline-newt-focus-ring data-[invalid]:border-newt-text-danger data-[invalid]:focus-within:border-newt-text-danger data-[invalid]:focus-within:outline-newt-text-danger data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 disabled:cursor-not-allowed disabled:opacity-50 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50 leading-[var(--newt-line-height-tight)]"
+  "box-border w-full rounded-[var(--newt-radius-md)] border border-solid border-newt-border bg-newt-bg-input font-[family-name:var(--newt-font-sans)] text-[length:var(--newt-font-size-md)] font-[number:var(--newt-font-weight-normal)] text-newt-text-primary transition-[border-color,outline-color] duration-instant ease-newt-in hover:duration-base hover:ease-newt-out motion-reduce:transition-none [&:not([data-invalid]):not([data-disabled]):not(:disabled):not(:has(>input:disabled,>select:disabled)):not(:focus-within):hover]:border-newt-border-strong focus-within:border-newt-focus-ring focus-within:outline focus-within:outline-2 focus-within:outline-offset-[-2px] focus-within:outline-newt-focus-ring data-[invalid]:border-newt-text-danger data-[invalid]:focus-within:border-newt-text-danger data-[invalid]:focus-within:outline-newt-text-danger data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 disabled:cursor-not-allowed disabled:opacity-50 [&:has(>input:disabled,>select:disabled)]:cursor-not-allowed [&:has(>input:disabled,>select:disabled)]:opacity-50 leading-[var(--newt-line-height-tight)]"
 
 const controlVariants = cva(
   cn(controlBoxClassName, "relative flex items-center"),
@@ -241,7 +241,9 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     })
     /* A hidden input holds a form value and draws nothing, so it has no box. */
     if (type === "hidden") {
-      return <input ref={ref} type="hidden" id={id} {...props} />
+      return (
+        <input ref={ref} type="hidden" id={id} disabled={disabled} {...props} />
+      )
     }
     const hasLeading = leading !== undefined && leading !== null
     const hasTrailing = trailing !== undefined && trailing !== null
@@ -254,6 +256,11 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         className={cn(
           controlVariants({ size }),
           "cursor-text",
+          /*
+           * Tailwind v3's preflight hides `[hidden]` without `!important`,
+           * so the box's `flex` would win; `hidden` replaces it.
+           */
+          hidden && "hidden",
           hasLeading && "ps-[var(--newt-space-1)]",
           hasTrailing && "pe-[var(--newt-space-1)]",
           className
@@ -382,7 +389,7 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
         hidden={hidden}
         data-invalid={wiring.invalid || undefined}
         data-disabled={disabled || undefined}
-        className={cn(controlVariants({ size }), className)}
+        className={cn(controlVariants({ size }), hidden && "hidden", className)}
       >
         <select
           ref={ref}

@@ -59,7 +59,11 @@ const slots = defineSlots<{
 
 const model = defineModel<string | number>()
 const attrs = useAttrs()
-/* `hidden` reaches the native element, and the box hides with it. */
+/*
+ * `hidden` reaches the native element, and the box hides with it. The class
+ * matters on Tailwind v3, whose preflight hides `[hidden]` without
+ * `!important`, so the `flex` of the box would win.
+ */
 const boxHidden = computed(
   () => attrs.hidden !== undefined && attrs.hidden !== false
 )
@@ -83,6 +87,7 @@ const wiring = computed(() =>
     v-model="model"
     type="hidden"
     :id="id"
+    :disabled="disabled"
   />
   <div
     v-else
@@ -93,6 +98,7 @@ const wiring = computed(() =>
       cn(
         controlVariants({ size }),
         'cursor-text',
+        boxHidden && 'hidden',
         slots.leading && 'ps-[var(--newt-space-1)]',
         slots.trailing && 'pe-[var(--newt-space-1)]',
         className
