@@ -59,3 +59,35 @@ describe("select-menu.js", () => {
     ).toBe("Option one")
   })
 })
+
+function panel() {
+  const found = document.querySelector<HTMLElement>(".newt-select-menu__panel")
+  if (!found) throw new Error("Missing select-menu panel")
+  return found
+}
+
+/* Open, then close with a closing animation the script has to wait for. */
+function closeAnimated() {
+  trigger().click()
+  expect(panel().hidden).toBe(false)
+  panel().style.animationName = "newt-select-menu-out"
+  trigger().click()
+  expect(panel().dataset.state).toBe("closed")
+}
+
+describe("select-menu.js closing", () => {
+  it("waits for the panel's own closing animation", () => {
+    closeAnimated()
+    const row = panel().querySelector(".newt-select-menu__option")
+    row?.dispatchEvent(new Event("animationend", { bubbles: true }))
+    expect(panel().hidden).toBe(false)
+    panel().dispatchEvent(new Event("animationend", { bubbles: true }))
+    expect(panel().hidden).toBe(true)
+  })
+
+  it("hides the panel when its closing animation is cancelled", () => {
+    closeAnimated()
+    panel().dispatchEvent(new Event("animationcancel", { bubbles: true }))
+    expect(panel().hidden).toBe(true)
+  })
+})

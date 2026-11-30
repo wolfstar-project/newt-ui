@@ -1,31 +1,62 @@
 <script setup lang="ts">
 import { ToastClose, useForwardProps, type ToastCloseProps } from "reka-ui"
-import { computed, type HTMLAttributes } from "vue"
+import type { HTMLAttributes } from "vue"
+import { Button } from "~~/registry/bases/newt/ui/button"
 
 import { cn } from "@/lib/utils"
 
-const props = defineProps<
-  ToastCloseProps & { class?: HTMLAttributes["class"] }
->()
+import { toastCloseGlyph } from "."
 
-const delegated = computed(() => {
-  const { class: _class, ...rest } = props
-  return rest
-})
+/*
+ * The secondary icon Button, pulled 4px into the toast's padding so a
+ * one-line toast keeps its height. Its accessible name is "Dismiss". With
+ * `as-child`, the close behaviour and the "Dismiss" name go on your own element
+ * instead; an `aria-label` on that element or on ToastClose wins.
+ */
+const {
+  class: className,
+  asChild = false,
+  ...delegated
+} = defineProps<ToastCloseProps & { class?: HTMLAttributes["class"] }>()
+
 const forwarded = useForwardProps(delegated)
 </script>
 
 <template>
   <ToastClose
+    v-if="asChild"
     aria-label="Dismiss"
     v-bind="forwarded"
-    :class="
-      cn(
-        'shrink-0 cursor-pointer border-0 bg-transparent p-0 text-base leading-none text-newt-text-muted transition-colors duration-fast ease-newt hover:text-newt-text-primary',
-        props.class
-      )
-    "
+    as-child
+    :class="className"
   >
-    <slot>&times;</slot>
+    <slot />
+  </ToastClose>
+  <ToastClose v-else aria-label="Dismiss" v-bind="forwarded" as-child>
+    <Button
+      variant="secondary"
+      size="icon"
+      :class="
+        cn(
+          '-my-[var(--newt-space-1)] -me-[var(--newt-space-1)] shrink-0 [&_svg]:size-[var(--newt-space-4)]',
+          className
+        )
+      "
+    >
+      <slot>
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path v-for="d in toastCloseGlyph" :key="d" :d="d" />
+        </svg>
+      </slot>
+    </Button>
   </ToastClose>
 </template>

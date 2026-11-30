@@ -226,7 +226,7 @@ const itemClassName =
           <span
             v-if="selectedOption?.icon || selectedOption?.emoji"
             aria-hidden="true"
-            class="flex h-[18px] w-[18px] shrink-0 items-center justify-center text-base leading-none text-newt-text-secondary"
+            class="flex h-[18px] w-[18px] shrink-0 items-center justify-center text-[length:var(--newt-font-size-md)] leading-none text-newt-text-secondary"
           >
             <component :is="selectedOption.icon" v-if="selectedOption.icon" />
             <template v-else>{{ selectedOption.emoji }}</template>
@@ -322,7 +322,7 @@ const itemClassName =
               <span
                 v-if="option.icon || option.emoji"
                 aria-hidden="true"
-                class="flex h-[18px] w-[18px] shrink-0 items-center justify-center text-base leading-none text-newt-text-secondary"
+                class="flex h-[18px] w-[18px] shrink-0 items-center justify-center text-[length:var(--newt-font-size-md)] leading-none text-newt-text-secondary"
               >
                 <component :is="option.icon" v-if="option.icon" />
                 <template v-else>{{ option.emoji }}</template>
@@ -356,7 +356,7 @@ const itemClassName =
               v-if="variant === 'settings'"
               class="ms-auto flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[var(--newt-radius-full)] bg-newt-brand text-newt-on-accent"
             >
-              <svg viewBox="0 0 24 24" class="h-3.5 w-3.5">
+              <svg viewBox="0 0 24 24" class="h-[14px] w-[14px]">
                 <path
                   fill="none"
                   stroke="currentColor"
@@ -378,13 +378,13 @@ const itemClassName =
 @keyframes newt-select-menu-in {
   from {
     opacity: 0;
-    transform: scale(0.98);
+    scale: 0.98;
   }
 }
 @keyframes newt-select-menu-out {
   to {
     opacity: 0;
-    transform: scale(0.98);
+    scale: 0.98;
   }
 }
 </style>

@@ -16,9 +16,12 @@ Set the direction on the document:
 <html lang="ar" dir="rtl"></html>
 ```
 
-That is the whole feature for a page that is entirely right-to-left. For a
-subtree — a preview, a quoted message, a settings panel in another language —
-add the `direction` component:
+That mirrors the layout of a page that is entirely right-to-left. The arrow
+keys of the Radix and Reka primitives do not read it, so a fully right-to-left
+app also wraps its root in `DirectionProvider`. Then the keyboard handling
+follows the direction too. The same component sets the direction of a subtree,
+such as a preview, a quoted message or a settings panel in another language.
+Add the `direction` component:
 
 <PmTabs cmd="newtui@latest add direction" />
 
@@ -52,9 +55,16 @@ import { DirectionProvider } from "@/components/ui/direction"
 
 The provider sets `dir` on its wrapper and exposes the direction through
 context, for the few components that have to make a decision the CSS cannot —
-which side a panel flips to, which arrow key advances a list.
+which side a panel flips to, which arrow key advances a list. It also sets the
+direction provider of the primitives the components are built on: Radix
+`Direction.Provider` in React, Reka `ConfigProvider` in Vue. The primitives
+read their direction from that provider, not from `dir`, so inside an `rtl`
+provider <kbd>ArrowLeft</kbd> moves to the next tab. A `dir` attribute alone
+mirrors the layout, but the arrow keys keep their left-to-right meaning.
 
 <ComponentPreview name="direction" />
+
+<ComponentPreview name="direction" variant="tabs" />
 
 ## How it works [#how]
 
@@ -88,7 +98,15 @@ sign of a sideways transform. `tokens.css` carries it:
 [dir="rtl"] {
   --newt-dir: -1;
 }
+
+[dir="ltr"] {
+  --newt-dir: 1;
+}
 ```
+
+The `ltr` rule matters for a left-to-right subtree inside a right-to-left
+page: it inherits `-1` otherwise, so its switch thumbs and slides would move
+backward.
 
 A component that moves something sideways multiplies by it rather than
 branching:
