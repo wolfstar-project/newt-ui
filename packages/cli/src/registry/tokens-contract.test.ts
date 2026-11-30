@@ -189,7 +189,35 @@ const registryFiles = REGISTRY_ROOTS.flatMap((root) =>
   files(path.join(REPO, root), /\.(css|html|js|tsx?|vue|json)$/)
 ).map((file) => ({ name: relative(file), source: readFileSync(file, "utf8") }))
 
+/*
+ * The starter apps ship their own copy of the dark token set, so a component
+ * added to a fresh starter reads every token it needs.
+ */
+const STARTER_STYLESHEETS = [
+  "templates/next-template/app/globals.css",
+  "templates/nuxt-template/app/assets/css/main.css",
+]
+
+const squash = (value: string) => value.replace(/\s+/g, " ").trim()
+
+function starterTokens(file: string): Map<string, string> {
+  const source = readFileSync(path.join(REPO, file), "utf8")
+  return new Map(
+    [...source.matchAll(/(?<![\w-])--(newt-[a-z0-9-]+):\s*([^;]+);/g)].map(
+      ([, name = "", value = ""]) => [name, squash(value)]
+    )
+  )
+}
+
 describe("tokens.css contract", () => {
+  it.each(STARTER_STYLESHEETS)("mirrors every dark token in %s", (file) => {
+    const declared = starterTokens(file)
+    const drift = Object.entries(dark)
+      .filter(([name, value]) => declared.get(name) !== squash(value))
+      .map(([name, value]) => `${name}: ${declared.get(name)} != ${value}`)
+    expect(drift).toEqual([])
+  })
+
   it("has sources to check", () => {
     expect(stylesheets.length).toBeGreaterThan(40)
     expect(componentSources.length).toBeGreaterThan(200)

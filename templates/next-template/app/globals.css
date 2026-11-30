@@ -85,8 +85,45 @@
     --newt-control-xs: 24px;
     --newt-control-sm: 32px;
     --newt-control-md: 40px;
+    /* The rest of tokens.css, so every registry item has its tokens. */
+    --newt-space-1: 4px;
+    --newt-space-2: 8px;
+    --newt-space-3: 12px;
+    --newt-font-size-xs: 12px;
+    --newt-font-size-sm: 14px;
+    --newt-line-height-normal: 1.5;
+    --newt-font-size-expression: 32px;
+    --newt-expressions-width: 512px;
+    --newt-expressions-height: 496px;
+    --newt-expressions-target-size: 48px;
+    --newt-expressions-preview-size: 96px;
+    --newt-bg-input-elevated: #3c3d45;
+    --newt-bg-message-hover: rgba(2, 2, 2, 0.06);
+    --newt-text-message: #f3f3f4;
+    --newt-streaming: #593695;
+    --newt-mention-text: #cdd7ff;
+    --newt-mention-role: #f3b95f;
+    --newt-on-accent: #ffffff;
+    --newt-overlay: rgba(0, 0, 0, 0.6);
+    --newt-spoiler: #1a1a1e;
+    --newt-spoiler-hover: #232328;
+    --newt-code-bg: rgba(88, 101, 242, 0.078);
+    --newt-embed-bg: rgba(255, 255, 255, 0.05);
+    --newt-embed-border: rgba(255, 255, 255, 0.08);
+    --newt-code-keyword: #75aede;
+    --newt-code-string: #d39c85;
+    --newt-code-comment: #8ab477;
+    --newt-code-function: #dcdcaa;
+    --newt-embed-max-width: 520px;
+    --newt-dir: 1;
   }
 
+  [dir="rtl"] {
+    --newt-dir: -1;
+  }
+  [dir="ltr"] {
+    --newt-dir: 1;
+  }
   * {
     box-sizing: border-box;
   }
