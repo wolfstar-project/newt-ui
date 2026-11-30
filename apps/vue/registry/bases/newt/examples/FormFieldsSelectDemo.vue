@@ -12,8 +12,8 @@ const duration = ref("1d")
 
 <template>
   <Field class="w-full max-w-sm">
-    <Label for="newt-select-example">Hide after inactivity</Label>
-    <Select id="newt-select-example" v-model="duration">
+    <Label>Hide after inactivity</Label>
+    <Select v-model="duration">
       <option value="1h">1 hour</option>
       <option value="1d">24 hours</option>
       <option value="3d">3 days</option>

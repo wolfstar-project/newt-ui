@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
 
 import { parseTokensCss } from "../utils/tokens"
-import { contrastRatio } from "./contrast"
+import { composite, contrastRatio } from "./contrast"
 import {
   assignedTokens,
   isMotionGuarded,
@@ -68,11 +68,17 @@ const RESTYLE_TOKENS = [
   "newt-focus-ring",
   "newt-border-subtle",
   "newt-border-strong",
+  "newt-text-danger",
+  "newt-text-brand",
+  "newt-success",
 ]
 const THEMED_TOKENS = [
   "newt-focus-ring",
   "newt-border-subtle",
   "newt-border-strong",
+  "newt-text-danger",
+  "newt-text-brand",
+  "newt-success",
 ]
 const TEXT_TOKENS = [
   "newt-text-primary",
@@ -80,8 +86,50 @@ const TEXT_TOKENS = [
   "newt-text-secondary",
   "newt-text-muted",
   "newt-text-link",
+  "newt-text-danger",
+  "newt-text-brand",
 ]
 const SURFACE_TOKENS = ["newt-bg-base", "newt-bg-surface", "newt-bg-elevated"]
+/*
+ * An error line also shows inside floating surfaces such as a modal form, so
+ * the danger text is held to the same ratio there; so is the brand colour a
+ * tab indicator draws there, and the label text of a tooltip bubble.
+ */
+const FLOATING_TEXT_PAIRS = [
+  ["newt-text-primary", "newt-bg-floating"],
+  ["newt-text-danger", "newt-bg-floating"],
+  ["newt-text-brand", "newt-bg-floating"],
+] as const
+/*
+ * Colours that carry meaning without being text, such as the variant icon of
+ * a toast on its floating surface. WCAG 1.4.11 asks 3:1 of them. The danger
+ * fill fails on the dark surface, so a danger icon takes the danger text colour.
+ */
+const FLOATING_GRAPHIC_PAIRS = [
+  ["newt-text-link", "newt-bg-floating"],
+  ["newt-online", "newt-bg-floating"],
+  ["newt-idle", "newt-bg-floating"],
+  ["newt-text-danger", "newt-bg-floating"],
+] as const
+
+/*
+ * Syntax colours draw on the code block surface, which is translucent and so
+ * takes the colour of whatever it sits on: a message, a card, or a modal.
+ */
+const SYNTAX_TOKENS = [
+  "newt-code-keyword",
+  "newt-code-string",
+  "newt-code-comment",
+  "newt-code-function",
+]
+const CODE_HOST_SURFACES = [...SURFACE_TOKENS, "newt-bg-floating"]
+
+/*
+ * Fills that carry `--newt-on-accent` label text: the primary, success and
+ * danger buttons. The status green stays a graphic colour; the success
+ * button has its own fill so its label stays readable.
+ */
+const ACCENT_FILLS = ["newt-brand", "newt-success", "newt-danger"]
 
 /*
  * Custom properties a parent component or the consumer sets on purpose, such
@@ -156,15 +204,65 @@ describe("tokens.css contract", () => {
   })
 
   it.each(["dark", "light"] as const)(
+    "keeps status graphics visible on floating surfaces (%s)",
+    (theme) => {
+      const values = themes[theme]
+      const failures = FLOATING_GRAPHIC_PAIRS.map(([graphic, surface]) => ({
+        pair: `${graphic} on ${surface}`,
+        ratio: contrastRatio(values[graphic] ?? "", values[surface] ?? ""),
+      })).filter(({ ratio }) => ratio < 3)
+      expect(failures).toEqual([])
+    }
+  )
+
+  it.each(["dark", "light"] as const)(
     "keeps text readable on every surface (%s)",
     (theme) => {
       const values = themes[theme]
-      const failures = TEXT_TOKENS.flatMap((text) =>
-        SURFACE_TOKENS.map((surface) => ({
+      const pairs = [
+        ...TEXT_TOKENS.flatMap((text) =>
+          SURFACE_TOKENS.map((surface) => [text, surface] as const)
+        ),
+        ...FLOATING_TEXT_PAIRS,
+      ]
+      const failures = pairs
+        .map(([text, surface]) => ({
           pair: `${text} on ${surface}`,
           ratio: contrastRatio(values[text] ?? "", values[surface] ?? ""),
         }))
+        .filter(({ ratio }) => ratio < 4.5)
+      expect(failures).toEqual([])
+    }
+  )
+
+  it.each(["dark", "light"] as const)(
+    "keeps code syntax readable on the code surface (%s)",
+    (theme) => {
+      const values = themes[theme]
+      const failures = SYNTAX_TOKENS.flatMap((syntax) =>
+        CODE_HOST_SURFACES.map((surface) => ({
+          pair: `${syntax} on newt-code-bg over ${surface}`,
+          ratio: contrastRatio(
+            values[syntax] ?? "",
+            composite(values["newt-code-bg"] ?? "", values[surface] ?? "")
+          ),
+        }))
       ).filter(({ ratio }) => ratio < 4.5)
+      expect(failures).toEqual([])
+    }
+  )
+
+  it.each(["dark", "light"] as const)(
+    "keeps label text readable on accent fills (%s)",
+    (theme) => {
+      const values = themes[theme]
+      const failures = ACCENT_FILLS.map((fill) => ({
+        pair: `newt-on-accent on ${fill}`,
+        ratio: contrastRatio(
+          values["newt-on-accent"] ?? "",
+          values[fill] ?? ""
+        ),
+      })).filter(({ ratio }) => !(ratio >= 4.5))
       expect(failures).toEqual([])
     }
   )

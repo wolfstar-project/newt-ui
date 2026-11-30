@@ -32,7 +32,11 @@ export default function ToastActionDemo() {
             <ToastTitle>Message deleted</ToastTitle>
             <ToastDescription>It is gone for everyone.</ToastDescription>
             <ToastAction altText="Restore the message from its menu" asChild>
-              <Button variant="secondary" size="sm" className="mt-2">
+              <Button
+                variant="secondary"
+                size="sm"
+                className="mt-[var(--newt-space-1)]"
+              >
                 Undo
               </Button>
             </ToastAction>

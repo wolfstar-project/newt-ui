@@ -328,7 +328,10 @@ describe("control heights", () => {
     tailwind: {
       config: {
         theme: {
-          extend: { height: { "newt-control-md": "var(--newt-control-md)" } },
+          extend: {
+            height: { "newt-control-md": "var(--newt-control-md)" },
+            minHeight: { "newt-control-md": "var(--newt-control-md)" },
+          },
         },
       },
     },
@@ -355,5 +358,40 @@ describe("control heights", () => {
     })
 
     expect(themeNameList(missing)).toEqual(["--height-newt-control-md"])
+  })
+
+  it("reports the min-height entry a v3 config lacks", () => {
+    const used = themeNamesUsed(heights, [`class="min-h-newt-control-md"`])
+    const missing = missingThemeNames(used, {
+      major: 3,
+      css: `:root {\n  --newt-control-md: 40px;\n}\n`,
+      config: `module.exports = {\n  theme: {\n    extend: {\n      height: { "newt-control-md": "var(--newt-control-md)" },\n    },\n  },\n}\n`,
+    })
+
+    expect(themeNameList(missing)).toEqual(["--height-newt-control-md"])
+  })
+
+  it("counts a v3 config that has both height keys", () => {
+    const used = themeNamesUsed(heights, [`class="min-h-newt-control-md"`])
+    const missing = missingThemeNames(used, {
+      major: 3,
+      css: `:root {\n  --newt-control-md: 40px;\n}\n`,
+      config: `module.exports = {\n  theme: {\n    extend: {\n      height: { "newt-control-md": "var(--newt-control-md)" },\n      minHeight: { "newt-control-md": "var(--newt-control-md)" },\n    },\n  },\n}\n`,
+    })
+
+    expect(themeNameList(missing)).toEqual([])
+  })
+
+  it("prints both v3 height keys", () => {
+    const used = themeNamesUsed(heights, [`class="min-h-newt-control-md"`])
+
+    expect(renderThemeNames(used, heights, 3).config).toBe(`{
+  "height": {
+    "newt-control-md": "var(--newt-control-md)"
+  },
+  "minHeight": {
+    "newt-control-md": "var(--newt-control-md)"
+  }
+}`)
   })
 })

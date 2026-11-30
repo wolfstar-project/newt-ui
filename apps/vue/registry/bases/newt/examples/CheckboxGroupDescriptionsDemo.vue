@@ -7,7 +7,7 @@ import {
 
 <template>
   <CheckboxGroup
-    class="w-full max-w-[360px] gap-4"
+    class="w-full max-w-[360px]"
     label="Notify me about"
     :default-value="['mentions', 'events']"
   >

@@ -1,9 +1,11 @@
 ---
 title: "Modal"
-description: "A centered dialog over a dimmed overlay that closes on Escape, overlay click or an explicit close control."
+description: "A Discord-inspired centred dialog in three sizes, with a fixed header and footer around a body that scrolls, that closes on Escape, an overlay press or an explicit close control."
 ---
 
 A centred dialog with a header, a body and a footer, built on [Radix Dialog](https://www.radix-ui.com/primitives/docs/components/dialog) in React and [Reka UI Dialog](https://reka-ui.com/docs/components/dialog) in Vue. The primitive owns the behaviour; newt/ui owns the look. It is the settings-panel shape from the client, so a form inside it looks like it belongs there.
+
+The panel floats on `--newt-bg-floating` with a 1px `--newt-border-subtle` edge, a `--newt-radius-lg` corner and the high elevation shadow. The header, the body and the footer share a 24px inset. The header and the footer keep their size; when the panel reaches the viewport height, less a 24px margin, the body scrolls. The panel fades and scales up from 0.95 when it opens, in `--newt-duration-slow` with `--newt-ease-overlay`, and plays that backwards in `--newt-duration-fast` when it closes. The overlay fades with it.
 
 <ComponentPreview name="modal" />
 
@@ -17,21 +19,27 @@ A centred dialog with a header, a body and a footer, built on [Radix Dialog](htt
 
 ## Examples
 
+### Sizes
+
+`size` on `ModalContent` sets the panel's maximum width: `sm` is 400px, `md` 480px and `lg` 680px. `md` is the default. On a screen narrower than the size, the panel fills the viewport less a 24px margin.
+
+<ComponentPreview name="modal" variant="sizes" />
+
 ### With a form
 
-Wrap the body and the footer in a form, so Enter in a field submits it. The field is the dialog's first control, which is where focus lands when it opens; the submit button stays disabled until there is a name.
+Wrap the body and the footer in a form, so Enter in a field submits it. A form that is a direct child of `ModalContent` lays out as `display: contents`, so the body still scrolls and the footer stays in view; it needs no class. Another wrapper element keeps the body from shrinking: then the whole panel scrolls instead, and nothing is cut off. Give that wrapper `contents` to keep the header and the footer fixed. The field is the dialog's first control, which is where focus lands when it opens; the submit button stays disabled until there is a name.
 
 <ComponentPreview name="modal" variant="form" />
 
 ### Close button
 
-A dialog that only informs needs no footer. Position one `ModalClose` in the corner, outside `ModalHeader`, so its label does not become part of the dialog's accessible name.
+A dialog that only informs needs no footer. Put one `ModalClose` around a secondary icon `Button` with an `aria-label`, and place it in the corner with `absolute`, outside `ModalHeader`, so its label does not become part of the dialog's accessible name. Give the header end padding, so a long title does not run under it.
 
 <ComponentPreview name="modal" variant="close-button" />
 
 ### Long content
 
-Cap `ModalBody` with a `max-h-*` utility and `overflow-y-auto` when the text can run long. The title and the actions then stay in view while the body scrolls.
+`ModalBody` scrolls on its own when the panel reaches the viewport height. The title and the actions stay in view. Add a `max-h-*` utility to the body to make it scroll sooner, as this example does.
 
 <ComponentPreview name="modal" variant="long-content" />
 
@@ -59,6 +67,13 @@ Cap `ModalBody` with a `max-h-*` utility and `overflow-y-auto` when the text can
   of="ModalContent"
   rows={[
     {
+      name: "size",
+      type: '"sm" | "md" | "lg"',
+      description:
+        "The panel's maximum width: 400px, 480px or 680px. It is also set as `data-size`.",
+      default: '"md"',
+    },
+    {
       name: "onCloseAutoFocus",
       type: "(event: Event) => void",
       description:
@@ -85,7 +100,8 @@ Cap `ModalBody` with a `max-h-*` utility and `overflow-y-auto` when the text can
     {
       name: "children",
       type: "ReactNode",
-      description: "Actions, laid out end-aligned.",
+      description:
+        "Actions, laid out end-aligned. They wrap onto a second line when they do not fit.",
     },
   ]}
 />
@@ -95,6 +111,10 @@ Cap `ModalBody` with a `max-h-*` utility and `overflow-y-auto` when the text can
 ## Accessibility
 
 The dialog carries `role="dialog"` and `aria-modal="true"`, and closes on `Escape`. `ModalTitle` is its accessible name, so give it real text; `ModalDescription` is its accessible description. When it opens, focus moves to its first control, or to the dialog itself when it has none; a child with `autoFocus` keeps the focus it took. While it is open, Tab and Shift+Tab cycle through its controls and never reach the page behind, which the primitive also hides from screen readers and the overlay covers for the pointer. When it closes, focus goes back to the `ModalTrigger`.
+
+The page behind cannot scroll while the dialog is open; the body of the dialog can. Under `prefers-reduced-motion: reduce` the dialog and the overlay appear and leave at once, with no fade or scale. The close control and the footer actions are `Button`s, so they keep its `--newt-focus-ring` outline.
+
+In the plain HTML and CSS distribution, `modal.js` gives an overlay marked `data-newt-modal` the same keyboard behaviour. `.newt-modal--sm`, `--md` and `--lg` set the size; `.newt-modal` alone is `md`. The overlay and the dialog carry `data-state`; when the modal closes, the script releases the keyboard, makes the overlay `inert` and returns focus at once, then removes the overlay when its close animation ends. Give the `.newt-modal__title` element `role="heading"` and `aria-level="2"` when it is not a heading element, as the reference markup does. A `.newt-modal__close` class places a close control in the corner, and `.newt-modal__header--dismissable` leaves room for it.
 
 ## Tokens
 
