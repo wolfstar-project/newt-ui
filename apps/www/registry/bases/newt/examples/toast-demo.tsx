@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { Button } from "@/registry/bases/newt/ui/button"
 import {
   Toast,
   ToastClose,
@@ -33,13 +34,13 @@ export default function ToastDemo() {
           </ToastContent>
           <ToastClose />
         </Toast>
-        <button
-          type="button"
-          className="rounded-sm bg-newt-brand px-3 py-1.5 text-sm font-medium text-white transition-colors duration-fast ease-newt hover:bg-newt-brand-hover"
+        <Button
+          variant="secondary"
+          size="sm"
           onClick={() => setKey((k) => k + 1)}
         >
           Show toast again
-        </button>
+        </Button>
       </div>
     </ToastProvider>
   )

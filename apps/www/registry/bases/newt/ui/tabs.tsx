@@ -42,7 +42,7 @@ const tabsListVariants = cva(
  * size class.
  */
 const tabsTriggerVariants = cva(
-  "relative box-border inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-[var(--newt-space-2)] whitespace-nowrap border-0 bg-transparent font-[family-name:var(--newt-font-sans)] text-[length:var(--newt-font-size-sm)] font-medium leading-[var(--newt-line-height-tight)] text-newt-text-muted transition-[color,background-color] duration-instant ease-newt-in hover:duration-base hover:ease-newt-out enabled:data-[state=inactive]:hover:text-newt-text-secondary data-[state=active]:text-newt-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-newt-focus-ring disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none",
+  "relative box-border inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-[var(--newt-space-2)] whitespace-nowrap border-0 bg-transparent font-[family-name:var(--newt-font-sans)] text-[length:var(--newt-font-size-sm)] font-[number:var(--newt-font-weight-medium)] leading-[var(--newt-line-height-tight)] text-newt-text-muted transition-[color,background-color] duration-instant ease-newt-in hover:duration-base hover:ease-newt-out enabled:data-[state=inactive]:hover:text-newt-text-secondary data-[state=active]:text-newt-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-newt-focus-ring disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none",
   {
     variants: {
       variant: {

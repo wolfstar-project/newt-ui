@@ -7,7 +7,8 @@
       "name": "button",
       "title": "Button",
       "rootClass": "newt-btn",
-      "files": ["button.css", "button.html", "button.js"]
+      "files": ["button.css", "button.html"],
+      "js": "button.js"
     },
     {
       "name": "badge",
@@ -71,6 +72,7 @@
       "title": "Tooltip",
       "rootClass": "newt-tooltip",
       "files": ["tooltip.css", "tooltip.html"],
+      "js": "tooltip.js",
       "uses": ["button"]
     },
     {
@@ -86,7 +88,8 @@
       "title": "Toast",
       "rootClass": "newt-toast",
       "files": ["toast.css", "toast.html"],
-      "js": "toast.js"
+      "js": "toast.js",
+      "uses": ["button"]
     },
     {
       "name": "code-block",

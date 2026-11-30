@@ -1,13 +1,18 @@
 import { useStore } from "@nanostores/react"
+import { Direction } from "radix-ui"
 import {
   Component,
   Suspense,
   lazy,
+  useLayoutEffect,
   useMemo,
+  useRef,
+  useState,
   type ComponentType,
   type ReactNode,
 } from "react"
 
+import { watchDemoDirection, type DemoDirection } from "@/lib/demo-direction"
 import { reactDemos } from "@/lib/registry-client"
 import { $framework } from "@/stores/framework"
 
@@ -43,6 +48,28 @@ class DemoBoundary extends Component<
   }
 }
 
+/*
+ * Radix primitives take their direction from `Direction.Provider`, not from
+ * the `dir` the preview's RTL toggle sets, so the demo follows its frame
+ * through one. The wrapper is `display: contents`, so the demo's elements stay
+ * the frame's flex items.
+ */
+function FrameDirection({ children }: { readonly children: ReactNode }) {
+  const anchor = useRef<HTMLDivElement>(null)
+  const [direction, setDirection] = useState<DemoDirection>("ltr")
+
+  useLayoutEffect(() => {
+    if (anchor.current === null) return
+    return watchDemoDirection(anchor.current, setDirection)
+  }, [])
+
+  return (
+    <div ref={anchor} style={{ display: "contents" }}>
+      <Direction.Provider dir={direction}>{children}</Direction.Provider>
+    </div>
+  )
+}
+
 /**
  * Renders a React demo, but only while React is the selected framework. Both
  * islands are mounted on every preview; the store decides which one paints.
@@ -61,9 +88,13 @@ export default function ReactDemo({ demo }: { readonly demo: string }) {
 
   return (
     <DemoBoundary>
-      <Suspense fallback={<div className="demo-loading" aria-hidden="true" />}>
-        <Demo />
-      </Suspense>
+      <FrameDirection>
+        <Suspense
+          fallback={<div className="demo-loading" aria-hidden="true" />}
+        >
+          <Demo />
+        </Suspense>
+      </FrameDirection>
     </DemoBoundary>
   )
 }

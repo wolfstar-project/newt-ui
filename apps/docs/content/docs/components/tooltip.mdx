@@ -27,7 +27,7 @@ The usual place for a tooltip: a button that shows only an icon. Give the button
 
 ### With a shortcut
 
-`TooltipContent` is a slot. Add `Kbd` after the label to teach the keys that do the same thing.
+`TooltipContent` is a slot. Add `Kbd` after the label to teach the keys that do the same thing. It takes no `asChild` (`as-child` in Vue): it holds both your label and the arrow, so there is no single child to merge onto.
 
 <ComponentPreview name="tooltip" variant="shortcut" />
 
@@ -125,7 +125,7 @@ The bubble is linked to its trigger with `aria-describedby` while it is open, so
 
 The arrow is decorative and hidden from assistive technology. With reduced motion, the bubble appears and disappears with no fade and no growth.
 
-In the HTML version, wrap the trigger and its `.newt-tooltip__bubble` in `.newt-tooltip`, give the bubble `role="tooltip"` and an `id`, and point the trigger's `aria-describedby` at it. The bubble shows on hover and while anything in the wrapper has focus; that version is CSS only, so `Escape` does not close it. Add `.newt-tooltip--bottom`, `--start` or `--end` to the wrapper for another side; `--start` and `--end` follow the reading direction. It does not flip when there is no room. Set `--newt-tooltip-delay` on the wrapper for a hover delay.
+In the HTML version, wrap the trigger and its `.newt-tooltip__bubble` in `.newt-tooltip`, give the bubble `role="tooltip"` and an `id`, and point the trigger's `aria-describedby` at it. The bubble shows on hover and while anything in the wrapper has keyboard focus (`:focus-visible`), so a click on the trigger does not keep it open. Load `tooltip.js` once on the page so `Escape` hides an open bubble; it stays hidden until the pointer leaves the wrapper or focus moves out of it. When keyboard focus opened the bubble, that `Escape` stops there, so a dialog behind it, a native `<dialog>` included, closes on the next press. Without the script the bubble is CSS only and `Escape` does not hide it. Add `.newt-tooltip--bottom`, `--start` or `--end` to the wrapper for another side; `--start` and `--end` follow the reading direction. It does not flip when there is no room. Set `--newt-tooltip-delay` on the wrapper for a hover delay.
 
 ## Tokens
 
