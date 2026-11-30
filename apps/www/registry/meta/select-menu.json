@@ -4,10 +4,13 @@
   "description": "A Discord-inspired string select: combobox trigger, keyboard-driven listbox and a portalled panel.",
   "dependencies": ["radix-ui"],
   "vueDependencies": ["reka-ui"],
+  "registryDependencies": ["form-fields"],
   "vueFiles": ["SelectMenu.vue", "index.ts"],
   "reactDemo": "select-menu-demo",
   "vueDemo": "SelectMenuDemo",
   "examples": [
+    "sizes",
+    "invalid",
     "placeholder",
     "message",
     "disabled",

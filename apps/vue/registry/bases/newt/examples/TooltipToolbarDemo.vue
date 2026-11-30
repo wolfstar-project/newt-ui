@@ -9,8 +9,7 @@ import {
 /*
  * An icon-only button has no text of its own, so `aria-label` names it and
  * the tooltip shows the same words to sighted users. One `TooltipProvider`
- * around the group shares the delay: after the first tooltip, the next one
- * opens with no wait.
+ * around the group gives every tooltip in it the same `delay`, set once.
  */
 const actions = [
   {

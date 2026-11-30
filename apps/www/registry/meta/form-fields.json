@@ -1,9 +1,9 @@
 {
   "name": "form-fields",
   "title": "Form Fields",
-  "description": "Inputs, textareas, selects, labels, helper text, switches and checkboxes styled for the newt/ui dark theme.",
-  "dependencies": ["radix-ui"],
-  "vueDependencies": ["reka-ui"],
+  "description": "Inputs, textareas, selects, labels, helper and error text, switches and checkboxes, with two sizes, leading and trailing accessories, and ids wired by the field.",
+  "dependencies": ["radix-ui", "class-variance-authority"],
+  "vueDependencies": ["reka-ui", "class-variance-authority"],
   "vueFiles": [
     "Field.vue",
     "Label.vue",
@@ -17,5 +17,13 @@
   ],
   "reactDemo": "form-fields-demo",
   "vueDemo": "FormFieldsDemo",
-  "examples": ["error", "textarea", "select", "toggles"]
+  "examples": [
+    "error",
+    "sizes",
+    "accessories",
+    "disabled",
+    "textarea",
+    "select",
+    "toggles"
+  ]
 }

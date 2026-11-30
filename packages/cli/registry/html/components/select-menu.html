@@ -1,7 +1,9 @@
 <!--
   data-side="top" on the root opens the panel above the trigger; it still
   flips when that side has no room. data-align="center" or "end" on the panel
-  lines up a panel that is not as wide as the trigger.
+  lines up a panel that is not as wide as the trigger. newt-select-menu--sm
+  makes the trigger 32px tall; aria-invalid="true" on the trigger, or
+  data-invalid on an enclosing .newt-field, gives it the error edge.
 -->
 <div class="newt-select-menu" data-newt-select>
   <button
@@ -44,6 +46,7 @@
     class="newt-select-menu__panel"
     data-slot="select-menu-content"
     data-placement="below"
+    data-state="closed"
     hidden
   >
     <ul
@@ -91,6 +94,151 @@
       >
         <span class="newt-select-menu__option-body">
           <span class="newt-select-menu__option-label">Option three</span>
+        </span>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!--
+  The small size, failing validation. .newt-field, .newt-label and .newt-help
+  come from form-fields.css; data-invalid on the field is enough for the edge,
+  aria-invalid on the trigger is what a screen reader hears.
+-->
+<div
+  class="newt-field"
+  data-invalid
+  style="inline-size: 100%; max-inline-size: 400px"
+>
+  <span class="newt-label" id="select-menu-region-label">Voice region</span>
+  <div class="newt-select-menu newt-select-menu--sm" data-newt-select>
+    <button
+      class="newt-select-menu__trigger"
+      data-slot="select-menu-trigger"
+      type="button"
+      role="combobox"
+      aria-haspopup="listbox"
+      aria-expanded="false"
+      aria-controls="select-menu-region-listbox"
+      aria-labelledby="select-menu-region-label"
+      aria-invalid="true"
+      aria-describedby="select-menu-region-error"
+    >
+      <span class="newt-select-menu__leading">
+        <span
+          class="newt-select-menu__value newt-select-menu__value--placeholder"
+          >Choose a voice region</span
+        >
+      </span>
+      <svg
+        class="newt-select-menu__chevron"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          fill="currentColor"
+          d="M5.3 9.3a1 1 0 0 1 1.4 0l5.3 5.29 5.3-5.3a1 1 0 1 1 1.4 1.42l-6 6a1 1 0 0 1-1.4 0l-6-6a1 1 0 0 1 0-1.42Z"
+        />
+      </svg>
+    </button>
+    <div
+      class="newt-select-menu__panel"
+      data-slot="select-menu-content"
+      data-placement="below"
+      data-state="closed"
+      hidden
+    >
+      <ul
+        class="newt-select-menu__listbox"
+        id="select-menu-region-listbox"
+        role="listbox"
+        aria-labelledby="select-menu-region-label"
+      >
+        <li
+          class="newt-select-menu__option"
+          id="select-menu-region-option-0"
+          role="option"
+          aria-selected="false"
+          data-value="eu"
+        >
+          <span class="newt-select-menu__option-body">
+            <span class="newt-select-menu__option-label">Europe</span>
+          </span>
+        </li>
+        <li
+          class="newt-select-menu__option"
+          id="select-menu-region-option-1"
+          role="option"
+          aria-selected="false"
+          data-value="us-east"
+        >
+          <span class="newt-select-menu__option-body">
+            <span class="newt-select-menu__option-label">US East</span>
+          </span>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <span
+    class="newt-help newt-field__help--error"
+    id="select-menu-region-error"
+    role="alert"
+    >Pick a voice region to save.</span
+  >
+</div>
+
+<!-- Disabled: the option in force stays readable. -->
+<div class="newt-select-menu" data-newt-select>
+  <button
+    class="newt-select-menu__trigger"
+    data-slot="select-menu-trigger"
+    type="button"
+    role="combobox"
+    aria-haspopup="listbox"
+    aria-expanded="false"
+    aria-controls="select-menu-locked-listbox"
+    aria-label="Video codec"
+    disabled
+  >
+    <span class="newt-select-menu__leading">
+      <span class="newt-select-menu__value">Automatic</span>
+      <span class="newt-select-menu__note">(AV1)</span>
+    </span>
+    <svg
+      class="newt-select-menu__chevron"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        fill="currentColor"
+        d="M5.3 9.3a1 1 0 0 1 1.4 0l5.3 5.29 5.3-5.3a1 1 0 1 1 1.4 1.42l-6 6a1 1 0 0 1-1.4 0l-6-6a1 1 0 0 1 0-1.42Z"
+      />
+    </svg>
+  </button>
+  <div
+    class="newt-select-menu__panel"
+    data-slot="select-menu-content"
+    data-placement="below"
+    data-state="closed"
+    hidden
+  >
+    <ul
+      class="newt-select-menu__listbox"
+      id="select-menu-locked-listbox"
+      role="listbox"
+      aria-label="Video codec"
+    >
+      <li
+        class="newt-select-menu__option newt-select-menu__option--selected"
+        id="select-menu-locked-option-0"
+        role="option"
+        aria-selected="true"
+        data-value="auto"
+      >
+        <span class="newt-select-menu__option-body">
+          <span class="newt-select-menu__option-label">Automatic</span>
         </span>
       </li>
     </ul>

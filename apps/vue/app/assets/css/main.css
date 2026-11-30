@@ -32,6 +32,9 @@
   --color-newt-bg-active: var(--newt-bg-active);
   --color-newt-bg-message-hover: var(--newt-bg-message-hover);
   --color-newt-border: var(--newt-border);
+  --color-newt-border-subtle: var(--newt-border-subtle);
+  --color-newt-border-strong: var(--newt-border-strong);
+  --color-newt-focus-ring: var(--newt-focus-ring);
 
   /* Text */
   --color-newt-text-primary: var(--newt-text-primary);
@@ -39,6 +42,8 @@
   --color-newt-text-message: var(--newt-text-message);
   --color-newt-text-muted: var(--newt-text-muted);
   --color-newt-text-link: var(--newt-text-link);
+  --color-newt-text-danger: var(--newt-text-danger);
+  --color-newt-text-brand: var(--newt-text-brand);
 
   /* Brand */
   --color-newt-brand: var(--newt-brand);
@@ -47,6 +52,7 @@
 
   /* Status */
   --color-newt-online: var(--newt-online);
+  --color-newt-success: var(--newt-success);
   --color-newt-idle: var(--newt-idle);
   --color-newt-dnd: var(--newt-dnd);
   --color-newt-offline: var(--newt-offline);
@@ -86,8 +92,18 @@
 
   /* Motion */
   --ease-newt: var(--newt-ease);
+  --ease-newt-in: var(--newt-ease-in);
+  --ease-newt-out: var(--newt-ease-out);
+  --ease-newt-overlay: var(--newt-ease-overlay);
+  --transition-duration-instant: var(--newt-duration-instant);
   --transition-duration-fast: var(--newt-duration-fast);
   --transition-duration-base: var(--newt-duration-base);
+  --transition-duration-slow: var(--newt-duration-slow);
+
+  /* Control heights: `h-newt-control-*` and `min-h-newt-control-*` */
+  --height-newt-control-xs: var(--newt-control-xs);
+  --height-newt-control-sm: var(--newt-control-sm);
+  --height-newt-control-md: var(--newt-control-md);
 }
 
 /* newt/ui design tokens — source of truth: packages/cli/registry/html/tokens.css */
@@ -97,9 +113,19 @@
     --newt-space-1: 4px;
     --newt-space-2: 8px;
     --newt-space-3: 12px;
+    --newt-space-4: 16px;
+    --newt-space-5: 20px;
+    --newt-space-6: 24px;
+    --newt-space-8: 32px;
     --newt-font-size-xs: 12px;
     --newt-font-size-sm: 14px;
     --newt-line-height-normal: 1.5;
+    --newt-font-size-md: 16px;
+    --newt-font-size-lg: 20px;
+    --newt-line-height-tight: 1.25;
+    --newt-font-weight-normal: 400;
+    --newt-font-weight-medium: 500;
+    --newt-font-weight-semibold: 600;
     --newt-font-size-expression: 32px;
     --newt-expressions-width: 512px;
     --newt-expressions-height: 496px;
@@ -107,40 +133,46 @@
     --newt-expressions-preview-size: 96px;
 
     /* Surfaces */
-    --newt-bg-base: #1e1f22;
-    --newt-bg-surface: #2b2d31;
-    --newt-bg-elevated: #313338;
-    --newt-bg-floating: #1e1f22;
-    --newt-bg-input: #1e1f22;
-    --newt-bg-input-elevated: #383a40;
-    --newt-bg-hover: rgba(78, 80, 88, 0.4);
-    --newt-bg-active: rgba(78, 80, 88, 0.6);
+    --newt-bg-base: #2c2d32;
+    --newt-bg-surface: #323339;
+    --newt-bg-elevated: #36373e;
+    --newt-bg-floating: #393a41;
+    --newt-bg-input: rgba(0, 0, 0, 0.078);
+    --newt-bg-input-elevated: #3c3d45;
+    --newt-bg-hover: rgba(151, 151, 159, 0.122);
+    --newt-bg-active: rgba(151, 151, 159, 0.161);
     --newt-bg-message-hover: rgba(2, 2, 2, 0.06);
-    --newt-border: #3f4147;
+    --newt-border: rgba(151, 151, 159, 0.2);
+    --newt-border-subtle: rgba(151, 151, 159, 0.122);
+    --newt-border-strong: rgba(151, 151, 159, 0.439);
+    --newt-focus-ring: #6aa8f4;
 
     /* Text */
-    --newt-text-primary: #f2f3f5;
-    --newt-text-secondary: #b5bac1;
-    --newt-text-message: #dbdee1;
-    --newt-text-muted: #949ba4;
-    --newt-text-link: #00a8fc;
+    --newt-text-primary: #ffffff;
+    --newt-text-secondary: #c5c6ca;
+    --newt-text-message: #f3f3f4;
+    --newt-text-muted: #abacb2;
+    --newt-text-link: #76aff6;
+    --newt-text-danger: #ffa09b;
+    --newt-text-brand: #94a8ff;
 
     /* Brand */
     --newt-brand: #5865f2;
-    --newt-brand-hover: #4752c4;
-    --newt-brand-active: #3c45a5;
+    --newt-brand-hover: #4452bb;
+    --newt-brand-active: #3a48a3;
 
     /* Status */
     --newt-online: #23a55a;
+    --newt-success: #1d8749;
     --newt-idle: #f0b232;
-    --newt-dnd: #f23f42;
+    --newt-dnd: #f23f43;
     --newt-offline: #80848e;
     --newt-streaming: #593695;
-    --newt-danger: #da373c;
-    --newt-danger-hover: #a12828;
+    --newt-danger: #d22d39;
+    --newt-danger-hover: #a9232e;
 
     /* Accents */
-    --newt-mention-text: #b3baff;
+    --newt-mention-text: #cdd7ff;
     --newt-mention-role: #f3b95f;
     --newt-on-accent: #ffffff;
     --newt-overlay: rgba(0, 0, 0, 0.6);
@@ -150,12 +182,12 @@
     --newt-spoiler-hover: #232328;
 
     /* Code block surface and syntax */
-    --newt-code-bg: #111214;
+    --newt-code-bg: rgba(88, 101, 242, 0.078);
     --newt-embed-bg: rgba(255, 255, 255, 0.05);
     --newt-embed-border: rgba(255, 255, 255, 0.08);
-    --newt-code-keyword: #569cd6;
-    --newt-code-string: #ce9178;
-    --newt-code-comment: #6a9955;
+    --newt-code-keyword: #75aede;
+    --newt-code-string: #d39c85;
+    --newt-code-comment: #8ab477;
     --newt-code-function: #dcdcaa;
 
     /* Type */
@@ -170,10 +202,14 @@
     --newt-radius-sm: 4px;
     --newt-radius-md: 8px;
     --newt-radius-lg: 12px;
+    --newt-radius-xl: 16px;
     --newt-radius-full: 9999px;
 
     /* Sizing */
     --newt-embed-max-width: 520px;
+    --newt-control-xs: 24px;
+    --newt-control-sm: 32px;
+    --newt-control-md: 40px;
 
     /* Shadows */
     --newt-shadow-elevation-low:
@@ -190,6 +226,11 @@
     --newt-dir: 1;
     --newt-duration-fast: 100ms;
     --newt-duration-base: 150ms;
+    --newt-duration-instant: 50ms;
+    --newt-duration-slow: 200ms;
+    --newt-ease-in: ease-in;
+    --newt-ease-out: ease-out;
+    --newt-ease-overlay: cubic-bezier(0.2, 0, 0, 1);
   }
 
   /*
@@ -200,40 +241,46 @@
   .newt-light,
   [data-newt-theme="light"] {
     /* Surfaces */
-    --newt-bg-base: #e3e5e8;
-    --newt-bg-surface: #f2f3f5;
-    --newt-bg-elevated: #ffffff;
+    --newt-bg-base: #f3f3f4;
+    --newt-bg-surface: #fbfbfb;
+    --newt-bg-elevated: #fbfbfb;
     --newt-bg-floating: #ffffff;
-    --newt-bg-input: #ebedef;
+    --newt-bg-input: rgba(0, 0, 0, 0.02);
     --newt-bg-input-elevated: #ffffff;
-    --newt-bg-hover: rgba(6, 6, 7, 0.08);
-    --newt-bg-active: rgba(6, 6, 7, 0.12);
+    --newt-bg-hover: rgba(151, 151, 159, 0.122);
+    --newt-bg-active: rgba(151, 151, 159, 0.161);
     --newt-bg-message-hover: rgba(6, 6, 7, 0.03);
-    --newt-border: #d3d5d9;
+    --newt-border: rgba(151, 151, 159, 0.4);
+    --newt-border-subtle: rgba(151, 151, 159, 0.278);
+    --newt-border-strong: rgba(151, 151, 159, 0.522);
+    --newt-focus-ring: #408eec;
 
     /* Text */
-    --newt-text-primary: #060607;
-    --newt-text-secondary: #4e5058;
-    --newt-text-message: #313338;
-    --newt-text-muted: #5c5e66;
-    --newt-text-link: #006ce7;
+    --newt-text-primary: #28282d;
+    --newt-text-secondary: #595a63;
+    --newt-text-message: #2e2e34;
+    --newt-text-muted: #6c6d76;
+    --newt-text-link: #006dd4;
+    --newt-text-danger: #b92733;
+    --newt-text-brand: #525fe0;
 
     /* Brand */
     --newt-brand: #5865f2;
-    --newt-brand-hover: #4752c4;
-    --newt-brand-active: #3c45a5;
+    --newt-brand-hover: #4452bb;
+    --newt-brand-active: #3a48a3;
 
     /* Status */
-    --newt-online: #248046;
-    --newt-idle: #b58500;
-    --newt-dnd: #d83a3e;
+    --newt-online: #24934e;
+    --newt-success: #218747;
+    --newt-idle: #af7615;
+    --newt-dnd: #da373c;
     --newt-offline: #80848e;
     --newt-streaming: #593695;
-    --newt-danger: #d83a3e;
-    --newt-danger-hover: #a12828;
+    --newt-danger: #d22d39;
+    --newt-danger-hover: #a9232e;
 
     /* Accents */
-    --newt-mention-text: #505cdc;
+    --newt-mention-text: #2e3c88;
     --newt-mention-role: #a06a00;
 
     /* Spoiler (hidden state) */
@@ -241,12 +288,12 @@
     --newt-spoiler-hover: #c4c9ce;
 
     /* Code block surface and syntax */
-    --newt-code-bg: #f8f9fa;
+    --newt-code-bg: rgba(88, 101, 242, 0.039);
     --newt-embed-bg: rgba(6, 6, 7, 0.03);
     --newt-embed-border: rgba(6, 6, 7, 0.08);
     --newt-code-keyword: #0000ff;
     --newt-code-string: #a31515;
-    --newt-code-comment: #008000;
+    --newt-code-comment: #007e00;
     --newt-code-function: #795e26;
 
     /* Shadows */
@@ -292,4 +339,8 @@
  */
 [dir="rtl"] {
   --newt-dir: -1;
+}
+/* A left-to-right subtree inside a right-to-left page moves forward again. */
+[dir="ltr"] {
+  --newt-dir: 1;
 }

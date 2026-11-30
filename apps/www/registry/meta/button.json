@@ -1,10 +1,10 @@
 {
   "name": "button",
   "title": "Button",
-  "description": "Displays a Discord-styled button with brand, secondary, success, danger, link and icon variants.",
+  "description": "Displays a Discord-styled button with brand, secondary, success, danger, link and icon variants, five sizes, a loading state and a full-width option.",
   "dependencies": ["class-variance-authority"],
   "vueFiles": ["Button.vue", "index.ts"],
   "reactDemo": "button-demo",
   "vueDemo": "ButtonDemo",
-  "examples": ["sizes", "slots", "disabled", "link"]
+  "examples": ["sizes", "loading", "full-width", "slots", "disabled", "link"]
 }

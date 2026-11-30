@@ -18,10 +18,11 @@ export interface ThemeEntry {
   readonly property: string
   /** Its value, which references the raw variable: `var(--newt-brand)`. */
   readonly value: string
-  /** Where the entry sits in v3 `theme.extend`, when v3 has it. */
-  readonly v3:
-    | { readonly path: readonly string[]; readonly value: string }
-    | undefined
+  /**
+   * Where the entry sits in v3 `theme.extend`: one place per key that holds
+   * it, none when v3 has no form of it.
+   */
+  readonly v3: readonly V3Leaf[]
   /** Matches a source that uses the entry, through a utility or `var()`. */
   readonly pattern: RegExp
 }
@@ -53,39 +54,48 @@ export interface ProjectTheme {
 
 /**
  * Each Tailwind v4 theme namespace the theme item uses, the v3 `theme.extend`
- * key that holds the same values, and the utility that reads them. A theme
+ * keys that hold the same values, and the utility that reads them. A theme
  * entry in another namespace is still found through `var()` references.
  */
 const NAMESPACES = [
   {
     prefix: "--color-",
-    v3: "colors",
+    v3: ["colors"],
     /* `bg-`, `text-`, `border-x-`, `ring-offset-`, ... all read a colour */
     utility: (name: string) => `(?:[a-z0-9]+-)+${name}`,
   },
   {
     prefix: "--transition-duration-",
-    v3: "transitionDuration",
+    v3: ["transitionDuration"],
     utility: (name: string) => `duration-${name}`,
   },
   {
     prefix: "--font-",
-    v3: "fontFamily",
+    v3: ["fontFamily"],
     utility: (name: string) => `font-${name}`,
   },
   {
     prefix: "--shadow-",
-    v3: "boxShadow",
+    v3: ["boxShadow"],
     utility: (name: string) => `shadow-${name}`,
   },
   {
     prefix: "--ease-",
-    v3: "transitionTimingFunction",
+    v3: ["transitionTimingFunction"],
     utility: (name: string) => `ease-${name}`,
   },
   {
+    /*
+     * v4 `min-h-` reads `--height-*` too. v3 reads `h-` from `height` and
+     * `min-h-` from `minHeight`, so a v3 config needs both keys.
+     */
+    prefix: "--height-",
+    v3: ["height", "minHeight"],
+    utility: (name: string) => `(?:min-|max-)?h-${name}`,
+  },
+  {
     prefix: "--radius-",
-    v3: "borderRadius",
+    v3: ["borderRadius"],
     utility: (name: string) =>
       `rounded(?:-(?:s|e|t|r|b|l|ss|se|es|ee|tl|tr|br|bl))?-${name}`,
   },
@@ -188,18 +198,20 @@ export function themeCatalogue(
         property.startsWith(candidate.prefix)
       )
       if (namespace === undefined) {
-        return { property, value, v3: undefined, pattern: reference(property) }
+        return { property, value, v3: [], pattern: reference(property) }
       }
       const name = property.slice(namespace.prefix.length)
-      const leaf = flattenV3(extend[namespace.v3]).get(name)
+      const v3 = namespace.v3.flatMap((section) => {
+        const leaf = flattenV3(extend[section]).get(name)
+        return leaf === undefined
+          ? []
+          : [{ path: [section, ...leaf.path], value: leaf.value }]
+      })
       const utility = word(namespace.utility(escapeRegExp(name))).source
       return {
         property,
         value,
-        v3:
-          leaf === undefined
-            ? undefined
-            : { path: [namespace.v3, ...leaf.path], value: leaf.value },
+        v3,
         pattern: new RegExp(`${utility}|${reference(property).source}`),
       }
     }
@@ -326,8 +338,10 @@ export function missingThemeNames(
     project.config === null ? null : configWithoutComments(project.config)
   const entries = names.entries.filter((entry) => {
     if (project.major === 4) return !declares(theme, entry.property)
-    if (entry.v3 === undefined) return false
-    return config === null || !hasPath(config, entry.v3.path)
+    if (entry.v3.length === 0) return false
+    return (
+      config === null || entry.v3.some((leaf) => !hasPath(config, leaf.path))
+    )
   })
   return {
     entries,
@@ -410,9 +424,7 @@ export function renderThemeNames(
   const css = renderItemCss({ cssVars }, major, darkSelector)
   if (major === 4) return { css, config: undefined }
 
-  const leaves = names.entries.flatMap((entry) =>
-    entry.v3 === undefined ? [] : [entry.v3]
-  )
+  const leaves = names.entries.flatMap((entry) => entry.v3)
   return {
     css,
     config:

@@ -16,12 +16,17 @@
   --color-newt-bg-hover: var(--newt-bg-hover);
   --color-newt-bg-active: var(--newt-bg-active);
   --color-newt-border: var(--newt-border);
+  --color-newt-border-subtle: var(--newt-border-subtle);
+  --color-newt-border-strong: var(--newt-border-strong);
+  --color-newt-focus-ring: var(--newt-focus-ring);
 
   /* Text */
   --color-newt-text-primary: var(--newt-text-primary);
   --color-newt-text-secondary: var(--newt-text-secondary);
   --color-newt-text-muted: var(--newt-text-muted);
   --color-newt-text-link: var(--newt-text-link);
+  --color-newt-text-danger: var(--newt-text-danger);
+  --color-newt-text-brand: var(--newt-text-brand);
 
   /* Brand */
   --color-newt-brand: var(--newt-brand);
@@ -30,6 +35,7 @@
 
   /* Status */
   --color-newt-online: var(--newt-online);
+  --color-newt-success: var(--newt-success);
   --color-newt-idle: var(--newt-idle);
   --color-newt-dnd: var(--newt-dnd);
   --color-newt-offline: var(--newt-offline);
@@ -53,40 +59,56 @@
 
   /* Motion */
   --ease-newt: var(--newt-ease);
+  --ease-newt-in: var(--newt-ease-in);
+  --ease-newt-out: var(--newt-ease-out);
+  --ease-newt-overlay: var(--newt-ease-overlay);
+  --transition-duration-instant: var(--newt-duration-instant);
   --transition-duration-fast: var(--newt-duration-fast);
   --transition-duration-base: var(--newt-duration-base);
+  --transition-duration-slow: var(--newt-duration-slow);
+
+  /* Control heights: `h-newt-control-*` and `min-h-newt-control-*` */
+  --height-newt-control-xs: var(--newt-control-xs);
+  --height-newt-control-sm: var(--newt-control-sm);
+  --height-newt-control-md: var(--newt-control-md);
 }
 
 @layer base {
   :root {
     /* Surfaces */
-    --newt-bg-base: #1e1f22;
-    --newt-bg-surface: #2b2d31;
-    --newt-bg-elevated: #313338;
-    --newt-bg-floating: #1e1f22;
-    --newt-bg-input: #1e1f22;
-    --newt-bg-hover: rgba(78, 80, 88, 0.4);
-    --newt-bg-active: rgba(78, 80, 88, 0.6);
-    --newt-border: #3f4147;
+    --newt-bg-base: #2c2d32;
+    --newt-bg-surface: #323339;
+    --newt-bg-elevated: #36373e;
+    --newt-bg-floating: #393a41;
+    --newt-bg-input: rgba(0, 0, 0, 0.078);
+    --newt-bg-hover: rgba(151, 151, 159, 0.122);
+    --newt-bg-active: rgba(151, 151, 159, 0.161);
+    --newt-border: rgba(151, 151, 159, 0.2);
+    --newt-border-subtle: rgba(151, 151, 159, 0.122);
+    --newt-border-strong: rgba(151, 151, 159, 0.439);
+    --newt-focus-ring: #6aa8f4;
 
     /* Text */
-    --newt-text-primary: #f2f3f5;
-    --newt-text-secondary: #b5bac1;
-    --newt-text-muted: #949ba4;
-    --newt-text-link: #00a8fc;
+    --newt-text-primary: #ffffff;
+    --newt-text-secondary: #c5c6ca;
+    --newt-text-muted: #abacb2;
+    --newt-text-link: #76aff6;
+    --newt-text-danger: #ffa09b;
+    --newt-text-brand: #94a8ff;
 
     /* Brand */
     --newt-brand: #5865f2;
-    --newt-brand-hover: #4752c4;
-    --newt-brand-active: #3c45a5;
+    --newt-brand-hover: #4452bb;
+    --newt-brand-active: #3a48a3;
 
     /* Status */
     --newt-online: #23a55a;
+    --newt-success: #1d8749;
     --newt-idle: #f0b232;
-    --newt-dnd: #f23f42;
+    --newt-dnd: #f23f43;
     --newt-offline: #80848e;
-    --newt-danger: #da373c;
-    --newt-danger-hover: #a12828;
+    --newt-danger: #d22d39;
+    --newt-danger-hover: #a9232e;
 
     /* Type */
     --newt-font-sans:
@@ -100,6 +122,7 @@
     --newt-radius-sm: 4px;
     --newt-radius-md: 8px;
     --newt-radius-lg: 12px;
+    --newt-radius-xl: 16px;
     --newt-radius-full: 9999px;
 
     /* Shadows */
@@ -112,6 +135,26 @@
     --newt-ease: cubic-bezier(0.3, 0.7, 0.4, 1);
     --newt-duration-fast: 100ms;
     --newt-duration-base: 150ms;
+    --newt-duration-instant: 50ms;
+    --newt-duration-slow: 200ms;
+    --newt-ease-in: ease-in;
+    --newt-ease-out: ease-out;
+    --newt-ease-overlay: cubic-bezier(0.2, 0, 0, 1);
+
+    /* Spacing, type and control sizes */
+    --newt-space-4: 16px;
+    --newt-space-5: 20px;
+    --newt-space-6: 24px;
+    --newt-space-8: 32px;
+    --newt-font-size-md: 16px;
+    --newt-font-size-lg: 20px;
+    --newt-line-height-tight: 1.25;
+    --newt-font-weight-normal: 400;
+    --newt-font-weight-medium: 500;
+    --newt-font-weight-semibold: 600;
+    --newt-control-xs: 24px;
+    --newt-control-sm: 32px;
+    --newt-control-md: 40px;
   }
 
   * {

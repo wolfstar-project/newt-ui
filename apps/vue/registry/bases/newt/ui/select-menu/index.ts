@@ -49,5 +49,8 @@ export type SelectMenuVariant = "settings" | "message"
  */
 export type SelectMenuSide = "top" | "right" | "bottom" | "left"
 
+/** The trigger height: `md` is 40px, `sm` 32px, as on `Input`. */
+export type SelectMenuSize = "sm" | "md"
+
 /** How the panel lines up with the trigger along its side. */
 export type SelectMenuAlign = "start" | "center" | "end"
