@@ -22,10 +22,24 @@ const variant = inject(tabsVariantKey, ref("line"))
  * own `@focus` handler, which runs first, prevented the default.
  */
 const reveal = (event: FocusEvent) => {
+  /*
+   * A focus event is not cancelable, so `preventDefault()` leaves
+   * `defaultPrevented` false. The call is recorded here instead, as React's
+   * synthetic event does.
+   */
+  let prevented = false
+  const preventDefault = event.preventDefault.bind(event)
+  Object.defineProperty(event, "preventDefault", {
+    configurable: true,
+    value: () => {
+      prevented = true
+      preventDefault()
+    },
+  })
   emit("focus", event)
   const trigger = event.currentTarget
   if (
-    !event.defaultPrevented &&
+    !prevented &&
     trigger instanceof HTMLElement &&
     trigger.matches(":focus-visible")
   )

@@ -97,14 +97,20 @@ document.querySelectorAll("[data-newt-select]").forEach((root) => {
       panel.hidden = true
       return
     }
-    panel.addEventListener(
-      "animationend",
-      () => {
-        /* Reopened while it was closing: the panel stays. */
-        if (!isOpen) panel.hidden = true
-      },
-      { once: true }
-    )
+    /*
+     * Only the panel's own animation counts: one that bubbles up from a row
+     * is not the close. A cancelled animation ends the close too, or the
+     * panel would stay on screen without taking clicks.
+     */
+    const settle = (event) => {
+      if (event.target !== panel) return
+      panel.removeEventListener("animationend", settle)
+      panel.removeEventListener("animationcancel", settle)
+      /* Reopened while it was closing: the panel stays. */
+      if (!isOpen) panel.hidden = true
+    }
+    panel.addEventListener("animationend", settle)
+    panel.addEventListener("animationcancel", settle)
   }
 
   const select = (index) => {

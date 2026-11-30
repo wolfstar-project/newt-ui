@@ -20,7 +20,7 @@ const delegated = computed(() => {
     v-bind="delegated"
     :class="
       cn(
-        'm-0 text-[length:var(--newt-font-size-lg)] font-semibold leading-[var(--newt-line-height-tight)] text-newt-text-primary',
+        'm-0 text-[length:var(--newt-font-size-lg)] font-[number:var(--newt-font-weight-semibold)] leading-[var(--newt-line-height-tight)] text-newt-text-primary',
         props.class
       )
     "

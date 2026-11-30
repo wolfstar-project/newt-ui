@@ -124,7 +124,7 @@ const ModalTitle = React.forwardRef<
   <DialogPrimitive.Title
     ref={ref}
     className={cn(
-      "m-0 text-[length:var(--newt-font-size-lg)] font-semibold leading-[var(--newt-line-height-tight)] text-newt-text-primary",
+      "m-0 text-[length:var(--newt-font-size-lg)] font-[number:var(--newt-font-weight-semibold)] leading-[var(--newt-line-height-tight)] text-newt-text-primary",
       className
     )}
     {...props}
@@ -143,7 +143,7 @@ const ModalDescription = React.forwardRef<
   <DialogPrimitive.Description
     ref={ref}
     className={cn(
-      "m-0 text-[length:var(--newt-font-size-md)] font-normal leading-[var(--newt-line-height-tight)] text-newt-text-secondary",
+      "m-0 text-[length:var(--newt-font-size-md)] font-[number:var(--newt-font-weight-normal)] leading-[var(--newt-line-height-tight)] text-newt-text-secondary",
       className
     )}
     {...props}

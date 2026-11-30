@@ -17,6 +17,7 @@ const {
   disabled = false,
   required = false,
   ariaDescribedby,
+  id: controlIdProp,
 } = defineProps<{
   class?: HTMLAttributes["class"]
   /**
@@ -36,6 +37,8 @@ const {
   required?: boolean
   /** Ids of more lines that describe the row, listed before the description. */
   ariaDescribedby?: string
+  /** The checkbox's id. Each row makes its own when this is left out. */
+  id?: string
 }>()
 
 const emit = defineEmits<{
@@ -55,6 +58,11 @@ if (value === undefined && checked === undefined) {
 const id = useId()
 const labelId = `${id}-label`
 const descriptionId = `${id}-description`
+/*
+ * Its own id, unless you pass one: inside a `Field`, a `Checkbox` would
+ * otherwise take the field's id, the same for every row.
+ */
+const controlId = computed(() => controlIdProp ?? `${id}-control`)
 
 const state = computed<CheckboxOptionChecked>(
   () => checked ?? (value !== undefined && group.values.value.includes(value))
@@ -102,6 +110,7 @@ function onUpdate(next: CheckboxOptionChecked) {
     -->
     <Checkbox
       v-bind="$attrs"
+      :id="controlId"
       :name="value === undefined ? undefined : group.name.value"
       :value="value"
       :model-value="state"
@@ -112,17 +121,17 @@ function onUpdate(next: CheckboxOptionChecked) {
       class="disabled:opacity-100"
       @update:model-value="onUpdate"
     />
-    <span class="flex min-w-0 flex-col gap-0.5 [overflow-wrap:anywhere]">
+    <span class="flex min-w-0 flex-col gap-[2px] [overflow-wrap:anywhere]">
       <span
         :id="labelId"
-        class="text-[length:var(--newt-font-size-sm)] font-medium leading-5 text-newt-text-primary"
+        class="text-[length:var(--newt-font-size-sm)] font-[number:var(--newt-font-weight-medium)] leading-[20px] text-newt-text-primary"
       >
         <slot />
       </span>
       <span
         v-if="description"
         :id="descriptionId"
-        class="text-[length:var(--newt-font-size-xs)] font-normal leading-4 text-newt-text-muted"
+        class="text-[length:var(--newt-font-size-xs)] font-[number:var(--newt-font-weight-normal)] leading-[16px] text-newt-text-muted"
       >
         {{ description }}
       </span>

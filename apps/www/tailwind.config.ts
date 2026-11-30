@@ -36,6 +36,7 @@ export const newtPreset: Omit<Config, "content"> = {
           "brand-hover": "var(--newt-brand-hover)",
           "brand-active": "var(--newt-brand-active)",
           online: "var(--newt-online)",
+          success: "var(--newt-success)",
           idle: "var(--newt-idle)",
           dnd: "var(--newt-dnd)",
           offline: "var(--newt-offline)",

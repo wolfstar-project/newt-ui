@@ -1,6 +1,6 @@
 ---
 title: "Design guide"
-description: "The decisions every newt/ui component follows: naming, the token layer, states, and why there is no motion."
+description: "The decisions every newt/ui component follows: naming, the token layer, states, and the rules for motion."
 ---
 
 This is the contract a component is written against. It applies whether the
@@ -93,18 +93,23 @@ transform: translateX(calc(var(--newt-dir) * 16px));
 Directional glyphs — a reply arrow, a chevron, a send icon — mirror with
 `rtl:-scale-x-100`. A clock or a checkmark does not. See [RTL](/docs/rtl).
 
-## No motion [#motion]
+## Motion [#motion]
 
-newt/ui ships with no transitions, animations or keyframes. This is a
-constraint, not an oversight.
+Components may move, within two rules. Every duration comes from a
+`--newt-duration-*` token and every timing function from a `--newt-ease-*`
+token. Every transition and animation stops when the system asks for reduced
+motion: `@media (prefers-reduced-motion: reduce)` in CSS, `motion-reduce:` in
+React and Vue.
 
-- Hover, active and focus are distinguishable by their resting appearance — a
-  filled background, a border, a shape change.
+- Motion never carries the state alone. Hover, active and focus are
+  distinguishable by their resting appearance: a filled background, a border,
+  a shape change.
 - State is encoded in shape where it can be. The idle crescent and the
   do-not-disturb bar on the status dot are the pattern: you can tell them apart
   in a screenshot.
-- A "live" indicator — typing, streaming, in progress — uses a static marker,
-  not a pulse or a shimmer.
+- A "live" indicator, such as typing, streaming or in progress, has a marker
+  that reads without motion: an icon, a dot, a label. A pulse may play on top
+  of it, and it stops under reduced motion.
 - If something seems to need motion to be legible, it needs another visual cue
   instead: an icon, a badge, a label.
 

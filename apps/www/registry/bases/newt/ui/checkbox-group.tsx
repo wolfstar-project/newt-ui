@@ -203,19 +203,24 @@ const CheckboxOption = React.forwardRef<
            * from anywhere on the row with the Checkbox's own hover rules.
            */
           className="disabled:opacity-100"
+          /*
+           * Its own id, unless you pass one: inside a `Field`, a `Checkbox`
+           * would otherwise take the field's id, the same for every row.
+           */
+          id={`${id}-control`}
           {...props}
         />
-        <span className="flex min-w-0 flex-col gap-0.5 [overflow-wrap:anywhere]">
+        <span className="flex min-w-0 flex-col gap-[2px] [overflow-wrap:anywhere]">
           <span
             id={labelId}
-            className="text-[length:var(--newt-font-size-sm)] font-medium leading-5 text-newt-text-primary"
+            className="text-[length:var(--newt-font-size-sm)] font-[number:var(--newt-font-weight-medium)] leading-[20px] text-newt-text-primary"
           >
             {children}
           </span>
           {hasDescription ? (
             <span
               id={descriptionId}
-              className="text-[length:var(--newt-font-size-xs)] font-normal leading-4 text-newt-text-muted"
+              className="text-[length:var(--newt-font-size-xs)] font-[number:var(--newt-font-weight-normal)] leading-[16px] text-newt-text-muted"
             >
               {description}
             </span>
