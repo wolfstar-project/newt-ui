@@ -22,6 +22,7 @@ import {
 
 /*
  * The form wraps the body and the footer, so Enter in the field submits it.
+ * A form child of the panel lays out as `contents`, so the body still scrolls.
  * The field is the dialog's first control, which is where focus lands.
  */
 export default function ModalFormDemo() {

@@ -24,6 +24,7 @@
     --newt-text-muted: #abacb2;
     --newt-text-link: #76aff6;
     --newt-text-danger: #ffa09b;
+    --newt-text-brand: #94a8ff;
 
     /* Brand */
     --newt-brand: #5865f2;
@@ -32,6 +33,7 @@
 
     /* Status */
     --newt-online: #23a55a;
+    --newt-success: #1d8749;
     --newt-idle: #f0b232;
     --newt-dnd: #f23f43;
     --newt-offline: #80848e;

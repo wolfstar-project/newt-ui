@@ -40,6 +40,9 @@ export interface SelectMenuOption {
  */
 export const SELECT_MENU_MAX_OPTIONS = 25
 
+/* The name a menu gets when nothing else names it. */
+const DEFAULT_LABEL = "Select an option"
+
 /**
  * Where the menu is: in a message, or in a settings panel. The two are not the
  * same control — a message select caps its list, shows the scrollbar it needs
@@ -88,7 +91,11 @@ export interface SelectMenuProps extends Omit<
    * field's help and error lines.
    */
   invalid?: boolean
-  /** Accessible name of the trigger and the listbox. */
+  /**
+   * Accessible name of the trigger and the listbox. Outside a `Field` it
+   * defaults to "Select an option". Inside a `Field` the trigger takes its
+   * name from the field's `Label` unless you pass one.
+   */
   label?: string
   /**
    * The element the panel is portalled into. Defaults to `document.body`;
@@ -137,15 +144,15 @@ const triggerClassName =
 /*
  * The panel: 4px off the trigger, 4px of padding around the rows, an 8px
  * radius and a subtle edge on the floating surface. It fades in from 98%
- * scale out of the side that touches the trigger, and plays that backwards
- * on close; Radix keeps it mounted until the closing animation ends.
+ * scale out of the side that touches the trigger. Radix Select unmounts the
+ * panel at once on close, so unlike Vue and HTML there is no exit animation.
+ * `scale` leaves `transform` free for the placement.
  */
 const contentClassName =
-  "z-[110] box-border w-[var(--radix-select-trigger-width)] origin-[var(--radix-select-content-transform-origin)] rounded-[var(--newt-radius-md)] border border-solid border-newt-border-subtle bg-newt-bg-floating p-[var(--newt-space-1)] shadow-elevation-high data-[state=open]:animate-[newt-select-menu-in_var(--newt-duration-fast)_var(--newt-ease-overlay)] data-[state=closed]:animate-[newt-select-menu-out_var(--newt-duration-fast)_var(--newt-ease-overlay)] motion-reduce:data-[state=open]:animate-none motion-reduce:data-[state=closed]:animate-none"
+  "z-[110] box-border w-[var(--radix-select-trigger-width)] origin-[var(--radix-select-content-transform-origin)] rounded-[var(--newt-radius-md)] border border-solid border-newt-border-subtle bg-newt-bg-floating p-[var(--newt-space-1)] shadow-elevation-high data-[state=open]:animate-[newt-select-menu-in_var(--newt-duration-fast)_var(--newt-ease-overlay)] motion-reduce:data-[state=open]:animate-none"
 
 const keyframes = `
-@keyframes newt-select-menu-in { from { opacity: 0; transform: scale(0.98); } }
-@keyframes newt-select-menu-out { to { opacity: 0; transform: scale(0.98); } }`
+@keyframes newt-select-menu-in { from { opacity: 0; scale: 0.98; } }`
 
 /*
  * A row is at least 40px tall, with 8px before the text and 4px after the
@@ -174,7 +181,7 @@ const SelectMenu = React.forwardRef<HTMLDivElement, SelectMenuProps>(
       disabled = false,
       size,
       invalid,
-      label = "Select an option",
+      label,
       container,
       side = "bottom",
       align = "start",
@@ -217,6 +224,11 @@ const SelectMenu = React.forwardRef<HTMLDivElement, SelectMenuProps>(
 
     /* Inside a `Field`, the trigger is the field's control. */
     const wiring = useControlWiring({ invalid })
+    /*
+     * An `aria-label` wins over the field's visible `Label`, so inside a field
+     * the default name stays off the trigger.
+     */
+    const triggerLabel = label ?? (wiring.inField ? undefined : DEFAULT_LABEL)
 
     return (
       <SelectPrimitive.Root
@@ -238,7 +250,7 @@ const SelectMenu = React.forwardRef<HTMLDivElement, SelectMenuProps>(
           <SelectPrimitive.Trigger
             data-slot="select-menu-trigger"
             id={wiring.id}
-            aria-label={label}
+            aria-label={triggerLabel}
             aria-invalid={wiring.ariaInvalid}
             aria-describedby={wiring.describedBy}
             data-invalid={wiring.invalid || undefined}
@@ -254,7 +266,7 @@ const SelectMenu = React.forwardRef<HTMLDivElement, SelectMenuProps>(
               {selectedOption?.icon || selectedOption?.emoji ? (
                 <span
                   aria-hidden="true"
-                  className="flex h-[18px] w-[18px] shrink-0 items-center justify-center text-base leading-none text-newt-text-secondary"
+                  className="flex h-[18px] w-[18px] shrink-0 items-center justify-center text-[length:var(--newt-font-size-md)] leading-none text-newt-text-secondary"
                 >
                   {selectedOption.icon || selectedOption.emoji}
                 </span>
@@ -295,7 +307,7 @@ const SelectMenu = React.forwardRef<HTMLDivElement, SelectMenuProps>(
             side={side}
             align={align}
             sideOffset={4}
-            aria-label={label}
+            aria-label={label ?? DEFAULT_LABEL}
             className={cn(contentClassName, contentClassNameProp)}
           >
             <SelectPrimitive.Viewport
@@ -352,7 +364,7 @@ const SelectMenu = React.forwardRef<HTMLDivElement, SelectMenuProps>(
                         {option.icon || option.emoji ? (
                           <span
                             aria-hidden="true"
-                            className="flex h-[18px] w-[18px] shrink-0 items-center justify-center text-base leading-none text-newt-text-secondary"
+                            className="flex h-[18px] w-[18px] shrink-0 items-center justify-center text-[length:var(--newt-font-size-md)] leading-none text-newt-text-secondary"
                           >
                             {option.icon || option.emoji}
                           </span>
@@ -381,7 +393,7 @@ const SelectMenu = React.forwardRef<HTMLDivElement, SelectMenuProps>(
                      */}
                     {variant === "settings" ? (
                       <SelectPrimitive.ItemIndicator className="ms-auto flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[var(--newt-radius-full)] bg-newt-brand text-newt-on-accent">
-                        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5">
+                        <svg viewBox="0 0 24 24" className="h-[14px] w-[14px]">
                           <path
                             fill="none"
                             stroke="currentColor"

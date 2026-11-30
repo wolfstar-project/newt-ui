@@ -46,7 +46,7 @@ const {
   size,
   /* `undefined` means "let the field decide", as on `Input`. */
   invalid = undefined,
-  label = "Select an option",
+  label,
   container,
   side = "bottom",
   align = "start",
@@ -69,7 +69,11 @@ const {
    * field's help and error lines.
    */
   invalid?: boolean
-  /** Accessible name of the trigger and the listbox. */
+  /**
+   * Accessible name of the trigger and the listbox. Outside a `Field` it
+   * defaults to "Select an option". Inside a `Field` the trigger takes its
+   * name from the field's `Label` unless you pass one.
+   */
   label?: string
   /**
    * The element the panel is portalled into. Defaults to `body`; pass the
@@ -157,6 +161,16 @@ const open = ref(false)
 const field = useFieldContext()
 const wiring = computed(() => controlWiring(field, { invalid }))
 
+/* The name a menu gets when nothing else names it. */
+const DEFAULT_LABEL = "Select an option"
+/*
+ * An `aria-label` wins over the field's visible `Label`, so inside a field
+ * the default name stays off the trigger.
+ */
+const triggerLabel = computed(
+  () => label ?? (field === undefined ? DEFAULT_LABEL : undefined)
+)
+
 /*
  * The trigger is the box of `Input`: the same height, edge, hover, inset
  * focus ring, invalid edge and disabled dimming. An open list keeps the ring,
@@ -198,7 +212,7 @@ const itemClassName =
       <SelectTrigger
         :id="wiring.id"
         data-slot="select-menu-trigger"
-        :aria-label="label"
+        :aria-label="triggerLabel"
         :aria-invalid="wiring.ariaInvalid"
         :aria-describedby="wiring.describedBy"
         :data-invalid="wiring.invalid || undefined"
@@ -212,7 +226,7 @@ const itemClassName =
           <span
             v-if="selectedOption?.icon || selectedOption?.emoji"
             aria-hidden="true"
-            class="flex h-[18px] w-[18px] shrink-0 items-center justify-center text-base leading-none text-newt-text-secondary"
+            class="flex h-[18px] w-[18px] shrink-0 items-center justify-center text-[length:var(--newt-font-size-md)] leading-none text-newt-text-secondary"
           >
             <component :is="selectedOption.icon" v-if="selectedOption.icon" />
             <template v-else>{{ selectedOption.emoji }}</template>
@@ -251,7 +265,7 @@ const itemClassName =
         :side="side"
         :align="align"
         :side-offset="4"
-        :aria-label="label"
+        :aria-label="label ?? DEFAULT_LABEL"
         :class="cn(contentClassName, contentClass)"
       >
         <!--
@@ -308,7 +322,7 @@ const itemClassName =
               <span
                 v-if="option.icon || option.emoji"
                 aria-hidden="true"
-                class="flex h-[18px] w-[18px] shrink-0 items-center justify-center text-base leading-none text-newt-text-secondary"
+                class="flex h-[18px] w-[18px] shrink-0 items-center justify-center text-[length:var(--newt-font-size-md)] leading-none text-newt-text-secondary"
               >
                 <component :is="option.icon" v-if="option.icon" />
                 <template v-else>{{ option.emoji }}</template>
@@ -342,7 +356,7 @@ const itemClassName =
               v-if="variant === 'settings'"
               class="ms-auto flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[var(--newt-radius-full)] bg-newt-brand text-newt-on-accent"
             >
-              <svg viewBox="0 0 24 24" class="h-3.5 w-3.5">
+              <svg viewBox="0 0 24 24" class="h-[14px] w-[14px]">
                 <path
                   fill="none"
                   stroke="currentColor"
@@ -364,13 +378,13 @@ const itemClassName =
 @keyframes newt-select-menu-in {
   from {
     opacity: 0;
-    transform: scale(0.98);
+    scale: 0.98;
   }
 }
 @keyframes newt-select-menu-out {
   to {
     opacity: 0;
-    transform: scale(0.98);
+    scale: 0.98;
   }
 }
 </style>

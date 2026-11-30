@@ -11,9 +11,9 @@ which works by overriding the same names.
 | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Surfaces  | `--newt-bg-base`, `--newt-bg-surface`, `--newt-bg-elevated`, `--newt-bg-floating`, `--newt-bg-input`, `--newt-bg-hover`, `--newt-bg-active`                                                                                                                                                                 |
 | Borders   | `--newt-border`, `--newt-border-subtle`, `--newt-border-strong`, `--newt-focus-ring`                                                                                                                                                                                                                        |
-| Text      | `--newt-text-primary`, `--newt-text-secondary`, `--newt-text-message`, `--newt-text-muted`, `--newt-text-link`, `--newt-text-danger`                                                                                                                                                                        |
+| Text      | `--newt-text-primary`, `--newt-text-secondary`, `--newt-text-message`, `--newt-text-muted`, `--newt-text-link`, `--newt-text-danger`, `--newt-text-brand`                                                                                                                                                   |
 | Brand     | `--newt-brand`, `--newt-brand-hover`, `--newt-brand-active`                                                                                                                                                                                                                                                 |
-| Status    | `--newt-online`, `--newt-idle`, `--newt-dnd`, `--newt-offline`, `--newt-streaming`, `--newt-danger`                                                                                                                                                                                                         |
+| Status    | `--newt-online`, `--newt-success`, `--newt-idle`, `--newt-dnd`, `--newt-offline`, `--newt-streaming`, `--newt-danger`                                                                                                                                                                                       |
 | Shape     | `--newt-radius-sm`, `--newt-radius-md`, `--newt-radius-lg`, `--newt-radius-xl`, `--newt-radius-full`                                                                                                                                                                                                        |
 | Size      | `--newt-space-1` to `--newt-space-6`, `--newt-space-8`, `--newt-control-xs`, `--newt-control-sm`, `--newt-control-md`                                                                                                                                                                                       |
 | Type      | `--newt-font-sans`, `--newt-font-mono`, `--newt-font-display`, `--newt-font-size-xs`, `--newt-font-size-sm`, `--newt-font-size-md`, `--newt-font-size-lg`, `--newt-line-height-tight`, `--newt-line-height-normal`, `--newt-font-weight-normal`, `--newt-font-weight-medium`, `--newt-font-weight-semibold` |
@@ -54,13 +54,24 @@ to the light palette gets a dark card with unreadable text.
 }
 ```
 
-The library ships no transitions: state is carried by colour, border and shape.
+The duration and the easing are literal values, and nothing stops the
+transition under reduced motion.
 
 ## Correct
 
 ```css
+.channel-header {
+  transition: background-color var(--newt-duration-base) var(--newt-ease-out);
+}
+
 .channel-header:hover {
   background: var(--newt-bg-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .channel-header {
+    transition: none;
+  }
 }
 ```
 

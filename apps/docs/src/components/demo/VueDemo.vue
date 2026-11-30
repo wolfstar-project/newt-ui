@@ -10,13 +10,18 @@ let islands = 0
 
 <script setup lang="ts">
 import { useStore } from "@nanostores/vue"
+import { ConfigProvider } from "reka-ui"
 import {
   computed,
   defineAsyncComponent,
   getCurrentInstance,
+  ref,
+  useTemplateRef,
+  watchEffect,
   type Component,
 } from "vue"
 
+import { watchDemoDirection, type DemoDirection } from "@/lib/demo-direction"
 import { vueDemos } from "@/lib/registry-client"
 import { $framework } from "@/stores/framework"
 
@@ -39,11 +44,31 @@ const demo = computed<Component | undefined>(() => {
   const load = vueDemos.get(props.demo)
   return load === undefined ? undefined : defineAsyncComponent(load)
 })
+
+/*
+ * Reka primitives take their direction from `ConfigProvider`, not from the
+ * `dir` the preview's RTL toggle sets, so the demo follows its frame through
+ * one. The wrapper is `display: contents`, so the demo's elements stay the
+ * frame's flex items.
+ */
+const anchor = useTemplateRef<HTMLElement>("anchor")
+const direction = ref<DemoDirection>("ltr")
+
+watchEffect((onCleanup) => {
+  if (anchor.value === null) return
+  onCleanup(
+    watchDemoDirection(anchor.value, (next) => {
+      direction.value = next
+    })
+  )
+})
 </script>
 
 <template>
-  <template v-if="framework === 'vue'">
-    <component :is="demo" v-if="demo" />
-    <p v-else class="demo-error">No Vue demo named {{ props.demo }}.</p>
-  </template>
+  <div v-if="framework === 'vue'" ref="anchor" style="display: contents">
+    <ConfigProvider :dir="direction">
+      <component :is="demo" v-if="demo" />
+      <p v-else class="demo-error">No Vue demo named {{ props.demo }}.</p>
+    </ConfigProvider>
+  </div>
 </template>

@@ -71,12 +71,54 @@ describe("isMotionGuarded", () => {
     ).toBe(false)
   })
 
-  it("fails a no-preference query alone", () => {
+  it("passes an animation that runs only under no-preference", () => {
     expect(
       isMotionGuarded(
         "@media (prefers-reduced-motion: no-preference) { .a { animation: spin 1s; } }"
       )
+    ).toBe(true)
+  })
+
+  it("fails when the reduce rule stops a different element", () => {
+    expect(
+      isMotionGuarded(
+        ".a { animation: spin 1s; } @media (prefers-reduced-motion: reduce) { .b { animation: none; } }"
+      )
     ).toBe(false)
+  })
+
+  it("fails when the reduce rule names the element but not its animation", () => {
+    expect(
+      isMotionGuarded(
+        ".a { animation: spin 1s; } @media (prefers-reduced-motion: reduce) { .a { color: red; } }"
+      )
+    ).toBe(false)
+  })
+
+  it("passes when every animated selector is stopped under reduce", () => {
+    expect(
+      isMotionGuarded(
+        ".a, .c::after { animation: spin 1s; } .d { animation-name: spin; } @media (prefers-reduced-motion: reduce) { .a { animation: none; } .c::after, .d { animation: none; } }"
+      )
+    ).toBe(true)
+  })
+
+  it("passes a reduce rule that stops every element", () => {
+    expect(
+      isMotionGuarded(
+        ".a { animation: spin 1s; } @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }"
+      )
+    ).toBe(true)
+  })
+
+  it("reads an animation inside @supports", () => {
+    expect(
+      isMotionGuarded("@supports (scale: 1) { .a { animation: spin 1s; } }")
+    ).toBe(false)
+  })
+
+  it("ignores a rule that turns animation off", () => {
+    expect(isMotionGuarded(".a { animation: none; }")).toBe(true)
   })
 
   it("fails a negated reduce query", () => {

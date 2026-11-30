@@ -31,7 +31,7 @@ Pass the choices as `options`. In React, control the value with `value` and `onV
 
 ### Invalid
 
-Inside a `Field`, the menu reads the field's `invalid`. The trigger takes the danger edge and `aria-invalid`, and its `aria-describedby` lists the field's help line and, while invalid, its error line. Outside a field, set `invalid` on the menu. Pass `label` with the same text as the visible `Label`: `label` names the list as well as the trigger.
+Inside a `Field`, the menu reads the field's `invalid`. The trigger takes the danger edge and `aria-invalid`, and its `aria-describedby` lists the field's help line and, while invalid, its error line. Outside a field, set `invalid` on the menu. Without a `label`, the trigger takes its name from the field's `Label`. Pass `label` with the same text when the open list must say the same: `label` names the list as well as the trigger.
 
 <ComponentPreview name="select-menu" variant="invalid" />
 
@@ -132,7 +132,8 @@ The highlighted row has the hover background behind it, so muted text in a custo
     {
       name: "label",
       type: "string",
-      description: "The accessible name of the trigger and the listbox.",
+      description:
+        "The accessible name of the trigger and the listbox. Inside a `Field`, the trigger takes its name from the field's `Label` when this is not set.",
       default: '"Select an option"',
     },
     {
@@ -210,7 +211,7 @@ While the list is open, the page behind it does not scroll and does not take poi
 
 A row drawn with `renderItem` or `#item` names its option with all of its text, and no description is linked. Hide a decorative glyph in it with `aria-hidden`.
 
-The list opens and closes in 100ms. With `prefers-reduced-motion: reduce`, it appears and disappears at once, and the chevron and the row highlight change without a transition. Focus moves into the list as soon as it opens: the animation never delays it.
+The list opens in 100ms. In Vue and HTML it also closes in 100ms; in React, Radix removes it at once. With `prefers-reduced-motion: reduce`, it appears and disappears at once, and the chevron and the row highlight change without a transition. Focus moves into the list as soon as it opens: the animation never delays it.
 
 ### Auditing an open list
 
