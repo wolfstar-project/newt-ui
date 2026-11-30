@@ -66,6 +66,13 @@ function panel() {
   return found
 }
 
+/* An animation event that names its animation, as a browser's does. */
+function animationEvent(type: string, animationName: string) {
+  const event = new Event(type, { bubbles: true })
+  Object.defineProperty(event, "animationName", { value: animationName })
+  return event
+}
+
 /* Open, then close with a closing animation the script has to wait for. */
 function closeAnimated() {
   trigger().click()
@@ -79,15 +86,31 @@ describe("select-menu.js closing", () => {
   it("waits for the panel's own closing animation", () => {
     closeAnimated()
     const row = panel().querySelector(".newt-select-menu__option")
-    row?.dispatchEvent(new Event("animationend", { bubbles: true }))
+    row?.dispatchEvent(animationEvent("animationend", "newt-select-menu-out"))
     expect(panel().hidden).toBe(false)
-    panel().dispatchEvent(new Event("animationend", { bubbles: true }))
+    panel().dispatchEvent(
+      animationEvent("animationend", "newt-select-menu-out")
+    )
     expect(panel().hidden).toBe(true)
   })
 
   it("hides the panel when its closing animation is cancelled", () => {
     closeAnimated()
-    panel().dispatchEvent(new Event("animationcancel", { bubbles: true }))
+    panel().dispatchEvent(
+      animationEvent("animationcancel", "newt-select-menu-out")
+    )
+    expect(panel().hidden).toBe(true)
+  })
+
+  it("plays the closing animation when the opening one is cancelled", () => {
+    closeAnimated()
+    panel().dispatchEvent(
+      animationEvent("animationcancel", "newt-select-menu-in")
+    )
+    expect(panel().hidden).toBe(false)
+    panel().dispatchEvent(
+      animationEvent("animationend", "newt-select-menu-out")
+    )
     expect(panel().hidden).toBe(true)
   })
 })

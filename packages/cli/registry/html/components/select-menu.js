@@ -98,12 +98,13 @@ document.querySelectorAll("[data-newt-select]").forEach((root) => {
       return
     }
     /*
-     * Only the panel's own animation counts: one that bubbles up from a row
-     * is not the close. A cancelled animation ends the close too, or the
-     * panel would stay on screen without taking clicks.
+     * Only the panel's own closing animation counts: one that bubbles up
+     * from a row is not the close, and neither is the opening animation the
+     * close cancels when it comes quickly. A cancelled closing animation ends
+     * the close too, or the panel would stay on screen without taking clicks.
      */
     const settle = (event) => {
-      if (event.target !== panel) return
+      if (event.target !== panel || event.animationName !== animation) return
       panel.removeEventListener("animationend", settle)
       panel.removeEventListener("animationcancel", settle)
       /* Reopened while it was closing: the panel stays. */
