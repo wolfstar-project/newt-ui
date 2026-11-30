@@ -27,6 +27,8 @@ const SVG_NS = "http://www.w3.org/2000/svg"
 const EXIT_ANIMATION = "newt-toast-out"
 /* The longest delay `setTimeout` accepts; a longer one fires at once. */
 const MAX_DELAY = 2 ** 31 - 1
+/* Where focus came from before it entered each toast. */
+const RETURN_TARGETS = new WeakMap()
 
 /* Each glyph on a 24px grid: the outline first, then the marks inside. */
 const RING = "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18Z"
@@ -187,7 +189,16 @@ export function showToast({
     start()
   })
   toast.addEventListener("focusin", (event) => {
-    if (!toast.contains(event.relatedTarget)) returnTo = event.relatedTarget
+    const from = event.relatedTarget
+    if (!toast.contains(from)) {
+      /*
+       * Focus handed over from a closing toast keeps that toast's origin, so
+       * closing several in a row still ends where the user started.
+       */
+      const previous = from?.closest?.(".newt-toast")
+      returnTo = previous ? (RETURN_TARGETS.get(previous) ?? null) : from
+      RETURN_TARGETS.set(toast, returnTo)
+    }
     focused = true
     pause()
   })

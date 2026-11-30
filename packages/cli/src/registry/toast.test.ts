@@ -268,6 +268,9 @@ function glyph(toast: HTMLElement) {
   return toast.querySelector(".newt-toast__icon")?.innerHTML
 }
 
+const escape = () =>
+  new KeyboardEvent("keydown", { key: "Escape", bubbles: true })
+
 describe("toast.js variants and focus", () => {
   it("treats an unknown variant as the default in class, role and icon", () => {
     const fallback = showToast({ title: "Oops", variant: "error" })
@@ -296,6 +299,20 @@ describe("toast.js variants and focus", () => {
     before.focus()
     closeButton(toast).focus()
     closeButton(toast).click()
+    expect(document.activeElement).toBe(before)
+  })
+
+  it("hands focus back to where it came from after closing two in a row", () => {
+    const before = document.createElement("button")
+    before.textContent = "Save"
+    document.body.prepend(before)
+    const first = showToast({ title: "One" })
+    const second = showToast({ title: "Two" })
+    before.focus()
+    closeButton(first).focus()
+    closeButton(first).dispatchEvent(escape())
+    expect(document.activeElement).toBe(closeButton(second))
+    closeButton(second).dispatchEvent(escape())
     expect(document.activeElement).toBe(before)
   })
 
