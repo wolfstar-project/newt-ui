@@ -11,7 +11,8 @@ import {
 
 /*
  * `invalid` is said once, on the field: the input inside reads it for its
- * border, and the help line swaps to the variant that is announced.
+ * edge and `aria-invalid`, and lists the error line in `aria-describedby`.
+ * The error line is announced when it appears.
  */
 export default function FormFieldsErrorDemo() {
   const [name, setName] = React.useState("Game Night!")
@@ -19,22 +20,14 @@ export default function FormFieldsErrorDemo() {
 
   return (
     <Field invalid={invalid} className="w-full max-w-sm">
-      <Label htmlFor="newt-field-error-example">Channel name</Label>
-      <Input
-        id="newt-field-error-example"
-        value={name}
-        onChange={(event) => setName(event.target.value)}
-        aria-invalid={invalid}
-        aria-describedby="newt-field-error-example-help"
-      />
+      <Label>Channel name</Label>
+      <Input value={name} onChange={(event) => setName(event.target.value)} />
       {invalid ? (
-        <FieldHelp id="newt-field-error-example-help" variant="error">
+        <FieldHelp variant="error">
           Use lowercase letters, numbers and hyphens only.
         </FieldHelp>
       ) : (
-        <FieldHelp id="newt-field-error-example-help">
-          Members will see #{name}.
-        </FieldHelp>
+        <FieldHelp>Members will see #{name}.</FieldHelp>
       )}
     </Field>
   )

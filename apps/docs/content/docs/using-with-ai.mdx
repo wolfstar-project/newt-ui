@@ -33,16 +33,22 @@ Rules:
   from a --newt-* custom property:
     surfaces  --newt-bg-base, --newt-bg-surface, --newt-bg-elevated,
               --newt-bg-floating, --newt-bg-input, --newt-bg-hover,
-              --newt-bg-active, --newt-border
+              --newt-bg-active
+    borders   --newt-border, --newt-border-subtle, --newt-border-strong,
+              --newt-focus-ring
     text      --newt-text-primary, --newt-text-secondary,
               --newt-text-muted, --newt-text-link
     brand     --newt-brand, --newt-brand-hover, --newt-brand-active
     status    --newt-online, --newt-idle, --newt-dnd, --newt-offline,
               --newt-danger
-    shape     --newt-radius-sm|md|lg|full
-    motion    --newt-duration-fast|base, --newt-ease
-- Do not add transitions, animations or keyframes. State is carried by
-  colour, border and shape.
+    shape     --newt-radius-sm|md|lg|xl|full
+    size      --newt-control-xs|sm|md
+    motion    --newt-duration-instant|fast|base|slow,
+              --newt-ease, --newt-ease-in|out|overlay
+- Motion uses only the --newt-duration-* and --newt-ease-* tokens, and
+  every transition or animation stops under prefers-reduced-motion:
+  reduce. State is carried by colour, border and shape, never by motion
+  alone.
 - Do not restyle a component by editing its file. Pass className, or
   override a token on a wrapper.
 - Every icon-only control takes an aria-label. Presence is announced in
@@ -200,7 +206,8 @@ without seeing the CSS.
 Review this diff against the newt/ui house rules and report only breaches:
 
 1. A hex, rgb() or oklch() literal where a --newt-* token exists.
-2. A transition, animation or keyframe added to a component.
+2. A transition or animation with a literal duration or easing, or one
+   that keeps playing under prefers-reduced-motion: reduce.
 3. A component file edited to restyle it rather than wrapped.
 4. An icon-only control with no accessible name.
 5. A status or presence conveyed by colour with no text equivalent.

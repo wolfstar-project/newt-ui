@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue"
+import { Button } from "~~/registry/bases/newt/ui/button"
 import {
   Toast,
   ToastClose,
@@ -31,13 +32,9 @@ const key = ref(0)
         </ToastContent>
         <ToastClose />
       </Toast>
-      <button
-        type="button"
-        class="rounded-sm bg-newt-brand px-3 py-1.5 text-sm font-medium text-white transition-colors duration-fast ease-newt hover:bg-newt-brand-hover"
-        @click="key++"
-      >
+      <Button variant="secondary" size="sm" @click="key++">
         Show toast again
-      </button>
+      </Button>
     </div>
   </ToastProvider>
 </template>

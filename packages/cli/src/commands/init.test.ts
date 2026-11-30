@@ -115,9 +115,9 @@ describe("init stylesheet", () => {
 
     expect(css.match(/^:root \{/gm)).toHaveLength(1)
     const root = css.slice(css.indexOf(":root {"))
-    expect(root).toContain("--newt-bg-base: #e3e5e8;")
+    expect(root).toContain("--newt-bg-base: #f3f3f4;")
     expect(root).toContain("--newt-brand: #5865f2;")
-    expect(css).toContain('[data-theme="dark"] {\n  --newt-bg-base: #1e1f22;')
+    expect(css).toContain('[data-theme="dark"] {\n  --newt-bg-base: #2c2d32;')
     const config = JSON.parse(
       await readFile(path.join(cwd, "components.json"), "utf8")
     )

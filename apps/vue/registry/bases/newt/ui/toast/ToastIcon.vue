@@ -3,9 +3,10 @@ import { computed, inject, type HTMLAttributes } from "vue"
 
 import { cn } from "@/lib/utils"
 
-import { TOAST_INJECTION_KEY, toastIconVariants } from "."
+import { TOAST_INJECTION_KEY, toastGlyphs, toastIconVariants } from "."
 
-const props = defineProps<{ class?: HTMLAttributes["class"] }>()
+/* The variant's glyph, hidden from assistive technology; the text names it. */
+const { class: className } = defineProps<{ class?: HTMLAttributes["class"] }>()
 const ctx = inject(TOAST_INJECTION_KEY, null)
 const variant = computed(() => ctx?.variant.value ?? "success")
 </script>
@@ -13,8 +14,21 @@ const variant = computed(() => ctx?.variant.value ?? "success")
 <template>
   <div
     aria-hidden="true"
-    :class="cn(toastIconVariants({ variant }), props.class)"
+    :class="cn(toastIconVariants({ variant }), className)"
   >
-    <slot>{{ variant === "success" ? "✓" : "!" }}</slot>
+    <slot>
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path v-for="d in toastGlyphs[variant]" :key="d" :d="d" />
+      </svg>
+    </slot>
   </div>
 </template>

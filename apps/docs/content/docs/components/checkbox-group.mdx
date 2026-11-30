@@ -1,11 +1,13 @@
 ---
 title: "Checkbox Group"
-description: "Several answers out of a visible list, each with an optional description."
+description: "A Discord-inspired list of checkboxes for several answers, each with a label, an optional description and a mixed state."
 ---
 
 A checkbox group is for several answers out of a visible list. Each option can have a description. For one answer out of the list, use a [Radio](/docs/components/radio) group.
 
-Each option is built on [Radix Checkbox](https://www.radix-ui.com/primitives/docs/components/checkbox) in React and [Reka UI Checkbox](https://reka-ui.com/docs/components/checkbox) in Vue. The primitive owns the role, the keyboard and the form input. `CheckboxGroup` holds the list of checked values.
+Each option is the [Form Fields](/docs/components/form-fields) `Checkbox`, built on [Radix Checkbox](https://www.radix-ui.com/primitives/docs/components/checkbox) in React and [Reka UI Checkbox](https://reka-ui.com/docs/components/checkbox) in Vue. The primitive owns the role, the keyboard and the form input. `CheckboxGroup` holds the list of checked values.
+
+The box is 20px with a 1px edge and the small radius. It fills with the brand colour when checked, and the tick draws itself along its length over `--newt-duration-fast`. The label is 14px medium; the description is 12px under it. Options sit 12px apart.
 
 <ComponentPreview name="checkbox-group" />
 
@@ -21,9 +23,15 @@ Each option is built on [Radix Checkbox](https://www.radix-ui.com/primitives/doc
 
 ### With descriptions
 
-Give every option a `description` when the labels alone do not say what ticking them will do. This group is uncontrolled: it starts from `defaultValue` and keeps its own state.
+Give every option a `description` when the labels alone do not say what ticking them will do. The description is linked to its checkbox with `aria-describedby`. This group is uncontrolled: it starts from `defaultValue` and keeps its own state.
 
 <ComponentPreview name="checkbox-group" variant="descriptions" />
+
+### Indeterminate
+
+An option can stand for the others. Pass `checked` to set its state yourself, and pass `"indeterminate"` while only some of the others are ticked. The box then draws a dash, and the checkbox has `aria-checked="mixed"`. An option with `checked` stays out of the group's value; handle a press with `onCheckedChange` in React or `v-model:checked` in Vue.
+
+<ComponentPreview name="checkbox-group" variant="indeterminate" />
 
 ### Controlled
 
@@ -93,12 +101,25 @@ The group is a flex column by default. For a few short labels, pass layout class
       name: "value",
       type: "string",
       description:
-        "What this option stands for in the group's value. Required, and unique within the group.",
+        "What this option stands for in the group's value, unique within the group. Required unless you pass `checked`; with `checked`, it is submitted while the option is ticked.",
+    },
+    {
+      name: "checked / v-model:checked",
+      type: 'boolean | "indeterminate"',
+      description:
+        'Sets the option\'s state yourself instead of the group. `"indeterminate"` draws a dash and sets `aria-checked="mixed"`. The option then stays out of the group\'s value.',
+    },
+    {
+      name: "onCheckedChange",
+      type: "(checked: boolean) => void",
+      description:
+        "React only. Called with the state a press asks for, on an option with `checked`. Vue emits `update:checked`.",
     },
     {
       name: "description",
       type: "ReactNode / string",
-      description: "A quieter line under the label.",
+      description:
+        "A quieter line under the label, linked to the checkbox with `aria-describedby`. An `aria-describedby` you pass is kept: its ids come first, then the description's.",
     },
     {
       name: "disabled",
@@ -124,9 +145,11 @@ The group is a flex column by default. For a few short labels, pass layout class
 
 ## Accessibility
 
-The group has `role="group"`. Give it a `label` so a screen reader says what the options are for. Each option is a button with `role="checkbox"` and `aria-checked`. The button is inside a `<label>`, so the label text and the description are its accessible name, and a press on the text toggles it.
+The group has `role="group"`. Give it a `label` so a screen reader says what the options are for. Each option is a button with `role="checkbox"` and `aria-checked`, which is `"mixed"` for an indeterminate option. The button is inside a `<label>`, so a press on the label or the description toggles it. Its accessible name is the label alone (`aria-labelledby`), and the description is linked with `aria-describedby`.
 
-Each option is a tab stop. <kbd>Space</kbd> toggles the focused option. A focused option shows a 2px `--newt-text-link` outline. The check mark and the filled box show the state, so it does not depend on colour alone.
+Each option is a tab stop. <kbd>Space</kbd> toggles the focused option. A focused option shows a 2px `--newt-focus-ring` outline 2px outside the box. The tick, the dash and the filled box show the state, so it does not depend on colour alone. The tick and the dash do not animate when the system asks for reduced motion.
+
+In plain HTML, each option is a native `<input type="checkbox">` that works with no script. `indeterminate` is a DOM property, so `checkbox-group.js` sets it: an input with `data-newt-checkgroup-all` ticks or clears the other options of its group and turns indeterminate while only some are ticked. A browser announces an indeterminate input as mixed.
 
 ## Tokens
 
