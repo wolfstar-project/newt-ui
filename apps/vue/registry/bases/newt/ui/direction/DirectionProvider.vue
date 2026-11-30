@@ -18,6 +18,11 @@ import { DIRECTION_KEY, type Direction } from "./useDirection"
  * only `dir` changes. With no outer provider, Reka's defaults apply.
  */
 const props = defineProps<{ dir: Direction }>()
+/*
+ * `ConfigProvider` is the root and renders only its slot, so attributes such
+ * as `class` would be dropped there. They go on the `div` instead, as in React.
+ */
+defineOptions({ inheritAttrs: false })
 
 const parent = injectConfigProviderContext(null)
 
@@ -33,7 +38,7 @@ provide(DIRECTION_KEY, toRef(props, "dir"))
     :teleport-to="parent?.teleportTo?.value"
     :use-id="parent?.useId"
   >
-    <div :dir="props.dir">
+    <div v-bind="$attrs" :dir="props.dir">
       <slot />
     </div>
   </ConfigProvider>
