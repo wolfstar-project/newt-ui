@@ -335,6 +335,8 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         className={cn(
           controlBoxClassName,
           "block min-h-[80px] resize-y p-[var(--newt-space-3)] placeholder:text-newt-text-muted",
+          /* `block` beats Tailwind v3's preflight `[hidden]`; `hidden` replaces it. */
+          props.hidden && "hidden",
           className
         )}
         {...props}
