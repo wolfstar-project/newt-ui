@@ -17,6 +17,7 @@ const {
   disabled = false,
   required = false,
   ariaDescribedby,
+  id: controlIdProp,
 } = defineProps<{
   class?: HTMLAttributes["class"]
   /**
@@ -36,6 +37,8 @@ const {
   required?: boolean
   /** Ids of more lines that describe the row, listed before the description. */
   ariaDescribedby?: string
+  /** The checkbox's id. Each row makes its own when this is left out. */
+  id?: string
 }>()
 
 const emit = defineEmits<{
@@ -55,6 +58,11 @@ if (value === undefined && checked === undefined) {
 const id = useId()
 const labelId = `${id}-label`
 const descriptionId = `${id}-description`
+/*
+ * Its own id, unless you pass one: inside a `Field`, a `Checkbox` would
+ * otherwise take the field's id, the same for every row.
+ */
+const controlId = computed(() => controlIdProp ?? `${id}-control`)
 
 const state = computed<CheckboxOptionChecked>(
   () => checked ?? (value !== undefined && group.values.value.includes(value))
@@ -102,6 +110,7 @@ function onUpdate(next: CheckboxOptionChecked) {
     -->
     <Checkbox
       v-bind="$attrs"
+      :id="controlId"
       :name="value === undefined ? undefined : group.name.value"
       :value="value"
       :model-value="state"
