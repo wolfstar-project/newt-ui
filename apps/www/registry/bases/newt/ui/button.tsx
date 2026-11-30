@@ -1,5 +1,3 @@
-"use client"
-
 import { cva, type VariantProps } from "class-variance-authority"
 import * as React from "react"
 
@@ -173,6 +171,10 @@ function renders(node: React.ReactNode): boolean {
   return React.Children.toArray(node).length > 0
 }
 
+function stopClick(event: React.MouseEvent<HTMLElement>) {
+  event.preventDefault()
+}
+
 const Button = React.forwardRef<HTMLElement, ButtonProps>(
   (
     {
@@ -199,6 +201,18 @@ const Button = React.forwardRef<HTMLElement, ButtonProps>(
     const Tag: React.ElementType = as ?? (href === undefined ? "button" : "a")
     const isButton = Tag === "button"
     const showLaunch = launchIcon ?? variant === "link"
+    /*
+     * A loading button stays focusable, so it must stop the click itself,
+     * including the one `Enter` and `Space` fire. So must a disabled router
+     * component, or a disabled link the caller gave a handler: neither has a
+     * native `disabled`. Every other button gets the caller's handler as is,
+     * so a Server Component can render it.
+     */
+    const stopsClick =
+      loading ||
+      (disabled === true &&
+        !isButton &&
+        (as !== undefined || onClick !== undefined))
     return (
       <Tag
         ref={ref}
@@ -222,18 +236,7 @@ const Button = React.forwardRef<HTMLElement, ButtonProps>(
           className
         )}
         {...props}
-        /*
-         * A loading button stays focusable, so it must stop the click itself,
-         * including the one `Enter` and `Space` fire. So must a disabled link
-         * or router component, which has no native `disabled`.
-         */
-        onClick={(event: React.MouseEvent<HTMLButtonElement>) => {
-          if (loading || disabled) {
-            event.preventDefault()
-            return
-          }
-          onClick?.(event)
-        }}
+        onClick={stopsClick ? stopClick : onClick}
       >
         {emoji ? (
           <img

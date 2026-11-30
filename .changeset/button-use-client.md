@@ -2,4 +2,4 @@
 "newtui": minor
 ---
 
-The React `button` starts with `"use client"`. It passes a click handler to its element since the `loading` state, so a Next.js Server Component that rendered `<Button>` failed without it.
+The React `button` passes the caller's `onClick` through unchanged unless it must stop a click, so a Next.js Server Component can render `<Button>` and call `buttonVariants`. A `loading` button, or a disabled `as` router component, sets its own click handler, so render it from a Client Component.

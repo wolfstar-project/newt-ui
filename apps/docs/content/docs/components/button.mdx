@@ -27,7 +27,7 @@ In the HTML flavour, a bare `newt-btn` is the `md` size, and `newt-btn--xs`, `ne
 
 ### Loading
 
-`loading` puts three pulsing dots over the label and ignores clicks until it is turned off. The label stays in place, invisible, so the button keeps its width and its accessible name. The button keeps focus and sets `aria-busy="true"`. Click the first button to see it load for two seconds.
+`loading` puts three pulsing dots over the label and ignores clicks until it is turned off. The label stays in place, invisible, so the button keeps its width and its accessible name. The button keeps focus and sets `aria-busy="true"`. A loading button sets its own click handler, so render it from a Client Component. Click the first button to see it load for two seconds.
 
 In the HTML flavour, add `newt-btn--loading` and `aria-busy="true"`, wrap the text in `newt-btn__label`, and put a `newt-btn__dots` span with three empty spans after it. Include `button.js` to stop the click.
 
