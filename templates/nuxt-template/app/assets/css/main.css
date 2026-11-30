@@ -35,6 +35,7 @@
 
   /* Status */
   --color-newt-online: var(--newt-online);
+  --color-newt-success: var(--newt-success);
   --color-newt-idle: var(--newt-idle);
   --color-newt-dnd: var(--newt-dnd);
   --color-newt-offline: var(--newt-offline);
@@ -102,6 +103,7 @@
 
     /* Status */
     --newt-online: #23a55a;
+    --newt-success: #1d8749;
     --newt-idle: #f0b232;
     --newt-dnd: #f23f43;
     --newt-offline: #80848e;

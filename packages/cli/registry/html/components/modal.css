@@ -39,8 +39,10 @@
   max-block-size: min(800px, 100%);
   /*
    * The body is the part that scrolls. If a wrapper keeps it from shrinking,
-   * the whole panel scrolls instead, so nothing is cut off.
+   * the whole panel scrolls instead, so nothing is cut off. Content too wide
+   * for it is clipped, with no sideways scrollbar.
    */
+  overflow-x: hidden;
   overflow-y: auto;
   /* With no footer, this and the body's own 8px make the 24px bottom inset. */
   padding-block-end: var(--newt-space-4, 16px);

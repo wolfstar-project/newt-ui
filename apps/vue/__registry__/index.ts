@@ -1374,7 +1374,7 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "toast",
       type: "registry:ui",
-      registryDependencies: [],
+      registryDependencies: ["button"],
       files: [
         "registry/bases/newt/ui/toast/ToastProvider.vue",
         "registry/bases/newt/ui/toast/ToastViewport.vue",
@@ -2265,6 +2265,18 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       files: ["registry/bases/newt/examples/DirectionDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/DirectionDemo.vue")
+      ),
+    },
+  ],
+  [
+    "DirectionTabsDemo",
+    {
+      name: "DirectionTabsDemo",
+      type: "registry:example",
+      registryDependencies: ["direction", "tabs"],
+      files: ["registry/bases/newt/examples/DirectionTabsDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/DirectionTabsDemo.vue")
       ),
     },
   ],
@@ -3887,7 +3899,7 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "ToastDemo",
       type: "registry:example",
-      registryDependencies: ["toast"],
+      registryDependencies: ["toast", "button"],
       files: ["registry/bases/newt/examples/ToastDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/ToastDemo.vue")
@@ -3903,6 +3915,18 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       files: ["registry/bases/newt/examples/ToastVariantsDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/ToastVariantsDemo.vue")
+      ),
+    },
+  ],
+  [
+    "ToastLongDemo",
+    {
+      name: "ToastLongDemo",
+      type: "registry:example",
+      registryDependencies: ["toast"],
+      files: ["registry/bases/newt/examples/ToastLongDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/ToastLongDemo.vue")
       ),
     },
   ],
@@ -3979,14 +4003,26 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
-    "TooltipBelowDemo",
+    "TooltipSidesDemo",
     {
-      name: "TooltipBelowDemo",
+      name: "TooltipSidesDemo",
       type: "registry:example",
       registryDependencies: ["tooltip", "button"],
-      files: ["registry/bases/newt/examples/TooltipBelowDemo.vue"],
+      files: ["registry/bases/newt/examples/TooltipSidesDemo.vue"],
       component: defineAsyncComponent(
-        () => import("~~/registry/bases/newt/examples/TooltipBelowDemo.vue")
+        () => import("~~/registry/bases/newt/examples/TooltipSidesDemo.vue")
+      ),
+    },
+  ],
+  [
+    "TooltipLongDemo",
+    {
+      name: "TooltipLongDemo",
+      type: "registry:example",
+      registryDependencies: ["tooltip", "button"],
+      files: ["registry/bases/newt/examples/TooltipLongDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/TooltipLongDemo.vue")
       ),
     },
   ],

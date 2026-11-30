@@ -674,6 +674,17 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "DirectionTabsDemo",
+    type: "registry:example",
+    registryDependencies: ["direction", "tabs"],
+    files: [
+      {
+        path: "examples/DirectionTabsDemo.vue",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "DividerDemo",
     type: "registry:example",
     registryDependencies: ["divider"],
@@ -2123,7 +2134,7 @@ export const examples: Registry = [
   {
     name: "ToastDemo",
     type: "registry:example",
-    registryDependencies: ["toast"],
+    registryDependencies: ["toast", "button"],
     files: [
       {
         path: "examples/ToastDemo.vue",
@@ -2138,6 +2149,17 @@ export const examples: Registry = [
     files: [
       {
         path: "examples/ToastVariantsDemo.vue",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "ToastLongDemo",
+    type: "registry:example",
+    registryDependencies: ["toast"],
+    files: [
+      {
+        path: "examples/ToastLongDemo.vue",
         type: "registry:example",
       },
     ],
@@ -2209,12 +2231,23 @@ export const examples: Registry = [
     ],
   },
   {
-    name: "TooltipBelowDemo",
+    name: "TooltipSidesDemo",
     type: "registry:example",
     registryDependencies: ["tooltip", "button"],
     files: [
       {
-        path: "examples/TooltipBelowDemo.vue",
+        path: "examples/TooltipSidesDemo.vue",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "TooltipLongDemo",
+    type: "registry:example",
+    registryDependencies: ["tooltip", "button"],
+    files: [
+      {
+        path: "examples/TooltipLongDemo.vue",
         type: "registry:example",
       },
     ],

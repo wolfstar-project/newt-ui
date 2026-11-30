@@ -77,7 +77,8 @@
 }
 
 .newt-btn--success {
-  background: var(--newt-online);
+  /* Darker than the status green, so the white label keeps 4.5:1. */
+  background: var(--newt-success, var(--newt-online));
   color: var(--newt-on-accent);
 }
 .newt-btn--success:hover {

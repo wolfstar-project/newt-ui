@@ -674,6 +674,17 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "direction-tabs-demo",
+    type: "registry:example",
+    registryDependencies: ["direction", "tabs"],
+    files: [
+      {
+        path: "examples/direction-tabs-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "divider-demo",
     type: "registry:example",
     registryDependencies: ["divider"],
@@ -2123,7 +2134,7 @@ export const examples: Registry = [
   {
     name: "toast-demo",
     type: "registry:example",
-    registryDependencies: ["toast"],
+    registryDependencies: ["toast", "button"],
     files: [
       {
         path: "examples/toast-demo.tsx",
@@ -2138,6 +2149,17 @@ export const examples: Registry = [
     files: [
       {
         path: "examples/toast-variants-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "toast-long-demo",
+    type: "registry:example",
+    registryDependencies: ["toast"],
+    files: [
+      {
+        path: "examples/toast-long-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -2209,12 +2231,23 @@ export const examples: Registry = [
     ],
   },
   {
-    name: "tooltip-below-demo",
+    name: "tooltip-sides-demo",
     type: "registry:example",
     registryDependencies: ["tooltip", "button"],
     files: [
       {
-        path: "examples/tooltip-below-demo.tsx",
+        path: "examples/tooltip-sides-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "tooltip-long-demo",
+    type: "registry:example",
+    registryDependencies: ["tooltip", "button"],
+    files: [
+      {
+        path: "examples/tooltip-long-demo.tsx",
         type: "registry:example",
       },
     ],

@@ -11,3 +11,5 @@ Breaking changes:
 - The highlighted row has the hover background instead of the brand colour, so text in a custom row no longer needs `group-data-[highlighted]/item:text-newt-on-accent`.
 - Rows are at least 40px tall with 16px labels, and the panel has 4px of padding instead of 6px.
 - The HTML panel carries `data-state`, and `select-menu.js` hides it only when its closing animation ends.
+- The chevron is 20px instead of 18px.
+- The HTML trigger shows its focus ring on `:focus` instead of `:focus-visible`, so a mouse click also shows it, as on the input.

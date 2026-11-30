@@ -211,7 +211,7 @@ While the list is open, the page behind it does not scroll and does not take poi
 
 A row drawn with `renderItem` or `#item` names its option with all of its text, and no description is linked. Hide a decorative glyph in it with `aria-hidden`.
 
-The list opens and closes in 100ms. With `prefers-reduced-motion: reduce`, it appears and disappears at once, and the chevron and the row highlight change without a transition. Focus moves into the list as soon as it opens: the animation never delays it.
+The list opens in 100ms. In Vue and HTML it also closes in 100ms; in React, Radix removes it at once. With `prefers-reduced-motion: reduce`, it appears and disappears at once, and the chevron and the row highlight change without a transition. Focus moves into the list as soon as it opens: the animation never delays it.
 
 ### Auditing an open list
 
