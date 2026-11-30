@@ -11,6 +11,11 @@ import {
 } from "reka-ui"
 import type { HTMLAttributes, VNode } from "vue"
 import { computed, ref, useId } from "vue"
+import {
+  controlVariants,
+  controlWiring,
+  useFieldContext,
+} from "~~/registry/bases/newt/ui/form-fields"
 
 import { cn } from "@/lib/utils"
 
@@ -19,6 +24,7 @@ import {
   type SelectMenuAlign,
   type SelectMenuOption,
   type SelectMenuSide,
+  type SelectMenuSize,
   type SelectMenuVariant,
 } from "."
 
@@ -30,43 +36,62 @@ import {
  */
 defineOptions({ inheritAttrs: false })
 
-const props = withDefaults(
-  defineProps<{
-    class?: HTMLAttributes["class"]
-    options: readonly SelectMenuOption[]
-    variant?: SelectMenuVariant
-    /** The value selected on first render, when no `v-model` is bound. */
-    defaultValue?: string
-    placeholder?: string
-    disabled?: boolean
-    /** Accessible name of the trigger and the listbox. */
-    label?: string
-    /**
-     * The element the panel is portalled into. Defaults to `body`; pass the
-     * enclosing native `<dialog>` or a themed wrapper to keep it there.
-     */
-    container?: string | HTMLElement
-    /**
-     * The side of the trigger the panel opens on. It flips to the opposite
-     * side when the preferred one has no room.
-     */
-    side?: SelectMenuSide
-    /** How the panel lines up with the trigger along that side. */
-    align?: SelectMenuAlign
-    /** Classes merged onto the trigger button, to size or restyle it. */
-    triggerClass?: HTMLAttributes["class"]
-    /** Classes merged onto the panel. */
-    contentClass?: HTMLAttributes["class"]
-  }>(),
-  {
-    variant: "settings",
-    placeholder: "Make a selection",
-    disabled: false,
-    label: "Select an option",
-    side: "bottom",
-    align: "start",
-  }
-)
+const {
+  class: className,
+  options: given,
+  variant = "settings",
+  defaultValue,
+  placeholder = "Make a selection",
+  disabled = false,
+  size,
+  /* `undefined` means "let the field decide", as on `Input`. */
+  invalid = undefined,
+  label,
+  container,
+  side = "bottom",
+  align = "start",
+  triggerClass,
+  contentClass,
+} = defineProps<{
+  class?: HTMLAttributes["class"]
+  options: readonly SelectMenuOption[]
+  variant?: SelectMenuVariant
+  /** The value selected on first render, when no `v-model` is bound. */
+  defaultValue?: string
+  placeholder?: string
+  disabled?: boolean
+  /** The trigger height: `md` is 40px, `sm` 32px. */
+  size?: SelectMenuSize
+  /**
+   * Marks the menu as failing validation: sets `aria-invalid` and the danger
+   * edge on the trigger. Inside a `Field`, the field's `invalid` applies
+   * when this is left undefined, and the trigger is described by the
+   * field's help and error lines.
+   */
+  invalid?: boolean
+  /**
+   * Accessible name of the trigger and the listbox. Outside a `Field` it
+   * defaults to "Select an option". Inside a `Field` the trigger takes its
+   * name from the field's `Label` unless you pass one.
+   */
+  label?: string
+  /**
+   * The element the panel is portalled into. Defaults to `body`; pass the
+   * enclosing native `<dialog>` or a themed wrapper to keep it there.
+   */
+  container?: string | HTMLElement
+  /**
+   * The side of the trigger the panel opens on. It flips to the opposite
+   * side when the preferred one has no room.
+   */
+  side?: SelectMenuSide
+  /** How the panel lines up with the trigger along that side. */
+  align?: SelectMenuAlign
+  /** Classes merged onto the trigger button, to size or restyle it. */
+  triggerClass?: HTMLAttributes["class"]
+  /** Classes merged onto the panel. */
+  contentClass?: HTMLAttributes["class"]
+}>()
 
 defineSlots<{
   /**
@@ -91,9 +116,7 @@ defineSlots<{
  * would reject should not be one the keyboard can reach.
  */
 const options = computed(() =>
-  props.variant === "message"
-    ? props.options.slice(0, SELECT_MENU_MAX_OPTIONS)
-    : props.options
+  variant === "message" ? given.slice(0, SELECT_MENU_MAX_OPTIONS) : given
 )
 
 const id = useId()
@@ -112,7 +135,7 @@ const model = defineModel<string | undefined>({ default: undefined })
  */
 const picked = ref(false)
 const selected = computed(
-  () => model.value ?? (picked.value ? undefined : props.defaultValue)
+  () => model.value ?? (picked.value ? undefined : defaultValue)
 )
 
 const selectedOption = computed(() =>
@@ -133,36 +156,77 @@ function onValueChange(next: string) {
  * to the trigger by script, which a negative tabindex allows.
  */
 const open = ref(false)
+
+/* Inside a `Field`, the trigger is the field's control. */
+const field = useFieldContext()
+const wiring = computed(() => controlWiring(field, { invalid }))
+
+/* The name a menu gets when nothing else names it. */
+const DEFAULT_LABEL = "Select an option"
+/*
+ * An `aria-label` wins over the field's visible `Label`, so inside a field
+ * the default name stays off the trigger.
+ */
+const triggerLabel = computed(
+  () => label ?? (field === undefined ? DEFAULT_LABEL : undefined)
+)
+
+/*
+ * The trigger is the box of `Input`: the same height, edge, hover, inset
+ * focus ring, invalid edge and disabled dimming. An open list keeps the ring,
+ * because focus moves into the list while it is open. The chevron sits 12px
+ * from the outer edge, as on `Select`.
+ */
+const triggerClassName =
+  "group cursor-pointer justify-between gap-[var(--newt-space-2)] py-0 ps-[var(--newt-space-3)] pe-[calc(var(--newt-space-3)-1px)] text-start data-[state=open]:border-newt-focus-ring data-[state=open]:outline data-[state=open]:outline-2 data-[state=open]:outline-offset-[-2px] data-[state=open]:outline-newt-focus-ring data-[invalid]:data-[state=open]:border-newt-text-danger data-[invalid]:data-[state=open]:outline-newt-text-danger"
+
+/*
+ * The panel: 4px off the trigger, 4px of padding around the rows, an 8px
+ * radius and a subtle edge on the floating surface. It fades in from 98%
+ * scale out of the side that touches the trigger, and plays that backwards
+ * on close; Reka keeps it mounted until the closing animation ends.
+ */
+const contentClassName =
+  "z-[110] box-border w-[var(--reka-select-trigger-width)] origin-[var(--reka-select-content-transform-origin)] rounded-[var(--newt-radius-md)] border border-solid border-newt-border-subtle bg-newt-bg-floating p-[var(--newt-space-1)] shadow-elevation-high data-[state=open]:animate-[newt-select-menu-in_var(--newt-duration-fast)_var(--newt-ease-overlay)] data-[state=closed]:animate-[newt-select-menu-out_var(--newt-duration-fast)_var(--newt-ease-overlay)] motion-reduce:data-[state=open]:animate-none motion-reduce:data-[state=closed]:animate-none"
+
+/*
+ * A row is at least 40px tall, with 8px before the text and 4px after the
+ * tick, so the label lines up with the text of the trigger. The highlight
+ * arrives a little slower than it leaves, like a hover.
+ */
+const itemClassName =
+  "group/item box-border flex min-h-newt-control-md cursor-pointer select-none items-center gap-[var(--newt-space-2)] rounded-[var(--newt-radius-sm)] py-[calc(var(--newt-space-1)-1px)] pe-[var(--newt-space-1)] ps-[var(--newt-space-2)] text-[length:var(--newt-font-size-md)] leading-[var(--newt-line-height-tight)] text-newt-text-secondary outline-none transition-colors duration-instant ease-newt-in motion-reduce:transition-none data-[state=checked]:text-newt-text-primary data-[highlighted]:bg-newt-bg-hover data-[highlighted]:text-newt-text-primary data-[highlighted]:duration-base data-[highlighted]:ease-newt-out data-[disabled]:cursor-not-allowed data-[disabled]:text-newt-text-muted data-[disabled]:opacity-50"
 </script>
 
 <template>
   <SelectRoot
     :model-value="selected"
-    :disabled="props.disabled"
+    :disabled="disabled"
     @update:model-value="onValueChange"
     @update:open="open = $event"
   >
     <div
       v-bind="$attrs"
-      :class="cn('relative w-full max-w-[400px]', props.class)"
+      :class="cn('relative w-full max-w-[400px]', className)"
     >
       <SelectTrigger
+        :id="wiring.id"
         data-slot="select-menu-trigger"
-        :aria-label="props.label"
+        :aria-label="triggerLabel"
+        :aria-invalid="wiring.ariaInvalid"
+        :aria-describedby="wiring.describedBy"
+        :data-invalid="wiring.invalid || undefined"
         :tabindex="open ? -1 : undefined"
-        :class="
-          cn(
-            'group flex min-h-9 w-full cursor-pointer items-center justify-between gap-2 rounded-[var(--newt-radius-sm)] border border-newt-border bg-newt-bg-input px-2 font-[family-name:var(--newt-font-sans)] text-sm font-medium text-newt-text-primary hover:border-newt-bg-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-newt-text-link disabled:cursor-not-allowed disabled:opacity-50',
-            props.triggerClass
-          )
-        "
+        :class="cn(controlVariants({ size }), triggerClassName, triggerClass)"
       >
-        <span class="flex min-w-0 flex-1 items-center gap-2">
+        <span
+          class="flex min-w-0 flex-1 items-center gap-[var(--newt-space-2)]"
+        >
           <!-- An icon wins over an emoji when an option carries both. -->
           <span
             v-if="selectedOption?.icon || selectedOption?.emoji"
             aria-hidden="true"
-            class="flex h-[18px] w-[18px] shrink-0 items-center justify-center text-base leading-none text-newt-text-secondary"
+            class="flex h-[18px] w-[18px] shrink-0 items-center justify-center text-[length:var(--newt-font-size-md)] leading-none text-newt-text-secondary"
           >
             <component :is="selectedOption.icon" v-if="selectedOption.icon" />
             <template v-else>{{ selectedOption.emoji }}</template>
@@ -170,11 +234,11 @@ const open = ref(false)
           <span
             :class="cn('truncate', !selectedOption && 'text-newt-text-muted')"
           >
-            {{ selectedOption?.label ?? props.placeholder }}
+            {{ selectedOption?.label ?? placeholder }}
           </span>
           <span
             v-if="selectedOption?.note"
-            class="truncate font-normal text-newt-text-muted"
+            class="truncate text-newt-text-muted"
           >
             {{ selectedOption.note }}
           </span>
@@ -184,7 +248,7 @@ const open = ref(false)
           viewBox="0 0 24 24"
           aria-hidden="true"
           focusable="false"
-          class="h-[18px] w-[18px] shrink-0 group-data-[state=open]:rotate-180"
+          class="size-[var(--newt-space-5)] shrink-0 text-newt-text-primary transition-transform duration-slow ease-newt-out motion-reduce:transition-none group-data-[state=open]:rotate-180"
         >
           <path
             fill="currentColor"
@@ -194,20 +258,15 @@ const open = ref(false)
       </SelectTrigger>
     </div>
 
-    <SelectPortal :to="props.container">
+    <SelectPortal :to="container">
       <SelectContent
         data-slot="select-menu-content"
         position="popper"
-        :side="props.side"
-        :align="props.align"
+        :side="side"
+        :align="align"
         :side-offset="4"
-        :aria-label="props.label"
-        :class="
-          cn(
-            'z-[110] w-[var(--reka-select-trigger-width)] rounded-[var(--newt-radius-md)] border border-newt-border bg-newt-bg-floating p-1.5 shadow-elevation-high',
-            props.contentClass
-          )
-        "
+        :aria-label="label ?? DEFAULT_LABEL"
+        :class="cn(contentClassName, contentClass)"
       >
         <!--
           A message select shows its scrollbar: the list is capped, so the bar
@@ -217,7 +276,7 @@ const open = ref(false)
         -->
         <SelectViewport
           :class="
-            props.variant === 'message'
+            variant === 'message'
               ? cn(
                   'max-h-[300px]',
                   '[&[data-reka-select-viewport]]:[scrollbar-width:thin] [scrollbar-color:var(--newt-bg-active)_transparent]',
@@ -241,14 +300,7 @@ const open = ref(false)
                 ? `${id}-description-${index}`
                 : undefined
             "
-            :class="
-              cn(
-                'group/item flex cursor-pointer select-none items-center gap-2.5 rounded-[var(--newt-radius-sm)] px-2.5 py-2 text-sm text-newt-text-secondary outline-none',
-                'data-[state=checked]:text-newt-text-primary',
-                'data-[highlighted]:bg-newt-brand data-[highlighted]:data-[state=unchecked]:text-newt-on-accent',
-                'data-[disabled]:cursor-not-allowed data-[disabled]:text-newt-text-muted data-[disabled]:opacity-50'
-              )
-            "
+            :class="itemClassName"
           >
             <!--
               A row drawn by the caller is the option's name as a whole: the
@@ -257,7 +309,7 @@ const open = ref(false)
             <SelectItemText
               v-if="$slots.item"
               as="div"
-              class="flex min-w-0 flex-1 items-center gap-2.5"
+              class="flex min-w-0 flex-1 items-center gap-[var(--newt-space-2)]"
             >
               <slot
                 name="item"
@@ -270,19 +322,19 @@ const open = ref(false)
               <span
                 v-if="option.icon || option.emoji"
                 aria-hidden="true"
-                class="flex h-[18px] w-[18px] shrink-0 items-center justify-center text-base leading-none text-newt-text-secondary group-data-[highlighted]/item:text-newt-on-accent"
+                class="flex h-[18px] w-[18px] shrink-0 items-center justify-center text-[length:var(--newt-font-size-md)] leading-none text-newt-text-secondary"
               >
                 <component :is="option.icon" v-if="option.icon" />
                 <template v-else>{{ option.emoji }}</template>
               </span>
-              <span class="flex min-w-0 flex-col">
+              <span class="flex min-w-0 flex-1 flex-col gap-[2px]">
                 <SelectItemText class="truncate">
                   {{ option.label }}
                 </SelectItemText>
                 <span
                   v-if="option.description"
                   :id="`${id}-description-${index}`"
-                  class="truncate text-xs text-newt-text-muted group-data-[highlighted]/item:text-newt-on-accent"
+                  class="truncate text-[length:var(--newt-font-size-xs)] text-newt-text-muted"
                 >
                   <slot
                     name="item-description"
@@ -298,14 +350,13 @@ const open = ref(false)
             <!--
               Only the settings menu ticks a row. In a message the choice is
               submitted rather than kept, so there is no standing selection for
-              a tick to be about. On the highlighted row the disc would
-              dissolve into the background, so it swaps with the tick.
+              a tick to be about.
             -->
             <SelectItemIndicator
-              v-if="props.variant === 'settings'"
-              class="ms-auto flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-newt-brand text-newt-on-accent group-data-[highlighted]/item:bg-newt-on-accent group-data-[highlighted]/item:text-newt-brand"
+              v-if="variant === 'settings'"
+              class="ms-auto flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[var(--newt-radius-full)] bg-newt-brand text-newt-on-accent"
             >
-              <svg viewBox="0 0 24 24" class="h-3.5 w-3.5">
+              <svg viewBox="0 0 24 24" class="h-[14px] w-[14px]">
                 <path
                   fill="none"
                   stroke="currentColor"
@@ -322,3 +373,18 @@ const open = ref(false)
     </SelectPortal>
   </SelectRoot>
 </template>
+
+<style>
+@keyframes newt-select-menu-in {
+  from {
+    opacity: 0;
+    scale: 0.98;
+  }
+}
+@keyframes newt-select-menu-out {
+  to {
+    opacity: 0;
+    scale: 0.98;
+  }
+}
+</style>

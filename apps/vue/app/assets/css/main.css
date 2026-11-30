@@ -42,6 +42,8 @@
   --color-newt-text-message: var(--newt-text-message);
   --color-newt-text-muted: var(--newt-text-muted);
   --color-newt-text-link: var(--newt-text-link);
+  --color-newt-text-danger: var(--newt-text-danger);
+  --color-newt-text-brand: var(--newt-text-brand);
 
   /* Brand */
   --color-newt-brand: var(--newt-brand);
@@ -50,6 +52,7 @@
 
   /* Status */
   --color-newt-online: var(--newt-online);
+  --color-newt-success: var(--newt-success);
   --color-newt-idle: var(--newt-idle);
   --color-newt-dnd: var(--newt-dnd);
   --color-newt-offline: var(--newt-offline);
@@ -150,6 +153,8 @@
     --newt-text-message: #f3f3f4;
     --newt-text-muted: #abacb2;
     --newt-text-link: #76aff6;
+    --newt-text-danger: #ffa09b;
+    --newt-text-brand: #94a8ff;
 
     /* Brand */
     --newt-brand: #5865f2;
@@ -158,6 +163,7 @@
 
     /* Status */
     --newt-online: #23a55a;
+    --newt-success: #1d8749;
     --newt-idle: #f0b232;
     --newt-dnd: #f23f43;
     --newt-offline: #80848e;
@@ -179,9 +185,9 @@
     --newt-code-bg: rgba(88, 101, 242, 0.078);
     --newt-embed-bg: rgba(255, 255, 255, 0.05);
     --newt-embed-border: rgba(255, 255, 255, 0.08);
-    --newt-code-keyword: #569cd6;
-    --newt-code-string: #ce9178;
-    --newt-code-comment: #6a9955;
+    --newt-code-keyword: #75aede;
+    --newt-code-string: #d39c85;
+    --newt-code-comment: #8ab477;
     --newt-code-function: #dcdcaa;
 
     /* Type */
@@ -255,6 +261,8 @@
     --newt-text-message: #2e2e34;
     --newt-text-muted: #6c6d76;
     --newt-text-link: #006dd4;
+    --newt-text-danger: #b92733;
+    --newt-text-brand: #525fe0;
 
     /* Brand */
     --newt-brand: #5865f2;
@@ -263,6 +271,7 @@
 
     /* Status */
     --newt-online: #24934e;
+    --newt-success: #218747;
     --newt-idle: #af7615;
     --newt-dnd: #da373c;
     --newt-offline: #80848e;
@@ -284,7 +293,7 @@
     --newt-embed-border: rgba(6, 6, 7, 0.08);
     --newt-code-keyword: #0000ff;
     --newt-code-string: #a31515;
-    --newt-code-comment: #008000;
+    --newt-code-comment: #007e00;
     --newt-code-function: #795e26;
 
     /* Shadows */
@@ -330,4 +339,8 @@
  */
 [dir="rtl"] {
   --newt-dir: -1;
+}
+/* A left-to-right subtree inside a right-to-left page moves forward again. */
+[dir="ltr"] {
+  --newt-dir: 1;
 }
