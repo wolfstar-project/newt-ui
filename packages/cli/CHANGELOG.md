@@ -1,5 +1,200 @@
 # newtui
 
+## 2.10.0
+
+### Minor Changes
+
+- [#132](https://github.com/wolfstar-project/newt-ui/pull/132) [`be22480`](https://github.com/wolfstar-project/newt-ui/commit/be2248071447929576f557bf92ec197740d02e19) - Every component takes a new colour palette in the dark and light themes, and the theme gains tokens for control heights, spacing, type weights, motion, focus ring and border strength. In an existing project, run `npx newtui tokens` to add the new tokens. It does not change a value your stylesheet already declares: to take the new palette, copy the colour values from `tokens.css`. `newtui add` and `newtui tokens <component>` now also report a missing `--height-newt-control-*` theme entry. The `@newtui/nuxt` module ships the new values itself.
+
+  Breaking changes:
+
+  - In the dark theme, `--newt-bg-floating` is the lightest surface instead of the darkest, so menus, tooltips and popovers are lighter than the page.
+  - `--newt-code-bg`, `--newt-bg-input` and `--newt-border` are translucent, so they take the colour of the surface under them.
+  - In the light theme, `--newt-bg-surface` and `--newt-bg-elevated` have the same value.
+
+- [#132](https://github.com/wolfstar-project/newt-ui/pull/132) [`be22480`](https://github.com/wolfstar-project/newt-ui/commit/be2248071447929576f557bf92ec197740d02e19) - The React `button` passes the caller's `onClick` through unchanged unless it must stop a click, so a Next.js Server Component can render `<Button>` and call `buttonVariants`. A `loading` button, or a disabled `as` router component, sets its own click handler, so render it from a Client Component.
+
+- [#132](https://github.com/wolfstar-project/newt-ui/pull/132) [`be22480`](https://github.com/wolfstar-project/newt-ui/commit/be2248071447929576f557bf92ec197740d02e19) - `checkbox-group.js` updates the select-all row after a form reset, so it shows the mixed state again when only some rows return ticked.
+
+- [#132](https://github.com/wolfstar-project/newt-ui/pull/132) [`be22480`](https://github.com/wolfstar-project/newt-ui/commit/be2248071447929576f557bf92ec197740d02e19) - Each `CheckboxOption` gives its checkbox its own id unless you pass one. Inside a `Field`, every row used to take the field's id.
+
+- [#132](https://github.com/wolfstar-project/newt-ui/pull/132) [`be22480`](https://github.com/wolfstar-project/newt-ui/commit/be2248071447929576f557bf92ec197740d02e19) - The dark keyword, string and comment syntax colours and the light comment colour are lighter or darker, so code keeps 4.5:1 contrast on the translucent code surface over every background.
+
+- [#132](https://github.com/wolfstar-project/newt-ui/pull/132) [`be22480`](https://github.com/wolfstar-project/newt-ui/commit/be2248071447929576f557bf92ec197740d02e19) - The Vue `DirectionProvider` keeps the settings of an outer Reka `ConfigProvider`, such as the locale, nonce and id generator that Nuxt UI's `UApp` sets, and changes only the direction.
+
+- [#132](https://github.com/wolfstar-project/newt-ui/pull/132) [`be22480`](https://github.com/wolfstar-project/newt-ui/commit/be2248071447929576f557bf92ec197740d02e19) - `DirectionProvider` now also sets the direction of the primitives under it: Radix `Direction.Provider` in React, Reka `ConfigProvider` in Vue. Inside an `rtl` provider, arrow keys follow the reading direction, so ArrowLeft moves to the next tab. `add direction` now installs `radix-ui` (React) or `reka-ui` (Vue).
+
+- [#132](https://github.com/wolfstar-project/newt-ui/pull/132) [`be22480`](https://github.com/wolfstar-project/newt-ui/commit/be2248071447929576f557bf92ec197740d02e19) - `hidden` on `Input` or `Select` also hides the box on Tailwind v3, whose base styles let the box's `flex` win over `[hidden]`. A disabled `type="hidden"` input stays disabled, so it does not submit. Only a disabled control dims its box: a disabled button in `leading` or `trailing` no longer does.
+
+- [#132](https://github.com/wolfstar-project/newt-ui/pull/132) [`be22480`](https://github.com/wolfstar-project/newt-ui/commit/be2248071447929576f557bf92ec197740d02e19) - Form field fixes: an `Input` with `type="hidden"` renders no box, and `hidden` on `Input` or `Select` hides the box too. Inside a `Field`, `Switch` and `Checkbox` take the id the `Label` points at. A control inside `<fieldset disabled>` is dimmed and takes no hover edge, as the HTML version is.
+
+- [#132](https://github.com/wolfstar-project/newt-ui/pull/132) [`be22480`](https://github.com/wolfstar-project/newt-ui/commit/be2248071447929576f557bf92ec197740d02e19) - The HTML `registry.json` lists `button.js` under `js`, as every other component with a script does, instead of under `files`.
+
+- [#132](https://github.com/wolfstar-project/newt-ui/pull/132) [`be22480`](https://github.com/wolfstar-project/newt-ui/commit/be2248071447929576f557bf92ec197740d02e19) - `showToast` in `toast.js` reads an unknown `variant` as `success` for its class, role and icon alike, instead of mixing an info icon with a variant class no style matches. When a toast that holds focus closes, focus moves to the next open toast, or back to where it was, instead of falling to the page.
+
+- [#132](https://github.com/wolfstar-project/newt-ui/pull/132) [`be22480`](https://github.com/wolfstar-project/newt-ui/commit/be2248071447929576f557bf92ec197740d02e19) - The HTML tooltip gains `tooltip.js`: `Escape` hides an open bubble until the pointer leaves the wrapper or focus moves out of it. When keyboard focus opened the bubble, that `Escape` stops there and cancels its default, so a dialog behind it, a native `<dialog>` included, stays open until the next press. The bubble now shows for keyboard focus only (`:focus-visible`), so a click on the trigger no longer keeps it open after the pointer leaves.
+
+- [#132](https://github.com/wolfstar-project/newt-ui/pull/132) [`be22480`](https://github.com/wolfstar-project/newt-ui/commit/be2248071447929576f557bf92ec197740d02e19) - `tokens.css` sets `--newt-dir: 1` on `[dir="ltr"]`, so a left-to-right subtree inside a right-to-left page moves its switch thumbs and slides forward again instead of inheriting `-1`.
+
+- [#132](https://github.com/wolfstar-project/newt-ui/pull/132) [`be22480`](https://github.com/wolfstar-project/newt-ui/commit/be2248071447929576f557bf92ec197740d02e19) - The `nuxt-ui-theme` item gives `USwitch` the brand colour when on, as the newt/ui switch, instead of green.
+
+- [#132](https://github.com/wolfstar-project/newt-ui/pull/132) [`be22480`](https://github.com/wolfstar-project/newt-ui/commit/be2248071447929576f557bf92ec197740d02e19) - `button`, `form-fields`, `select-menu`, `checkbox-group`, `tabs`, `modal`, `tooltip` and `toast` read their font weights, font sizes and line heights from the `--newt-*` tokens or fixed pixel values, instead of the host app's Tailwind scale. A project that changes `fontWeight`, `fontSize` or `lineHeight` in its Tailwind theme no longer changes these components.
+
+- [#132](https://github.com/wolfstar-project/newt-ui/pull/132) [`be22480`](https://github.com/wolfstar-project/newt-ui/commit/be2248071447929576f557bf92ec197740d02e19) - `button` is restyled: `xs`, `sm` and `md` sizes with 24px, 32px and 40px minimum heights, a `loading` state with three dots that keeps the width and blocks clicks, `fullWidth`, a translucent `secondary` fill and quicker hover transitions. The `default` size is now `md`; replace `size="default"` with `size="md"`. The HTML flavour adds `newt-btn--xs`, `newt-btn--md`, `newt-btn--loading`, `newt-btn__dots`, `newt-btn--full` and `button.js`.
+
+  Breaking changes:
+
+  - A button with a text label is at least 60px wide at `xs` and `sm` and at least 100px wide at `md` and `lg`.
+  - The radius is 8px instead of 4px at the `sm`, `md`, `message` and `lg` sizes.
+  - The gap between an icon and the label is 4px instead of 8px.
+  - A `link` button is now as tall as its size, 40px at `md`, instead of its text height.
+  - A pressed button no longer moves down by half a pixel.
+
+- [#132](https://github.com/wolfstar-project/newt-ui/pull/132) [`be22480`](https://github.com/wolfstar-project/newt-ui/commit/be2248071447929576f557bf92ec197740d02e19) - Restyle the checkbox group: each option is the form-fields checkbox, a 20px box with a 1px edge that fills with the brand colour, and its tick draws itself in. A new `checked` prop on an option accepts `"indeterminate"`, which draws a dash and reads as mixed, so one option can stand for the others. Each description is now linked to its checkbox with `aria-describedby`.
+
+  Breaking changes:
+
+  - `checkbox-group` now depends on `form-fields`, and `add checkbox-group` installs it too.
+  - The box has a 1px edge and the input fill instead of a 2px muted outline, and the focus ring uses `--newt-focus-ring`.
+  - Labels are 14px medium text in the primary colour, instead of 15px regular text that turned primary only when checked.
+  - Descriptions are 12px with a 16px line, and options sit 12px apart instead of 8px.
+  - The accessible name of an option is its label alone; the description is no longer read as part of the name.
+  - The HTML check mark is a stroked tick with a dash path for the mixed state, and the label text has its own `.newt-checkgroup__label` element.
+  - The form-fields checkbox mark now draws in and out along its length, in HTML, React and Vue.
+  - Inside a `Field`, a select menu without a `label` takes its name from the field's `Label` instead of "Select an option".
+  - The HTML registry entry for `select-menu` now declares that it uses `form-fields`.
+
+- [#132](https://github.com/wolfstar-project/newt-ui/pull/132) [`be22480`](https://github.com/wolfstar-project/newt-ui/commit/be2248071447929576f557bf92ec197740d02e19) - Restyle form fields: 40px and 32px inputs and selects with hover, focus, error and disabled states, leading and trailing accessories, help and error text wired to the control by the field, and a larger switch and checkbox. Error text and error edges use the new `--newt-text-danger` token, which keeps 4.5:1 contrast on every surface.
+
+  Breaking changes:
+
+  - `className` (`class` in Vue) on `Input` and `Select` now styles a wrapping box. `ref`, `style`, `data-*` and the other attributes still reach the inner `<input>` or `<select>`.
+  - The `size` prop of `Input` and `Select` is now the `sm` or `md` variant. The native `size` attribute is no longer available.
+  - Vue `controlClassName` is removed from `form-fields`.
+  - The HTML switch needs a native `<input type="checkbox" role="switch" class="newt-switch__input">` inside `.newt-switch`. `.newt-switch--on` is removed; the state comes from `:checked`.
+  - `Label` is 16px medium text in the primary colour, instead of 12px bold uppercase text in the secondary colour.
+  - A switch that is on is the brand colour instead of green.
+  - The text in an input, textarea and select is 16px instead of 14px.
+  - The radius of an input, textarea and select is 8px instead of 4px.
+  - A bare `<select class="newt-select">` shows no arrow. Wrap it in `.newt-select-group` with a `.newt-select-group__chevron` icon.
+
+- [#132](https://github.com/wolfstar-project/newt-ui/pull/132) [`be22480`](https://github.com/wolfstar-project/newt-ui/commit/be2248071447929576f557bf92ec197740d02e19) - Restyle the modal: the panel floats on `--newt-bg-floating` with a 1px `--newt-border-subtle` edge, a 12px corner and the high elevation shadow, and a new `size` prop on `ModalContent` sets its maximum width. The panel fades and scales up from 0.95 when it opens and plays that backwards when it closes, the overlay fades with it, and neither moves under reduced motion. The header and the footer keep their size, and the body scrolls when the panel reaches the viewport height.
+
+  Breaking changes:
+
+  - `ModalContent` takes `size`: `sm` (400px), `md` (480px, the default) or `lg` (680px). The default modal is 480px wide instead of 440px.
+  - The panel keeps a 24px margin to the viewport on every side, instead of a 90% maximum width, and it is never taller than the viewport less that margin.
+  - The panel surface is `--newt-bg-floating` instead of `--newt-bg-elevated`, and it has a 1px `--newt-border-subtle` edge.
+  - The header, the body and the footer share a 24px inset instead of 16px, with 16px under the footer.
+  - The footer has no `--newt-bg-surface` band any more, and its actions wrap onto a second line when they do not fit.
+  - The body and the description are 16px instead of 14px.
+  - `ModalBody` scrolls on its own. A `<form>` child of the panel lays out as `display: contents`, so a form around the body and the footer keeps that with no class; another wrapper makes the whole panel scroll instead, and nothing is cut off.
+  - The panel is centred with `inset-0` and `m-auto` instead of a translate, so a `className` that positions it with a transform no longer fights the centring.
+  - `modalContentVariants` and the `ModalSize` and `ModalContentProps` types are exported in React; `modalContentVariants` and `ModalSize` in Vue.
+  - In HTML, `.newt-modal--sm`, `--md` and `--lg` set the size, the title and description take `.newt-modal__title` and `.newt-modal__description`, and `.newt-modal__close` with `.newt-modal__header--dismissable` places a close control, and the title is `role="heading"` at level 2. `modal.js` sets `data-state` on the overlay and the dialog; on close it makes the overlay `inert`, returns focus at once, and removes the overlay when its close animation ends.
+  - The HTML registry lists `button` as a dependency of `modal`, so the HTML CLI copies the button files with it.
+
+- [#132](https://github.com/wolfstar-project/newt-ui/pull/132) [`be22480`](https://github.com/wolfstar-project/newt-ui/commit/be2248071447929576f557bf92ec197740d02e19) - Restyle the select menu: the trigger is the same 40px or 32px box as the input, with the same hover, focus, invalid and disabled states, and the list fades in from 98% scale with 40px rows and a hover highlight. A new `size` prop picks the trigger height, and a new `invalid` prop gives it the error edge; inside a `Field`, the menu reads the field's `invalid` and help lines.
+
+  Breaking changes:
+
+  - `select-menu` now depends on `form-fields`, and `add select-menu` installs it too.
+  - The trigger is a fixed 40px tall, with 16px regular text and an 8px radius, instead of at least 36px with 14px medium text.
+  - The highlighted row has the hover background instead of the brand colour, so text in a custom row no longer needs `group-data-[highlighted]/item:text-newt-on-accent`.
+  - Rows are at least 40px tall with 16px labels, and the panel has 4px of padding instead of 6px.
+  - The HTML panel carries `data-state`, and `select-menu.js` hides it only when its closing animation ends.
+  - The chevron is 20px instead of 18px.
+  - The HTML trigger shows its focus ring on `:focus` instead of `:focus-visible`, so a mouse click also shows it, as on the input.
+
+- [#132](https://github.com/wolfstar-project/newt-ui/pull/132) [`be22480`](https://github.com/wolfstar-project/newt-ui/commit/be2248071447929576f557bf92ec197740d02e19) - Restyle the tabs: the default `line` variant draws a 2px bar in the new `--newt-text-brand` token under the active tab over a 2px rail, and a new `variant="pill"` on `TabsList` fills the active tab with a pill and a 1px `--newt-border-strong` inset edge instead. Hover brightens a label, keyboard focus draws a 2px `--newt-focus-ring` outline 2px outside the tab, and the bar and colours stop moving under reduced motion. A list that overflows scrolls sideways without a scrollbar, and a tab that takes keyboard focus scrolls fully into view.
+
+  Breaking changes:
+
+  - New token `--newt-text-brand` (#94a8ff dark, #525fe0 light): the brand colour for text and thin marks on a surface; `--newt-brand` stays for fills. Projects with their own `tokens.css` need the new line; the HTML tabs fall back to the dark value.
+  - The default look is the `line` variant: tabs no longer sit in a dark track with an elevated active tab.
+  - Tab labels are 14px medium instead of 13px, and `line` tabs sit 32px apart with 16px under the label.
+  - `TabsList` has 4px of padding and a matching negative margin, so a focus ring is never cut off; a `line` list fills its container.
+  - `TabsContent` sits 16px below the list instead of 8px.
+  - The HTML list uses `.newt-tabs--pill` for the pill variant, panels take `.newt-tab-panel`, and `tabs.js` now moves the tab order, follows the arrow keys, Home and End, and shows the panel a tab names in `aria-controls`.
+  - In Vue, `TabsList` passes on only the props you set, so the arrow keys wrap from the last tab to the first as they do in React.
+  - A checkbox option keeps an `aria-describedby` you pass, listing its ids before the description's, in React and Vue.
+  - The HTML registry now lists `checkbox-group`, so the HTML CLI copies its stylesheet, markup and script.
+
+- [#132](https://github.com/wolfstar-project/newt-ui/pull/132) [`be22480`](https://github.com/wolfstar-project/newt-ui/commit/be2248071447929576f557bf92ec197740d02e19) - Restyle the toast: it floats on `--newt-bg-floating` with a 1px `--newt-border-subtle` edge, a 12px corner, 12px of padding and the high elevation shadow, and it is never wider than 280px. It fades in and slides from the inline-end edge, mirrored in a right-to-left page, and plays that backwards when it leaves. Neither moves under reduced motion. A swipe still works while the toast slides in.
+
+  Breaking changes:
+
+  - `variant` is `info`, `success`, `warning` or `danger`. The `error` variant is renamed `danger`, with no alias.
+  - The icon is a coloured glyph with no filled circle behind it: `--newt-text-link` for info, `--newt-online` for success, `--newt-idle` for warning and `--newt-text-danger` for danger.
+  - A `danger` toast is announced as `foreground`, which interrupts a screen reader; the other variants stay `background`. `type` still overrides this.
+  - The title is 14px medium instead of 14px semibold, the description is 14px instead of 13px, and both have an 18px line height.
+  - Long text wraps inside the toast, and a long word breaks anywhere instead of overflowing.
+  - `ToastClose` is now the 32px secondary icon `Button` with a cross instead of a bare `×`.
+  - The toast now depends on the `button` registry item, so `add toast` installs the button too.
+  - With `asChild`, `ToastClose` puts the close behaviour and the default "Dismiss" name on your own element; an `aria-label` you give wins.
+  - The gap between toasts in the viewport is 8px instead of 12px.
+  - The focus ring of a toast and of the viewport uses `--newt-focus-ring` instead of `--newt-text-link`.
+  - A `long` example shows a toast with long text.
+  - In HTML, the class `.newt-toast--error` is now `.newt-toast--danger`.
+  - In HTML, `.newt-toast--info` and `.newt-toast--warning` are added, with the new parts `.newt-toast__content`, `.newt-toast__action`, `.newt-toast__close`, `.newt-toast-viewport` and `.newt-toast-viewport--inline`.
+  - In HTML, the live region is `.newt-toast__content` instead of `.newt-toast`, so the close control is not announced; a danger toast is still `role="alert"` and the others `role="status"`.
+  - In HTML, `showToast` now creates a fixed `.newt-toast-viewport` at the bottom inline-end corner and puts each toast in it, instead of appending the toast to `body`.
+  - In HTML, `showToast` adds a close control to each toast.
+  - In HTML, `showToast` accepts `duration`: 5000 by default, and 0, a negative number or `Infinity` keeps the toast open.
+  - In HTML, a toast pauses its timer while the pointer is over it or focus is inside it, and closes on Escape.
+  - In HTML, a closing toast is `inert` until its exit animation ends.
+  - In HTML, `showToast` writes the title and the description as text, not HTML.
+  - The HTML registry lists `button` as a dependency of `toast`, so the HTML CLI copies the button files with it.
+
+- [#132](https://github.com/wolfstar-project/newt-ui/pull/132) [`be22480`](https://github.com/wolfstar-project/newt-ui/commit/be2248071447929576f557bf92ec197740d02e19) - Restyle the tooltip: the bubble floats on `--newt-bg-floating` with a 1px `--newt-border-subtle` edge, an 8px corner and the high elevation shadow, and an arrow on the edge that faces the trigger points at it. The label is `--newt-text-primary`, so it is readable in the light theme too. The bubble fades and grows from 0.95 when it opens and plays that backwards when it closes, and neither moves under reduced motion.
+
+  Breaking changes:
+
+  - `Tooltip` and `TooltipProvider` take `delay` instead of `delayDuration`. The default is 0 instead of 150ms, so a tooltip opens as soon as the pointer reaches its trigger. Keyboard focus still opens it at once.
+  - The bubble surface is `--newt-bg-floating` instead of a fixed near-black colour, so it is white in the light theme and its text is dark.
+  - The padding is 8px by 12px instead of 6px by 10px, the corner is 8px instead of 4px, and the line height is 16px.
+  - A label longer than 200px wraps onto more lines, centred, instead of staying on one line.
+  - `TooltipContent` draws an arrow, and its `sideOffset` defaults to 0 instead of 8: it is now the gap between the trigger and the arrow tip, and the bubble still sits 8px from the trigger.
+  - The `below` example is replaced by `sides`, which opens a tooltip on each side, and a `long` example shows a wrapped label.
+  - `TooltipProps`, `TooltipProviderProps` and `TooltipContentProps` are exported in React.
+  - In HTML, the bubble shows while anything in `.newt-tooltip` has focus as well as on hover. `.newt-tooltip--bottom`, `--start` and `--end` open it on another side, `--start` and `--end` follow the reading direction, and `--newt-tooltip-delay` sets a hover delay.
+  - The HTML registry lists `button` as a dependency of `tooltip`, so the HTML CLI copies the button files with it.
+
+  Modal fixes:
+
+  - `modal.js` removes `inert` from an overlay when it opens it, so a closed overlay that is put back on the page works again.
+  - The modal panel clips content that is too wide for it, instead of showing a sideways scrollbar.
+
+- [#132](https://github.com/wolfstar-project/newt-ui/pull/132) [`be22480`](https://github.com/wolfstar-project/newt-ui/commit/be2248071447929576f557bf92ec197740d02e19) - `select-menu.js` hides the HTML panel only when the panel's own closing animation ends or is cancelled. An animation inside a row no longer cuts the close short, and a cancelled one no longer leaves the panel on screen.
+
+- [#132](https://github.com/wolfstar-project/newt-ui/pull/132) [`be22480`](https://github.com/wolfstar-project/newt-ui/commit/be2248071447929576f557bf92ec197740d02e19) - The select menu animates with the `scale` property instead of `transform`, so the animation no longer replaces a transform set on the panel. The React panel drops its exit animation class, which never played: Radix Select removes the panel at once on close.
+
+- [#132](https://github.com/wolfstar-project/newt-ui/pull/132) [`be22480`](https://github.com/wolfstar-project/newt-ui/commit/be2248071447929576f557bf92ec197740d02e19) - New token `--newt-success`, the fill of the success button: `#1d8749` dark, `[#218747](https://github.com/wolfstar-project/newt-ui/issues/218747)` light. White label text on it reaches 4.5:1 in both themes; on `--newt-online` it reached 3.18:1 dark and 3.92:1 light. `--newt-online` keeps its value for presence dots and other status graphics. In an existing project, run `npx newtui tokens` to add the token.
+
+- [#132](https://github.com/wolfstar-project/newt-ui/pull/132) [`be22480`](https://github.com/wolfstar-project/newt-ui/commit/be2248071447929576f557bf92ec197740d02e19) - `TooltipContent` no longer accepts `asChild` (`as-child` in Vue). It renders your label and the arrow, so `asChild` gave the primitive two children and threw when the tooltip opened.
+
+- [#132](https://github.com/wolfstar-project/newt-ui/pull/132) [`be22480`](https://github.com/wolfstar-project/newt-ui/commit/be2248071447929576f557bf92ec197740d02e19) - On Tailwind v3, `newtui add` and `newtui tokens <component>` now print the `minHeight` entries beside the `height` entries, and report them as missing when the config has only `height`. Without them, `min-h-newt-control-*` produces no CSS and buttons render too short.
+
+- [#132](https://github.com/wolfstar-project/newt-ui/pull/132) [`be22480`](https://github.com/wolfstar-project/newt-ui/commit/be2248071447929576f557bf92ec197740d02e19) - In Vue, `preventDefault()` in your own `@focus` handler on `TabsTrigger` now stops the list from scrolling the tab into view, as it does in React. A focus event cannot be cancelled, so the trigger records the call itself.
+
+### Patch Changes
+
+- [#117](https://github.com/wolfstar-project/newt-ui/pull/117) [`5ea3cf5`](https://github.com/wolfstar-project/newt-ui/commit/5ea3cf53a282f1258448172ce5af5fef8c1ddb8d) - fix(deps): update all non-major dependencies Thanks [@renovate](https://github.com/apps/renovate)!
+
+- [#132](https://github.com/wolfstar-project/newt-ui/pull/132) [`be22480`](https://github.com/wolfstar-project/newt-ui/commit/be2248071447929576f557bf92ec197740d02e19) - The Vue `DirectionProvider` puts `class`, `style` and other attributes on its `div` again, as the React one does. `ConfigProvider` became its root and dropped them.
+
+- [#132](https://github.com/wolfstar-project/newt-ui/pull/132) [`be22480`](https://github.com/wolfstar-project/newt-ui/commit/be2248071447929576f557bf92ec197740d02e19) - The `nuxt-ui-theme` item follows the restyled newt/ui tooltip and the readable error text.
+
+  - `UTooltip` floats on `--newt-bg-floating` with `--newt-text-primary` text, a `--newt-border-subtle` edge and an 8px corner, the same as the newt/ui tooltip. Before, it was a near-black bubble in both themes.
+  - Error text uses `--newt-text-danger` instead of `--newt-danger`: the `UFormField` error message and required mark, and the `outline`, `soft`, `subtle`, `ghost` and `link` buttons and the `outline`, `soft` and `subtle` badges and alerts in the `error` colour. Filled error controls and error edges keep `--newt-danger`.
+  - `--ui-text-inverted` points at `--newt-on-accent` instead of a literal white.
+
+- [#132](https://github.com/wolfstar-project/newt-ui/pull/132) [`be22480`](https://github.com/wolfstar-project/newt-ui/commit/be2248071447929576f557bf92ec197740d02e19) - The HTML `select-menu` plays its closing animation when it closes before the opening one ends. The close used to take the cancelled opening animation as its own end and hid the panel at once.
+
+- [#132](https://github.com/wolfstar-project/newt-ui/pull/132) [`be22480`](https://github.com/wolfstar-project/newt-ui/commit/be2248071447929576f557bf92ec197740d02e19) - The HTML `toast` hands focus back to where it came from after Escape closes several toasts in a row. Each toast used to record the previous toast's close button as its origin, so focus fell to the page.
+
+- [#132](https://github.com/wolfstar-project/newt-ui/pull/132) [`be22480`](https://github.com/wolfstar-project/newt-ui/commit/be2248071447929576f557bf92ec197740d02e19) - The Vue `Input`, `Select` and `Textarea` take `hidden` as a prop. The box follows a change to `:hidden`, which Vue's non-reactive attributes object missed. `Textarea` also adds the `hidden` class, so it hides on Tailwind v3.
+
 ## 2.9.2
 
 ### Patch Changes
