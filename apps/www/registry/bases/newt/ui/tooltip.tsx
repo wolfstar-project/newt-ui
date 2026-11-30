@@ -73,7 +73,7 @@ const TooltipTrigger = TooltipPrimitive.Trigger
  * positioning wrapper. Reduced motion turns both animations off.
  */
 const contentClassName =
-  "z-[120] box-border w-max max-w-[200px] break-words rounded-[var(--newt-radius-md)] bg-newt-bg-floating px-[var(--newt-space-3)] py-[var(--newt-space-2)] text-center text-[length:var(--newt-font-size-xs)] font-medium leading-4 text-newt-text-primary shadow-[inset_0_0_0_1px_var(--newt-border-subtle),var(--newt-shadow-elevation-high)] origin-[var(--radix-tooltip-content-transform-origin)] data-[state=delayed-open]:animate-[newt-tooltip-in_var(--newt-duration-fast)_var(--newt-ease-out)] data-[state=instant-open]:animate-[newt-tooltip-in_var(--newt-duration-fast)_var(--newt-ease-out)] data-[state=closed]:animate-[newt-tooltip-out_var(--newt-duration-fast)_var(--newt-ease-out)] motion-reduce:data-[state=delayed-open]:animate-none motion-reduce:data-[state=instant-open]:animate-none motion-reduce:data-[state=closed]:animate-none"
+  "z-[120] box-border w-max max-w-[200px] break-words rounded-[var(--newt-radius-md)] bg-newt-bg-floating px-[var(--newt-space-3)] py-[var(--newt-space-2)] text-center text-[length:var(--newt-font-size-xs)] font-[number:var(--newt-font-weight-medium)] leading-[16px] text-newt-text-primary shadow-[inset_0_0_0_1px_var(--newt-border-subtle),var(--newt-shadow-elevation-high)] origin-[var(--radix-tooltip-content-transform-origin)] data-[state=delayed-open]:animate-[newt-tooltip-in_var(--newt-duration-fast)_var(--newt-ease-out)] data-[state=instant-open]:animate-[newt-tooltip-in_var(--newt-duration-fast)_var(--newt-ease-out)] data-[state=closed]:animate-[newt-tooltip-out_var(--newt-duration-fast)_var(--newt-ease-out)] motion-reduce:data-[state=delayed-open]:animate-none motion-reduce:data-[state=instant-open]:animate-none motion-reduce:data-[state=closed]:animate-none"
 
 const keyframes = `
 @keyframes newt-tooltip-in { from { opacity: 0; scale: 0.95; } }
@@ -114,8 +114,13 @@ function TooltipArrow() {
   )
 }
 
-type TooltipContentProps = React.ComponentPropsWithoutRef<
-  typeof TooltipPrimitive.Content
+/*
+ * No `asChild`: the content holds the label and the arrow, and Radix merges
+ * `asChild` onto a single child only.
+ */
+type TooltipContentProps = Omit<
+  React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Content>,
+  "asChild"
 > & {
   /**
    * The element the tooltip is portalled into. Defaults to `document.body`;

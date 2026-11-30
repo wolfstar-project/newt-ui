@@ -26,7 +26,7 @@ const field = useFieldContext()
     :for="htmlFor ?? field?.controlId"
     :class="
       cn(
-        'font-[family-name:var(--newt-font-sans)] text-[length:var(--newt-font-size-md)] font-medium leading-[var(--newt-line-height-tight)] text-newt-text-primary',
+        'font-[family-name:var(--newt-font-sans)] text-[length:var(--newt-font-size-md)] font-[number:var(--newt-font-weight-medium)] leading-[var(--newt-line-height-tight)] text-newt-text-primary',
         className
       )
     "

@@ -958,6 +958,7 @@ export const ui: Registry = [
     title: "Direction",
     description:
       "Sets the writing direction for a subtree and exposes it to the components that need to know which way is forward.",
+    dependencies: ["reka-ui"],
     files: [
       {
         path: "ui/direction/DirectionProvider.vue",

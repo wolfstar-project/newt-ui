@@ -116,10 +116,10 @@ export const newtNuxtUi = {
     },
     variants: { variant: field },
   },
-  /* On is green, the way a setting that is switched on reads in the client. */
+  /* On is the brand colour, as the newt/ui switch is. */
   switch: {
     slots: { thumb: "bg-white" },
-    defaultVariants: { color: "success" as const },
+    defaultVariants: { color: "primary" as const },
   },
   checkbox: {
     slots: { base: "rounded-(--newt-radius-sm) ring-(--newt-text-muted)" },

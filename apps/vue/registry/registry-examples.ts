@@ -674,6 +674,17 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "DirectionTabsDemo",
+    type: "registry:example",
+    registryDependencies: ["direction", "tabs"],
+    files: [
+      {
+        path: "examples/DirectionTabsDemo.vue",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "DividerDemo",
     type: "registry:example",
     registryDependencies: ["divider"],

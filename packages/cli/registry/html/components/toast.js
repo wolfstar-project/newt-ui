@@ -3,8 +3,9 @@
  * `.newt-toast-viewport--inline` one does not count), which it creates the
  * first time, and returns the toast element.
  *
- * - `variant` is `info`, `success` (the default), `warning` or `danger`. A
- *   danger toast is an alert, which a screen reader reads at once; the others
+ * - `variant` is `info`, `success` (the default), `warning` or `danger`.
+ *   Any other value is read as `success`, for the class, the role and the
+ *   icon alike. A danger toast is an alert, which a screen reader reads at once; the others
  *   are polite status messages. The role sits on the text, so the close
  *   control's name is not read with it.
  * - `duration` is the time in ms before it closes itself: 5000 by default.
@@ -12,6 +13,9 @@
  *   than 2^31 - 1 ms) keeps it. The timer pauses while the pointer is over the toast or
  *   focus is inside it.
  * - The close control, and Escape while focus is inside, close it at once.
+ *   If focus was inside, it moves to the close control of the next open
+ *   toast (or the previous one), or back to the element that held it before
+ *   it entered the toast.
  *
  * Closing sets `data-state="closed"` and makes the toast `inert`, then removes
  * it when its exit animation (`newt-toast-out`) ends. An enter animation it
@@ -73,9 +77,10 @@ function viewport() {
 export function showToast({
   title,
   description,
-  variant = "success",
+  variant: requested = "success",
   duration = 5000,
 }) {
+  const variant = Object.hasOwn(ICONS, requested) ? requested : "success"
   const toast = element("div", `newt-toast newt-toast--${variant}`)
   toast.dataset.state = "open"
   const timed =
@@ -83,7 +88,7 @@ export function showToast({
 
   const glyph = element("div", "newt-toast__icon")
   glyph.setAttribute("aria-hidden", "true")
-  glyph.append(icon(ICONS[variant] ?? ICONS.info))
+  glyph.append(icon(ICONS[variant]))
 
   const content = element("div", "newt-toast__content")
   if (variant === "danger") {
@@ -114,6 +119,22 @@ export function showToast({
   let startedAt = 0
   let hovered = false
   let focused = false
+  /* The element focus came from when it entered the toast. */
+  let returnTo = null
+
+  /* Before the toast goes inert, give focus somewhere it can stay. */
+  function releaseFocus() {
+    if (!toast.contains(document.activeElement)) return
+    const all = [...toast.parentElement.querySelectorAll(".newt-toast")]
+    const at = all.indexOf(toast)
+    const open = (other) => other.dataset.state === "open"
+    const next =
+      all.slice(at + 1).find(open) ?? all.slice(0, at).reverse().find(open)
+    const target =
+      next?.querySelector(".newt-toast__close") ??
+      (returnTo?.isConnected ? returnTo : null)
+    target?.focus()
+  }
 
   function finish() {
     toast.removeEventListener("animationend", settle)
@@ -132,6 +153,7 @@ export function showToast({
     if (closed) return
     closed = true
     clearTimeout(timer)
+    releaseFocus()
     toast.dataset.state = "closed"
     toast.setAttribute("inert", "")
     if (getComputedStyle(toast).animationName !== EXIT_ANIMATION) {
@@ -164,7 +186,8 @@ export function showToast({
     hovered = false
     start()
   })
-  toast.addEventListener("focusin", () => {
+  toast.addEventListener("focusin", (event) => {
+    if (!toast.contains(event.relatedTarget)) returnTo = event.relatedTarget
     focused = true
     pause()
   })

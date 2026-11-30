@@ -263,3 +263,49 @@ describe("toast.js exit animation", () => {
     expect(document.querySelectorAll(".newt-toast")).toHaveLength(0)
   })
 })
+
+function glyph(toast: HTMLElement) {
+  return toast.querySelector(".newt-toast__icon")?.innerHTML
+}
+
+describe("toast.js variants and focus", () => {
+  it("treats an unknown variant as the default in class, role and icon", () => {
+    const fallback = showToast({ title: "Oops", variant: "error" })
+    const success = showToast({ title: "Saved", variant: "success" })
+    expect(fallback.classList.contains("newt-toast--success")).toBe(true)
+    expect(fallback.classList.contains("newt-toast--error")).toBe(false)
+    expect(liveRegion(fallback).getAttribute("role")).toBe("status")
+    expect(glyph(fallback)).toBe(glyph(success))
+  })
+
+  it("moves focus to the next toast when a focused one closes", () => {
+    const first = showToast({ title: "One" })
+    const second = showToast({ title: "Two" })
+    closeButton(first).focus()
+    closeButton(first).dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Escape", bubbles: true })
+    )
+    expect(document.activeElement).toBe(closeButton(second))
+  })
+
+  it("hands focus back to where it came from when the last toast closes", () => {
+    const before = document.createElement("button")
+    before.textContent = "Save"
+    document.body.prepend(before)
+    const toast = showToast({ title: "Saved" })
+    before.focus()
+    closeButton(toast).focus()
+    closeButton(toast).click()
+    expect(document.activeElement).toBe(before)
+  })
+
+  it("leaves focus alone when it is outside the closing toast", () => {
+    const elsewhere = document.createElement("button")
+    document.body.prepend(elsewhere)
+    const toast = showToast({ title: "Saved" })
+    elsewhere.focus()
+    vi.advanceTimersByTime(5000)
+    expect(toast.isConnected).toBe(false)
+    expect(document.activeElement).toBe(elsewhere)
+  })
+})

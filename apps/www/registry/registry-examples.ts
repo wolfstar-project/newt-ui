@@ -674,6 +674,17 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "direction-tabs-demo",
+    type: "registry:example",
+    registryDependencies: ["direction", "tabs"],
+    files: [
+      {
+        path: "examples/direction-tabs-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "divider-demo",
     type: "registry:example",
     registryDependencies: ["divider"],

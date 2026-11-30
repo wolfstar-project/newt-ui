@@ -1910,6 +1910,18 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "direction-tabs-demo",
+    {
+      name: "direction-tabs-demo",
+      type: "registry:example",
+      registryDependencies: ["direction", "tabs"],
+      files: ["registry/bases/newt/examples/direction-tabs-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/direction-tabs-demo")
+      ),
+    },
+  ],
+  [
     "divider-demo",
     {
       name: "divider-demo",
