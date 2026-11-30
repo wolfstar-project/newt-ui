@@ -30,6 +30,7 @@ const {
   id,
   type = "text",
   disabled = false,
+  hidden = false,
   ariaDescribedby,
   ariaInvalid,
 } = defineProps<{
@@ -45,6 +46,11 @@ const {
   id?: string
   type?: string
   disabled?: boolean
+  /**
+   * Hides the box with the input. A prop, not an attribute, because Vue's
+   * attributes object is not reactive and the box must follow a change.
+   */
+  hidden?: boolean
   /** Ids to describe the control with, before the field's own. */
   ariaDescribedby?: string
   ariaInvalid?: AriaInvalid
@@ -59,14 +65,6 @@ const slots = defineSlots<{
 
 const model = defineModel<string | number>()
 const attrs = useAttrs()
-/*
- * `hidden` reaches the native element, and the box hides with it. The class
- * matters on Tailwind v3, whose preflight hides `[hidden]` without
- * `!important`, so the `flex` of the box would win.
- */
-const boxHidden = computed(
-  () => attrs.hidden !== undefined && attrs.hidden !== false
-)
 const field = useFieldContext()
 
 const wiring = computed(() =>
@@ -91,14 +89,14 @@ const wiring = computed(() =>
   />
   <div
     v-else
-    :hidden="boxHidden"
+    :hidden="hidden"
     :data-invalid="wiring.invalid || undefined"
     :data-disabled="disabled || undefined"
     :class="
       cn(
         controlVariants({ size }),
         'cursor-text',
-        boxHidden && 'hidden',
+        hidden && 'hidden',
         slots.leading && 'ps-[var(--newt-space-1)]',
         slots.trailing && 'pe-[var(--newt-space-1)]',
         className

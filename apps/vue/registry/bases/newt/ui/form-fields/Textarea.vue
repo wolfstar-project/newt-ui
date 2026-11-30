@@ -18,6 +18,7 @@ const {
   invalid = undefined,
   id,
   disabled = false,
+  hidden = false,
   ariaDescribedby,
   ariaInvalid,
 } = defineProps<{
@@ -29,6 +30,11 @@ const {
   invalid?: boolean
   id?: string
   disabled?: boolean
+  /**
+   * Hides the textarea. Its `block` class would beat Tailwind v3's preflight
+   * `[hidden]`, so the `hidden` class goes with it; see `Input`.
+   */
+  hidden?: boolean
   /** Ids to describe the control with, before the field's own. */
   ariaDescribedby?: string
   ariaInvalid?: AriaInvalid
@@ -54,6 +60,7 @@ const wiring = computed(() =>
     v-model="model"
     :id="wiring.id"
     :disabled="disabled"
+    :hidden="hidden || undefined"
     :aria-invalid="wiring.ariaInvalid"
     :aria-describedby="wiring.describedBy"
     :data-invalid="wiring.invalid || undefined"
@@ -62,6 +69,7 @@ const wiring = computed(() =>
       cn(
         controlBoxClassName,
         'block min-h-[80px] resize-y p-[var(--newt-space-3)] placeholder:text-newt-text-muted',
+        hidden && 'hidden',
         className
       )
     "

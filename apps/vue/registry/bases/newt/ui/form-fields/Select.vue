@@ -26,6 +26,7 @@ const {
   invalid = undefined,
   id,
   disabled = false,
+  hidden = false,
   ariaDescribedby,
   ariaInvalid,
 } = defineProps<{
@@ -39,6 +40,8 @@ const {
   invalid?: boolean
   id?: string
   disabled?: boolean
+  /** Hides the box with the select; see `Input`. */
+  hidden?: boolean
   /** Ids to describe the control with, before the field's own. */
   ariaDescribedby?: string
   ariaInvalid?: AriaInvalid
@@ -46,10 +49,6 @@ const {
 
 const model = defineModel<string | number>()
 const attrs = useAttrs()
-/* `hidden` reaches the native element, and the box hides with it. */
-const boxHidden = computed(
-  () => attrs.hidden !== undefined && attrs.hidden !== false
-)
 const field = useFieldContext()
 
 const wiring = computed(() =>
@@ -64,10 +63,10 @@ const wiring = computed(() =>
 
 <template>
   <div
-    :hidden="boxHidden"
+    :hidden="hidden"
     :data-invalid="wiring.invalid || undefined"
     :data-disabled="disabled || undefined"
-    :class="cn(controlVariants({ size }), boxHidden && 'hidden', className)"
+    :class="cn(controlVariants({ size }), hidden && 'hidden', className)"
   >
     <select
       v-bind="attrs"
