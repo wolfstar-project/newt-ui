@@ -26,6 +26,7 @@
   --color-newt-text-muted: var(--newt-text-muted);
   --color-newt-text-link: var(--newt-text-link);
   --color-newt-text-danger: var(--newt-text-danger);
+  --color-newt-text-brand: var(--newt-text-brand);
 
   /* Brand */
   --color-newt-brand: var(--newt-brand);
@@ -34,6 +35,7 @@
 
   /* Status */
   --color-newt-online: var(--newt-online);
+  --color-newt-success: var(--newt-success);
   --color-newt-idle: var(--newt-idle);
   --color-newt-dnd: var(--newt-dnd);
   --color-newt-offline: var(--newt-offline);
@@ -92,6 +94,7 @@
     --newt-text-muted: #abacb2;
     --newt-text-link: #76aff6;
     --newt-text-danger: #ffa09b;
+    --newt-text-brand: #94a8ff;
 
     /* Brand */
     --newt-brand: #5865f2;
@@ -100,6 +103,7 @@
 
     /* Status */
     --newt-online: #23a55a;
+    --newt-success: #1d8749;
     --newt-idle: #f0b232;
     --newt-dnd: #f23f43;
     --newt-offline: #80848e;

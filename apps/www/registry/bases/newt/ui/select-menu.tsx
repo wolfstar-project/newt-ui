@@ -4,6 +4,10 @@ import { Select as SelectPrimitive } from "radix-ui"
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import {
+  controlVariants,
+  useControlWiring,
+} from "@/registry/bases/newt/ui/form-fields"
 
 export interface SelectMenuOption {
   value: string
@@ -36,6 +40,9 @@ export interface SelectMenuOption {
  */
 export const SELECT_MENU_MAX_OPTIONS = 25
 
+/* The name a menu gets when nothing else names it. */
+const DEFAULT_LABEL = "Select an option"
+
 /**
  * Where the menu is: in a message, or in a settings panel. The two are not the
  * same control — a message select caps its list, shows the scrollbar it needs
@@ -53,6 +60,9 @@ export type SelectMenuSide = "top" | "right" | "bottom" | "left"
 
 /** How the panel lines up with the trigger along its side. */
 export type SelectMenuAlign = "start" | "center" | "end"
+
+/** The trigger height: `md` is 40px, `sm` 32px, as on `Input`. */
+export type SelectMenuSize = "sm" | "md"
 
 /** What a row render prop is told about the option it draws. */
 export interface SelectMenuItemState {
@@ -72,7 +82,20 @@ export interface SelectMenuProps extends Omit<
   onValueChange?: (value: string) => void
   placeholder?: string
   disabled?: boolean
-  /** Accessible name of the trigger and the listbox. */
+  /** The trigger height: `md` is 40px, `sm` 32px. */
+  size?: SelectMenuSize
+  /**
+   * Marks the menu as failing validation: sets `aria-invalid` and the
+   * danger edge on the trigger. Inside a `Field`, the field's `invalid`
+   * applies when this is left undefined, and the trigger is described by the
+   * field's help and error lines.
+   */
+  invalid?: boolean
+  /**
+   * Accessible name of the trigger and the listbox. Outside a `Field` it
+   * defaults to "Select an option". Inside a `Field` the trigger takes its
+   * name from the field's `Label` unless you pass one.
+   */
   label?: string
   /**
    * The element the panel is portalled into. Defaults to `document.body`;
@@ -110,6 +133,36 @@ export interface SelectMenuProps extends Omit<
 }
 
 /*
+ * The trigger is the box of `Input`: the same height, edge, hover, inset
+ * focus ring, invalid edge and disabled dimming. An open list keeps the ring,
+ * because focus moves into the list while it is open. The chevron sits 12px
+ * from the outer edge, as on `Select`.
+ */
+const triggerClassName =
+  "group cursor-pointer justify-between gap-[var(--newt-space-2)] py-0 ps-[var(--newt-space-3)] pe-[calc(var(--newt-space-3)-1px)] text-start data-[state=open]:border-newt-focus-ring data-[state=open]:outline data-[state=open]:outline-2 data-[state=open]:outline-offset-[-2px] data-[state=open]:outline-newt-focus-ring data-[invalid]:data-[state=open]:border-newt-text-danger data-[invalid]:data-[state=open]:outline-newt-text-danger"
+
+/*
+ * The panel: 4px off the trigger, 4px of padding around the rows, an 8px
+ * radius and a subtle edge on the floating surface. It fades in from 98%
+ * scale out of the side that touches the trigger. Radix Select unmounts the
+ * panel at once on close, so unlike Vue and HTML there is no exit animation.
+ * `scale` leaves `transform` free for the placement.
+ */
+const contentClassName =
+  "z-[110] box-border w-[var(--radix-select-trigger-width)] origin-[var(--radix-select-content-transform-origin)] rounded-[var(--newt-radius-md)] border border-solid border-newt-border-subtle bg-newt-bg-floating p-[var(--newt-space-1)] shadow-elevation-high data-[state=open]:animate-[newt-select-menu-in_var(--newt-duration-fast)_var(--newt-ease-overlay)] motion-reduce:data-[state=open]:animate-none"
+
+const keyframes = `
+@keyframes newt-select-menu-in { from { opacity: 0; scale: 0.98; } }`
+
+/*
+ * A row is at least 40px tall, with 8px before the text and 4px after the
+ * tick, so the label lines up with the text of the trigger. The highlight
+ * arrives a little slower than it leaves, like a hover.
+ */
+const itemClassName =
+  "group/item box-border flex min-h-newt-control-md cursor-pointer select-none items-center gap-[var(--newt-space-2)] rounded-[var(--newt-radius-sm)] py-[calc(var(--newt-space-1)-1px)] pe-[var(--newt-space-1)] ps-[var(--newt-space-2)] text-[length:var(--newt-font-size-md)] leading-[var(--newt-line-height-tight)] text-newt-text-secondary outline-none transition-colors duration-instant ease-newt-in motion-reduce:transition-none data-[state=checked]:text-newt-text-primary data-[highlighted]:bg-newt-bg-hover data-[highlighted]:text-newt-text-primary data-[highlighted]:duration-base data-[highlighted]:ease-newt-out data-[disabled]:cursor-not-allowed data-[disabled]:text-newt-text-muted data-[disabled]:opacity-50"
+
+/*
  * Radix Select owns the behaviour: open state, Escape and outside press, focus
  * moving through the rows and back to the trigger, typeahead, and
  * collision-aware placement. Only the look, the option model and the cap are
@@ -126,12 +179,14 @@ const SelectMenu = React.forwardRef<HTMLDivElement, SelectMenuProps>(
       onValueChange,
       placeholder = "Make a selection",
       disabled = false,
-      label = "Select an option",
+      size,
+      invalid,
+      label,
       container,
       side = "bottom",
       align = "start",
-      triggerClassName,
-      contentClassName,
+      triggerClassName: triggerClassNameProp,
+      contentClassName: contentClassNameProp,
       renderItem,
       renderItemDescription,
       ...props
@@ -167,6 +222,14 @@ const SelectMenu = React.forwardRef<HTMLDivElement, SelectMenuProps>(
      */
     const [open, setOpen] = React.useState(false)
 
+    /* Inside a `Field`, the trigger is the field's control. */
+    const wiring = useControlWiring({ invalid })
+    /*
+     * An `aria-label` wins over the field's visible `Label`, so inside a field
+     * the default name stays off the trigger.
+     */
+    const triggerLabel = label ?? (wiring.inField ? undefined : DEFAULT_LABEL)
+
     return (
       <SelectPrimitive.Root
         /* An empty string is how Radix spells "nothing chosen". */
@@ -183,21 +246,27 @@ const SelectMenu = React.forwardRef<HTMLDivElement, SelectMenuProps>(
           className={cn("relative w-full max-w-[400px]", className)}
           {...props}
         >
+          <style>{keyframes}</style>
           <SelectPrimitive.Trigger
             data-slot="select-menu-trigger"
-            aria-label={label}
+            id={wiring.id}
+            aria-label={triggerLabel}
+            aria-invalid={wiring.ariaInvalid}
+            aria-describedby={wiring.describedBy}
+            data-invalid={wiring.invalid || undefined}
             tabIndex={open ? -1 : undefined}
             className={cn(
-              "group flex min-h-9 w-full cursor-pointer items-center justify-between gap-2 rounded-[var(--newt-radius-sm)] border border-newt-border bg-newt-bg-input px-2 font-[family-name:var(--newt-font-sans)] text-sm font-medium text-newt-text-primary hover:border-newt-bg-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-newt-text-link disabled:cursor-not-allowed disabled:opacity-50",
-              triggerClassName
+              controlVariants({ size }),
+              triggerClassName,
+              triggerClassNameProp
             )}
           >
-            <span className="flex min-w-0 flex-1 items-center gap-2">
+            <span className="flex min-w-0 flex-1 items-center gap-[var(--newt-space-2)]">
               {/* An icon wins over an emoji when an option carries both. */}
               {selectedOption?.icon || selectedOption?.emoji ? (
                 <span
                   aria-hidden="true"
-                  className="flex h-[18px] w-[18px] shrink-0 items-center justify-center text-base leading-none text-newt-text-secondary"
+                  className="flex h-[18px] w-[18px] shrink-0 items-center justify-center text-[length:var(--newt-font-size-md)] leading-none text-newt-text-secondary"
                 >
                   {selectedOption.icon || selectedOption.emoji}
                 </span>
@@ -211,7 +280,7 @@ const SelectMenu = React.forwardRef<HTMLDivElement, SelectMenuProps>(
                 {selectedOption?.label ?? placeholder}
               </span>
               {selectedOption?.note ? (
-                <span className="truncate font-normal text-newt-text-muted">
+                <span className="truncate text-newt-text-muted">
                   {selectedOption.note}
                 </span>
               ) : null}
@@ -221,7 +290,7 @@ const SelectMenu = React.forwardRef<HTMLDivElement, SelectMenuProps>(
               viewBox="0 0 24 24"
               aria-hidden="true"
               focusable="false"
-              className="h-[18px] w-[18px] shrink-0 group-data-[state=open]:rotate-180"
+              className="size-[var(--newt-space-5)] shrink-0 text-newt-text-primary transition-transform duration-slow ease-newt-out motion-reduce:transition-none group-data-[state=open]:rotate-180"
             >
               <path
                 fill="currentColor"
@@ -238,11 +307,8 @@ const SelectMenu = React.forwardRef<HTMLDivElement, SelectMenuProps>(
             side={side}
             align={align}
             sideOffset={4}
-            aria-label={label}
-            className={cn(
-              "z-[110] w-[var(--radix-select-trigger-width)] rounded-[var(--newt-radius-md)] border border-newt-border bg-newt-bg-floating p-1.5 shadow-elevation-high",
-              contentClassName
-            )}
+            aria-label={label ?? DEFAULT_LABEL}
+            className={cn(contentClassName, contentClassNameProp)}
           >
             <SelectPrimitive.Viewport
               className={cn(
@@ -280,12 +346,7 @@ const SelectMenu = React.forwardRef<HTMLDivElement, SelectMenuProps>(
                         ? descriptionId
                         : undefined
                     }
-                    className={cn(
-                      "group/item flex cursor-pointer select-none items-center gap-2.5 rounded-[var(--newt-radius-sm)] px-2.5 py-2 text-sm text-newt-text-secondary outline-none",
-                      "data-[state=checked]:text-newt-text-primary",
-                      "data-[highlighted]:bg-newt-brand data-[highlighted]:data-[state=unchecked]:text-newt-on-accent",
-                      "data-[disabled]:cursor-not-allowed data-[disabled]:text-newt-text-muted data-[disabled]:opacity-50"
-                    )}
+                    className={itemClassName}
                   >
                     {renderItem ? (
                       /*
@@ -294,7 +355,7 @@ const SelectMenu = React.forwardRef<HTMLDivElement, SelectMenuProps>(
                        * description id left dangling.
                        */
                       <SelectPrimitive.ItemText asChild>
-                        <div className="flex min-w-0 flex-1 items-center gap-2.5">
+                        <div className="flex min-w-0 flex-1 items-center gap-[var(--newt-space-2)]">
                           {renderItem(option, state)}
                         </div>
                       </SelectPrimitive.ItemText>
@@ -303,19 +364,19 @@ const SelectMenu = React.forwardRef<HTMLDivElement, SelectMenuProps>(
                         {option.icon || option.emoji ? (
                           <span
                             aria-hidden="true"
-                            className="flex h-[18px] w-[18px] shrink-0 items-center justify-center text-base leading-none text-newt-text-secondary group-data-[highlighted]/item:text-newt-on-accent"
+                            className="flex h-[18px] w-[18px] shrink-0 items-center justify-center text-[length:var(--newt-font-size-md)] leading-none text-newt-text-secondary"
                           >
                             {option.icon || option.emoji}
                           </span>
                         ) : null}
-                        <span className="flex min-w-0 flex-col">
+                        <span className="flex min-w-0 flex-1 flex-col gap-[2px]">
                           <SelectPrimitive.ItemText className="truncate">
                             {option.label}
                           </SelectPrimitive.ItemText>
                           {option.description ? (
                             <span
                               id={descriptionId}
-                              className="truncate text-xs text-newt-text-muted group-data-[highlighted]/item:text-newt-on-accent"
+                              className="truncate text-[length:var(--newt-font-size-xs)] text-newt-text-muted"
                             >
                               {renderItemDescription
                                 ? renderItemDescription(option, state)
@@ -331,15 +392,8 @@ const SelectMenu = React.forwardRef<HTMLDivElement, SelectMenuProps>(
                      * standing selection for a tick to be about.
                      */}
                     {variant === "settings" ? (
-                      <SelectPrimitive.ItemIndicator
-                        className={cn(
-                          "ms-auto flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-newt-brand text-newt-on-accent",
-                          // On the highlighted row the disc would dissolve into
-                          // the background, so it swaps with the tick.
-                          "group-data-[highlighted]/item:bg-newt-on-accent group-data-[highlighted]/item:text-newt-brand"
-                        )}
-                      >
-                        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5">
+                      <SelectPrimitive.ItemIndicator className="ms-auto flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[var(--newt-radius-full)] bg-newt-brand text-newt-on-accent">
+                        <svg viewBox="0 0 24 24" className="h-[14px] w-[14px]">
                           <path
                             fill="none"
                             stroke="currentColor"

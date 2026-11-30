@@ -95,7 +95,9 @@ interface ControlWiringInput {
 /*
  * What a control inside a field sets on its native element: the field's id
  * unless the caller gave one, the description, the error while invalid, and
- * `aria-invalid` when the control or its field says so.
+ * `aria-invalid` when the control or its field says so. Exported for the
+ * registry controls that sit in a field without being one of these, such as
+ * `SelectMenu`.
  */
 function useControlWiring({
   id,
@@ -128,6 +130,8 @@ function useControlWiring({
 
   return {
     id: id ?? field?.controlId,
+    /* A field's `Label` names its control, so the control needs no other name. */
+    inField: field !== null,
     invalid: isInvalid,
     ariaInvalid: isInvalid ? true : passThrough,
     describedBy: ids.length > 0 ? ids.join(" ") : undefined,
@@ -149,7 +153,7 @@ const Label = React.forwardRef<
       ref={ref}
       htmlFor={htmlFor ?? field?.controlId}
       className={cn(
-        "font-[family-name:var(--newt-font-sans)] text-[length:var(--newt-font-size-md)] font-medium leading-[var(--newt-line-height-tight)] text-newt-text-primary",
+        "font-[family-name:var(--newt-font-sans)] text-[length:var(--newt-font-size-md)] font-[number:var(--newt-font-weight-medium)] leading-[var(--newt-line-height-tight)] text-newt-text-primary",
         className
       )}
       {...props}
@@ -165,7 +169,7 @@ Label.displayName = "Label"
  * edge, the hover and the ring alike.
  */
 const controlBoxClassName =
-  "box-border w-full rounded-[var(--newt-radius-md)] border border-solid border-newt-border bg-newt-bg-input font-[family-name:var(--newt-font-sans)] text-[length:var(--newt-font-size-md)] font-normal text-newt-text-primary transition-[border-color,outline-color] duration-instant ease-newt-in hover:duration-base hover:ease-newt-out motion-reduce:transition-none [&:not([data-invalid]):not([data-disabled]):not(:focus-within):hover]:border-newt-border-strong focus-within:border-newt-focus-ring focus-within:outline focus-within:outline-2 focus-within:outline-offset-[-2px] focus-within:outline-newt-focus-ring data-[invalid]:border-newt-text-danger data-[invalid]:focus-within:border-newt-text-danger data-[invalid]:focus-within:outline-newt-text-danger data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 leading-[var(--newt-line-height-tight)]"
+  "box-border w-full rounded-[var(--newt-radius-md)] border border-solid border-newt-border bg-newt-bg-input font-[family-name:var(--newt-font-sans)] text-[length:var(--newt-font-size-md)] font-[number:var(--newt-font-weight-normal)] text-newt-text-primary transition-[border-color,outline-color] duration-instant ease-newt-in hover:duration-base hover:ease-newt-out motion-reduce:transition-none [&:not([data-invalid]):not([data-disabled]):not(:disabled):not(:has(>input:disabled,>select:disabled)):not(:focus-within):hover]:border-newt-border-strong focus-within:border-newt-focus-ring focus-within:outline focus-within:outline-2 focus-within:outline-offset-[-2px] focus-within:outline-newt-focus-ring data-[invalid]:border-newt-text-danger data-[invalid]:focus-within:border-newt-text-danger data-[invalid]:focus-within:outline-newt-text-danger data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 disabled:cursor-not-allowed disabled:opacity-50 [&:has(>input:disabled,>select:disabled)]:cursor-not-allowed [&:has(>input:disabled,>select:disabled)]:opacity-50 leading-[var(--newt-line-height-tight)]"
 
 const controlVariants = cva(
   cn(controlBoxClassName, "relative flex items-center"),
@@ -222,6 +226,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       trailing,
       id,
       disabled,
+      hidden,
       "aria-describedby": ariaDescribedBy,
       "aria-invalid": ariaInvalid,
       ...props
@@ -234,16 +239,28 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       "aria-describedby": ariaDescribedBy,
       "aria-invalid": ariaInvalid,
     })
+    /* A hidden input holds a form value and draws nothing, so it has no box. */
+    if (type === "hidden") {
+      return (
+        <input ref={ref} type="hidden" id={id} disabled={disabled} {...props} />
+      )
+    }
     const hasLeading = leading !== undefined && leading !== null
     const hasTrailing = trailing !== undefined && trailing !== null
 
     return (
       <div
+        hidden={hidden}
         data-invalid={wiring.invalid || undefined}
         data-disabled={disabled || undefined}
         className={cn(
           controlVariants({ size }),
           "cursor-text",
+          /*
+           * Tailwind v3's preflight hides `[hidden]` without `!important`,
+           * so the box's `flex` would win; `hidden` replaces it.
+           */
+          hidden && "hidden",
           hasLeading && "ps-[var(--newt-space-1)]",
           hasTrailing && "pe-[var(--newt-space-1)]",
           className
@@ -318,6 +335,8 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         className={cn(
           controlBoxClassName,
           "block min-h-[80px] resize-y p-[var(--newt-space-3)] placeholder:text-newt-text-muted",
+          /* `block` beats Tailwind v3's preflight `[hidden]`; `hidden` replaces it. */
+          props.hidden && "hidden",
           className
         )}
         {...props}
@@ -353,6 +372,7 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
       invalid,
       id,
       disabled,
+      hidden,
       "aria-describedby": ariaDescribedBy,
       "aria-invalid": ariaInvalid,
       children,
@@ -368,9 +388,10 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
     })
     return (
       <div
+        hidden={hidden}
         data-invalid={wiring.invalid || undefined}
         data-disabled={disabled || undefined}
-        className={cn(controlVariants({ size }), className)}
+        className={cn(controlVariants({ size }), hidden && "hidden", className)}
       >
         <select
           ref={ref}
@@ -434,7 +455,7 @@ const FieldHelp = React.forwardRef<HTMLSpanElement, FieldHelpProps>(
         id={ownId}
         role={variant === "error" ? "alert" : undefined}
         className={cn(
-          "text-[length:var(--newt-font-size-xs)] font-normal leading-[var(--newt-line-height-tight)]",
+          "text-[length:var(--newt-font-size-xs)] font-[number:var(--newt-font-weight-normal)] leading-[var(--newt-line-height-tight)]",
           variant === "error"
             ? "text-newt-text-danger"
             : "text-newt-text-secondary",
@@ -458,60 +479,89 @@ FieldHelp.displayName = "FieldHelp"
 const Switch = React.forwardRef<
   React.ComponentRef<typeof SwitchPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof SwitchPrimitive.Root>
->(({ className, ...props }, ref) => (
-  <SwitchPrimitive.Root
-    ref={ref}
-    className={cn(
-      "relative box-border inline-flex h-newt-control-xs w-[calc(2*var(--newt-control-xs))] shrink-0 cursor-pointer rounded-[var(--newt-radius-full)] border border-solid border-newt-border bg-newt-bg-input p-0 transition-[background-color,border-color] duration-base ease-newt-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-newt-focus-ring disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none enabled:hover:border-newt-border-strong",
-      "data-[state=checked]:border-newt-border-subtle data-[state=checked]:bg-newt-brand enabled:data-[state=checked]:hover:border-newt-border-subtle enabled:data-[state=checked]:hover:bg-newt-brand-hover",
-      className
-    )}
-    {...props}
-  >
-    <SwitchPrimitive.Thumb className="absolute start-[3px] top-[3px] size-[var(--newt-space-4)] rounded-[var(--newt-radius-full)] bg-newt-text-secondary transition-[transform,background-color] duration-base ease-newt-out motion-reduce:transition-none data-[state=checked]:translate-x-[calc(var(--newt-dir)*var(--newt-space-6))] data-[state=checked]:bg-newt-on-accent" />
-  </SwitchPrimitive.Root>
-))
+>(({ className, id, ...props }, ref) => {
+  /* Inside a `Field`, it takes the id the field's `Label` points at. */
+  const field = React.useContext(FieldContext)
+  return (
+    <SwitchPrimitive.Root
+      ref={ref}
+      id={id ?? field?.controlId}
+      className={cn(
+        "relative box-border inline-flex h-newt-control-xs w-[calc(2*var(--newt-control-xs))] shrink-0 cursor-pointer rounded-[var(--newt-radius-full)] border border-solid border-newt-border bg-newt-bg-input p-0 transition-[background-color,border-color] duration-base ease-newt-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-newt-focus-ring disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none enabled:hover:border-newt-border-strong",
+        "data-[state=checked]:border-newt-border-subtle data-[state=checked]:bg-newt-brand enabled:data-[state=checked]:hover:border-newt-border-subtle enabled:data-[state=checked]:hover:bg-newt-brand-hover",
+        className
+      )}
+      {...props}
+    >
+      <SwitchPrimitive.Thumb className="absolute start-[3px] top-[3px] size-[var(--newt-space-4)] rounded-[var(--newt-radius-full)] bg-newt-text-secondary transition-[transform,background-color] duration-base ease-newt-out motion-reduce:transition-none data-[state=checked]:translate-x-[calc(var(--newt-dir)*var(--newt-space-6))] data-[state=checked]:bg-newt-on-accent" />
+    </SwitchPrimitive.Root>
+  )
+})
 Switch.displayName = "Switch"
+
+/*
+ * The tick and the dash are drawn along their length. Each path carries
+ * `pathLength="1"`: a dash of 1 covers it, and an offset of 1.25 parks it in
+ * the gap of 2, so a round cap leaves no dot. The mark draws in over
+ * `--newt-duration-fast` and leaves over `--newt-duration-instant`.
+ */
+const checkboxMarkClassName =
+  "[stroke-dasharray:1_2] [stroke-dashoffset:1.25] transition-[stroke-dashoffset] duration-instant ease-newt-in motion-reduce:transition-none"
 
 /* Checkbox: a 20px box, a 14px tick, a dash for the mixed state. */
 const Checkbox = React.forwardRef<
   React.ComponentRef<typeof CheckboxPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root>
->(({ className, ...props }, ref) => (
-  <CheckboxPrimitive.Root
-    ref={ref}
-    className={cn(
-      "group box-border inline-flex size-[var(--newt-space-5)] shrink-0 cursor-pointer items-center justify-center rounded-[var(--newt-radius-sm)] border border-solid border-newt-border-strong bg-newt-bg-input p-0 text-newt-on-accent transition-[background-color,border-color] duration-instant ease-newt-in hover:duration-base hover:ease-newt-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-newt-focus-ring disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none enabled:hover:border-newt-text-muted",
-      "data-[state=checked]:border-newt-border-subtle data-[state=checked]:bg-newt-brand data-[state=indeterminate]:border-newt-border-subtle data-[state=indeterminate]:bg-newt-brand enabled:data-[state=checked]:hover:border-newt-border-subtle enabled:data-[state=checked]:hover:bg-newt-brand-hover enabled:data-[state=indeterminate]:hover:border-newt-border-subtle enabled:data-[state=indeterminate]:hover:bg-newt-brand-hover",
-      className
-    )}
-    {...props}
-  >
-    <CheckboxPrimitive.Indicator className="flex">
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 16 16"
-        width="14"
-        height="14"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        {/* A mixed state draws a dash, so a partial group does not read as full. */}
-        <path
-          className="group-data-[state=indeterminate]:hidden"
-          d="M3 8.5 6.5 12 13 4.5"
-        />
-        <path
-          className="hidden group-data-[state=indeterminate]:block"
-          d="M4 8h8"
-        />
-      </svg>
-    </CheckboxPrimitive.Indicator>
-  </CheckboxPrimitive.Root>
-))
+>(({ className, id, ...props }, ref) => {
+  /* Inside a `Field`, it takes the id the field's `Label` points at. */
+  const field = React.useContext(FieldContext)
+  return (
+    <CheckboxPrimitive.Root
+      ref={ref}
+      id={id ?? field?.controlId}
+      className={cn(
+        "group box-border inline-flex size-[var(--newt-space-5)] shrink-0 cursor-pointer items-center justify-center rounded-[var(--newt-radius-sm)] border border-solid border-newt-border-strong bg-newt-bg-input p-0 text-newt-on-accent transition-[background-color,border-color] duration-instant ease-newt-in hover:duration-base hover:ease-newt-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-newt-focus-ring disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none enabled:hover:border-newt-text-muted",
+        "data-[state=checked]:border-newt-border-subtle data-[state=checked]:bg-newt-brand data-[state=indeterminate]:border-newt-border-subtle data-[state=indeterminate]:bg-newt-brand enabled:data-[state=checked]:hover:border-newt-border-subtle enabled:data-[state=checked]:hover:bg-newt-brand-hover enabled:data-[state=indeterminate]:hover:border-newt-border-subtle enabled:data-[state=indeterminate]:hover:bg-newt-brand-hover",
+        className
+      )}
+      {...props}
+    >
+      {/* Mounted in every state, so the mark can draw in and out. */}
+      <CheckboxPrimitive.Indicator forceMount className="flex">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 16 16"
+          width="14"
+          height="14"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="overflow-visible"
+        >
+          {/* A mixed state draws a dash, so a partial group does not read as full. */}
+          <path
+            className={cn(
+              checkboxMarkClassName,
+              "group-data-[state=checked]:duration-fast group-data-[state=checked]:ease-newt-out group-data-[state=checked]:[stroke-dashoffset:0]"
+            )}
+            d="M3 8.5 6.5 12 13 4.5"
+            pathLength={1}
+          />
+          <path
+            className={cn(
+              checkboxMarkClassName,
+              "group-data-[state=indeterminate]:duration-fast group-data-[state=indeterminate]:ease-newt-out group-data-[state=indeterminate]:[stroke-dashoffset:0]"
+            )}
+            d="M4 8h8"
+            pathLength={1}
+          />
+        </svg>
+      </CheckboxPrimitive.Indicator>
+    </CheckboxPrimitive.Root>
+  )
+})
 Checkbox.displayName = "Checkbox"
 
 export {
@@ -524,4 +574,5 @@ export {
   Switch,
   Checkbox,
   controlVariants,
+  useControlWiring,
 }

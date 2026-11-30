@@ -45,7 +45,9 @@ interface ControlWiringInput {
 /*
  * What a control inside a field sets on its native element: the field's id
  * unless the caller gave one, the description, the error while invalid, and
- * `aria-invalid` when the control or its field says so.
+ * `aria-invalid` when the control or its field says so. Also used by the
+ * registry controls that sit in a field without being one of these, such as
+ * `SelectMenu`.
  */
 export function controlWiring(
   field: FieldContext | undefined,
@@ -90,7 +92,7 @@ export function controlWiring(
  * edge, the hover and the ring alike.
  */
 export const controlBoxClassName =
-  "box-border w-full rounded-[var(--newt-radius-md)] border border-solid border-newt-border bg-newt-bg-input font-[family-name:var(--newt-font-sans)] text-[length:var(--newt-font-size-md)] font-normal text-newt-text-primary transition-[border-color,outline-color] duration-instant ease-newt-in hover:duration-base hover:ease-newt-out motion-reduce:transition-none [&:not([data-invalid]):not([data-disabled]):not(:focus-within):hover]:border-newt-border-strong focus-within:border-newt-focus-ring focus-within:outline focus-within:outline-2 focus-within:outline-offset-[-2px] focus-within:outline-newt-focus-ring data-[invalid]:border-newt-text-danger data-[invalid]:focus-within:border-newt-text-danger data-[invalid]:focus-within:outline-newt-text-danger data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 leading-[var(--newt-line-height-tight)]"
+  "box-border w-full rounded-[var(--newt-radius-md)] border border-solid border-newt-border bg-newt-bg-input font-[family-name:var(--newt-font-sans)] text-[length:var(--newt-font-size-md)] font-[number:var(--newt-font-weight-normal)] text-newt-text-primary transition-[border-color,outline-color] duration-instant ease-newt-in hover:duration-base hover:ease-newt-out motion-reduce:transition-none [&:not([data-invalid]):not([data-disabled]):not(:disabled):not(:has(>input:disabled,>select:disabled)):not(:focus-within):hover]:border-newt-border-strong focus-within:border-newt-focus-ring focus-within:outline focus-within:outline-2 focus-within:outline-offset-[-2px] focus-within:outline-newt-focus-ring data-[invalid]:border-newt-text-danger data-[invalid]:focus-within:border-newt-text-danger data-[invalid]:focus-within:outline-newt-text-danger data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 disabled:cursor-not-allowed disabled:opacity-50 [&:has(>input:disabled,>select:disabled)]:cursor-not-allowed [&:has(>input:disabled,>select:disabled)]:opacity-50 leading-[var(--newt-line-height-tight)]"
 
 export const controlVariants = cva(
   `${controlBoxClassName} relative flex items-center`,

@@ -338,8 +338,9 @@ export const ui: Registry = [
     type: "registry:ui",
     title: "Checkbox Group",
     description:
-      "Several answers out of a visible list, each with an optional description.",
+      "A Discord-inspired list of checkboxes for several answers, each with a label, an optional description and a mixed state.",
     dependencies: ["radix-ui"],
+    registryDependencies: ["form-fields"],
     files: [
       {
         path: "ui/checkbox-group.tsx",
@@ -449,6 +450,7 @@ export const ui: Registry = [
     title: "Direction",
     description:
       "Sets the writing direction for a subtree and exposes it to the components that need to know which way is forward.",
+    dependencies: ["radix-ui"],
     files: [
       {
         path: "ui/direction.tsx",
@@ -735,8 +737,8 @@ export const ui: Registry = [
     type: "registry:ui",
     title: "Modal",
     description:
-      "A centered dialog over a dimmed overlay that closes on Escape, overlay click or an explicit close control.",
-    dependencies: ["radix-ui"],
+      "A Discord-inspired centred dialog in three sizes, with a fixed header and footer around a body that scrolls, that closes on Escape, an overlay press or an explicit close control.",
+    dependencies: ["radix-ui", "class-variance-authority"],
     registryDependencies: ["button"],
     files: [
       {
@@ -964,6 +966,7 @@ export const ui: Registry = [
     description:
       "A Discord-inspired string select: combobox trigger, keyboard-driven listbox and a portalled panel.",
     dependencies: ["radix-ui"],
+    registryDependencies: ["form-fields"],
     files: [
       {
         path: "ui/select-menu.tsx",
@@ -1174,8 +1177,9 @@ export const ui: Registry = [
     name: "tabs",
     type: "registry:ui",
     title: "Tabs",
-    description: "A pill-style tab list that switches the active tab on click.",
-    dependencies: ["radix-ui"],
+    description:
+      "Discord-inspired tabs that switch between panels, with a line variant that underlines the active tab and a pill variant that fills it.",
+    dependencies: ["radix-ui", "class-variance-authority"],
     files: [
       {
         path: "ui/tabs.tsx",
@@ -1254,8 +1258,9 @@ export const ui: Registry = [
     type: "registry:ui",
     title: "Toast",
     description:
-      "A transient notification with a status icon that auto-dismisses after a timeout or when closed.",
+      "A Discord-inspired transient notification in four variants, info, success, warning and danger, that slides in, wraps long text and dismisses itself after a timeout, on a swipe or when closed.",
     dependencies: ["class-variance-authority", "radix-ui"],
+    registryDependencies: ["button"],
     files: [
       {
         path: "ui/toast.tsx",
@@ -1282,7 +1287,7 @@ export const ui: Registry = [
     type: "registry:ui",
     title: "Tooltip",
     description:
-      "A small floating label that appears above an element on hover or focus.",
+      "A Discord-inspired floating label with an arrow that points at its element, shown on hover or keyboard focus.",
     dependencies: ["radix-ui"],
     files: [
       {

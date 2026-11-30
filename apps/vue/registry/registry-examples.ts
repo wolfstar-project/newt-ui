@@ -548,6 +548,17 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "CheckboxGroupIndeterminateDemo",
+    type: "registry:example",
+    registryDependencies: ["checkbox-group"],
+    files: [
+      {
+        path: "examples/CheckboxGroupIndeterminateDemo.vue",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "CheckboxGroupControlledDemo",
     type: "registry:example",
     registryDependencies: ["checkbox-group", "button"],
@@ -658,6 +669,17 @@ export const examples: Registry = [
     files: [
       {
         path: "examples/DirectionDemo.vue",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "DirectionTabsDemo",
+    type: "registry:example",
+    registryDependencies: ["direction", "tabs"],
+    files: [
+      {
+        path: "examples/DirectionTabsDemo.vue",
         type: "registry:example",
       },
     ],
@@ -1120,6 +1142,17 @@ export const examples: Registry = [
     files: [
       {
         path: "examples/ModalDemo.vue",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "ModalSizesDemo",
+    type: "registry:example",
+    registryDependencies: ["modal", "button"],
+    files: [
+      {
+        path: "examples/ModalSizesDemo.vue",
         type: "registry:example",
       },
     ],
@@ -1626,6 +1659,28 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "SelectMenuSizesDemo",
+    type: "registry:example",
+    registryDependencies: ["select-menu"],
+    files: [
+      {
+        path: "examples/SelectMenuSizesDemo.vue",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "SelectMenuInvalidDemo",
+    type: "registry:example",
+    registryDependencies: ["select-menu", "form-fields"],
+    files: [
+      {
+        path: "examples/SelectMenuInvalidDemo.vue",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "SelectMenuPlaceholderDemo",
     type: "registry:example",
     registryDependencies: ["select-menu"],
@@ -1967,6 +2022,17 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "TabsPillDemo",
+    type: "registry:example",
+    registryDependencies: ["tabs"],
+    files: [
+      {
+        path: "examples/TabsPillDemo.vue",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "TabsControlledDemo",
     type: "registry:example",
     registryDependencies: ["tabs"],
@@ -2068,7 +2134,7 @@ export const examples: Registry = [
   {
     name: "ToastDemo",
     type: "registry:example",
-    registryDependencies: ["toast"],
+    registryDependencies: ["toast", "button"],
     files: [
       {
         path: "examples/ToastDemo.vue",
@@ -2083,6 +2149,17 @@ export const examples: Registry = [
     files: [
       {
         path: "examples/ToastVariantsDemo.vue",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "ToastLongDemo",
+    type: "registry:example",
+    registryDependencies: ["toast"],
+    files: [
+      {
+        path: "examples/ToastLongDemo.vue",
         type: "registry:example",
       },
     ],
@@ -2154,12 +2231,23 @@ export const examples: Registry = [
     ],
   },
   {
-    name: "TooltipBelowDemo",
+    name: "TooltipSidesDemo",
     type: "registry:example",
     registryDependencies: ["tooltip", "button"],
     files: [
       {
-        path: "examples/TooltipBelowDemo.vue",
+        path: "examples/TooltipSidesDemo.vue",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "TooltipLongDemo",
+    type: "registry:example",
+    registryDependencies: ["tooltip", "button"],
+    files: [
+      {
+        path: "examples/TooltipLongDemo.vue",
         type: "registry:example",
       },
     ],
