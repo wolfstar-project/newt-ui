@@ -7,7 +7,8 @@
       "name": "button",
       "title": "Button",
       "rootClass": "newt-btn",
-      "files": ["button.css", "button.html", "button.js"]
+      "files": ["button.css", "button.html"],
+      "js": "button.js"
     },
     {
       "name": "badge",
@@ -47,6 +48,13 @@
       "files": ["form-fields.css", "form-fields.html"]
     },
     {
+      "name": "checkbox-group",
+      "title": "Checkbox Group",
+      "rootClass": "newt-checkgroup",
+      "files": ["checkbox-group.css", "checkbox-group.html"],
+      "js": "checkbox-group.js"
+    },
+    {
       "name": "slash-command",
       "title": "Slash Command Tag",
       "rootClass": "newt-command",
@@ -63,21 +71,25 @@
       "name": "tooltip",
       "title": "Tooltip",
       "rootClass": "newt-tooltip",
-      "files": ["tooltip.css", "tooltip.html"]
+      "files": ["tooltip.css", "tooltip.html"],
+      "js": "tooltip.js",
+      "uses": ["button"]
     },
     {
       "name": "modal",
       "title": "Modal",
       "rootClass": "newt-modal",
       "files": ["modal.css", "modal.html"],
-      "js": "modal.js"
+      "js": "modal.js",
+      "uses": ["button"]
     },
     {
       "name": "toast",
       "title": "Toast",
       "rootClass": "newt-toast",
       "files": ["toast.css", "toast.html"],
-      "js": "toast.js"
+      "js": "toast.js",
+      "uses": ["button"]
     },
     {
       "name": "code-block",

@@ -1,3 +1,4 @@
+import type { AstroIntegration } from "astro"
 import { defineConfig } from "blume"
 import type { ComponentMarkdown } from "blume"
 import { z } from "zod"
@@ -213,6 +214,24 @@ const componentIndex: ComponentMarkdown = () =>
     .filter(Boolean)
     .join("\n\n")
 
+/* ------------------------------------------------------------------ *
+ * One copy of each primitive library
+ *
+ * The demo frames and the registry's `DirectionProvider` set the direction
+ * of the Radix and Reka primitives through their providers. A provider
+ * reaches a primitive only through the same module copy, so Vite resolves
+ * one copy of each, whichever workspace the import comes from. Blume passes
+ * no Vite options of its own; an Astro integration is its hook for them.
+ * ------------------------------------------------------------------ */
+const onePrimitiveCopy: AstroIntegration = {
+  name: "newt-ui:one-primitive-copy",
+  hooks: {
+    "astro:config:setup": ({ updateConfig }) => {
+      updateConfig({ vite: { resolve: { dedupe: ["radix-ui", "reka-ui"] } } })
+    },
+  },
+}
+
 export default defineConfig({
   title: SITE.name,
   description: SITE.tagline,
@@ -316,6 +335,8 @@ export default defineConfig({
       to: "/changelog/2026-08-npm-oidc",
     },
   ],
+
+  integrations: [onePrimitiveCopy],
 
   deployment: { site: SITE.url },
 })

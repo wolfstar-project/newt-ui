@@ -20,20 +20,20 @@ export default function TabsPanelsDemo() {
       </TabsList>
       <TabsContent
         value="overview"
-        className="px-2.5 pt-2 text-sm leading-5 text-newt-text-secondary"
+        className="text-sm leading-5 text-newt-text-secondary"
       >
         Rename the server, change its icon and pick the channel new members land
         in.
       </TabsContent>
       <TabsContent
         value="roles"
-        className="px-2.5 pt-2 text-sm leading-5 text-newt-text-secondary"
+        className="text-sm leading-5 text-newt-text-secondary"
       >
         Three roles. Drag one above another to give it precedence.
       </TabsContent>
       <TabsContent
         value="invites"
-        className="px-2.5 pt-2 text-sm leading-5 text-newt-text-secondary"
+        className="text-sm leading-5 text-newt-text-secondary"
       >
         One active invite link, used 12 times, expiring in 6 days.
       </TabsContent>

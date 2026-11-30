@@ -958,6 +958,7 @@ export const ui: Registry = [
     title: "Direction",
     description:
       "Sets the writing direction for a subtree and exposes it to the components that need to know which way is forward.",
+    dependencies: ["reka-ui"],
     files: [
       {
         path: "ui/direction/DirectionProvider.vue",
@@ -1624,8 +1625,8 @@ export const ui: Registry = [
     type: "registry:ui",
     title: "Modal",
     description:
-      "A centered dialog over a dimmed overlay that closes on Escape, overlay click or an explicit close control.",
-    dependencies: ["reka-ui"],
+      "A Discord-inspired centred dialog in three sizes, with a fixed header and footer around a body that scrolls, that closes on Escape, an overlay press or an explicit close control.",
+    dependencies: ["reka-ui", "class-variance-authority"],
     registryDependencies: ["button"],
     files: [
       {
@@ -2444,8 +2445,9 @@ export const ui: Registry = [
     name: "tabs",
     type: "registry:ui",
     title: "Tabs",
-    description: "A pill-style tab list that switches the active tab on click.",
-    dependencies: ["reka-ui"],
+    description:
+      "Discord-inspired tabs that switch between panels, with a line variant that underlines the active tab and a pill variant that fills it.",
+    dependencies: ["reka-ui", "class-variance-authority"],
     files: [
       {
         path: "ui/tabs/Tabs.vue",
@@ -2596,8 +2598,9 @@ export const ui: Registry = [
     type: "registry:ui",
     title: "Toast",
     description:
-      "A transient notification with a status icon that auto-dismisses after a timeout or when closed.",
+      "A Discord-inspired transient notification in four variants, info, success, warning and danger, that slides in, wraps long text and dismisses itself after a timeout, on a swipe or when closed.",
     dependencies: ["class-variance-authority", "reka-ui"],
+    registryDependencies: ["button"],
     files: [
       {
         path: "ui/toast/ToastProvider.vue",
@@ -2664,7 +2667,7 @@ export const ui: Registry = [
     type: "registry:ui",
     title: "Tooltip",
     description:
-      "A small floating label that appears above an element on hover or focus.",
+      "A Discord-inspired floating label with an arrow that points at its element, shown on hover or keyboard focus.",
     dependencies: ["reka-ui"],
     files: [
       {

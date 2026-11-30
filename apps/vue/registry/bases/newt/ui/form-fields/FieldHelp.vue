@@ -57,7 +57,7 @@ onBeforeUnmount(() => unregister?.())
     :role="variant === 'error' ? 'alert' : undefined"
     :class="
       cn(
-        'text-[length:var(--newt-font-size-xs)] font-normal leading-[var(--newt-line-height-tight)]',
+        'text-[length:var(--newt-font-size-xs)] font-[number:var(--newt-font-weight-normal)] leading-[var(--newt-line-height-tight)]',
         variant === 'error'
           ? 'text-newt-text-danger'
           : 'text-newt-text-secondary',

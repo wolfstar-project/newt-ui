@@ -1,5 +1,6 @@
 "use client"
 
+import { Direction as DirectionPrimitive } from "radix-ui"
 import * as React from "react"
 
 /*
@@ -7,7 +8,8 @@ import * as React from "react"
  * needs no per-component override — only a `dir` attribute somewhere above it.
  * This is that attribute, plus the context a component reads when it has to
  * make a decision the CSS cannot: which side a popover flips to, which arrow
- * key advances a list.
+ * key advances a list. Radix primitives read their direction from their own
+ * provider, not from `dir`, so this sets that provider too.
  */
 export type Direction = "ltr" | "rtl"
 
@@ -22,9 +24,11 @@ const DirectionProvider = React.forwardRef<
   DirectionProviderProps
 >(({ dir, children, ...props }, ref) => (
   <DirectionContext.Provider value={dir}>
-    <div ref={ref} dir={dir} {...props}>
-      {children}
-    </div>
+    <DirectionPrimitive.Provider dir={dir}>
+      <div ref={ref} dir={dir} {...props}>
+        {children}
+      </div>
+    </DirectionPrimitive.Provider>
   </DirectionContext.Provider>
 ))
 DirectionProvider.displayName = "DirectionProvider"

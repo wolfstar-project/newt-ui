@@ -1,3 +1,5 @@
+"use client"
+
 import { cva, type VariantProps } from "class-variance-authority"
 import * as React from "react"
 
@@ -9,7 +11,7 @@ import { cn } from "@/lib/utils"
  * colour, but a forced-colours mode draws it, so the button keeps an edge.
  */
 const buttonVariants = cva(
-  "relative box-border inline-flex max-w-full cursor-pointer select-none items-center justify-center gap-[var(--newt-space-1)] whitespace-nowrap border border-solid border-transparent font-[family-name:var(--newt-font-sans)] font-medium no-underline transition-[background-color,color,border-color,opacity] duration-instant ease-newt-in hover:duration-base hover:ease-newt-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-newt-focus-ring disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:cursor-not-allowed aria-disabled:opacity-50 motion-reduce:transition-none [&>*]:transition-opacity [&>*]:duration-slow [&>*]:ease-newt-out motion-reduce:[&>*]:transition-none",
+  "relative box-border inline-flex max-w-full cursor-pointer select-none items-center justify-center gap-[var(--newt-space-1)] whitespace-nowrap border border-solid border-transparent font-[family-name:var(--newt-font-sans)] font-[number:var(--newt-font-weight-medium)] no-underline transition-[background-color,color,border-color,opacity] duration-instant ease-newt-in hover:duration-base hover:ease-newt-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-newt-focus-ring disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:cursor-not-allowed aria-disabled:opacity-50 motion-reduce:transition-none [&>*]:transition-opacity [&>*]:duration-slow [&>*]:ease-newt-out motion-reduce:[&>*]:transition-none",
   {
     variants: {
       variant: {
@@ -18,7 +20,7 @@ const buttonVariants = cva(
         secondary:
           "bg-newt-bg-hover text-newt-text-primary hover:bg-newt-bg-active",
         danger: "bg-newt-danger text-newt-on-accent hover:bg-newt-danger-hover",
-        success: "bg-newt-online text-newt-on-accent hover:brightness-90",
+        success: "bg-newt-success text-newt-on-accent hover:brightness-90",
         link: "bg-transparent text-newt-text-link hover:underline",
       },
       /*
