@@ -111,9 +111,10 @@ pnpm changeset            # add a changeset (`pnpm changeset add --empty` when n
     for workflow changes.
   - Omit the scope when the change is too broad for a single one.
   - A new package must be added to the `scopes` list in that workflow. It runs
-    on `pull_request_target`, so it validates a PR title against the list on
-    the **base** branch: the PR that adds a package cannot use its own scope
-    yet.
+    on `pull_request`, so it reads the list from the PR merge commit: the PR
+    that adds a package can use its new scope.
+  - `labeler.yml` skips fork PRs, because `WOLFSTAR_TOKEN` is not available to
+    them.
 - PR description: always create PRs using
   [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) — fill
   in every section instead of writing a free-form body. Tick the checklist
