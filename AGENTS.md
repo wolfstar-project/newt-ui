@@ -113,8 +113,8 @@ pnpm changeset            # add a changeset (`pnpm changeset add --empty` when n
   - A new package must be added to the `scopes` list in that workflow. It runs
     on `pull_request`, so it reads the list from the PR merge commit: the PR
     that adds a package can use its new scope.
-  - `labeler.yml` skips fork PRs, because `WOLFSTAR_TOKEN` is not available to
-    them.
+  - `labeler.yml` and the Renovate changeset job skip fork PRs and never run
+    pull request code with the GitHub App private key.
 - PR description: always create PRs using
   [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) — fill
   in every section instead of writing a free-form body. Tick the checklist
@@ -378,7 +378,7 @@ framing in all copy) apply to every component, doc page, and example.
 
 ## Secrets, approvals, and definition of done
 
-- **Secrets:** never commit them. CI secrets (`WOLFSTAR_TOKEN`, AI provider
+- **Secrets:** never commit them. CI secrets (`APP_PRIVATE_KEY`, AI provider
   keys for the Pullfrog workflow) live in GitHub Actions secrets. npm
   publishing uses OIDC trusted publishing, so no npm token exists anywhere.
 - **Ask before:** publishing to npm or running `pnpm run publish` /
