@@ -35,21 +35,19 @@ pnpm changeset add --empty
 
 ## One-time setup (required before first release)
 
-### 1. Allow GitHub Actions to create pull requests
+### 1. Configure the WolfStar Automation GitHub App
 
-Under **Settings → Actions → General → Workflow permissions**, enable
-**Allow GitHub Actions to create and approve pull requests**.
+Install the organization-owned app on this repository with **Contents: Read and
+write** and **Pull requests: Read and write**. The workflows mint short-lived,
+repository-scoped installation tokens; the snapshot job's changelog lookup
+uses the built-in read-only workflow token instead.
 
-Without this, `changesets/action` fails when it attempts to open the release
-PR.
+In **Settings → Secrets and variables → Actions**, add the app's Client ID as
+the variable `APP_CLIENT_ID` and the PEM as the secret `APP_PRIVATE_KEY`.
+Configure both before merging the migration. Keep the legacy PAT until the
+release, label and Renovate workflows have been verified.
 
-### 2. Configure secrets
-
-Repository secrets (**Settings → Secrets and variables → Actions**):
-
-| Secret           | Description                                                                                                                                                                                                        |
-| :--------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `WOLFSTAR_TOKEN` | A GitHub PAT with `repo` and `workflow` scopes. Used by `changesets/action` to push commits and open PRs (the default `GITHUB_TOKEN` does not trigger other workflows). Also required by the `@next` snapshot job. |
+### 2. Configure npm trusted publishing
 
 npm publishing does **not** use a secret. `changeset publish` shells out to
 `pnpm publish` (the repo's `packageManager` is pnpm), which authenticates via
