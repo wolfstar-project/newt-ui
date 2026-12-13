@@ -113,8 +113,8 @@ pnpm changeset            # add a changeset (`pnpm changeset add --empty` when n
   - A new package must be added to the `scopes` list in that workflow. It runs
     on `pull_request`, so it reads the list from the PR merge commit: the PR
     that adds a package can use its new scope.
-  - `labeler.yml` and the Renovate changeset job skip fork PRs and never run
-    pull request code with the GitHub App private key.
+  - `labeler.yml` and the Renovate changeset job skip fork PRs and do not run PR code.
+    Only the Renovate changeset job uses the GitHub App private key.
 - PR description: always create PRs using
   [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) — fill
   in every section instead of writing a free-form body. Tick the checklist
