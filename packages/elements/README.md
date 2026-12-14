@@ -1,7 +1,7 @@
 # @newtui/elements (spike)
 
 A private spike for [wolfstar-project/newt-ui#140](https://github.com/wolfstar-project/newt-ui/issues/140):
-newt/ui components as Custom Elements. **Not published and not used by any other
+newt/ui components as Custom Elements built on Lit. **Not published and not used by any other
 package.** Read [`FINDINGS.md`](./FINDINGS.md) before building on it.
 
 ```html

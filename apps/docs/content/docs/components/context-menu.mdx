@@ -3,119 +3,19 @@ title: "Context Menu"
 description: "A menu that opens on a right click, with items, keyboard shortcuts, separators and a danger variant."
 ---
 
-Use it for the actions that belong to one thing on the page: a message, a channel, a member. It opens at the pointer on a right click, and on a long press on a touch screen. For a menu that opens from a button use a [Dropdown Menu](/docs/components/dropdown).
-
-It is built on [Radix Context Menu](https://www.radix-ui.com/primitives/docs/components/context-menu) in React and [Reka UI Context Menu](https://reka-ui.com/docs/components/context-menu) in Vue. The primitive owns the behaviour; newt/ui owns the look. The menu moves when it would leave the viewport.
-
 <ComponentPreview name="context-menu" />
 
 ## Installation
 
 <Installation name="context-menu" />
 
-## Usage
-
-<Usage name="context-menu" />
-
-`ContextMenuTrigger` is the area that answers the right click. It renders a `span` with no look of its own. Use `asChild` (`as-child` in Vue) to put it on your own element, as the example does.
-
-Listen to `onSelect` (`@select` in Vue) on an item for the choice. Put a `ContextMenuShortcut` after the item text to show its key. The shortcut is a hint only; bind the key yourself.
-
 ## API reference
 
-<PropsTable
-  of="ContextMenu"
-  rows={[
-    {
-      name: "onOpenChange",
-      type: "(open: boolean) => void",
-      description:
-        "React only. Called when the menu opens or closes; Vue emits `update:open`.",
-    },
-    {
-      name: "modal",
-      type: "boolean",
-      description:
-        "When true, the page outside the menu does not react to the pointer while the menu is open.",
-      default: "true",
-    },
-  ]}
-/>
-
-<PropsTable
-  of="ContextMenuTrigger"
-  rows={[
-    {
-      name: "disabled",
-      type: "boolean",
-      description:
-        "When true, a right click on the area opens the browser menu.",
-      default: "false",
-    },
-  ]}
-/>
-
-<PropsTable
-  of="ContextMenuContent"
-  rows={[
-    {
-      name: "loop",
-      type: "boolean",
-      description:
-        "When true, the arrow keys move from the last item to the first and back.",
-      default: "false",
-    },
-    {
-      name: "container",
-      type: "HTMLElement",
-      description:
-        "Element the menu is portalled into. Pass the enclosing native `<dialog>` or a themed wrapper to keep it there.",
-      default: "document.body",
-    },
-  ]}
-/>
-
-<PropsTable
-  of="ContextMenuItem"
-  rows={[
-    {
-      name: "variant",
-      type: '"default" | "danger"',
-      description: "`danger` marks a destructive action.",
-      default: '"default"',
-    },
-    {
-      name: "disabled",
-      type: "boolean",
-      description:
-        "Dims the item. The pointer and the arrow keys then skip it.",
-    },
-    {
-      name: "onSelect / @select",
-      type: "(event: Event) => void",
-      description:
-        "Called when the item is chosen. Call `event.preventDefault()` to keep the menu open.",
-    },
-    {
-      name: "textValue",
-      type: "string",
-      description:
-        "The text typeahead matches. Set it when the item content is not plain text.",
-    },
-  ]}
-/>
-
-The registry exports `ContextMenu`, `ContextMenuTrigger`, `ContextMenuContent`, `ContextMenuGroup`, `ContextMenuLabel`, `ContextMenuItem`, `ContextMenuShortcut`, `ContextMenuSeparator` and `contextMenuItemVariants`. Parts without a table accept the props of the primitive part or the native element they render. React uses `className`; Vue uses `class` and fallthrough attributes.
+<ElementApi name="context-menu" />
 
 ## Accessibility
 
-The panel is a `role="menu"` and its items are `role="menuitem"`. `ContextMenuGroup` is a `role="group"`; put a `ContextMenuLabel` inside it as its heading. Pass `aria-label` to `ContextMenuContent` when the menu needs a name.
-
-A right click on the trigger area opens the menu at the pointer. A long press does the same on a touch screen. With the keyboard, focus an element inside the area and press `Shift+F10` or the menu key. The area itself takes no focus, so put a focusable element inside it, or give it `tabIndex={0}`.
-
-Focus moves into the menu when it opens. The arrow keys, `Home` and `End` move between items. A typed letter moves to the next item that starts with it. `Enter` or `Space` chooses the focused item. `Escape` closes the menu, and so does a press outside.
-
-Do not make a context menu the only way to reach an action. Many people never right click, so offer the same actions in a visible control too.
+The entries are menu items in one menu: arrow keys, Home, End and typing move focus, Enter and Space select, and Escape closes and returns focus to the trigger. Put a focusable element with a text name in the `trigger` slot.
 
 ## Tokens
 

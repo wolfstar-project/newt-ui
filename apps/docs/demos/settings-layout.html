@@ -1,0 +1,57 @@
+<div
+  style="
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 24px;
+    inline-size: 100%;
+    padding: 16px;
+    background: var(--newt-bg-primary);
+    border-radius: var(--newt-radius-md);
+  "
+>
+  <newt-side-nav label="Server settings">
+    <newt-side-nav-group heading="Server">
+      <newt-side-nav-item href="#" current>Overview</newt-side-nav-item>
+      <newt-side-nav-item href="#">Roles</newt-side-nav-item>
+      <newt-side-nav-item href="#" badge="12">Audit log</newt-side-nav-item>
+    </newt-side-nav-group>
+  </newt-side-nav>
+  <form
+    style="
+      display: grid;
+      gap: 16px;
+      align-content: start;
+      max-inline-size: 420px;
+    "
+  >
+    <newt-text-display variant="heading-2">Overview</newt-text-display>
+    <newt-input
+      label="Server name"
+      name="name"
+      value="newt builders"
+    ></newt-input>
+    <newt-select label="Default notifications" name="notify">
+      <option value="mentions">Only mentions</option>
+      <option value="all">All messages</option>
+    </newt-select>
+    <div
+      style="
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      "
+    >
+      <span>Show the welcome message</span>
+      <newt-switch
+        label="Show the welcome message"
+        name="welcome"
+        checked
+      ></newt-switch>
+    </div>
+    <newt-action-row>
+      <newt-button type="reset" variant="link">Reset</newt-button>
+      <newt-button type="submit" variant="success">Save changes</newt-button>
+    </newt-action-row>
+  </form>
+</div>

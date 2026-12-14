@@ -1,246 +1,94 @@
-import {
-  existsSync,
-  mkdirSync,
-  readdirSync,
-  readFileSync,
-  writeFileSync,
-} from "node:fs"
-import { dirname, join } from "node:path"
+/**
+ * Writes `content/docs/components/<name>.mdx` for every registry item that has
+ * a demo. A page is its meta description, the live demo, the install lines and
+ * the API read from the manifest; the accessibility notes live here. Existing
+ * pages are left alone unless `--force` is passed.
+ */
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
+import { dirname, join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 
-import ts from "typescript"
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..")
+const metaDir = resolve(root, "../www/registry/meta")
+const outDir = join(root, "content/docs/components")
+const force = process.argv.includes("--force")
 
-/*
- * Every registry item gets a useful first documentation page. Preview,
- * installation and usage are registry-driven; the source parser adds its
- * public interfaces and exported parts so new pages do not land as empty
- * shells while their hand-written examples are still being prepared.
- *
- * Existing files are never touched unless `--refresh-stubs` is passed. That
- * mode only upgrades byte-for-byte legacy stubs, preserving hand-written prose.
- */
-const root = dirname(dirname(fileURLToPath(import.meta.url)))
-const metaDir = join(root, "..", "www", "registry", "meta")
-const outDir = join(root, "content", "docs", "components")
-const registryDir = join(root, "..", "www", "registry", "default")
-const refreshStubs = process.argv.includes("--refresh-stubs")
+const FORM =
+  "It is form-associated: its `name` and value are submitted with the surrounding form, `required` blocks submission, and a reset restores the first value. Give it a `label`, which is the control's accessible name."
+const MENU =
+  "The entries are menu items in one menu: arrow keys, Home, End and typing move focus, Enter and Space select, and Escape closes and returns focus to the trigger. Put a focusable element with a text name in the `trigger` slot."
+const DIALOG =
+  "It is a native modal `<dialog>`: focus stays inside, the page behind is inert, and Escape closes it and returns focus. Name it with its title."
 
-mkdirSync(outDir, { recursive: true })
-
-/** MDX frontmatter is YAML: a value with a colon or quote has to be quoted. */
-function yamlString(value) {
-  return `"${value.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`
-}
-
-function legacyStub(meta) {
-  return `---
-title: ${yamlString(meta.title)}
-description: ${yamlString(meta.description)}
----
-
-<ComponentPreview name="${meta.name}" />
-
-## Installation
-
-<Installation name="${meta.name}" />
-
-## Usage
-
-<Usage name="${meta.name}" />
-
-## Tokens
-
-<TokensNote name="${meta.name}" />
-`
-}
-
-const accessibilityNotes = {
+const accessibility = {
+  accordion:
+    "Each heading is a button that exposes whether its panel is expanded.",
   "app-launcher":
-    "Give the launcher an accessible heading, keep search labelled, and expose the active item while keyboard focus moves through the results.",
-  "command-panel":
-    "The suggestion list is one keyboard focus stop. Arrow keys, Home and End move its active descendant while the detail card is announced through a polite live region. Give the list a contextual label and keep command IDs unique.",
-  "channel-header":
-    "Every icon-only toolbar action needs an `aria-label`. Preserve the visible focus ring and keep the channel name in the accessible heading hierarchy.",
-  "context-menu":
-    "Open the menu from both pointer and keyboard input, move focus into it, support arrow-key navigation, and restore focus to the trigger when it closes.",
-  dropdown:
-    "Connect the trigger and menu with `aria-controls` and `aria-expanded`, support arrow keys and `Escape`, and return focus to the trigger on close.",
-  "form-fields":
-    "Associate every control with a visible label. Connect help or error text with `aria-describedby`, and pair invalid styling with `aria-invalid` rather than colour alone.",
-  invite:
-    "Use descriptive alternative text for a meaningful server image and an empty `alt` for a decorative one. The join action must remain a real button.",
-  "message-composer":
-    "Keep the textarea labelled with the channel context, let `Enter` and `Shift+Enter` retain their documented meanings, and give every icon-only action an accessible name.",
-  modal:
-    "Provide a visible title, trap focus while open, close on `Escape`, and restore focus to the element that opened the dialog.",
+    "When modal, it behaves as a dialog and makes the rest of the page inert. The search field and every app have text names.",
+  button:
+    "It renders a real `<button>`. An icon-only button needs an `aria-label`. A loading button keeps its label as its name and sets `aria-busy`.",
+  calendar: `Days are moved between with the arrow keys. ${FORM}`,
+  "channel-info":
+    "When modal, it behaves as a dialog and makes the rest of the page inert.",
+  "checkbox-group": `The group is named by \`label\`. ${FORM}`,
+  "color-picker": FORM,
+  "command-palette":
+    "A native modal dialog with a combobox: arrow keys move through the results while focus stays in the search field, Enter selects and Escape closes.",
+  "context-menu": MENU,
+  drawer: DIALOG,
+  dropdown: MENU,
+  "entity-select": FORM,
+  "expressions-picker":
+    "The panel is a native modal dialog with a searchable grid that the arrow keys move through.",
+  "file-upload": FORM,
+  "form-fields": `Labels, help text and errors are rendered in the same tree as their control. ${FORM}`,
+  modal: DIALOG,
+  "number-input": FORM,
   pagination:
-    'Label the navigation region and mark the current page with `aria-current="page"`. Previous and next controls need descriptive accessible names.',
-  permission:
-    "Expose deny, inherit and allow as one labelled choice group. The selected state must be announced programmatically and not communicated by colour alone.",
-  reaction:
-    "The reaction is a real button and publishes its toggled state through `aria-pressed`. Keep the emoji name and count understandable to screen readers.",
-  "select-menu":
-    "The trigger uses combobox semantics. Keep focus on the trigger, update `aria-activedescendant` as the active option changes, and support arrows, Enter and Escape.",
-  "slash-command-suggestions":
-    "Keep focus in the composer and point `aria-activedescendant` at the active option. Announce disabled options and label both the app rail and command list.",
+    "It is a navigation landmark named by `label`, and the current page is marked.",
+  permission: FORM,
+  "pin-input": FORM,
+  popover:
+    "The trigger reports whether the panel is open. Escape and a click outside close it.",
+  radio: `Arrow keys, Home and End move and select, and the group is one tab stop. ${FORM}`,
+  "select-menu": `A combobox and listbox: arrow keys move, Enter selects, Escape closes. ${FORM}`,
+  slider: FORM,
   spoiler:
-    "The reveal control must be keyboard operable and expose its expanded state. Do not place essential instructions only inside hidden spoiler content.",
-  tabs: "Use the roving-tabindex pattern: arrow keys move among tabs, the active trigger has `aria-selected`, and each panel is labelled by its trigger.",
+    "The hidden text is not announced until it is revealed with a click, Enter or Space.",
+  tabs: "Arrow keys, Home and End move and select. Each panel is labelled by its tab.",
+  "tag-input": `Each tag has its own named remove button. ${FORM}`,
   toast:
-    'Use `role="status"` for routine updates and `role="alert"` only for urgent failures. Do not move focus into a toast, and give its close button an accessible name.',
-  "token-field":
-    "Label the token input, announce copy feedback through a polite live region, and never make the reveal or copy actions icon-only without an accessible name.",
+    "A `danger` toast is announced at once as an alert; the others politely as a status. The timer pauses while the toast is hovered or focused.",
+  "token-field": `The value stays masked until it is revealed. ${FORM}`,
   tooltip:
-    "Tooltips supplement a trigger's accessible name rather than replacing it. Show them for keyboard focus as well as hover and connect them with `aria-describedby`.",
+    "It shows on hover and keyboard focus, Escape dismisses it, and the trigger gets the text as its accessible description. The trigger must be focusable.",
+  tree: "Arrow keys move between items and open or close branches; Home and End jump to the first and last.",
 }
 
-function sourcePath(meta) {
-  const relative =
-    meta.reactFiles?.[0] ??
-    `${meta.type === "registry:block" ? "block" : "ui"}/${meta.name}.tsx`
-  return join(registryDir, relative)
-}
+const DEFAULT_NOTE =
+  "The element adds no behaviour of its own. Keep interactive content focusable and named, and do not let colour alone carry meaning."
 
-function jsDoc(member) {
-  const block = ts
-    .getJSDocCommentsAndTags(member)
-    .find((entry) => ts.isJSDoc(entry))
-  const comment = ts.getTextOfJSDocComment(block?.comment)
-  return comment?.replace(/\s+/g, " ")
-}
+const yaml = (value) => JSON.stringify(value)
 
-function publicContract(meta) {
-  const file = sourcePath(meta)
-  if (!existsSync(file)) return { interfaces: [], parts: [] }
-
-  const source = readFileSync(file, "utf8")
-  const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true)
-  const interfaces = []
-  const parts = new Set()
-
-  for (const statement of ast.statements) {
-    if (
-      ts.isInterfaceDeclaration(statement) &&
-      statement.name.text.endsWith("Props")
-    ) {
-      const rows = statement.members.flatMap((member) => {
-        if (!ts.isPropertySignature(member) || member.name === undefined) {
-          return []
-        }
-        const name = member.name.getText(ast).replaceAll(/["']/g, "")
-        const baseType = member.type?.getText(ast) ?? "unknown"
-        return [
-          {
-            name,
-            type: member.questionToken ? `${baseType} | undefined` : baseType,
-            description:
-              jsDoc(member) ??
-              `${member.questionToken ? "Optional" : "Required"} ${name} value.`,
-          },
-        ]
-      })
-      if (rows.length > 0) {
-        interfaces.push({
-          part: statement.name.text.replace(/Props$/, ""),
-          rows,
-        })
-      }
-    }
-
-    if (
-      ts.isExportDeclaration(statement) &&
-      statement.exportClause &&
-      ts.isNamedExports(statement.exportClause)
-    ) {
-      for (const element of statement.exportClause.elements) {
-        const name = element.name.text
-        if (/^[A-Z]/.test(name) && !name.endsWith("Props")) parts.add(name)
-      }
-    }
-
-    const exported = statement.modifiers?.some(
-      (modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword
-    )
-    if (
-      exported &&
-      (ts.isFunctionDeclaration(statement) ||
-        ts.isClassDeclaration(statement)) &&
-      statement.name
-    ) {
-      const name = statement.name.text
-      if (/^[A-Z]/.test(name) && !name.endsWith("Props")) parts.add(name)
-    }
-  }
-
-  return { interfaces, parts: [...parts] }
-}
-
-function propsTable({ part, rows }) {
-  return `<PropsTable
-  of=${yamlString(part)}
-  rows={${JSON.stringify(rows, null, 4)}}
-/>
-`
-}
-
-function completeTemplate(meta) {
-  const contract = publicContract(meta)
-  const primaryPart =
-    contract.parts[0] ??
-    meta.title
-      .split(/[^A-Za-z0-9]+/)
-      .filter(Boolean)
-      .map((part) => part[0].toUpperCase() + part.slice(1))
-      .join("")
-  const tables =
-    contract.interfaces.length > 0
-      ? contract.interfaces.map(propsTable).join("\n")
-      : propsTable({
-          part: primaryPart,
-          rows: [
-            {
-              name: "children / default slot",
-              type: "React.ReactNode / Vue slot",
-              description: "Content rendered inside the component.",
-            },
-            {
-              name: "className / class",
-              type: "string",
-              description:
-                "Additional classes merged with the component defaults.",
-            },
-          ],
-        })
-  const parts = contract.parts.length
-    ? `\nThe registry exports ${contract.parts.map((part) => `\`${part}\``).join(", ")}. Parts without a table accept the native attributes for the element they render; React uses \`className\`, while Vue uses \`class\` and fallthrough attributes.\n`
-    : ""
-  const accessibility =
-    accessibilityNotes[meta.name] ??
-    "Preserve the native semantics of the rendered elements and pass through ARIA attributes when the surrounding context needs a label or description. Any interactive child needs a visible focus indicator, and meaning must not rely on colour alone."
-
+function page(meta) {
   return `---
-title: ${yamlString(meta.title)}
-description: ${yamlString(meta.description)}
+title: ${yaml(meta.title)}
+description: ${yaml(meta.description)}
 ---
 
-${meta.description} Compose it from the exported registry parts so local content and behaviour stay in the application while the visual contract stays token-driven.
-
-<ComponentPreview name="${meta.name}" />
+<ComponentPreview name="${meta.name}"${meta.type === "registry:block" ? ' size="full"' : ""} />
 
 ## Installation
 
 <Installation name="${meta.name}" />
-
-## Usage
-
-<Usage name="${meta.name}" />
 
 ## API reference
 
-${tables}${parts}
+<ElementApi name="${meta.name}" />
+
 ## Accessibility
 
-${accessibility}
+${accessibility[meta.name] ?? DEFAULT_NOTE}
 
 ## Tokens
 
@@ -248,25 +96,15 @@ ${accessibility}
 `
 }
 
-let created = 0
-let skipped = 0
-let refreshed = 0
-
+let written = 0
 for (const file of readdirSync(metaDir).toSorted()) {
   if (!file.endsWith(".json")) continue
   const meta = JSON.parse(readFileSync(join(metaDir, file), "utf8"))
   const target = join(outDir, `${meta.name}.mdx`)
-  if (existsSync(target)) {
-    if (refreshStubs && readFileSync(target, "utf8") === legacyStub(meta)) {
-      writeFileSync(target, completeTemplate(meta))
-      refreshed += 1
-      continue
-    }
-    skipped += 1
-    continue
-  }
-  writeFileSync(target, completeTemplate(meta))
-  created += 1
+  if (!existsSync(join(root, "demos", `${meta.name}.html`))) continue
+  if (existsSync(target) && !force) continue
+  writeFileSync(target, page(meta))
+  written += 1
 }
 
-console.log(`created ${created}, refreshed ${refreshed}, skipped ${skipped}`)
+console.log(`wrote ${written} pages`)

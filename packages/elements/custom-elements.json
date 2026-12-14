@@ -4,6 +4,683 @@
   "modules": [
     {
       "kind": "javascript-module",
+      "path": "src/accordion.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtAccordion",
+          "tagName": "newt-accordion",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "exclusive",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "accordion"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "NewtAccordionItem",
+          "tagName": "newt-accordion-item",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "toggle",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "heading"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "content"
+            },
+            {
+              "name": "item"
+            },
+            {
+              "name": "trigger"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-accordion",
+          "declaration": {
+            "name": "NewtAccordion",
+            "module": "src/accordion.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-accordion-item",
+          "declaration": {
+            "name": "NewtAccordionItem",
+            "module": "src/accordion.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/action-row.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtActionRow",
+          "tagName": "newt-action-row",
+          "customElement": true,
+          "attributes": [],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "row"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-action-row",
+          "declaration": {
+            "name": "NewtActionRow",
+            "module": "src/action-row.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/alert.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtAlert",
+          "tagName": "newt-alert",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "\"info\" | \"success\" | \"warning\" | \"danger\""
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "actions"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "actions"
+            },
+            {
+              "name": "alert"
+            },
+            {
+              "name": "description"
+            },
+            {
+              "name": "title"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-alert",
+          "declaration": {
+            "name": "NewtAlert",
+            "module": "src/alert.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/app-invite.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtAppInvite",
+          "tagName": "newt-app-invite",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "action",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "banner",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "href",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "invite"
+            },
+            {
+              "name": "name"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-app-invite",
+          "declaration": {
+            "name": "NewtAppInvite",
+            "module": "src/app-invite.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/app-launcher.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtAppItem",
+          "tagName": "newt-app-item",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "promoted",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "round",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "tile",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "select",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "icon"
+            },
+            {
+              "name": "trailing"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "item"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "NewtAppLauncher",
+          "tagName": "newt-app-launcher",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "expandable",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "expanded",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "inline",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "modal",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "close",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "search",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "toggle",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "launcher"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "NewtAppRecent",
+          "tagName": "newt-app-recent",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "button"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "NewtAppSection",
+          "tagName": "newt-app-section",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "layout",
+              "type": {
+                "text": "\"stack\" | \"grid\" | \"recents\""
+              }
+            },
+            {
+              "name": "more",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "more",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "section"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-app-item",
+          "declaration": {
+            "name": "NewtAppItem",
+            "module": "src/app-launcher.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-app-launcher",
+          "declaration": {
+            "name": "NewtAppLauncher",
+            "module": "src/app-launcher.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-app-recent",
+          "declaration": {
+            "name": "NewtAppRecent",
+            "module": "src/app-launcher.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-app-section",
+          "declaration": {
+            "name": "NewtAppSection",
+            "module": "src/app-launcher.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/attachment.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtAttachment",
+          "tagName": "newt-attachment",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "href",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "icon"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "attachment"
+            },
+            {
+              "name": "name"
+            },
+            {
+              "name": "size"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-attachment",
+          "declaration": {
+            "name": "NewtAttachment",
+            "module": "src/attachment.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/audit-log.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtAuditEntry",
+          "tagName": "newt-audit-entry",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "datetime",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "expandable",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "kind",
+              "type": {
+                "text": "\"create\" | \"update\" | \"delete\""
+              }
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "time",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "avatar"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "entry"
+            },
+            {
+              "name": "text"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "NewtAuditLog",
+          "tagName": "newt-audit-log",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "log"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-audit-entry",
+          "declaration": {
+            "name": "NewtAuditEntry",
+            "module": "src/audit-log.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-audit-log",
+          "declaration": {
+            "name": "NewtAuditLog",
+            "module": "src/audit-log.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/avatar.ts",
       "declarations": [
         {
@@ -39,6 +716,53 @@
           "declaration": {
             "name": "NewtAvatar",
             "module": "src/avatar.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/avatar-group.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtAvatarGroup",
+          "tagName": "newt-avatar-group",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "overflow",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "group"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-avatar-group",
+          "declaration": {
+            "name": "NewtAvatarGroup",
+            "module": "src/avatar-group.ts"
           }
         }
       ]
@@ -92,6 +816,190 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/bot-command-card.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtCommandCard",
+          "tagName": "newt-command-card",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "bot",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "card"
+            },
+            {
+              "name": "description"
+            },
+            {
+              "name": "name"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "NewtCommandCardOption",
+          "tagName": "newt-command-card-option",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "option"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-command-card",
+          "declaration": {
+            "name": "NewtCommandCard",
+            "module": "src/bot-command-card.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-command-card-option",
+          "declaration": {
+            "name": "NewtCommandCardOption",
+            "module": "src/bot-command-card.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/breadcrumb.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtBreadcrumb",
+          "tagName": "newt-breadcrumb",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "nav"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "NewtBreadcrumbItem",
+          "tagName": "newt-breadcrumb-item",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "current",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "href",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "item"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-breadcrumb",
+          "declaration": {
+            "name": "NewtBreadcrumb",
+            "module": "src/breadcrumb.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-breadcrumb-item",
+          "declaration": {
+            "name": "NewtBreadcrumbItem",
+            "module": "src/breadcrumb.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/button.ts",
       "declarations": [
         {
@@ -113,7 +1021,37 @@
               }
             },
             {
+              "name": "href",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
               "name": "loading",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "rel",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "required",
               "type": {
                 "text": "boolean"
               }
@@ -121,7 +1059,13 @@
             {
               "name": "size",
               "type": {
-                "text": "\"xs\" | \"sm\" | \"md\" | \"lg\""
+                "text": "\"xs\" | \"sm\" | \"md\" | \"message\" | \"lg\" | \"icon\""
+              }
+            },
+            {
+              "name": "target",
+              "type": {
+                "text": "string"
               }
             },
             {
@@ -157,6 +1101,92 @@
           "declaration": {
             "name": "NewtButton",
             "module": "src/button.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/calendar.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtCalendar",
+          "tagName": "newt-calendar",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "week-start",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "calendar"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-calendar",
+          "declaration": {
+            "name": "NewtCalendar",
+            "module": "src/calendar.ts"
           }
         }
       ]
@@ -203,6 +1233,1193 @@
           "declaration": {
             "name": "NewtCard",
             "module": "src/card.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/channel-header.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtChannelAction",
+          "tagName": "newt-channel-action",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "pressed",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "search",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "toggle",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "action"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "NewtChannelHeader",
+          "tagName": "newt-channel-header",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "back",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "menu",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "online",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "topic",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "unread",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "back",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "title",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "actions"
+            },
+            {
+              "name": "icon"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "header"
+            },
+            {
+              "name": "name"
+            },
+            {
+              "name": "toolbar"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-channel-action",
+          "declaration": {
+            "name": "NewtChannelAction",
+            "module": "src/channel-header.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-channel-header",
+          "declaration": {
+            "name": "NewtChannelHeader",
+            "module": "src/channel-header.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/channel-info.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtChannelInfo",
+          "tagName": "newt-channel-info",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "inline",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "modal",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "subheading",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "close",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "actions"
+            },
+            {
+              "name": "icon"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "panel"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "NewtChannelInfoAction",
+          "tagName": "newt-channel-info-action",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "button"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-channel-info",
+          "declaration": {
+            "name": "NewtChannelInfo",
+            "module": "src/channel-info.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-channel-info-action",
+          "declaration": {
+            "name": "NewtChannelInfoAction",
+            "module": "src/channel-info.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/channel-topic.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtChannelTopic",
+          "tagName": "newt-channel-topic",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "icon"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "description"
+            },
+            {
+              "name": "name"
+            },
+            {
+              "name": "topic"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-channel-topic",
+          "declaration": {
+            "name": "NewtChannelTopic",
+            "module": "src/channel-topic.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/channel-welcome.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtChannelWelcome",
+          "tagName": "newt-channel-welcome",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "action",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "date",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "datetime",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "action",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "icon"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "description"
+            },
+            {
+              "name": "title"
+            },
+            {
+              "name": "welcome"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-channel-welcome",
+          "declaration": {
+            "name": "NewtChannelWelcome",
+            "module": "src/channel-welcome.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/chat.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtChat",
+          "tagName": "newt-chat",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "footer"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "body"
+            },
+            {
+              "name": "chat"
+            },
+            {
+              "name": "footer"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-chat",
+          "declaration": {
+            "name": "NewtChat",
+            "module": "src/chat.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/checkbox.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtCheckbox",
+          "tagName": "newt-checkbox",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "indeterminate",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "description"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "checkbox"
+            },
+            {
+              "name": "control"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-checkbox",
+          "declaration": {
+            "name": "NewtCheckbox",
+            "module": "src/checkbox.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/checkbox-group.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtCheckboxGroup",
+          "tagName": "newt-checkbox-group",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "values",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "group"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-checkbox-group",
+          "declaration": {
+            "name": "NewtCheckboxGroup",
+            "module": "src/checkbox-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/code-block.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtCodeBlock",
+          "tagName": "newt-code-block",
+          "customElement": true,
+          "attributes": [],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "pre"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-code-block",
+          "declaration": {
+            "name": "NewtCodeBlock",
+            "module": "src/code-block.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/color-picker.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtColorPicker",
+          "tagName": "newt-color-picker",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "colors",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "custom",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "picker"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-color-picker",
+          "declaration": {
+            "name": "NewtColorPicker",
+            "module": "src/color-picker.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/command-palette.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtCommandPalette",
+          "tagName": "newt-command-palette",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "empty-text",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "close",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "select",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "dialog"
+            },
+            {
+              "name": "footer"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "NewtPaletteGroup",
+          "tagName": "newt-palette-group",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [],
+          "cssParts": []
+        },
+        {
+          "kind": "class",
+          "name": "NewtPaletteItem",
+          "tagName": "newt-palette-item",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "keywords",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "prefix-text",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "shortcut",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [],
+          "cssParts": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-command-palette",
+          "declaration": {
+            "name": "NewtCommandPalette",
+            "module": "src/command-palette.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-palette-group",
+          "declaration": {
+            "name": "NewtPaletteGroup",
+            "module": "src/command-palette.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-palette-item",
+          "declaration": {
+            "name": "NewtPaletteItem",
+            "module": "src/command-palette.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/command-suggestions.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtCommandFilter",
+          "tagName": "newt-command-filter",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "pressed",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "filter",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "button"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "NewtCommandSuggestion",
+          "tagName": "newt-command-suggestion",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "app",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "icon"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "option"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "NewtCommandSuggestions",
+          "tagName": "newt-command-suggestions",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "select",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "rail"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "root"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-command-filter",
+          "declaration": {
+            "name": "NewtCommandFilter",
+            "module": "src/command-suggestions.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-command-suggestion",
+          "declaration": {
+            "name": "NewtCommandSuggestion",
+            "module": "src/command-suggestions.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-command-suggestions",
+          "declaration": {
+            "name": "NewtCommandSuggestions",
+            "module": "src/command-suggestions.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/context-menu.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtContextMenu",
+          "tagName": "newt-context-menu",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "toggle",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "select",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "trigger"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "menu"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-context-menu",
+          "declaration": {
+            "name": "NewtContextMenu",
+            "module": "src/context-menu.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/cooldown-bar.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtCooldown",
+          "tagName": "newt-cooldown",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "ready",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "remaining",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "cooldown"
+            },
+            {
+              "name": "fill"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "track"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-cooldown",
+          "declaration": {
+            "name": "NewtCooldown",
+            "module": "src/cooldown-bar.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/custom-emoji.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtEmoji",
+          "tagName": "newt-emoji",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "jumbo",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "src",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "emoji"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-emoji",
+          "declaration": {
+            "name": "NewtEmoji",
+            "module": "src/custom-emoji.ts"
           }
         }
       ]
@@ -256,6 +2473,580 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/drawer.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtDrawer",
+          "tagName": "newt-drawer",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "side",
+              "type": {
+                "text": "\"end\" | \"start\" | \"bottom\""
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "close",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "footer"
+            },
+            {
+              "name": "title"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "body"
+            },
+            {
+              "name": "dialog"
+            },
+            {
+              "name": "footer"
+            },
+            {
+              "name": "header"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-drawer",
+          "declaration": {
+            "name": "NewtDrawer",
+            "module": "src/drawer.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/dropdown.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtDropdown",
+          "tagName": "newt-dropdown",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "toggle",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "select",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "trigger"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "menu"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-dropdown",
+          "declaration": {
+            "name": "NewtDropdown",
+            "module": "src/dropdown.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/embed.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtEmbed",
+          "tagName": "newt-embed",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "author",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "author-icon",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "color",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "eyebrow",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "footer",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "footer-icon",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "href",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "timestamp",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "fields"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "body"
+            },
+            {
+              "name": "description"
+            },
+            {
+              "name": "embed"
+            },
+            {
+              "name": "fields"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "NewtEmbedField",
+          "tagName": "newt-embed-field",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "name"
+            },
+            {
+              "name": "value"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-embed",
+          "declaration": {
+            "name": "NewtEmbed",
+            "module": "src/embed.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-embed-field",
+          "declaration": {
+            "name": "NewtEmbedField",
+            "module": "src/embed.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/empty-state.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtEmptyState",
+          "tagName": "newt-empty-state",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "icon"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "description"
+            },
+            {
+              "name": "empty-state"
+            },
+            {
+              "name": "title"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-empty-state",
+          "declaration": {
+            "name": "NewtEmptyState",
+            "module": "src/empty-state.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/entity-select.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtEntitySelect",
+          "tagName": "newt-entity-select",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "root"
+            },
+            {
+              "name": "trigger"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-entity-select",
+          "declaration": {
+            "name": "NewtEntitySelect",
+            "module": "src/entity-select.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/expressions-picker.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtExpressionsPicker",
+          "tagName": "newt-expressions-picker",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "current",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "select",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "trigger"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "dialog"
+            },
+            {
+              "name": "root"
+            },
+            {
+              "name": "trigger"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-expressions-picker",
+          "declaration": {
+            "name": "NewtExpressionsPicker",
+            "module": "src/expressions-picker.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/file-upload.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtFileUpload",
+          "tagName": "newt-file-upload",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "accept",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "hint",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "multiple",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "zone"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-file-upload",
+          "declaration": {
+            "name": "NewtFileUpload",
+            "module": "src/file-upload.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/inline-code.ts",
       "declarations": [
         {
@@ -290,6 +3081,227 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/input.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtInput",
+          "tagName": "newt-input",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "autocomplete",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "help",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "maxlength",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "pattern",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "\"sm\""
+              }
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "\"text\" | \"email\" | \"password\" | \"search\" | \"tel\" | \"url\" | \"date\" | \"time\""
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "leading"
+            },
+            {
+              "name": "trailing"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "control"
+            },
+            {
+              "name": "field"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-input",
+          "declaration": {
+            "name": "NewtInput",
+            "module": "src/input.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/invite.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtInvite",
+          "tagName": "newt-invite",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "action",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "eyebrow",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "href",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "members",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "online",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "eyebrow"
+            },
+            {
+              "name": "invite"
+            },
+            {
+              "name": "name"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-invite",
+          "declaration": {
+            "name": "NewtInvite",
+            "module": "src/invite.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/kbd-tag.ts",
       "declarations": [
         {
@@ -318,6 +3330,632 @@
           "declaration": {
             "name": "NewtKbd",
             "module": "src/kbd-tag.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/markdown.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtMarkdown",
+          "tagName": "newt-markdown",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "clickable-mentions",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "content",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "heading-offset",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "no-link-warning",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "mention",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "body"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-markdown",
+          "declaration": {
+            "name": "NewtMarkdown",
+            "module": "src/markdown.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/media-gallery.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtGallery",
+          "tagName": "newt-gallery",
+          "customElement": true,
+          "attributes": [],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "gallery"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-gallery",
+          "declaration": {
+            "name": "NewtGallery",
+            "module": "src/media-gallery.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/member-list.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtMember",
+          "tagName": "newt-member",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "app",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "color",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "interactive",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "note",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "offline",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "status",
+              "type": {
+                "text": "\"online\" | \"idle\" | \"dnd\" | \"offline\" | \"streaming\""
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "avatar"
+            },
+            {
+              "name": "tag"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "member"
+            },
+            {
+              "name": "name"
+            },
+            {
+              "name": "note"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "NewtMemberList",
+          "tagName": "newt-member-list",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "offline",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "heading"
+            },
+            {
+              "name": "section"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-member",
+          "declaration": {
+            "name": "NewtMember",
+            "module": "src/member-list.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-member-list",
+          "declaration": {
+            "name": "NewtMemberList",
+            "module": "src/member-list.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/mention.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtMention",
+          "tagName": "newt-mention",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "avatar",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "color",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "href",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "interactive",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "\"user\" | \"channel\" | \"role\" | \"app\""
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "mention"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-mention",
+          "declaration": {
+            "name": "NewtMention",
+            "module": "src/mention.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/menu-item.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtMenuItem",
+          "tagName": "newt-menu-item",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "danger",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "shortcut",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "icon"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "item"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "NewtMenuSeparator",
+          "tagName": "newt-menu-separator",
+          "customElement": true,
+          "attributes": [],
+          "events": [],
+          "slots": [],
+          "cssParts": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-menu-item",
+          "declaration": {
+            "name": "NewtMenuItem",
+            "module": "src/menu-item.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-menu-separator",
+          "declaration": {
+            "name": "NewtMenuSeparator",
+            "module": "src/menu-item.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/message-composer.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtComposer",
+          "tagName": "newt-composer",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "narrow",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "send",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "field"
+            },
+            {
+              "name": "leading"
+            },
+            {
+              "name": "trailing"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "composer"
+            },
+            {
+              "name": "field"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-composer",
+          "declaration": {
+            "name": "NewtComposer",
+            "module": "src/message-composer.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/message-group.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtMessageGroup",
+          "tagName": "newt-message-group",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "author",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "bot",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "color",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "datetime",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "ephemeral",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "time",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "verified",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "with-reply",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "dismiss",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "avatar"
+            },
+            {
+              "name": "reactions"
+            },
+            {
+              "name": "reply"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "author"
+            },
+            {
+              "name": "content"
+            },
+            {
+              "name": "group"
+            },
+            {
+              "name": "header"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-message-group",
+          "declaration": {
+            "name": "NewtMessageGroup",
+            "module": "src/message-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/message-list.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtMessageList",
+          "tagName": "newt-message-list",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "list"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-message-list",
+          "declaration": {
+            "name": "NewtMessageList",
+            "module": "src/message-list.ts"
           }
         }
       ]
@@ -449,6 +4087,537 @@
           "declaration": {
             "name": "NewtNotifBadge",
             "module": "src/notif-badge.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/number-input.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtNumberInput",
+          "tagName": "newt-number-input",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "step",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "control"
+            },
+            {
+              "name": "number"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-number-input",
+          "declaration": {
+            "name": "NewtNumberInput",
+            "module": "src/number-input.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/pagination.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtLoadMore",
+          "tagName": "newt-load-more",
+          "customElement": true,
+          "attributes": [],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": []
+        },
+        {
+          "kind": "class",
+          "name": "NewtPagination",
+          "tagName": "newt-pagination",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "page",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "total",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "page",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "pagination"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-load-more",
+          "declaration": {
+            "name": "NewtLoadMore",
+            "module": "src/pagination.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-pagination",
+          "declaration": {
+            "name": "NewtPagination",
+            "module": "src/pagination.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/permission.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtPermission",
+          "tagName": "newt-permission",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "\"deny\" | \"inherit\" | \"allow\""
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "permission"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-permission",
+          "declaration": {
+            "name": "NewtPermission",
+            "module": "src/permission.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/pin-input.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtPinInput",
+          "tagName": "newt-pin-input",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "alphanumeric",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "length",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "complete",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "cell"
+            },
+            {
+              "name": "pin"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-pin-input",
+          "declaration": {
+            "name": "NewtPinInput",
+            "module": "src/pin-input.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/poll.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtPoll",
+          "tagName": "newt-poll",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "footer",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "question",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "footer"
+            },
+            {
+              "name": "poll"
+            },
+            {
+              "name": "question"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "NewtPollAnswer",
+          "tagName": "newt-poll-answer",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "chosen",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "emoji",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "share",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "vote",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "answer"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-poll",
+          "declaration": {
+            "name": "NewtPoll",
+            "module": "src/poll.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-poll-answer",
+          "declaration": {
+            "name": "NewtPollAnswer",
+            "module": "src/poll.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/popover.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtPopover",
+          "tagName": "newt-popover",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "align",
+              "type": {
+                "text": "\"start\" | \"center\" | \"end\""
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "side",
+              "type": {
+                "text": "\"bottom\" | \"top\""
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "toggle",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "trigger"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "content"
+            },
+            {
+              "name": "root"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-popover",
+          "declaration": {
+            "name": "NewtPopover",
+            "module": "src/popover.ts"
           }
         }
       ]
@@ -633,6 +4802,163 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/reaction.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtReaction",
+          "tagName": "newt-reaction",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "count",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "emoji",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "pressed",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "toggle",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "reaction"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "NewtReactionGroup",
+          "tagName": "newt-reaction-group",
+          "customElement": true,
+          "attributes": [],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "group"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-reaction",
+          "declaration": {
+            "name": "NewtReaction",
+            "module": "src/reaction.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-reaction-group",
+          "declaration": {
+            "name": "NewtReactionGroup",
+            "module": "src/reaction.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/reply-preview.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtReply",
+          "tagName": "newt-reply",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "action",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "author",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "avatar",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "command",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "author"
+            },
+            {
+              "name": "reply"
+            },
+            {
+              "name": "text"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-reply",
+          "declaration": {
+            "name": "NewtReply",
+            "module": "src/reply-preview.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/role-tag.ts",
       "declarations": [
         {
@@ -670,6 +4996,222 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/scroll-area.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtScrollArea",
+          "tagName": "newt-scroll-area",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "auto-hide",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "focusable",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "overlay",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "viewport"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-scroll-area",
+          "declaration": {
+            "name": "NewtScrollArea",
+            "module": "src/scroll-area.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/section.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtSection",
+          "tagName": "newt-section",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "accessory"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "content"
+            },
+            {
+              "name": "heading"
+            },
+            {
+              "name": "section"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-section",
+          "declaration": {
+            "name": "NewtSection",
+            "module": "src/section.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/select.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtSelect",
+          "tagName": "newt-select",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "help",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "\"sm\""
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "control"
+            },
+            {
+              "name": "field"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-select",
+          "declaration": {
+            "name": "NewtSelect",
+            "module": "src/select.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/select-menu.ts",
       "declarations": [
         {
@@ -678,6 +5220,18 @@
           "tagName": "newt-option",
           "customElement": true,
           "attributes": [
+            {
+              "name": "color",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "count",
+              "type": {
+                "text": "string"
+              }
+            },
             {
               "name": "disabled",
               "type": {
@@ -791,6 +5345,193 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/server-banner.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtServerBanner",
+          "tagName": "newt-server-banner",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "members",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "online",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "icon"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "banner"
+            },
+            {
+              "name": "meta"
+            },
+            {
+              "name": "name"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-server-banner",
+          "declaration": {
+            "name": "NewtServerBanner",
+            "module": "src/server-banner.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/side-nav.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtSideNav",
+          "tagName": "newt-side-nav",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "nav"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "NewtSideNavGroup",
+          "tagName": "newt-side-nav-group",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "group"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "NewtSideNavItem",
+          "tagName": "newt-side-nav-item",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "badge",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "current",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "danger",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "href",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "item"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-side-nav",
+          "declaration": {
+            "name": "NewtSideNav",
+            "module": "src/side-nav.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-side-nav-group",
+          "declaration": {
+            "name": "NewtSideNavGroup",
+            "module": "src/side-nav.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-side-nav-item",
+          "declaration": {
+            "name": "NewtSideNavItem",
+            "module": "src/side-nav.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/skeleton.ts",
       "declarations": [
         {
@@ -822,6 +5563,210 @@
           "declaration": {
             "name": "NewtSkeleton",
             "module": "src/skeleton.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/slash-command.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtCommand",
+          "tagName": "newt-command",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "path",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "command"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "NewtCommandOption",
+          "tagName": "newt-command-option",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "focused",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "option"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-command",
+          "declaration": {
+            "name": "NewtCommand",
+            "module": "src/slash-command.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-command-option",
+          "declaration": {
+            "name": "NewtCommandOption",
+            "module": "src/slash-command.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/slider.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtSlider",
+          "tagName": "newt-slider",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "marks",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "step",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "slider"
+            },
+            {
+              "name": "thumb"
+            },
+            {
+              "name": "track"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-slider",
+          "declaration": {
+            "name": "NewtSlider",
+            "module": "src/slider.ts"
           }
         }
       ]
@@ -882,6 +5827,1378 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/stage-banner.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtStageBanner",
+          "tagName": "newt-stage-banner",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "action",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "dismissible",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "action",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "dismiss",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "banner"
+            },
+            {
+              "name": "dot"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-stage-banner",
+          "declaration": {
+            "name": "NewtStageBanner",
+            "module": "src/stage-banner.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/status-indicator.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtStatus",
+          "tagName": "newt-status",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "status",
+              "type": {
+                "text": "\"online\" | \"idle\" | \"dnd\" | \"offline\" | \"streaming\""
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "dot"
+            },
+            {
+              "name": "status"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-status",
+          "declaration": {
+            "name": "NewtStatus",
+            "module": "src/status-indicator.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/stepper.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtStep",
+          "tagName": "newt-step",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "state",
+              "type": {
+                "text": "\"upcoming\" | \"current\" | \"complete\""
+              }
+            },
+            {
+              "name": "vertical",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "description"
+            },
+            {
+              "name": "marker"
+            },
+            {
+              "name": "step"
+            },
+            {
+              "name": "title"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "NewtStepper",
+          "tagName": "newt-stepper",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "vertical",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "stepper"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-step",
+          "declaration": {
+            "name": "NewtStep",
+            "module": "src/stepper.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-stepper",
+          "declaration": {
+            "name": "NewtStepper",
+            "module": "src/stepper.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/switch.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtSwitch",
+          "tagName": "newt-switch",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "control"
+            },
+            {
+              "name": "switch"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-switch",
+          "declaration": {
+            "name": "NewtSwitch",
+            "module": "src/switch.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/system-message.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtSystemMessage",
+          "tagName": "newt-system-message",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "actor",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "time",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "\"join\" | \"leave\" | \"boost\" | \"pin\" | \"call\""
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "icon"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "message"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-system-message",
+          "declaration": {
+            "name": "NewtSystemMessage",
+            "module": "src/system-message.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/table.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtTable",
+          "tagName": "newt-table",
+          "customElement": true,
+          "attributes": [],
+          "events": [],
+          "slots": [],
+          "cssParts": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-table",
+          "declaration": {
+            "name": "NewtTable",
+            "module": "src/table.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/tabs.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtTab",
+          "tagName": "newt-tab",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "pill",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "tab"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "NewtTabPanel",
+          "tagName": "newt-tab-panel",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "panel"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "NewtTabs",
+          "tagName": "newt-tabs",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "pill",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "panel"
+            },
+            {
+              "name": "tab"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "list"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-tab",
+          "declaration": {
+            "name": "NewtTab",
+            "module": "src/tabs.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-tab-panel",
+          "declaration": {
+            "name": "NewtTabPanel",
+            "module": "src/tabs.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-tabs",
+          "declaration": {
+            "name": "NewtTabs",
+            "module": "src/tabs.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/tag-input.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtTagInput",
+          "tagName": "newt-tag-input",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "field"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-tag-input",
+          "declaration": {
+            "name": "NewtTagInput",
+            "module": "src/tag-input.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/text-display.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtTextDisplay",
+          "tagName": "newt-text-display",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "\"heading-1\" | \"heading-2\" | \"heading-3\" | \"subtext\""
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "text"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-text-display",
+          "declaration": {
+            "name": "NewtTextDisplay",
+            "module": "src/text-display.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/textarea.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtTextarea",
+          "tagName": "newt-textarea",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "help",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "maxlength",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "rows",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "control"
+            },
+            {
+              "name": "field"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-textarea",
+          "declaration": {
+            "name": "NewtTextarea",
+            "module": "src/textarea.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/thread-preview.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtThread",
+          "tagName": "newt-thread",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "count",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "href",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "last"
+            },
+            {
+              "name": "name"
+            },
+            {
+              "name": "thread"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-thread",
+          "declaration": {
+            "name": "NewtThread",
+            "module": "src/thread-preview.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/timeline.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtTimeline",
+          "tagName": "newt-timeline",
+          "customElement": true,
+          "attributes": [],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "timeline"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "NewtTimelineItem",
+          "tagName": "newt-timeline-item",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "meta",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "\"success\" | \"danger\" | \"brand\""
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "icon"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "dot"
+            },
+            {
+              "name": "item"
+            },
+            {
+              "name": "meta"
+            },
+            {
+              "name": "title"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-timeline",
+          "declaration": {
+            "name": "NewtTimeline",
+            "module": "src/timeline.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-timeline-item",
+          "declaration": {
+            "name": "NewtTimelineItem",
+            "module": "src/timeline.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/timestamp.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtTimestamp",
+          "tagName": "newt-timestamp",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "datetime",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "format",
+              "type": {
+                "text": "\"relative\" | \"short\" | \"long\" | \"shortTime\" | \"longTime\" | \"shortDate\" | \"longDate\" | \"shortDateTime\" | \"longDateTime\""
+              }
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "time"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-timestamp",
+          "declaration": {
+            "name": "NewtTimestamp",
+            "module": "src/timestamp.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/toast.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtToast",
+          "tagName": "newt-toast",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "duration",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "\"info\" | \"success\" | \"warning\" | \"danger\""
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "dismiss",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "action"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "toast"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "NewtToastViewport",
+          "tagName": "newt-toast-viewport",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "inline",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "viewport"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-toast",
+          "declaration": {
+            "name": "NewtToast",
+            "module": "src/toast.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-toast-viewport",
+          "declaration": {
+            "name": "NewtToastViewport",
+            "module": "src/toast.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/token-field.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtTokenField",
+          "tagName": "newt-token-field",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "help",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "revealed",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "copy-token",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "control"
+            },
+            {
+              "name": "field"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-token-field",
+          "declaration": {
+            "name": "NewtTokenField",
+            "module": "src/token-field.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/tooltip.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtTooltip",
+          "tagName": "newt-tooltip",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "side",
+              "type": {
+                "text": "\"top\" | \"bottom\" | \"start\" | \"end\""
+              }
+            },
+            {
+              "name": "text",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "bubble"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-tooltip",
+          "declaration": {
+            "name": "NewtTooltip",
+            "module": "src/tooltip.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/tree.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtTree",
+          "tagName": "newt-tree",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "tree"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "NewtTreeItem",
+          "tagName": "newt-tree-item",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "badge",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "expanded",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "prefix-text",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "items"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "row"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-tree",
+          "declaration": {
+            "name": "NewtTree",
+            "module": "src/tree.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-tree-item",
+          "declaration": {
+            "name": "NewtTreeItem",
+            "module": "src/tree.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/typeset.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtTypeset",
+          "tagName": "newt-typeset",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "measure",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "\"docs\" | \"chat\" | \"article\""
+              }
+            }
+          ],
+          "events": [],
+          "slots": [],
+          "cssParts": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-typeset",
+          "declaration": {
+            "name": "NewtTypeset",
+            "module": "src/typeset.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/typing-indicator.ts",
       "declarations": [
         {
@@ -913,6 +7230,330 @@
           "declaration": {
             "name": "NewtTyping",
             "module": "src/typing-indicator.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/user-panel.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtUserPanel",
+          "tagName": "newt-user-panel",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "status",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "avatar"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "panel"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "NewtUserPanelButton",
+          "tagName": "newt-user-panel-button",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "pressed",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "toggle",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "toggle",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "button"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-user-panel",
+          "declaration": {
+            "name": "NewtUserPanel",
+            "module": "src/user-panel.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-user-panel-button",
+          "declaration": {
+            "name": "NewtUserPanelButton",
+            "module": "src/user-panel.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/user-profile.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtUserProfile",
+          "tagName": "newt-user-profile",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "about-label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "banner",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "handle",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "roles-label",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "actions"
+            },
+            {
+              "name": "avatar"
+            },
+            {
+              "name": "roles"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "actions"
+            },
+            {
+              "name": "banner"
+            },
+            {
+              "name": "body"
+            },
+            {
+              "name": "handle"
+            },
+            {
+              "name": "name"
+            },
+            {
+              "name": "profile"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-user-profile",
+          "declaration": {
+            "name": "NewtUserProfile",
+            "module": "src/user-profile.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/v2-container.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtV2Container",
+          "tagName": "newt-v2-container",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "accent",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "container"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-v2-container",
+          "declaration": {
+            "name": "NewtV2Container",
+            "module": "src/v2-container.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/voice-channel.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NewtVoiceChannel",
+          "tagName": "newt-voice-channel",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "icon"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "channel"
+            },
+            {
+              "name": "header"
+            },
+            {
+              "name": "members"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "NewtVoiceMember",
+          "tagName": "newt-voice-member",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "muted",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "avatar"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "member"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-voice-channel",
+          "declaration": {
+            "name": "NewtVoiceChannel",
+            "module": "src/voice-channel.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "newt-voice-member",
+          "declaration": {
+            "name": "NewtVoiceMember",
+            "module": "src/voice-channel.ts"
           }
         }
       ]

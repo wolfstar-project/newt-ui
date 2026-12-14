@@ -3,79 +3,19 @@ title: "Token Field"
 description: "A read-only, masked monospace input with reveal and copy-to-clipboard actions for secrets such as bot tokens."
 ---
 
-A read-only, masked monospace input with reveal and copy-to-clipboard actions for secrets such as bot tokens. Compose it from the exported registry parts so local content and behaviour stay in the application while the visual contract stays token-driven.
-
 <ComponentPreview name="token-field" />
 
 ## Installation
 
 <Installation name="token-field" />
 
-## Usage
-
-<Usage name="token-field" />
-
 ## API reference
 
-<PropsTable
-  of="TokenField"
-  rows={[
-    {
-      name: "value",
-      type: "string",
-      description: "The secret value. Masked until revealed.",
-    },
-    {
-      name: "id",
-      type: "string | undefined",
-      description: "Id forwarded to the input so a label can target it.",
-    },
-    {
-      name: "name",
-      type: "string | undefined",
-      description:
-        "Accessible name for the input when no visible label is linked.",
-    },
-    {
-      name: "revealLabel",
-      type: "string | undefined",
-      description: "Label of the reveal button while hidden.",
-    },
-    {
-      name: "hideLabel",
-      type: "string | undefined",
-      description: "Label of the reveal button while shown.",
-    },
-    {
-      name: "copyLabel",
-      type: "string | undefined",
-      description: "Label of the copy button.",
-    },
-    {
-      name: "copiedLabel",
-      type: "string | undefined",
-      description: "Label of the copy button right after copying.",
-    },
-    {
-      name: "copiedDuration",
-      type: "number | undefined",
-      description: "How long (ms) the copied label is shown.",
-    },
-    {
-      name: "onCopy",
-      type: "() => void | undefined",
-      description: "Called after the value is written to the clipboard.",
-    },
-  ]}
-/>
-
-The registry exports `TokenField`. Parts without a table accept the native attributes for the element they render; React uses `className`, while Vue uses `class` and fallthrough attributes.
+<ElementApi name="token-field" />
 
 ## Accessibility
 
-Label the token input, announce copy feedback through a polite live region, and never make the reveal or copy actions icon-only without an accessible name.
-
-In the HTML flavour, `data-newt-reveal-label`, `data-newt-hide-label` and `data-newt-copied-label` translate the texts the script writes. [Translating labels](/docs/translating-labels) lists every English default.
+The value stays masked until it is revealed. It is form-associated: its `name` and value are submitted with the surrounding form, `required` blocks submission, and a reset restores the first value. Give it a `label`, which is the control's accessible name.
 
 ## Tokens
 

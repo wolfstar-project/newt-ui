@@ -1,111 +1,179 @@
-import { NewtElement, define, oneOf, part } from "./base"
-import type { ElementMeta } from "./base"
+import { unsafeCSS } from "lit"
+import type { CSSResult, TemplateResult } from "lit"
 
-/**
- * The host shows no box of its own: the element inside the shadow root is the
- * registry's markup, so it lays out as if it were a child of the host's parent.
- * `[hidden]` has to be restated because an author `display` beats the UA's.
- */
-const hostCss = (display: string) =>
-  `:host{display:${display}}:host([hidden]){display:none}[hidden]{display:none!important}`
+import { NewtElement, define, sheet } from "./base"
+import type { ExpressionItem } from "./expressions-data"
 
-export interface StaticSpec {
+export interface Prop {
+  type?: BooleanConstructor | NumberConstructor | StringConstructor
+  attribute?: string
+  /** The values of an enum attribute; the types packages read them. */
+  values?: readonly string[]
+  /** A string the element parses as a number itself; typed as `number`. */
+  numeric?: boolean
+}
+
+type Value<P> = P extends { type: BooleanConstructor }
+  ? boolean
+  : P extends { type: NumberConstructor }
+    ? number | undefined
+    : string | undefined
+
+export type Host<P> = NewtElement & {
+  -readonly [K in keyof P]: Value<P[K]>
+}
+
+export interface StaticSpec<P> {
   /** The tag name, e.g. `newt-badge`. */
   tag: string
-  /** The registry's component stylesheet, then any `::slotted()` additions. */
+  /** The registry's component stylesheets, then any additions. */
   css: readonly string[]
-  /** The registry's root class; the shadow tree contains one node with it. */
-  rootClass: string
-  /** The shadow tree. Named slots wrapped in `data-slot` hide when empty. */
-  template: string
   /** `display` of the host. Defaults to `contents`. */
   display?: string
-  /** Attributes that pick one modifier: `tone="brand"` adds `--brand`. */
-  enums?: Readonly<Record<string, readonly string[]>>
-  /** Attributes that switch a modifier on: `dot` adds `--dot`. */
-  flags?: readonly string[]
-  /** Other attributes `apply` reads. */
-  attributes?: readonly string[]
-  /** What the `attributes` hold, for the generated types; `enums` and `flags` are added. */
-  meta?: Pick<ElementMeta, "enums" | "numbers">
-  /** Runs after the modifier classes are set, and again on every change. */
-  apply?: (host: HTMLElement, node: HTMLElement, root: ShadowRoot) => void
+  /** A role the host itself takes, for items of a list. */
+  role?: string
+  properties?: P
+  events?: readonly string[]
+  render: (element: Host<P>) => TemplateResult
 }
+
+/**
+ * The host shows no box of its own by default: the node in the shadow root is
+ * the registry's markup, so it lays out as a child of the host's parent.
+ * `[hidden]` is restated because an author `display` beats the UA's.
+ */
+export const hostCss = (display: string): CSSResult =>
+  unsafeCSS(
+    `:host{display:${display}}:host([hidden]){display:none}[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}`
+  )
 
 const isEmpty = (nodes: readonly Node[]) =>
   nodes.every(
-    (node) => node.nodeType === Node.TEXT_NODE && !node.textContent?.trim()
+    (node) =>
+      node.nodeType === Node.COMMENT_NODE ||
+      (node.nodeType === Node.TEXT_NODE && !node.textContent?.trim())
   )
 
 /** Hides each `[data-slot]` wrapper whose slot has nothing assigned to it. */
-function syncSlots(root: ShadowRoot) {
+export function syncSlots(root: ShadowRoot) {
   for (const wrapper of root.querySelectorAll("[data-slot]")) {
     const slot = wrapper.querySelector("slot")
     if (slot) wrapper.toggleAttribute("hidden", isEmpty(slot.assignedNodes()))
   }
 }
 
+/** `bem("newt-badge", "dot", false)` is `newt-badge newt-badge--dot`. */
+export function bem(
+  block: string,
+  ...modifiers: (string | false | null | undefined)[]
+) {
+  return [
+    block,
+    ...modifiers
+      .filter(Boolean)
+      .map((modifier) => `${block}--${String(modifier)}`),
+  ].join(" ")
+}
+
 /**
- * Defines an element whose shadow tree is one registry component with no
- * behaviour: a root node, modifier classes taken from attributes, and slots.
- * Returns the class so tests and subclasses can reach it.
+ * Rewrites selectors of a registry stylesheet that depend on siblings, which a
+ * single node in a shadow root does not have, so that they ask the host.
  */
-export function defineStatic(spec: StaticSpec) {
-  const enums = Object.entries(spec.enums ?? {})
-  const flags = spec.flags ?? []
+export function rewrite(
+  css: string,
+  replacements: readonly (readonly [string, string])[]
+) {
+  return replacements.reduce(
+    (text, [from, to]) => text.replaceAll(from, to),
+    css
+  )
+}
 
-  class NewtStatic extends NewtElement {
-    protected readonly styles = [
+/**
+ * The base of a presentational element: a registry component whose shadow tree
+ * is a function of its attributes and slots.
+ */
+export class NewtStaticElement extends NewtElement {
+  constructor() {
+    super()
+    this.addEventListener("newt-slotchange", () => this.#syncSlots())
+  }
+
+  override firstUpdated() {
+    this.shadowRoot!.addEventListener("slotchange", () => this.#syncSlots())
+  }
+
+  protected override updated(_changed: Map<PropertyKey, unknown>) {
+    this.#syncSlots()
+  }
+
+  #syncSlots() {
+    if (this.shadowRoot) syncSlots(this.shadowRoot)
+  }
+}
+
+/** Defines a presentational element from its attributes and its template. */
+export function defineStatic<
+  // oxlint-disable-next-line typescript/no-generated-empty-object-type -- no attributes
+  const P extends Record<string, Prop> = Record<never, never>,
+>(spec: StaticSpec<P>) {
+  const entries: [string, Prop][] = Object.entries(spec.properties ?? {})
+
+  class NewtStatic extends NewtStaticElement {
+    static override styles = [
       hostCss(spec.display ?? "contents"),
-      ...spec.css,
+      ...spec.css.map(sheet),
     ]
-    static observedAttributes = [
-      ...enums.map(([name]) => name),
-      ...flags,
-      ...(spec.attributes ?? []),
-    ]
-    static meta: ElementMeta = {
-      enums: { ...spec.enums, ...spec.meta?.enums },
-      flags: spec.flags,
-      numbers: spec.meta?.numbers,
-    }
+    static override properties = Object.fromEntries(
+      entries.map(([name, prop]) => [name, { ...prop, reflect: true }])
+    )
+    static events = spec.events ?? []
 
-    #node?: HTMLElement
-
-    protected render() {
-      this.root.innerHTML = spec.template
-    }
-
-    protected override hydrate() {
-      this.#node = part(this.root, `.${spec.rootClass}`, HTMLElement)
-      this.root.addEventListener("slotchange", () => syncSlots(this.root))
-      syncSlots(this.root)
-      this.#sync()
-    }
-
-    attributeChangedCallback() {
-      if (this.#node) this.#sync()
-    }
-
-    #sync() {
-      const node = this.#node
-      if (!node) return
-      const modifiers = enums.map(([name, values]) =>
-        oneOf(values, this.getAttribute(name))
+    constructor() {
+      super()
+      Object.assign(
+        this,
+        Object.fromEntries(
+          entries
+            .filter(([, prop]) => prop.type === Boolean)
+            .map(([name]) => [name, false])
+        )
       )
-      node.className = [
-        spec.rootClass,
-        ...modifiers.map((value) => value && `${spec.rootClass}--${value}`),
-        ...flags.map(
-          (flag) => this.hasAttribute(flag) && `${spec.rootClass}--${flag}`
-        ),
-      ]
-        .filter(Boolean)
-        .join(" ")
-      spec.apply?.(this, node, this.root)
+      if (spec.role) this.attachInternals().role = spec.role
+    }
+
+    override render() {
+      // SAFETY: the reactive properties of `P` are declared on this class.
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- built from `P`
+      return spec.render(this as Host<P>)
     }
   }
 
   define(spec.tag, NewtStatic)
   return NewtStatic
+}
+
+/** What an element's event can carry in `detail`. */
+/** What an event's detail may hold. */
+export type DetailValue =
+  | string
+  | number
+  | boolean
+  | readonly string[]
+  | ExpressionItem
+  | null
+  | undefined
+
+export type Detail = Readonly<Record<string, DetailValue>>
+
+/** Fires a bubbling, composed `CustomEvent`; `false` when it was cancelled. */
+export function fire(element: Element, type: string, detail?: Detail) {
+  return element.dispatchEvent(
+    new CustomEvent(type, {
+      detail,
+      bubbles: true,
+      composed: true,
+      cancelable: true,
+    })
+  )
 }

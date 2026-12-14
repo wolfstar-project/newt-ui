@@ -21,12 +21,8 @@
  */
 @import "@newt-html/components/typeset.css" layer(components);
 
-/*
- * The two registries live outside this app and both are scanned: a demo
- * renders React or Vue depending on the framework switch.
- */
-@source "../www/registry";
-@source "../vue/registry";
+/* The demos are plain HTML files; their utilities are scanned from there. */
+@source "./demos";
 
 /* ------------------------------------------------------------------ *
  * (a) newt token bridge
@@ -1969,6 +1965,13 @@
     transform-origin: center;
   }
 
+  /* Takes the frame's width, so a block sized in percentages can fill it. */
+  .block-demo {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+  }
+
   /* The block alone at its own size, inside a frame. */
   .block-view {
     display: flex;
@@ -3099,24 +3102,6 @@ html[data-theme="light"] .theme-icon-light {
   background: var(--newt-bg-active);
   color: var(--newt-text-primary);
   font-weight: 600;
-}
-
-.sidebar-framework {
-  margin-bottom: 1.5rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--newt-border);
-}
-
-.sidebar-framework .segmented {
-  display: flex;
-  width: fit-content;
-}
-
-/* The header carries the switch from 48rem up, so the drawer's copy leaves. */
-@media (min-width: 48rem) {
-  .sidebar-framework {
-    display: none;
-  }
 }
 
 .sidebar-footer {

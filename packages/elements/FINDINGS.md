@@ -1,17 +1,27 @@
 # Spike findings: `button`, `modal`, `select-menu`
 
-Scope of issue #140, Phase 1. This records what was built, what was measured and,
-just as important, what was **not** tested. There is no go/no-go in here: the
-open decisions in the plan (distribution, shadow vs light DOM, Lit, old-line
-policy) still need a maintainer, and several of the criteria below need a real
-browser and a screen reader, which this spike did not have.
+Issue #140, Phase 1.
+
+## Phase 0 decisions
+
+Settled by the maintainer on 2026-12-14:
+
+| Question           | Decision                                                                     |
+| ------------------ | ---------------------------------------------------------------------------- |
+| Distribution       | npm only: `@newtui/elements`. `newtui add` stops copying component source.   |
+| Rendering          | Shadow DOM.                                                                  |
+| Base class         | Lit.                                                                         |
+| wolfstar.rocks#658 | Waits. It is looked at only after this rebuild is approved (by @RedStar071). |
+| Types packages     | In this monorepo (assumed from the plan's recommendation; not asked).        |
+
+Still open: whether the old React and Vue registries stay installable from a
+final tag once they are removed.
 
 ## What exists
 
-- `NewtElement` (`src/base.ts`): about 100 lines, no dependencies. A shadow root
-  (reusing a Declarative Shadow DOM root if the parser made one), constructable
-  stylesheets with a `<style>` fallback, a render-once hook, `define()`,
-  `oneOf()` and `part()` helpers.
+- `NewtElement` (`src/base.ts`): a `LitElement`, plus `define()`, `oneOf()`,
+  `sheet()` and `part()` helpers. `NewtFormElement` (`src/form.ts`) adds form
+  association: value, validity, disabled fieldsets, reset and restore.
 - `<newt-button>`: shadow DOM around the registry's `.newt-btn` markup,
   form-associated, with `type="submit|reset"`, the loading state of `button.js`
   and `disabled` handling.
@@ -28,23 +38,22 @@ browser and a screen reader, which this spike did not have.
   `select-menu.css` **unchanged**. The only extra CSS is a short reset in
   `modal` that turns the `<dialog>` into a transparent frame, and
   `:host { display: block }` plus `slot { display: none }` in `select-menu`.
-- 29 jsdom tests.
+- jsdom tests for the behaviour of every interactive element.
 
 ## Measured
 
 `pnpm --filter @newtui/elements build` (tsdown, minified, CSS embedded as an
-unminified string), sizes as printed by the build:
+unminified string), sizes as printed by the build. `lit` is a dependency and is
+not included: it is loaded once for the whole library.
 
 | Entry         | Size    | gzip   |
 | ------------- | ------- | ------ |
-| `button`      | 9.0 kB  | 3.1 kB |
-| `modal`       | 8.5 kB  | 2.9 kB |
-| `select-menu` | 17.9 kB | 5.6 kB |
-| shared `base` | 0.8 kB  | 0.5 kB |
+| `button`      | 8.6 kB  | 2.9 kB |
+| `modal`       | 8.8 kB  | 3.1 kB |
+| `select-menu` | 17.3 kB | 5.5 kB |
 
 Most of each file is the component stylesheet, so a CSS minifier would help
-more than any choice of base class. This says nothing yet about Lit, because no
-Lit variant was built.
+more than anything else.
 
 ## Learned while building
 
@@ -86,129 +95,140 @@ Lit variant was built.
 | Criterion                                  | Status                                                                                                                                                                                                |
 | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Screen readers (VoiceOver, NVDA, JAWS)     | Not tested. Roles and states follow the registry markup, but `aria-describedby` (modal), the listbox label and `aria-invalid` (select-menu) are not carried over, and none of it was verified by ear. |
-| Real focus trap / `inert` / Escape         | Not tested: relies on the browser's `<dialog>`. Declarative Shadow DOM reuse in `base.ts` only covers upgrade after parse.                                                                            |
+| Real focus trap / `inert` / Escape         | Not tested: relies on the browser's `<dialog>`. Server-rendered roots need `@lit-labs/ssr-client` hydration support.                                                                                  |
 | Popover API, anchor positioning            | Not used. `select-menu` still uses the registry's absolute positioning plus a manual flip.                                                                                                            |
 | Collision-aware positioning                | Only above/below; no horizontal flip, no scroll-parent handling.                                                                                                                                      |
 | SSR / Declarative Shadow DOM in Nuxt, Next | Not tested. The base class tolerates a pre-attached root, but no server renders one yet.                                                                                                              |
 | `::part()` surface                         | Part names are set; no consumer styling was tried.                                                                                                                                                    |
-| Lit vs hand-rolled                         | Only the hand-rolled base was built. No comparison exists.                                                                                                                                            |
-| Shadow vs light DOM                        | Only shadow DOM was built. No light DOM variant exists to compare.                                                                                                                                    |
 | Form submission, `FormData`, autofill      | Only against stubs.                                                                                                                                                                                   |
 | Framework interop (React 19, Vue, Svelte)  | Not tried; no types package exists yet.                                                                                                                                                               |
 
-## Phase 2: static components (partial)
+## Phase 2: static components
 
-Eleven of the 55 registry components that declare no `js` in `registry.json`
-(55 of its 80 entries) are ported through
-`defineStatic()` (`src/static.ts`): `avatar`, `badge`, `card`, `divider`,
-`inline-code`, `kbd-tag`, `notif-badge`, `progress`, `role-tag`, `skeleton` and
-`typing-indicator`. The remaining 44 are not.
+Every registry component without behaviour is an element, built on
+`defineStatic()` (`src/static.ts`) over the registry's own `.css`.
 
-- **A single root with a slot is cheap.** Each element is about 10 lines plus the
-  registry's own `.css`, imported as text; 0.6 to 1.6 kB minified per element on
-  top of a shared 1.1 kB for the factory and 0.8 kB for the base.
-- **BEM children in light DOM cannot be styled by the registry's CSS.** A
-  selector such as `.newt-avatar img` does not reach a slotted `<img>` from
-  inside the shadow root. `avatar` needed an extra `::slotted(img)` rule. Every
-  compound component (`.newt-x__title`, `.newt-x__body`) needs either named slots
-  with the wrapper in the shadow tree (as in `card`) or `::slotted()` rewrites of
-  its stylesheet. That is a per-component design decision, which is why the
-  other 44 were not batch-ported.
-- **Empty named slots leave their wrapper's margin behind** (`card`'s title has
-  `margin: 0 0 4px`). `data-slot` wrappers are hidden on `slotchange` to avoid it.
-- **`alert` was left out** because its tone icon (four SVGs) is not in the HTML
-  registry's markup for every tone.
-- **Layout styles on a `display: contents` host do nothing.** Inline hosts use
-  `contents`, so `position`, `width` or `flex` set on `<newt-badge>` is ignored.
-  Elements that a consumer sizes or positions get a real box instead:
-  `card`, `divider`, `progress` and `skeleton` are `display: block`, and
-  `notif-badge` is `inline-flex`, the registry's own `display`. Everything else
-  is styled through `::part()`. Which `display` suits each remaining component
-  is a per-component call; none of this was checked in a browser.
-- **`base.ts` had a bug on the no-constructable-stylesheets path**, found while
-  writing Phase 2: the `<style>` fallback was appended before the render check,
-  so the root looked server-rendered and `render()` never ran. Fixed by
-  rendering first and adopting styles after it.
-- **No `custom-elements.json` yet.** `@custom-elements-manifest/analyzer` reads
-  class declarations and literal `customElements.define()` calls. The factory
-  and the `define()` helper hide both, so a manifest generated today would be
-  empty for these elements. Phase 4 settled it below.
-- **Tests still run in jsdom.** They check that two sheets are adopted (the host
-  rule and the component's), not what they contain, and cover the class and
-  attribute logic only. Nothing verifies the visual result. A real browser runner is still outstanding.
+- **Compound components** (`.newt-x__title`, `.newt-x__body`) are rendered
+  inside the shadow tree from attributes and named slots; repeated parts are
+  child elements (`newt-member`, `newt-step`, `newt-audit-entry`).
+- **Sibling selectors** (`:last-child`, `+`) cannot work on a single node in a
+  shadow root. `rewrite()` turns them into `:host(...)` selectors, so the
+  registry file stays the only source of the declarations.
+- **Two elements have no shadow root**: `newt-table` and `newt-typeset`. A
+  native table and rendered Markdown keep their semantics only in one tree, and
+  a shadow stylesheet cannot reach them (`src/light.ts`).
+- **`direction` has no element**: `dir` is native.
+- **`<details name>` does not group across shadow roots**, so `newt-accordion`
+  implements `exclusive` itself.
+- **Layout styles on a `display: contents` host do nothing.** Elements a
+  consumer sizes or positions get a real box; the rest are styled through
+  `::part()`.
+- Attribute names avoid the global HTML ones: a heading is `heading`, never
+  `title`.
 
-## Suggested next steps
+## Phase 3: interactive and form elements
 
-1. Maintainers answer the Phase 0 questions on the issue.
-2. Add a browser test runner and re-run these tests there; fix what breaks.
-3. Build the Lit and light DOM variants for at least `modal`, and compare with the
-   numbers above, before choosing.
-4. Test the three elements with a screen reader on at least one platform.
-5. Only then decide go/no-go for Phase 2.
+Every interactive component of the registry has an element.
 
-## Phase 3 (first slice): `spoiler`, `radio-group`
+- **Form controls** are form-associated and submit like native ones: `input`,
+  `textarea`, `select`, `switch`, `checkbox`, `radio-group`, `slider`,
+  `number-input`, `pin-input`, `tag-input`, `color-picker`, `token-field`,
+  `file-upload`, `entity-select`, `permission`, `calendar`, `composer`.
+- **A text control keeps its label, help and error in its own shadow root**
+  (`src/field.ts`), because `for` and `aria-describedby` cannot cross roots.
+  There is no separate `newt-label`.
+- **Where ARIA IDs must link author elements, the hosts carry the roles**
+  (`tabs`, `tree`, menus), so both ends stay in the light DOM. Where they must
+  link to a control inside a shadow root (`command-palette`, `entity-select`),
+  the rows are data-only children rendered inside that root.
+- **`tooltip` cannot use `aria-describedby`**; it sets `aria-description` on the
+  trigger, which browser and screen reader support unevenly.
+- **Dialogs** (`modal`, `drawer`, `command-palette`, `expressions-picker`) use a
+  native `<dialog>`. `channel-info` and `app-launcher` are shown in place and
+  share `src/panel.ts`, which uses `inert` for the modal variant instead of the
+  hand-written focus trap of the HTML scripts.
+- **`markdown`** keeps the parser of the React and Vue registries
+  (`src/markdown-syntax.ts`) and renders its tree with other elements.
+- A form element must not sync its value before it connects: Lit runs property
+  setters from the base constructor, before a subclass's private members exist.
 
-- `<newt-spoiler>` reuses `spoiler.css` and the chip logic of `spoiler.js`
-  (`inert` content, `role="button"` while hidden, Enter and Space). It reflects
-  a `revealed` attribute and fires `change`.
-- `<newt-radio-group>` is form-associated and owns the state: `value`, a roving
-  tabindex, arrows, Home and End, RTL-aware, with reset and restore. The
-  `newt-radio` children render the registry's `.newt-radio` button and a
-  `description` slot. `role="radiogroup"` sits in the group's shadow root and
-  the `role="radio"` buttons in each child's, which relies on the browser
-  flattening the accessibility tree across slots. **That was not checked with a
-  screen reader.**
-- The group talks to its radios through attributes (`checked`, `data-tab-stop`),
-  never through their properties, for the same upgrade-order reason as
-  `select-menu` above.
-- Still not ported from Phase 3: `checkbox`, `switch`, `slider`, `number-input`,
-  `pin-input`, `tag-input`, `color-picker`, `token-field`, `entity-select`,
-  the overlays other than `modal`, `tabs`, `tree`, `calendar`,
-  `command-palette`, `toast`, `scrollbar`, `expressions-picker` and `markdown`.
+### Differences from the React and Vue components
 
-## Phase 4 (first slice): manifest and types packages
+Simplified in this port, and worth a look before those registries are removed:
 
-Only the types half of Phase 4 is done. The docs site, the blocks, `@newtui/nuxt`
-and `@newtui/mcp` are untouched.
+- `expressions-picker`: no category rail, no collapsible sections, fixed English
+  labels.
+- `markdown`: code blocks are not highlighted.
+- `popover`, `dropdown`, `context-menu`: CSS positioning only, without the
+  collision handling the Radix and Reka primitives did.
+- `app-launcher`: no `AppLauncherPromoCard` element.
+- `calendar`, `command-palette`, `pagination`: nav glyphs are text characters
+  and the palette's footer hints are fixed English.
+
+## Phase 4: manifest and types packages
 
 - **The analyzer is not used.** It cannot see the `defineStatic` classes (above),
   so `custom-elements.json` is built by loading every entry point in jsdom and
-  asking each defined element what it declares: `observedAttributes`, a new
-  `static meta` (`ElementMeta` in `src/base.ts`: enum values, boolean and number
-  attributes, attributes read but not observed, events) and the slots and parts
-  of the shadow tree it renders. The output follows the manifest schema 2.1.0,
-  so a tool that reads one can read this, but it carries only what the types
-  need: attributes, events, slots and CSS parts. No
-  descriptions, no properties, no methods.
+  asking each element what it declares: Lit's `static properties`, `static
+  events`, and the slots and parts of the shadow tree it renders. The three
+  data-only elements (`newt-option`, `newt-palette-group`,
+  `newt-palette-item`) are not Lit elements, so they carry a `static meta`.
+  The output follows the manifest schema 2.1.0, but holds only what the types
+  need: attributes, events, slots and CSS parts. No descriptions, no
+  properties, no methods.
 - **One source, checked by the test run.** `src/gen/gen.test.ts` snapshots the
   manifest and the three `index.d.ts` files with `toMatchFileSnapshot`. `pnpm
   test` fails when one is stale; `pnpm --filter @newtui/elements gen` rewrites
-  them. No workflow change was needed, because the repo's `pnpm test` already
-  runs there. A test also checks that the entry list matches the package's
-  `exports`.
-- **`@newtui/react-types`, `@newtui/vue-types`, `@newtui/svelte-types`** are
-  private and unpublished, like the elements. Each has a `check.ts(x)` that
-  `tsc --noEmit` compiles with `@ts-expect-error` on a wrong value, so a
-  generator that stopped emitting a type would fail the typecheck rather than
-  go unnoticed. That runs against the real `@types/react`, `vue` and `svelte`,
-  but not in a real project: no template or app imports them yet.
+  them. The test reads the entry list from the package's `exports` and fails
+  when a defined element is exported by none of them.
+- **`@newtui/react-types`, `@newtui/vue-types`, `@newtui/svelte-types`** each
+  have a `check.ts(x)` that `tsc --noEmit` compiles with `@ts-expect-error` on
+  a wrong value. That runs against the real `@types/react`, `vue` and `svelte`,
+  but not in a real project.
 - **Events are typed for Vue and Svelte, not React.** React 19 attaches an `on*`
   prop of a custom element as a listener under the exact name after `on`, which
   the type cannot express safely for names such as `change`, so React code adds
   listeners through a `ref`. This was read from the React 19 release notes, not
-  tried.
-- **`static meta` is written by hand next to `observedAttributes`.** The test
-  does not check it against the element: an attribute with no entry in `meta`
-  is a `string` even where it is a flag, and nothing fails. The manifest is
-  built from `observedAttributes` and `meta`, so no test can tell the two apart. Properties are not typed at all; only attributes and events are.
+  tried. Every event is typed as `Event`; its `detail` is not.
+- **`static events` is written by hand.** Nothing checks it against what an
+  element dispatches.
+- **JavaScript-only properties are not typed** (for example `items` or
+  `categories`): only attributes and events are.
 - **Kebab attribute names** (`no-line` on `newt-divider`) are emitted as written.
   Vue may expect `noLine` for a prop key; not checked in an SFC.
 - **Turbo.** The `gen` test reads the three `index.d.ts` files outside the
-  package, so `turbo.jsonc` lists them as inputs of `@newtui/elements#test`;
-  without that a cached pass would hide a hand edit.
-- **Not done:** a `ref`-typed element (`HTMLElementTagNameMap` exists in each
-  source file but is not emitted), `@vue/language-tools` checking in an SFC
-  (the check reads `$props` directly), Svelte 4 `on:` events, and publishing.
+  package, so `turbo.jsonc` lists them as inputs of `@newtui/elements#test`.
+
+## Phase 4: documentation site
+
+- **One demo per page.** Each component and block has one HTML file in
+  `apps/docs/demos/`, shown live and as code. The React and Vue variant
+  examples are gone.
+- **Component pages are generated.** `pnpm --filter docs docs:gen --force`
+  rewrote all 97 pages: a preview, installation, the API read from the
+  manifest and doc comments, tokens and accessibility notes. The hand-written
+  React and Vue prose on the old pages was removed, not ported.
+- **Guides are only partly rewritten.** `rtl` and `theming` describe the
+  elements; installation, CLI, registry, forms and framework guides still
+  describe the React and Vue copies and belong to phase 5.
+- **Open Graph images were not built locally**: the renderer fetches Google
+  Fonts, which the build environment blocks. The rest of the build and its
+  checks pass with them turned off.
+
+## Gaps against the React components
+
+Most differences are names (`variant` became `tone`, `pill`, `narrow`,
+`sheet` or `type`) or content that is now slotted. These are missing
+behaviour, found by comparing React props with element attributes; the
+comparison was not exhaustive:
+
+- **Translation.** Many strings are fixed English (close and dismiss buttons,
+  previous and next in calendar and pagination, the steppers in number input,
+  reveal and copy in token field, the composer and palette names). The React
+  components took `*Label` props for them.
+- `newt-gallery` has no spoiler or "+N" count, and `newt-section` no spoiler.
+- `newt-table` only styles a native table: no sort or selection helpers.
+- Also see the phase 3 list above.
 
 ## Phase 5 (first slice): `newtui migrate elements`
 
@@ -248,3 +268,10 @@ no major release is cut.
 - **Not done:** the other ported elements (`avatar`, `card`, `divider`,
   `progress`, …), `init` installing `@newtui/elements`, the migration guide,
   the removal, the docs updates and the `@next` prerelease.
+
+## Suggested next steps
+
+1. Add a browser test runner to CI and run these tests there.
+2. Test the overlays and form controls with a screen reader on at least one
+   platform.
+3. Verify server rendering with `@lit-labs/ssr` and its hydration support.

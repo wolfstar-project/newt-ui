@@ -1,0 +1,25 @@
+<newt-button id="palette-open">Open command palette</newt-button>
+<newt-command-palette
+  id="palette"
+  label="Commands"
+  placeholder="Where would you like to go?"
+>
+  <newt-palette-group label="Channels">
+    <newt-palette-item value="general" prefix-text="#"
+      >general</newt-palette-item
+    >
+    <newt-palette-item value="help" prefix-text="#" description="Ask anything"
+      >help</newt-palette-item
+    >
+  </newt-palette-group>
+  <newt-palette-group label="Actions">
+    <newt-palette-item value="settings" shortcut="Ctrl ,"
+      >Open settings</newt-palette-item
+    >
+  </newt-palette-group>
+</newt-command-palette>
+<script>
+  document.getElementById("palette-open").addEventListener("click", () => {
+    document.getElementById("palette").open = true
+  })
+</script>

@@ -3,49 +3,31 @@ import CodeBlock from "blume/components/content/CodeBlock.astro"
 import Tab from "blume/components/content/Tab.astro"
 import Tabs from "blume/components/content/Tabs.astro"
 
-import { demoSource, findComponent, rootClasses } from "../../lib/registry"
-import { pascalCase } from "../../lib/strings"
-import ReactDemo from "../demo/ReactDemo"
-import VueDemo from "../demo/VueDemo.vue"
+import { demoSource, findComponent } from "../../lib/registry"
 
 /*
- * The live example plus its source. Both framework islands mount; the store
- * decides which paints, and the two code blocks are both rendered here and
- * shown or hidden by the `data-framework` attribute, so switching framework
- * costs nothing at runtime.
+ * The live example plus its source: the same HTML file, rendered and printed.
+ * The elements upgrade it in the browser.
  *
- * `sync` is off: a page carries several previews, and a reader who opens the
- * code of one has not asked to see the code of all of them.
+ * `sync` is off: a reader who opens the code of one preview has not asked to
+ * see the code of all of them.
  */
 interface Props {
   readonly name: string
-  /**
-   * A variant demo — `<name>-<variant>-demo.tsx` and `<Pascal><Variant>Demo.vue`.
-   * Omitted means the component's default demo from its meta file.
-   */
-  readonly variant?: string
   /** Blocks and full-width examples opt out of the padded frame. */
   readonly size?: "default" | "full"
   readonly dir?: "ltr" | "rtl"
 }
 
-const { name, variant, size = "default", dir } = Astro.props
+const { name, size = "default", dir } = Astro.props
 
-const meta = findComponent(name)
-if (meta === undefined) {
+if (findComponent(name) === undefined) {
   throw new Error(
     `<ComponentPreview name="${name}"> — no registry meta for that component.`
   )
 }
 
-const reactDemo = variant ? `${name}-${variant}-demo` : meta.reactDemo
-const vueDemo = variant
-  ? `${pascalCase(name)}${pascalCase(variant)}Demo`
-  : meta.vueDemo
-
-const reactCode = demoSource("react", reactDemo)
-const vueCode = demoSource("vue", vueDemo)
-const rootClass = rootClasses[name]
+const code = demoSource(name)
 ---
 
 <div class="component-preview">
@@ -75,44 +57,19 @@ const rootClass = rootClasses[name]
         <div
           class:list={["newt-root", size === "default" && "demo-body"]}
           data-demo={name}
-          data-demo-variant={variant}
-        >
-          <ReactDemo client:only="react" demo={reactDemo} />
-          <VueDemo client:only="vue" demo={vueDemo} />
-        </div>
-        {
-          rootClass && (
-            <figcaption class="demo-caption">
-              Root class <code>{rootClass}</code>
-            </figcaption>
-          )
-        }
+          set:html={code}
+        />
       </figure>
     </Tab>
     <Tab title="Code">
-      <div data-framework="react">
-        {
-          reactCode === undefined ? (
-            <p class="demo-error">No React demo named {reactDemo}.</p>
-          ) : (
-            <CodeBlock code={reactCode} lang="tsx" title={`${reactDemo}.tsx`} />
-          )
-        }
-      </div>
-      <div data-framework="vue">
-        {
-          vueCode === undefined ? (
-            <p class="demo-error">No Vue demo named {vueDemo}.</p>
-          ) : (
-            <CodeBlock code={vueCode} lang="vue" title={`${vueDemo}.vue`} />
-          )
-        }
-      </div>
+      <CodeBlock code={code} lang="html" title={`${name}.html`} />
     </Tab>
   </Tabs>
 </div>
 
 <script>
+  import "@newtui/elements"
+
   /*
    * Direction is a property of one example, not of the page: a reader checking
    * whether a component survives RTL should not have to flip the documentation

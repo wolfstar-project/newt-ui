@@ -31,6 +31,7 @@
     // which no dependency task hashes, so it is listed as an input here.
     "docs#build": {
       "dependsOn": [
+        "^build",
         "www#registry:build",
         "vue-www#registry:build",
         "vue-www#nuxt:prepare",

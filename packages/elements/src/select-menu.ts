@@ -1,11 +1,27 @@
-import { NewtElement, define, part } from "./base"
+import { css as litCss, html, nothing } from "lit"
+
+import { define, part, sheet } from "./base"
 import type { ElementMeta } from "./base"
+import { NewtFormElement, emitInput, missing } from "./form"
 
 import css from "../../cli/registry/html/components/select-menu.css?raw"
 
-const host = `:host { display: block; } slot { display: none; }`
+const host = litCss`
+  :host { display: block; }
+  slot { display: none; }
+`
 
-const CHEVRON = `<svg class="newt-select-menu__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5.3 9.3a1 1 0 0 1 1.4 0l5.3 5.29 5.3-5.3a1 1 0 1 1 1.4 1.42l-6 6a1 1 0 0 1-1.4 0l-6-6a1 1 0 0 1 0-1.42Z"/></svg>`
+const chevron = html`<svg
+  class="newt-select-menu__chevron"
+  viewBox="0 0 24 24"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path
+    fill="currentColor"
+    d="M5.3 9.3a1 1 0 0 1 1.4 0l5.3 5.29 5.3-5.3a1 1 0 1 1 1.4 1.42l-6 6a1 1 0 0 1-1.4 0l-6-6a1 1 0 0 1 0-1.42Z"
+  />
+</svg>`
 
 /*
  * The menu reads its options through these helpers, never through
@@ -20,7 +36,10 @@ const optionDisabled = (option: Element) => option.hasAttribute("disabled")
 
 /** `<newt-option value="one" disabled>Option one</newt-option>` */
 export class NewtOption extends HTMLElement {
-  static meta: ElementMeta = { attributes: ["value"], flags: ["disabled"] }
+  static meta: ElementMeta = {
+    attributes: ["value", "color", "count"],
+    flags: ["disabled"],
+  }
 
   get value() {
     return optionValue(this)
@@ -50,148 +69,105 @@ export class NewtOption extends HTMLElement {
  * Form-associated: `name`, `value`, `required` and `disabled` take part in the
  * form, and reset and restore are handled. Events: `input` and `change`.
  */
-export class NewtSelectMenu extends NewtElement {
-  protected readonly styles = [css, host]
-  static formAssociated = true
-  static observedAttributes = ["value", "placeholder", "disabled", "required"]
-  static meta: ElementMeta = {
-    attributes: ["name"],
-    flags: ["disabled", "required"],
-    events: ["input", "change"],
-  }
+export class NewtSelectMenu extends NewtFormElement {
+  static override styles = [sheet(css), host]
 
-  #internals = this.attachInternals()
-  #fieldsetDisabled = false
-  #value = ""
-  #active = -1
-  #isOpen = false
+  static override properties = {
+    ...NewtFormElement.properties,
+    value: { type: String },
+    placeholder: { type: String },
+    active: { state: true },
+    expanded: { state: true },
+    above: { state: true },
+  }
+  static events = ["input", "change"]
+
+  declare value: string
+  declare placeholder: string
+  declare active: number
+  declare expanded: boolean
+  declare above: boolean
+
   #query = ""
   #queryTimer = 0
   #dirty = false
   #observer = new MutationObserver(() => {
     // Options that arrive after the first render (a framework mounting the
     // children after the menu) can still decide the initial value.
-    if (!this.#dirty) this.#value = this.#initialValue()
-    this.#syncOptions()
+    if (!this.#dirty) this.#adopt(this.#initialValue())
+    this.syncForm()
+    this.requestUpdate()
   })
-  #trigger!: HTMLButtonElement
-  #label!: HTMLElement
-  #panel!: HTMLElement
-  #list!: HTMLElement
 
-  protected render() {
-    this.root.innerHTML = `
-      <div class="newt-select-menu" part="root">
-        <button class="newt-select-menu__trigger" part="trigger" type="button"
-          role="combobox" aria-haspopup="listbox" aria-expanded="false"
-          aria-controls="listbox">
-          <span class="newt-select-menu__leading"><span class="newt-select-menu__value" part="value"></span></span>
-          ${CHEVRON}
-        </button>
-        <div class="newt-select-menu__panel" part="panel" data-placement="below" data-state="closed" hidden>
-          <ul class="newt-select-menu__listbox" part="listbox" id="listbox" role="listbox"></ul>
-        </div>
-        <slot></slot>
-      </div>`
-  }
-
-  protected override hydrate() {
-    const root = this.root
-    this.#trigger = part(root, "button", HTMLButtonElement)
-    this.#label = part(root, ".newt-select-menu__value", HTMLElement)
-    this.#panel = part(root, ".newt-select-menu__panel", HTMLElement)
-    this.#list = part(root, "ul", HTMLElement)
-
-    this.#trigger.addEventListener("click", () => this.#toggle())
-    this.#trigger.addEventListener("keydown", (event) => this.#onKeyDown(event))
-    this.#list.addEventListener("click", (event) => {
-      if (!(event.target instanceof Element)) return
-      const item = event.target.closest("[role=option]")
-      if (item instanceof HTMLElement) this.#choose(Number(item.dataset.index))
-    })
-    // Keeps focus on the trigger while the pointer is on an option.
-    this.#list.addEventListener("mousedown", (event) => event.preventDefault())
-
-    this.#value = this.#initialValue()
-    this.#syncOptions()
+  constructor() {
+    super()
+    this.value = ""
+    this.placeholder = ""
+    this.active = -1
+    this.expanded = false
+    this.above = false
   }
 
   /** Listens while connected, so a moved element picks its listeners up again. */
   override connectedCallback() {
     super.connectedCallback()
     // Options may have changed while it was detached and unobserved.
-    if (!this.#dirty && this.#trigger) this.#value = this.#initialValue()
-    if (this.#trigger) this.#syncOptions()
+    if (!this.#dirty) this.#adopt(this.#initialValue())
     document.addEventListener("click", this.#onOutside)
     this.#observer.observe(this, {
       childList: true,
       subtree: true,
       characterData: true,
       attributes: true,
-      attributeFilter: ["value", "disabled"],
+      attributeFilter: ["value", "disabled", "selected"],
     })
   }
 
-  disconnectedCallback() {
+  override disconnectedCallback() {
+    super.disconnectedCallback()
     document.removeEventListener("click", this.#onOutside)
     this.#observer.disconnect()
   }
 
-  attributeChangedCallback(
+  override attributeChangedCallback(
     name: string,
-    _old: string | null,
+    old: string | null,
     next: string | null
   ) {
-    if (!this.#trigger) return
-    if (name === "value") this.#setValue(next ?? "")
-    else this.#syncOptions()
+    // An explicit value wins over the options' `selected` from then on.
+    if (name === "value" && next !== null) this.#dirty = true
+    super.attributeChangedCallback(name, old, next)
   }
 
   get options(): Element[] {
     return [...this.querySelectorAll(":scope > newt-option")]
   }
-  get value() {
-    return this.#value
-  }
-  set value(value: string) {
-    this.#setValue(value)
-  }
-  get disabled() {
-    return this.hasAttribute("disabled") || this.#fieldsetDisabled
-  }
-  get required() {
-    return this.hasAttribute("required")
-  }
-  get name() {
-    return this.getAttribute("name") ?? ""
-  }
-  get form() {
-    return this.#internals.form
-  }
-  get validity() {
-    return this.#internals.validity
-  }
-  checkValidity() {
-    return this.#internals.checkValidity()
-  }
-  reportValidity() {
-    return this.#internals.reportValidity()
+
+  /** Chooses a value from code; the user's picks go through the listbox. */
+  select(value: string) {
+    this.#dirty = true
+    this.value = value
   }
 
-  // Form-associated callbacks.
-  formResetCallback() {
-    this.#dirty = false
-    this.#value = this.#initialValue()
-    this.#syncOptions()
+  protected override formValue() {
+    return this.value || null
   }
-  formStateRestoreCallback(state: string | File | FormData | null) {
+
+  protected override validate() {
+    return this.required && !this.value
+      ? missing("Select an option")
+      : undefined
+  }
+
+  override formResetCallback() {
+    this.#dirty = false
+    this.value = this.#initialValue()
+  }
+
+  override formStateRestoreCallback(state: string | File | FormData | null) {
     if (state === null || state instanceof File || state instanceof FormData)
       return
-    this.#setValue(state)
-  }
-  formDisabledCallback(disabled: boolean) {
-    this.#fieldsetDisabled = disabled
-    if (this.#trigger) this.#syncOptions()
+    this.select(state)
   }
 
   /** The `value` attribute, else the option marked `selected`, else none. */
@@ -202,98 +178,50 @@ export class NewtSelectMenu extends NewtElement {
     return this.getAttribute("value") ?? (marked ? optionValue(marked) : "")
   }
 
-  #setValue(value: string) {
-    this.#dirty = true
-    this.#value = value
-    this.#syncOptions()
+  #adopt(value: string) {
+    if (value !== this.value) this.value = value
   }
 
-  /** Rebuilds the listbox and the form state from the light DOM options. */
-  #syncOptions() {
-    const options = this.options
-    const selected = options.findIndex(
-      (option) => optionValue(option) === this.#value
-    )
-    this.#list.replaceChildren(
-      ...options.map((option, index) => {
-        const item = document.createElement("li")
-        item.className = "newt-select-menu__option"
-        item.id = `option-${index}`
-        item.dataset.index = String(index)
-        item.setAttribute("role", "option")
-        item.setAttribute("aria-selected", String(index === selected))
-        if (index === selected)
-          item.classList.add("newt-select-menu__option--selected")
-        if (optionDisabled(option)) item.setAttribute("aria-disabled", "true")
-        item.innerHTML = `<span class="newt-select-menu__option-body"><span class="newt-select-menu__option-label"></span></span>`
-        item.querySelector(".newt-select-menu__option-label")!.textContent =
-          optionLabel(option)
-        return item
-      })
-    )
-    this.#label.textContent =
-      (options[selected] && optionLabel(options[selected])) ??
-      this.getAttribute("placeholder") ??
-      ""
-    this.#trigger.disabled = this.disabled
-    if (this.required) this.#trigger.setAttribute("aria-required", "true")
-    else this.#trigger.removeAttribute("aria-required")
-    this.#internals.setFormValue(this.#value || null)
-    if (this.required && !this.#value) {
-      this.#internals.setValidity(
-        { valueMissing: true },
-        "Select an option",
-        this.#trigger
-      )
-    } else this.#internals.setValidity({})
-    this.#highlight(this.#isOpen ? this.#active : -1)
+  get #trigger() {
+    return part(this.shadowRoot!, "button", HTMLButtonElement)
   }
 
-  #highlight(index: number) {
-    this.#active = index
-    this.#list.querySelectorAll("[role=option]").forEach((item, i) => {
-      item.classList.toggle("newt-select-menu__option--active", i === index)
-    })
-    const id = index >= 0 ? `option-${index}` : null
-    if (id) this.#trigger.setAttribute("aria-activedescendant", id)
-    else this.#trigger.removeAttribute("aria-activedescendant")
-    this.#list
-      .querySelector(`#option-${index}`)
-      ?.scrollIntoView?.({ block: "nearest" })
+  get #selected() {
+    return this.options.findIndex((o) => optionValue(o) === this.value)
   }
 
-  #open() {
-    if (this.#isOpen || this.disabled) return
-    this.#isOpen = true
-    this.#panel.hidden = false
-    this.#panel.dataset.state = "open"
-    this.#trigger.setAttribute("aria-expanded", "true")
-    this.#place()
-    const selected = this.options.findIndex(
-      (o) => optionValue(o) === this.#value
-    )
-    this.#highlight(selected >= 0 ? selected : this.#step(-1, 1))
+  async #open() {
+    if (this.expanded || this.isDisabled) return
+    this.expanded = true
+    this.above = false
+    const selected = this.#selected
+    this.active = selected >= 0 ? selected : this.#step(-1, 1)
+    await this.updateComplete
+    // Flips above the trigger when the panel would run past the viewport.
+    const panel = this.shadowRoot!.querySelector(".newt-select-menu__panel")
+    const bottom = panel?.getBoundingClientRect().bottom ?? 0
+    this.above = bottom > window.innerHeight
   }
 
   #close() {
-    if (!this.#isOpen) return
-    this.#isOpen = false
-    this.#panel.hidden = true
-    this.#panel.dataset.state = "closed"
-    this.#trigger.setAttribute("aria-expanded", "false")
-    this.#highlight(-1)
+    this.expanded = false
+    this.active = -1
   }
 
-  #toggle() {
-    if (this.#isOpen) this.#close()
-    else this.#open()
+  #toggle = () => {
+    if (this.expanded) this.#close()
+    else void this.#open()
   }
 
-  /** Flips above the trigger when the panel would run past the viewport. */
-  #place() {
-    this.#panel.dataset.placement = "below"
-    const { bottom } = this.#panel.getBoundingClientRect()
-    if (bottom > window.innerHeight) this.#panel.dataset.placement = "above"
+  protected override updated(changed: Map<PropertyKey, unknown>) {
+    super.updated(changed)
+    if (changed.has("active") && this.active >= 0) {
+      this.shadowRoot!.querySelector(
+        `#option-${this.active}`
+      )?.scrollIntoView?.({
+        block: "nearest",
+      })
+    }
   }
 
   /** Next enabled option from `from` in `direction`, wrapping; -1 if none. */
@@ -309,33 +237,31 @@ export class NewtSelectMenu extends NewtElement {
   #choose(index: number) {
     const option = this.options[index]
     if (!option || optionDisabled(option)) return
-    const changed = optionValue(option) !== this.#value
-    this.#setValue(optionValue(option))
+    const changed = optionValue(option) !== this.value
+    this.select(optionValue(option))
     this.#close()
     this.#trigger.focus()
-    if (changed) {
-      this.dispatchEvent(new Event("input", { bubbles: true, composed: true }))
-      this.dispatchEvent(new Event("change", { bubbles: true }))
-    }
+    if (changed) emitInput(this)
   }
 
-  #onKeyDown(event: KeyboardEvent) {
+  #onKeyDown = (event: KeyboardEvent) => {
     const { key } = event
     if (key === "ArrowDown" || key === "ArrowUp") {
       event.preventDefault()
-      if (!this.#isOpen) return this.#open()
-      this.#highlight(this.#step(this.#active, key === "ArrowDown" ? 1 : -1))
+      if (!this.expanded) return void this.#open()
+      this.active = this.#step(this.active, key === "ArrowDown" ? 1 : -1)
     } else if (key === "Home" || key === "End") {
-      if (!this.#isOpen) return
+      if (!this.expanded) return
       event.preventDefault()
-      this.#highlight(key === "Home" ? this.#step(-1, 1) : this.#step(0, -1))
+      this.active = key === "Home" ? this.#step(-1, 1) : this.#step(0, -1)
     } else if (key === "Enter" || key === " ") {
       event.preventDefault()
-      if (this.#isOpen) this.#choose(this.#active)
-      else this.#open()
+      if (this.expanded) this.#choose(this.active)
+      else void this.#open()
     } else if (key === "Escape") {
-      if (!this.#isOpen) return
+      if (!this.expanded) return
       event.preventDefault()
+      event.stopPropagation()
       this.#close()
     } else if (key === "Tab") {
       this.#close()
@@ -355,9 +281,7 @@ export class NewtSelectMenu extends NewtElement {
     this.#query += char.toLowerCase()
     this.#queryTimer = window.setTimeout(() => (this.#query = ""), 500)
     const options = this.options
-    const start = this.#isOpen
-      ? this.#active
-      : options.findIndex((o) => optionValue(o) === this.#value)
+    const start = this.expanded ? this.active : this.#selected
     for (let i = 0; i < options.length; i++) {
       const index =
         (start + (this.#query.length > 1 ? 0 : 1) + i + options.length) %
@@ -367,7 +291,7 @@ export class NewtSelectMenu extends NewtElement {
         !optionDisabled(option) &&
         optionLabel(option).toLowerCase().startsWith(this.#query)
       ) {
-        if (this.#isOpen) this.#highlight(index)
+        if (this.expanded) this.active = index
         else this.#choose(index)
         return
       }
@@ -376,6 +300,71 @@ export class NewtSelectMenu extends NewtElement {
 
   #onOutside = (event: Event) => {
     if (!event.composedPath().includes(this)) this.#close()
+  }
+
+  override render() {
+    const options = this.options
+    const selected = this.#selected
+    const current = options[selected]
+    return html`<div class="newt-select-menu" part="root">
+      <button
+        class="newt-select-menu__trigger"
+        part="trigger"
+        type="button"
+        role="combobox"
+        aria-haspopup="listbox"
+        aria-controls="listbox"
+        aria-expanded=${String(this.expanded)}
+        aria-required=${this.required ? "true" : nothing}
+        aria-activedescendant=${this.active >= 0 ? `option-${this.active}` : nothing}
+        ?disabled=${this.isDisabled}
+        @click=${this.#toggle}
+        @keydown=${this.#onKeyDown}
+      >
+        <span class="newt-select-menu__leading"
+          ><span class="newt-select-menu__value" part="value"
+            >${current ? optionLabel(current) : this.placeholder}</span
+          ></span
+        >
+        ${chevron}
+      </button>
+      <div
+        class="newt-select-menu__panel"
+        part="panel"
+        data-placement=${this.above ? "above" : "below"}
+        data-state=${this.expanded ? "open" : "closed"}
+        ?hidden=${!this.expanded}
+      >
+        <ul
+          class="newt-select-menu__listbox"
+          part="listbox"
+          id="listbox"
+          role="listbox"
+          @mousedown=${(event: Event) => event.preventDefault()}
+        >
+          ${options.map(
+            (option, index) =>
+              html`<li
+                class="newt-select-menu__option ${
+                  index === selected ? "newt-select-menu__option--selected" : ""
+                } ${index === this.active ? "newt-select-menu__option--active" : ""}"
+                id="option-${index}"
+                role="option"
+                aria-selected=${String(index === selected)}
+                aria-disabled=${optionDisabled(option) ? "true" : nothing}
+                @click=${() => this.#choose(index)}
+              >
+                <span class="newt-select-menu__option-body"
+                  ><span class="newt-select-menu__option-label"
+                    >${optionLabel(option)}</span
+                  ></span
+                >
+              </li>`
+          )}
+        </ul>
+      </div>
+      <slot></slot>
+    </div>`
   }
 }
 

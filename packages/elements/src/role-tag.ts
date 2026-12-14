@@ -1,3 +1,5 @@
+import { html } from "lit"
+
 import { defineStatic } from "./static"
 
 import css from "../../cli/registry/html/components/role-tag.css?raw"
@@ -6,6 +8,8 @@ import css from "../../cli/registry/html/components/role-tag.css?raw"
 export const NewtRoleTag = defineStatic({
   tag: "newt-role-tag",
   css: [css],
-  rootClass: "newt-role-tag",
-  template: `<span part="role-tag" class="newt-role-tag"><span part="dot" class="newt-role-tag__dot"></span><slot></slot></span>`,
+  render: () =>
+    html`<span part="role-tag" class="newt-role-tag"
+      ><span part="dot" class="newt-role-tag__dot"></span><slot></slot
+    ></span>`,
 })

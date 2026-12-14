@@ -35,26 +35,25 @@ export function routeComponent(route: string): ComponentMeta | undefined {
 }
 
 export interface ComponentSource {
-  readonly id: "react" | "vue" | "html"
+  readonly id: "element" | "html"
   readonly label: string
   readonly href: string
 }
 
-/** One link per flavour to the file a reader would otherwise go and find. */
+/** One link per file a reader would otherwise go and find. */
 export function componentSources(
   meta: ComponentMeta
 ): readonly ComponentSource[] {
-  const kind = meta.type === "registry:block" ? "blocks" : "ui"
+  const element = `packages/elements/src/${meta.name}.ts`
+  const demo = `apps/docs/demos/${meta.name}.html`
   return [
     {
-      id: "react",
-      label: "React",
-      href: `${SITE.github}/blob/main/apps/www/registry/bases/newt/${meta.reactFiles[0]}`,
-    },
-    {
-      id: "vue",
-      label: "Vue",
-      href: `${SITE.github}/tree/main/apps/vue/registry/bases/newt/${kind}/${meta.name}`,
+      id: "element",
+      label: "Source",
+      /* A block, and a page about several elements, has no one element file. */
+      href: `${SITE.github}/blob/main/${
+        existsSync(resolve(process.cwd(), "../..", element)) ? element : demo
+      }`,
     },
     ...(htmlExample(meta.name) === undefined
       ? []

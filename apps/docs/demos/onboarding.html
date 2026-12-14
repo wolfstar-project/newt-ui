@@ -1,0 +1,22 @@
+<div style="display: grid; gap: 12px; inline-size: min(440px, 100%)">
+  <newt-card>
+    <span slot="title">Set up your server</span>
+    <span slot="description">Three steps and you are done.</span>
+    <newt-stepper>
+      <newt-step heading="Name it" state="complete">newt builders</newt-step>
+      <newt-step heading="Pick your interests" state="current">
+        <newt-checkbox-group label="Interests">
+          <newt-checkbox name="interest" value="bots" checked
+            >Bots</newt-checkbox
+          >
+          <newt-checkbox name="interest" value="design">Design</newt-checkbox>
+        </newt-checkbox-group>
+      </newt-step>
+      <newt-step heading="Invite people"></newt-step>
+    </newt-stepper>
+    <newt-action-row>
+      <newt-button variant="secondary">Back</newt-button>
+      <newt-button>Continue</newt-button>
+    </newt-action-row>
+  </newt-card>
+</div>

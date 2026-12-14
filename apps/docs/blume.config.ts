@@ -1,4 +1,6 @@
-import type { AstroIntegration } from "astro"
+import { readFileSync } from "node:fs"
+import { resolve } from "node:path"
+
 import { defineConfig } from "blume"
 import type { ComponentMarkdown } from "blume"
 import { z } from "zod"
@@ -6,14 +8,8 @@ import { z } from "zod"
 import { newtTokens, newtTokensLight } from "../www/registry/registry-tokens"
 import { INSTALL_TARGETS } from "./src/lib/install-targets"
 import { NAV, type NavGroup, type NavItem } from "./src/lib/nav"
-import {
-  categories,
-  COMPONENTS,
-  findComponent,
-  targetPaths,
-} from "./src/lib/registry-meta"
+import { categories, COMPONENTS, findComponent } from "./src/lib/registry-meta"
 import { SITE } from "./src/lib/site"
-import { pascalCase } from "./src/lib/strings"
 
 /*
  * The docs site, on Blume.
@@ -72,52 +68,25 @@ function namedComponent(props: TagProps) {
   return parsed.success ? findComponent(parsed.data.name) : undefined
 }
 
+const demoOf = (name: string) =>
+  readFileSync(resolve(process.cwd(), `demos/${name}.html`), "utf8").trim()
+
 const componentPreview: ComponentMarkdown = ({ props }) => {
   const meta = namedComponent(props)
   if (meta === undefined) return null
-  return `_Live example of ${meta.title} — see the page for the rendered demo._`
+  return `\`\`\`html\n${demoOf(meta.name)}\n\`\`\``
 }
 
 const installation: ComponentMarkdown = ({ props }) => {
   const meta = namedComponent(props)
   if (meta === undefined) return null
-  const react = targetPaths("react", meta)
-  const vue = targetPaths("vue", meta)
-  const reactPackages = meta.dependencies.join(", ")
-  const vuePackages = meta.vueDependencies.join(", ")
-  const perFramework = `React: ${reactPackages || "none"}. Vue: ${vuePackages || "none"}.`
-  const dependencies =
-    reactPackages === "" && vuePackages === ""
-      ? ""
-      : `\n\nnpm dependencies: ${reactPackages === vuePackages ? `${reactPackages}.` : perFramework}`
-  const registryDependencies =
-    meta.registryDependencies.length > 0
-      ? ` Registry dependencies, installed with it: ${meta.registryDependencies.join(", ")}.`
-      : ""
-  return `\`\`\`bash\n${SITE.cli} add ${meta.name}\n\`\`\`${dependencies}${registryDependencies}\n\nFiles written — React: ${react.join(", ")}. Vue: ${vue.join(", ")}.`
+  return `\`\`\`bash\nnpm install @newtui/elements\n\`\`\`\n\nImport \`@newtui/elements/tokens.css\` and the entry of each element you use.`
 }
 
-const usage: ComponentMarkdown = ({ props }) => {
+const elementApi: ComponentMarkdown = ({ props }) => {
   const meta = namedComponent(props)
   if (meta === undefined) return null
-  const alias =
-    meta.type === "registry:block" ? SITE.componentsAlias : SITE.uiAlias
-  const vueExports = meta.vueFiles
-    .filter((file) => file.endsWith(".vue"))
-    .map((file) => file.slice(0, -".vue".length))
-  return [
-    "React:",
-    "",
-    "```tsx",
-    `import { ${pascalCase(meta.name)} } from "${alias}/${meta.name}"`,
-    "```",
-    "",
-    "Vue:",
-    "",
-    "```ts",
-    `import { ${vueExports.join(", ")} } from "${alias}/${meta.name}"`,
-    "```",
-  ].join("\n")
+  return `_Attributes, events, slots and CSS parts: see the page, or \`custom-elements.json\` in \`@newtui/elements\`._`
 }
 
 const tokensNote: ComponentMarkdown = ({ props }) => {
@@ -154,34 +123,7 @@ const frameworkGrid: ComponentMarkdown = () =>
   ).join("\n")
 
 /** The rows every component page writes into `<PropsTable rows={[…]}>`. */
-const PropsTableProps = z.object({
-  of: z.string().optional(),
-  rows: z.array(
-    z.object({
-      name: z.string(),
-      type: z.string(),
-      default: z.string().optional(),
-      description: z.string(),
-    })
-  ),
-})
-
 const cell = (value: string): string => value.replaceAll("|", "\\|")
-
-const propsTable: ComponentMarkdown = ({ props }) => {
-  const parsed = PropsTableProps.safeParse(props)
-  if (!parsed.success) return null
-  const { of: part, rows } = parsed.data
-  const heading = part === undefined ? "" : `**\`${part}\`**\n\n`
-  return [
-    `${heading}| Prop | Type | Default | Description |`,
-    "| --- | --- | --- | --- |",
-    ...rows.map(
-      (row) =>
-        `| \`${cell(row.name)}\` | \`${cell(row.type)}\` | ${row.default === undefined ? "—" : `\`${cell(row.default)}\``} | ${cell(row.description)} |`
-    ),
-  ].join("\n")
-}
 
 const tokenReference: ComponentMarkdown = () => {
   const light: Record<string, string> = newtTokensLight
@@ -213,24 +155,6 @@ const componentIndex: ComponentMarkdown = () =>
     })
     .filter(Boolean)
     .join("\n\n")
-
-/* ------------------------------------------------------------------ *
- * One copy of each primitive library
- *
- * The demo frames and the registry's `DirectionProvider` set the direction
- * of the Radix and Reka primitives through their providers. A provider
- * reaches a primitive only through the same module copy, so Vite resolves
- * one copy of each, whichever workspace the import comes from. Blume passes
- * no Vite options of its own; an Astro integration is its hook for them.
- * ------------------------------------------------------------------ */
-const onePrimitiveCopy: AstroIntegration = {
-  name: "newt-ui:one-primitive-copy",
-  hooks: {
-    "astro:config:setup": ({ updateConfig }) => {
-      updateConfig({ vite: { resolve: { dedupe: ["radix-ui", "reka-ui"] } } })
-    },
-  },
-}
 
 export default defineConfig({
   title: SITE.name,
@@ -277,21 +201,20 @@ export default defineConfig({
      */
     llmsTxt: {
       details: [
-        `Copy-paste components for React, Vue and plain HTML/CSS, built on the \`--newt-*\` design token layer. Install with \`${SITE.cli} init\`, then \`${SITE.cli} add <component>\`; the React registry index is ${SITE.registryUrl}/index.json and the Vue one is ${SITE.vueRegistryUrl}/index.json.`,
+        "Custom Elements (`@newtui/elements`) built on the `--newt-*` design token layer, usable from any framework. Types for React, Vue and Svelte are in `@newtui/react-types`, `@newtui/vue-types` and `@newtui/svelte-types`.",
         `${SITE.name} is Discord-inspired and independent: not affiliated with, endorsed by, or sponsored by Discord Inc. See the trademark notice at ${SITE.disclaimer}.`,
       ].join("\n\n"),
     },
     markdownComponents: {
       ComponentIndex: componentIndex,
       ComponentPreview: componentPreview,
+      ElementApi: elementApi,
       FrameworkGrid: frameworkGrid,
       Installation: installation,
       PathTabs: pathTabs,
       PmTabs: pmTabs,
-      PropsTable: propsTable,
       TokenReference: tokenReference,
       TokensNote: tokensNote,
-      Usage: usage,
     },
   },
 
@@ -335,8 +258,6 @@ export default defineConfig({
       to: "/changelog/2026-08-npm-oidc",
     },
   ],
-
-  integrations: [onePrimitiveCopy],
 
   deployment: { site: SITE.url },
 })

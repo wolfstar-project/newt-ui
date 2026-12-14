@@ -1,0 +1,26 @@
+<div style="display: grid; gap: 12px; inline-size: min(520px, 100%)">
+  <newt-command-suggestions heading="Moderation">
+    <newt-command-suggestion
+      name="ban"
+      description="Ban a member"
+      app="Mod bot"
+    ></newt-command-suggestion>
+    <newt-command-suggestion
+      name="timeout"
+      description="Mute a member for a while"
+      app="Mod bot"
+    ></newt-command-suggestion>
+  </newt-command-suggestions>
+  <newt-command name="timeout">
+    <newt-command-option
+      name="user"
+      placeholder="@member"
+      focused
+    ></newt-command-option>
+    <newt-command-option
+      name="duration"
+      placeholder="10m"
+    ></newt-command-option>
+  </newt-command>
+  <newt-composer placeholder="Type / for commands"></newt-composer>
+</div>

@@ -4,14 +4,12 @@ import BlumeSearch from "blume/components/layout/Search.astro"
 import data from "blume:data"
 
 import { SITE } from "../../lib/site"
-import FrameworkPrePaint from "../site/FrameworkPrePaint.astro"
-import FrameworkSwitcher from "../site/FrameworkSwitcher"
 import Wordmark from "../site/Wordmark.astro"
 
 /*
  * Blume's `Header` layout slot, replaced with the header this site had before
  * the Lotus port: the hamburger, the wordmark, the primary links, and on the
- * right search, the React/Vue switch, the theme toggle and the repository.
+ * right search, the theme toggle and the repository.
  *
  * Blume's own header carries the click handling for the theme toggle and the
  * navigation drawer, so replacing it means carrying that here too. The two
@@ -55,7 +53,6 @@ function isActive(href: string): boolean {
 const chromeScript = `(()=>{if(window.__newtChrome)return;window.__newtChrome=true;const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};const drawerTop=()=>{const h=document.querySelector("[data-blume-header]");if(h)document.documentElement.style.setProperty("--blume-drawer-top",h.getBoundingClientRect().bottom+"px")};document.addEventListener("click",(e)=>{const el=e.target instanceof Element?e.target:null;if(!el)return;if(el.closest("[data-blume-theme-toggle]")){const d=document.documentElement;const next=d.dataset.theme==="dark"?"light":"dark";d.dataset.theme=next;save("blume-theme",next)}if(el.closest("[data-blume-nav-toggle]")){if(document.documentElement.toggleAttribute("data-blume-nav-open"))drawerTop()}});document.addEventListener("keydown",(e)=>{if(e.key==="Escape")document.documentElement.removeAttribute("data-blume-nav-open")});addEventListener("resize",()=>{const d=document.documentElement;if(d.hasAttribute("data-blume-nav-open")&&matchMedia("(min-width:64rem)").matches)d.removeAttribute("data-blume-nav-open")})})();`
 ---
 
-<FrameworkPrePaint />
 <header class="site-header" data-blume-header>
   <div class="site-header-inner">
     <button
@@ -101,11 +98,6 @@ const chromeScript = `(()=>{if(window.__newtChrome)return;window.__newtChrome=tr
             strings={searchStrings}
             version={searchVersion}
           />
-        )
-      }
-      {
-        (isActive("/docs/components") || isActive("/blocks")) && (
-          <FrameworkSwitcher client:load />
         )
       }
       <button

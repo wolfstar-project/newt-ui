@@ -3,51 +3,19 @@ title: "Role Tag"
 description: "A compact bordered tag with a coloured dot for displaying a member's role."
 ---
 
-A compact bordered tag with a coloured dot for displaying a member's role. Compose it from the exported registry parts so local content and behaviour stay in the application while the visual contract stays token-driven.
-
 <ComponentPreview name="role-tag" />
 
 ## Installation
 
 <Installation name="role-tag" />
 
-## Usage
-
-<Usage name="role-tag" />
-
-## Examples
-
-### Without a dot
-
-Leave `RoleTagDot` out when the tag works as a plain label. The `color` prop still tints the text.
-
-<ComponentPreview name="role-tag" variant="plain" />
-
-### Role list
-
-Several tags wrap inside a narrow column, such as a member profile. Mark the group up as a list so the number of roles is announced.
-
-<ComponentPreview name="role-tag" variant="list" />
-
 ## API reference
 
-<PropsTable
-  of="RoleTag"
-  rows={[
-    {
-      name: "color",
-      type: "string | undefined",
-      description:
-        "Role colour applied to the tag; the dot inherits it via `currentColor`.",
-    },
-  ]}
-/>
-
-The registry exports `RoleTag`, `RoleTagDot`. Parts without a table accept the native attributes for the element they render; React uses `className`, while Vue uses `class` and fallthrough attributes.
+<ElementApi name="role-tag" />
 
 ## Accessibility
 
-Preserve the native semantics of the rendered elements and pass through ARIA attributes when the surrounding context needs a label or description. Any interactive child needs a visible focus indicator, and meaning must not rely on colour alone.
+The element adds no behaviour of its own. Keep interactive content focusable and named, and do not let colour alone carry meaning.
 
 ## Tokens
 
