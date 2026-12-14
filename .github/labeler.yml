@@ -23,6 +23,21 @@ packages:elements:
       - any-glob-to-any-file:
           - packages/elements/*
           - packages/elements/**/*
+packages:react-types:
+  - changed-files:
+      - any-glob-to-any-file:
+          - packages/react-types/*
+          - packages/react-types/**/*
+packages:vue-types:
+  - changed-files:
+      - any-glob-to-any-file:
+          - packages/vue-types/*
+          - packages/vue-types/**/*
+packages:svelte-types:
+  - changed-files:
+      - any-glob-to-any-file:
+          - packages/svelte-types/*
+          - packages/svelte-types/**/*
 packages:mcp:
   - changed-files:
       - any-glob-to-any-file:

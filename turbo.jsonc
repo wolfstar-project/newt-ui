@@ -94,5 +94,11 @@
     "//#format": { "cache": false },
     "typecheck": { "dependsOn": ["^build"] },
     "test": { "dependsOn": ["^build"] },
+    // The `gen` test compares the generated files of the three types packages,
+    // which sit outside this package's default inputs.
+    "@newtui/elements#test": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/packages/*-types/index.d.ts"],
+    },
   },
 }

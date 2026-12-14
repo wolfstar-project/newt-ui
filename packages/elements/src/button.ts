@@ -1,4 +1,5 @@
 import { NewtElement, define, oneOf, part } from "./base"
+import type { ElementMeta } from "./base"
 
 import css from "../../cli/registry/html/components/button.css?raw"
 
@@ -23,6 +24,14 @@ export class NewtButton extends NewtElement {
     "loading",
     "full",
   ]
+  static meta: ElementMeta = {
+    enums: {
+      variant: VARIANTS,
+      size: SIZES,
+      type: ["button", "submit", "reset"],
+    },
+    flags: ["disabled", "loading", "full"],
+  }
 
   #internals = this.attachInternals()
   #button!: HTMLButtonElement

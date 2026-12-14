@@ -132,8 +132,7 @@ Eleven of the 55 registry components that declare no `js` in `registry.json`
 - **No `custom-elements.json` yet.** `@custom-elements-manifest/analyzer` reads
   class declarations and literal `customElements.define()` calls. The factory
   and the `define()` helper hide both, so a manifest generated today would be
-  empty for these elements. Phase 4 (types) needs it: either the analyzer gets a
-  small plugin or the elements are written as explicit classes.
+  empty for these elements. Phase 4 settled it below.
 - **Tests still run in jsdom.** They check that two sheets are adopted (the host
   rule and the component's), not what they contain, and cover the class and
   attribute logic only. Nothing verifies the visual result. A real browser runner is still outstanding.
@@ -166,3 +165,47 @@ Eleven of the 55 registry components that declare no `js` in `registry.json`
   `pin-input`, `tag-input`, `color-picker`, `token-field`, `entity-select`,
   the overlays other than `modal`, `tabs`, `tree`, `calendar`,
   `command-palette`, `toast`, `scrollbar`, `expressions-picker` and `markdown`.
+
+## Phase 4 (first slice): manifest and types packages
+
+Only the types half of Phase 4 is done. The docs site, the blocks, `@newtui/nuxt`
+and `@newtui/mcp` are untouched.
+
+- **The analyzer is not used.** It cannot see the `defineStatic` classes (above),
+  so `custom-elements.json` is built by loading every entry point in jsdom and
+  asking each defined element what it declares: `observedAttributes`, a new
+  `static meta` (`ElementMeta` in `src/base.ts`: enum values, boolean and number
+  attributes, attributes read but not observed, events) and the slots and parts
+  of the shadow tree it renders. The output follows the manifest schema 2.1.0,
+  so a tool that reads one can read this, but it carries only what the types
+  need: attributes, events, slots and CSS parts. No
+  descriptions, no properties, no methods.
+- **One source, checked by the test run.** `src/gen/gen.test.ts` snapshots the
+  manifest and the three `index.d.ts` files with `toMatchFileSnapshot`. `pnpm
+  test` fails when one is stale; `pnpm --filter @newtui/elements gen` rewrites
+  them. No workflow change was needed, because the repo's `pnpm test` already
+  runs there. A test also checks that the entry list matches the package's
+  `exports`.
+- **`@newtui/react-types`, `@newtui/vue-types`, `@newtui/svelte-types`** are
+  private and unpublished, like the elements. Each has a `check.ts(x)` that
+  `tsc --noEmit` compiles with `@ts-expect-error` on a wrong value, so a
+  generator that stopped emitting a type would fail the typecheck rather than
+  go unnoticed. That runs against the real `@types/react`, `vue` and `svelte`,
+  but not in a real project: no template or app imports them yet.
+- **Events are typed for Vue and Svelte, not React.** React 19 attaches an `on*`
+  prop of a custom element as a listener under the exact name after `on`, which
+  the type cannot express safely for names such as `change`, so React code adds
+  listeners through a `ref`. This was read from the React 19 release notes, not
+  tried.
+- **`static meta` is written by hand next to `observedAttributes`.** The test
+  does not check it against the element: an attribute with no entry in `meta`
+  is a `string` even where it is a flag, and nothing fails. The manifest is
+  built from `observedAttributes` and `meta`, so no test can tell the two apart. Properties are not typed at all; only attributes and events are.
+- **Kebab attribute names** (`no-line` on `newt-divider`) are emitted as written.
+  Vue may expect `noLine` for a prop key; not checked in an SFC.
+- **Turbo.** The `gen` test reads the three `index.d.ts` files outside the
+  package, so `turbo.jsonc` lists them as inputs of `@newtui/elements#test`;
+  without that a cached pass would hide a hand edit.
+- **Not done:** a `ref`-typed element (`HTMLElementTagNameMap` exists in each
+  source file but is not emitted), `@vue/language-tools` checking in an SFC
+  (the check reads `$props` directly), Svelte 4 `on:` events, and publishing.

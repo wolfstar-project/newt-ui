@@ -37,6 +37,24 @@ export function adoptStyles(root: ShadowRoot, styles: readonly string[]) {
   }
 }
 
+/**
+ * What an element's attributes and events mean, for the generated manifest and
+ * the types packages built from it. `observedAttributes` lists the names; this
+ * says what each one holds. An attribute in none of the lists is a string.
+ */
+export interface ElementMeta {
+  /** Attributes that take one of a fixed list of values. */
+  readonly enums?: Readonly<Record<string, readonly string[]>>
+  /** Attributes the element reads on demand: not observed, but still its API. */
+  readonly attributes?: readonly string[]
+  /** Boolean attributes: present or absent. */
+  readonly flags?: readonly string[]
+  /** Attributes that hold a number. */
+  readonly numbers?: readonly string[]
+  /** Events the element dispatches, besides the ones every element has. */
+  readonly events?: readonly string[]
+}
+
 export abstract class NewtElement extends HTMLElement {
   /** Stylesheet sources, adopted into every instance's shadow root. */
   protected abstract readonly styles: readonly string[]

@@ -213,7 +213,7 @@ importers:
         version: 1.0.2
       oxfmt:
         specifier: ^0.79.0
-        version: 0.79.0(@astrojs/compiler-rs@0.5.3)
+        version: 0.79.0(@astrojs/compiler-rs@0.5.3)(svelte@5.61.0)
       oxlint:
         specifier: ^1.94.0
         version: 1.94.0(oxlint-tsgolint@7.0.2007)
@@ -246,7 +246,7 @@ importers:
         version: 1.1.0(@vue/devtools-api@8.2.1)(nanostores@1.5.5)(vue@3.5.45(typescript-native-bridge@6.0.3-bridge.13.tsgo.7.0.2))
       blume:
         specifier: ^2.2.7
-        version: 2.2.7(1cef5ae73531469d7b15fdb80a42cbae)
+        version: 2.2.7(7fd0c916b321b8f4ec54fcf4aee7a64f)
       cn:
         specifier: ^0.5.2
         version: 0.5.2
@@ -490,6 +490,33 @@ importers:
       typescript:
         specifier: npm:typescript-native-bridge@6.0.3-bridge.13.tsgo.7.0.2
         version: typescript-native-bridge@6.0.3-bridge.13.tsgo.7.0.2
+
+  packages/react-types:
+    devDependencies:
+      '@types/react':
+        specifier: ^19.3.0
+        version: 19.3.0
+      typescript:
+        specifier: npm:typescript-native-bridge@6.0.3-bridge.13.tsgo.7.0.2
+        version: typescript-native-bridge@6.0.3-bridge.13.tsgo.7.0.2
+
+  packages/svelte-types:
+    devDependencies:
+      svelte:
+        specifier: ^5.55.0
+        version: 5.61.0
+      typescript:
+        specifier: npm:typescript-native-bridge@6.0.3-bridge.13.tsgo.7.0.2
+        version: typescript-native-bridge@6.0.3-bridge.13.tsgo.7.0.2
+
+  packages/vue-types:
+    devDependencies:
+      typescript:
+        specifier: npm:typescript-native-bridge@6.0.3-bridge.13.tsgo.7.0.2
+        version: typescript-native-bridge@6.0.3-bridge.13.tsgo.7.0.2
+      vue:
+        specifier: ^3.5.45
+        version: 3.5.45(typescript-native-bridge@6.0.3-bridge.13.tsgo.7.0.2)
 
   templates/next-template:
     dependencies:
@@ -4092,6 +4119,11 @@ packages:
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
 
+  '@sveltejs/acorn-typescript@1.0.13':
+    resolution: {integrity: sha512-wgKggnhZVL9Bfx1OaKKTrYY9BFRk6C8UAkQNUcIv1+llzYrIqy+RZm5HPKzn0NpEBvTVhTqB4kQyllZywsRBRQ==}
+    peerDependencies:
+      acorn: ^8.9.0
+
   '@swc/helpers@0.5.23':
     resolution: {integrity: sha512-5lSsMOTXURePglDfvuAQUqkGek9Hg2kksOYay2m0+XR++b2NWYL/4sWyuvVBIs8oKnJaxkdi9whaL/sqN13afw==}
 
@@ -5071,6 +5103,10 @@ packages:
     resolution: {integrity: sha512-ik3ZgC9dY/lYVVM++OISsaYDeg1tb0VtP5uL3ouh1koGOaUMDPpbFIei4JkFimWUFPn90sbMNMXQAIVOlnYKJA==}
     engines: {node: '>=10'}
 
+  aria-query@5.3.1:
+    resolution: {integrity: sha512-Z/ZeOgVl7bcSYZ/u/rh0fOpvEpq//LZmdbkXyc7syVzjPAhfOa9ebsdTSjEBDU4vs5nC98Kfduj1uFo0qyET3g==}
+    engines: {node: '>= 0.4'}
+
   aria-query@5.3.2:
     resolution: {integrity: sha512-COROpnaoap1E2F000S62r6A60uHZnmlvomhfyT2DlTcrY1OrBKn2UhH7qn5wTC9zMvD0AY7csdPSNwKP+7WiQw==}
     engines: {node: '>= 0.4'}
@@ -5875,6 +5911,10 @@ packages:
     resolution: {integrity: sha512-3woMEITftG1wKeO/4d/QXH1DVKctTSZg3jNGPpjp9hNr5Hos8MCFF5McTML5ZtgKDObm2R591B0spRp2IVernA==}
     engines: {node: '>=18'}
 
+  devalue@6.0.4:
+    resolution: {integrity: sha512-8L3d5HaKt6/wnWKRtwmJu7qrLM6YiGb6mxktIFfgjQzQzIAR5vAZdHioZv/252Pp4SN/xu47oxe7RlwoZzWTTA==}
+    engines: {node: '>=18'}
+
   devlop@1.1.0:
     resolution: {integrity: sha512-RWmIqhcFf1lRYBvNmr7qTNuyCt/7/ns2jbpp1+PalgE/rDQcBT0fioSMUpJ93irlUhC5hrg4cYqe6U+0ImW0rA==}
 
@@ -6066,10 +6106,21 @@ packages:
     resolution: {integrity: sha512-/veY75JbMK4j1yjvuUxuVsiS/hr/4iHs9FTT6cgTexxdE0Ly/glccBAkloH/DofkjRbZU3bnoj38mOmhkZ0lHw==}
     engines: {node: '>=12'}
 
+  esm-env@1.2.2:
+    resolution: {integrity: sha512-Epxrv+Nr/CaL4ZcFGPJIYLWFom+YeV1DqMLHJoEd9SYRxNbaFruBwfEX/kkHUJf55j2+TUbmDcmuilbP1TmXHA==}
+
   esprima@4.0.1:
     resolution: {integrity: sha512-eGuFFw7Upda+g4p+QHvnW0RyTX/SVeJBDM/gCtMARO0cLuT2HcEKnTPvhjV6aGeqrCB/sbNop0Kszm0jsaWU4A==}
     engines: {node: '>=4'}
     hasBin: true
+
+  esrap@2.4.2:
+    resolution: {integrity: sha512-WpVZsWnSheHBy+fGrO/0duwnbe6ODZH1QyBbjupreSCJGojaBWRncrq+HVeIJ8eHQjEwSJg9hC4yPJyNVOrpqg==}
+    peerDependencies:
+      '@typescript-eslint/types': ^8.2.0
+    peerDependenciesMeta:
+      '@typescript-eslint/types':
+        optional: true
 
   estree-walker@2.0.2:
     resolution: {integrity: sha512-Rfkk/Mp/DL7JVje3u18FxFujQlTNR2q6QfMSMB7AvCBx91NGj/ba3kCfza0f6dVDbw7YlRf/nDrn7pQrCCyQ/w==}
@@ -6577,6 +6628,9 @@ packages:
   is-reference@1.2.1:
     resolution: {integrity: sha512-U82MsXXiFIrjCK4otLT+o2NA2Cd2g5MLoOVXUZjIOhLurrRxpEXzI8O0KZHr3IjLvlAH1kTPYSuqer5T9ZVBKQ==}
 
+  is-reference@3.0.3:
+    resolution: {integrity: sha512-ixkJoqQvAP88E6wLydLGGqCJsrFUnqoH6HnaczB8XmDH1oaWU+xxdptvikTgaEhtZ53Ky6YXiBuUI2WXLMCwjw==}
+
   is-stream@2.0.1:
     resolution: {integrity: sha512-hFoiJiTl63nn+kstHGBtewWSKnQLpyb155KHheA1l39uvtO9nWIop1p3udqPcUd/xbF1VLMO4n7OI6p7RbngDg==}
     engines: {node: '>=8'}
@@ -6843,6 +6897,9 @@ packages:
   local-pkg@2.0.0:
     resolution: {integrity: sha512-xvTNwM27EpU+fkLSpo33Pq/nm8m5zNf0aU/hF4W4ZM9RHQjVZa5KTmmXIzEzVsdI09NOUqj0djHhTv96sUowSQ==}
     engines: {node: '>=20.19.0'}
+
+  locate-character@3.0.0:
+    resolution: {integrity: sha512-SW13ws7BjaeJ6p7Q6CO2nchbYEc3X3J6WrmTTDto7yMPqVSZTUyY5Tjbid+Ab8gLnATtygYtiDIJGQRRn2ZOiA==}
 
   lodash-es@4.18.1:
     resolution: {integrity: sha512-J8xewKD/Gk22OZbhpOVSwcs60zhd95ESDwezOFuA3/099925PdHJ7OFHNTGtajL3AlZkykD32HykiMo+BIBI8A==}
@@ -8372,6 +8429,10 @@ packages:
     resolution: {integrity: sha512-ot0WnXS9fgdkgIcePe6RHNk1WA8+muPa6cSjeR3V8K27q9BB1rTE3R1p7Hv0z1ZyAc8s6Vvv8DIyWf681MAt0w==}
     engines: {node: '>= 0.4'}
 
+  svelte@5.61.0:
+    resolution: {integrity: sha512-XRrFBqxmxrG3E/XYjxjq0fplc+fjIS//mR6+3jJqybxWoClOMQ+zmByv/j1nY5oLwLfTvZCzBjbMCDLq5wdNUA==}
+    engines: {node: '>=18'}
+
   svgo@4.1.0:
     resolution: {integrity: sha512-bkxnTg1kSU0guhIBmibA6UUhrQmPVA1XsQLN+ylCd+UWzbnLkySOcXpyk1mrl05f+pcaCx2eHb+sp6BgMZWX+Q==}
     engines: {node: '>=16'}
@@ -9384,6 +9445,9 @@ packages:
       '@yuku-toolchain/wasm':
         optional: true
 
+  zimmerframe@1.1.5:
+    resolution: {integrity: sha512-msJxIvYDYcoNL+PJsu+7qmpDWsYmAxTY+2TNYXXF0hzBzBk0BMecOqDOG/EckUoKCuKwObfbugIl8QpqHDXeFA==}
+
   zip-stream@7.0.5:
     resolution: {integrity: sha512-dSvYKdvLsAHCDqPOhIwk/q5CvuWtTB3Dgpoe0uVEFjTzIOAmsQpprX25InCvrvJsirEbu1OHyy67n/kAj1Sw/w==}
     engines: {node: '>=18'}
@@ -9601,10 +9665,10 @@ snapshots:
       is-docker: 4.0.0
       package-manager-detector: 1.9.0
 
-  '@astrojs/vercel@11.0.22(astro@7.4.13(@types/node@22.20.5)(@vercel/functions@3.11.3(ws@8.23.0))(db0@0.3.4)(esbuild@0.28.2)(ioredis@5.11.1(supports-color@10.2.2))(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))(next@16.4.6(@babel/core@7.29.13(supports-color@10.2.2))(@types/node@22.20.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(nuxt@4.6.4(e8c24bf397d47ef1ac7c10a849c6a653))(react@19.3.1)(rollup@4.68.4)(supports-color@10.2.2)(vue@3.5.45(typescript-native-bridge@6.0.3-bridge.13.tsgo.7.0.2))(ws@8.23.0)':
+  '@astrojs/vercel@11.0.22(astro@7.4.13(@types/node@22.20.5)(@vercel/functions@3.11.3(ws@8.23.0))(db0@0.3.4)(esbuild@0.28.2)(ioredis@5.11.1(supports-color@10.2.2))(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))(next@16.4.6(@babel/core@7.29.13(supports-color@10.2.2))(@types/node@22.20.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(nuxt@4.6.4(e8c24bf397d47ef1ac7c10a849c6a653))(react@19.3.1)(rollup@4.68.4)(supports-color@10.2.2)(svelte@5.61.0)(vue@3.5.45(typescript-native-bridge@6.0.3-bridge.13.tsgo.7.0.2))(ws@8.23.0)':
     dependencies:
       '@astrojs/internal-helpers': 0.13.2
-      '@vercel/analytics': 2.0.1(next@16.4.6(@babel/core@7.29.13(supports-color@10.2.2))(@types/node@22.20.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(nuxt@4.6.4(e8c24bf397d47ef1ac7c10a849c6a653))(react@19.3.1)(vue@3.5.45(typescript-native-bridge@6.0.3-bridge.13.tsgo.7.0.2))
+      '@vercel/analytics': 2.0.1(next@16.4.6(@babel/core@7.29.13(supports-color@10.2.2))(@types/node@22.20.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(nuxt@4.6.4(e8c24bf397d47ef1ac7c10a849c6a653))(react@19.3.1)(svelte@5.61.0)(vue@3.5.45(typescript-native-bridge@6.0.3-bridge.13.tsgo.7.0.2))
       '@vercel/functions': 3.11.3(ws@8.23.0)
       '@vercel/nft': 1.11.2(rollup@4.68.4)(supports-color@10.2.2)
       '@vercel/routing-utils': 6.6.1
@@ -12716,6 +12780,10 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
+  '@sveltejs/acorn-typescript@1.0.13(acorn@8.19.0)':
+    dependencies:
+      acorn: 8.19.0
+
   '@swc/helpers@0.5.23':
     dependencies:
       tslib: 2.9.1
@@ -13193,11 +13261,12 @@ snapshots:
       d3-selection: 3.0.1
       d3-transition: 3.0.2(d3-selection@3.0.1)
 
-  '@vercel/analytics@2.0.1(next@16.4.6(@babel/core@7.29.13(supports-color@10.2.2))(@types/node@22.20.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(nuxt@4.6.4(e8c24bf397d47ef1ac7c10a849c6a653))(react@19.3.1)(vue@3.5.45(typescript-native-bridge@6.0.3-bridge.13.tsgo.7.0.2))':
+  '@vercel/analytics@2.0.1(next@16.4.6(@babel/core@7.29.13(supports-color@10.2.2))(@types/node@22.20.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(nuxt@4.6.4(e8c24bf397d47ef1ac7c10a849c6a653))(react@19.3.1)(svelte@5.61.0)(vue@3.5.45(typescript-native-bridge@6.0.3-bridge.13.tsgo.7.0.2))':
     optionalDependencies:
       next: 16.4.6(@babel/core@7.29.13(supports-color@10.2.2))(@types/node@22.20.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       nuxt: 4.6.4(e8c24bf397d47ef1ac7c10a849c6a653)
       react: 19.3.1
+      svelte: 5.61.0
       vue: 3.5.45(typescript-native-bridge@6.0.3-bridge.13.tsgo.7.0.2)
 
   '@vercel/cli-config@0.4.0':
@@ -13663,6 +13732,8 @@ snapshots:
     dependencies:
       tslib: 2.9.1
 
+  aria-query@5.3.1: {}
+
   aria-query@5.3.2: {}
 
   assertion-error@2.0.1: {}
@@ -13851,14 +13922,14 @@ snapshots:
 
   birpc@4.2.0: {}
 
-  blume@2.2.7(1cef5ae73531469d7b15fdb80a42cbae):
+  blume@2.2.7(7fd0c916b321b8f4ec54fcf4aee7a64f):
     dependencies:
       '@astrojs/check': 0.9.12(prettier@3.10.1)(typescript-native-bridge@6.0.3-bridge.13.tsgo.7.0.2)
       '@astrojs/markdown-satteri': 0.4.10
       '@astrojs/mdx': 8.1.6(@astrojs/markdown-satteri@0.4.10)(astro@7.4.13(@types/node@22.20.5)(@vercel/functions@3.11.3(ws@8.23.0))(db0@0.3.4)(esbuild@0.28.2)(ioredis@5.11.1(supports-color@10.2.2))(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
       '@astrojs/node': 11.1.13(astro@7.4.13(@types/node@22.20.5)(@vercel/functions@3.11.3(ws@8.23.0))(db0@0.3.4)(esbuild@0.28.2)(ioredis@5.11.1(supports-color@10.2.2))(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))(supports-color@10.2.2)
       '@astrojs/react': 7.1.9(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(oxc-transform-react@0.145.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.3.8(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
-      '@astrojs/vercel': 11.0.22(astro@7.4.13(@types/node@22.20.5)(@vercel/functions@3.11.3(ws@8.23.0))(db0@0.3.4)(esbuild@0.28.2)(ioredis@5.11.1(supports-color@10.2.2))(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))(next@16.4.6(@babel/core@7.29.13(supports-color@10.2.2))(@types/node@22.20.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(nuxt@4.6.4(e8c24bf397d47ef1ac7c10a849c6a653))(react@19.3.1)(rollup@4.68.4)(supports-color@10.2.2)(vue@3.5.45(typescript-native-bridge@6.0.3-bridge.13.tsgo.7.0.2))(ws@8.23.0)
+      '@astrojs/vercel': 11.0.22(astro@7.4.13(@types/node@22.20.5)(@vercel/functions@3.11.3(ws@8.23.0))(db0@0.3.4)(esbuild@0.28.2)(ioredis@5.11.1(supports-color@10.2.2))(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))(next@16.4.6(@babel/core@7.29.13(supports-color@10.2.2))(@types/node@22.20.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(nuxt@4.6.4(e8c24bf397d47ef1ac7c10a849c6a653))(react@19.3.1)(rollup@4.68.4)(supports-color@10.2.2)(svelte@5.61.0)(vue@3.5.45(typescript-native-bridge@6.0.3-bridge.13.tsgo.7.0.2))(ws@8.23.0)
       '@clack/prompts': 1.9.0
       '@iconify-json/lucide': 1.2.155
       '@iconify/types': 2.0.0
@@ -13875,7 +13946,7 @@ snapshots:
       '@tailwindcss/vite': 4.3.5(vite@8.3.8(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
       '@types/mdast': 4.0.4
       '@types/node': 22.20.5
-      '@vercel/analytics': 2.0.1(next@16.4.6(@babel/core@7.29.13(supports-color@10.2.2))(@types/node@22.20.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(nuxt@4.6.4(e8c24bf397d47ef1ac7c10a849c6a653))(react@19.3.1)(vue@3.5.45(typescript-native-bridge@6.0.3-bridge.13.tsgo.7.0.2))
+      '@vercel/analytics': 2.0.1(next@16.4.6(@babel/core@7.29.13(supports-color@10.2.2))(@types/node@22.20.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(nuxt@4.6.4(e8c24bf397d47ef1ac7c10a849c6a653))(react@19.3.1)(svelte@5.61.0)(vue@3.5.45(typescript-native-bridge@6.0.3-bridge.13.tsgo.7.0.2))
       '@vitejs/plugin-react': 6.1.1(oxc-transform-react@0.145.0)(vite@8.3.8(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
       ai: 7.0.173(zod@4.6.7)
       astro: 7.4.13(@types/node@22.20.5)(@vercel/functions@3.11.3(ws@8.23.0))(db0@0.3.4)(esbuild@0.28.2)(ioredis@5.11.1(supports-color@10.2.2))(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1)
@@ -14607,6 +14678,8 @@ snapshots:
 
   devalue@6.0.3: {}
 
+  devalue@6.0.4: {}
+
   devlop@1.1.0:
     dependencies:
       dequal: 2.0.3
@@ -14825,7 +14898,13 @@ snapshots:
 
   escape-string-regexp@5.0.0: {}
 
+  esm-env@1.2.2: {}
+
   esprima@4.0.1: {}
+
+  esrap@2.4.2:
+    dependencies:
+      '@jridgewell/sourcemap-codec': 1.6.0
 
   estree-walker@2.0.2: {}
 
@@ -15377,6 +15456,10 @@ snapshots:
     dependencies:
       '@types/estree': 1.0.10
 
+  is-reference@3.0.3:
+    dependencies:
+      '@types/estree': 1.0.10
+
   is-stream@2.0.1: {}
 
   is-stream@3.0.0: {}
@@ -15618,6 +15701,8 @@ snapshots:
       mlly: 1.8.2
       pkg-types: 2.4.0
       quansync: 1.0.0
+
+  locate-character@3.0.0: {}
 
   lodash-es@4.18.1: {}
 
@@ -16637,7 +16722,7 @@ snapshots:
       oxc-parser: 0.156.0
       rolldown: 1.2.19
 
-  oxfmt@0.79.0(@astrojs/compiler-rs@0.5.3):
+  oxfmt@0.79.0(@astrojs/compiler-rs@0.5.3)(svelte@5.61.0):
     dependencies:
       tinypool: 2.2.0
     optionalDependencies:
@@ -16661,6 +16746,7 @@ snapshots:
       '@oxfmt/binding-win32-arm64-msvc': 0.79.0
       '@oxfmt/binding-win32-ia32-msvc': 0.79.0
       '@oxfmt/binding-win32-x64-msvc': 0.79.0
+      svelte: 5.61.0
 
   oxlint-tsgolint@7.0.2007:
     optionalDependencies:
@@ -17720,6 +17806,26 @@ snapshots:
 
   supports-preserve-symlinks-flag@1.0.0: {}
 
+  svelte@5.61.0:
+    dependencies:
+      '@jridgewell/remapping': 2.3.5
+      '@jridgewell/sourcemap-codec': 1.6.0
+      '@sveltejs/acorn-typescript': 1.0.13(acorn@8.19.0)
+      '@types/estree': 1.0.10
+      acorn: 8.19.0
+      aria-query: 5.3.1
+      axobject-query: 4.1.0
+      clsx: 2.1.1
+      devalue: 6.0.4
+      esm-env: 1.2.2
+      esrap: 2.4.2
+      is-reference: 3.0.3
+      locate-character: 3.0.0
+      magic-string: 0.30.21
+      zimmerframe: 1.1.5
+    transitivePeerDependencies:
+      - '@typescript-eslint/types'
+
   svgo@4.1.0:
     dependencies:
       commander: 11.1.0
@@ -18711,6 +18817,8 @@ snapshots:
       '@yuku-toolchain/linux-x64': 0.28.1
       '@yuku-toolchain/win32-arm64': 0.28.1
       '@yuku-toolchain/win32-x64': 0.28.1
+
+  zimmerframe@1.1.5: {}
 
   zip-stream@7.0.5:
     dependencies:

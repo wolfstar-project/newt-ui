@@ -34,6 +34,7 @@
     "dev": "tsdown --watch",
     "test": "vitest run",
     "test:watch": "vitest",
+    "gen": "vitest run -u src/gen",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {

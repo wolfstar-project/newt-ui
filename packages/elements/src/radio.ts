@@ -1,4 +1,5 @@
 import { NewtElement, define, part } from "./base"
+import type { ElementMeta } from "./base"
 
 import css from "../../cli/registry/html/components/radio.css?raw"
 
@@ -16,6 +17,10 @@ const radioValue = (radio: Element) =>
 export class NewtRadio extends NewtElement {
   protected readonly styles = [css, host]
   static observedAttributes = ["checked", "disabled", "data-tab-stop"]
+  static meta: ElementMeta = {
+    attributes: ["value"],
+    flags: ["checked", "disabled"],
+  }
 
   #button?: HTMLElement
 
@@ -91,6 +96,11 @@ export class NewtRadioGroup extends NewtElement {
   protected readonly styles = [css, groupHost]
   static formAssociated = true
   static observedAttributes = ["value", "label", "disabled", "required"]
+  static meta: ElementMeta = {
+    attributes: ["name"],
+    flags: ["disabled", "required"],
+    events: ["input", "change"],
+  }
 
   #internals = this.attachInternals()
   #group?: HTMLElement

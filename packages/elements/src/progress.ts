@@ -17,6 +17,7 @@ export const NewtProgress = defineStatic({
   rootClass: "newt-progress",
   template: `<div part="progress" class="newt-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div part="fill" class="newt-progress__fill"></div></div>`,
   attributes: ["value", "tone", "label"],
+  meta: { enums: { tone: TONES }, numbers: ["value"] },
   apply(host, node, root) {
     // No usable `value` is an indeterminate bar: empty, and no `aria-valuenow`.
     const raw = host.getAttribute("value")?.trim()

@@ -1,4 +1,5 @@
 import { NewtElement, define, oneOf, part } from "./base"
+import type { ElementMeta } from "./base"
 
 import css from "../../cli/registry/html/components/modal.css?raw"
 
@@ -59,6 +60,11 @@ const hasAriaRefs = (el: Element): el is Element & AriaRefs =>
 export class NewtModal extends NewtElement {
   protected readonly styles = [css, frame]
   static observedAttributes = ["open", "label", "size"]
+  static meta: ElementMeta = {
+    enums: { size: SIZES },
+    flags: ["open"],
+    events: ["close"],
+  }
 
   #dialog!: HTMLDialogElement
   #overlay!: HTMLElement

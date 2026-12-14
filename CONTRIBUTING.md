@@ -18,15 +18,16 @@ templates
 └── nuxt-template
 ```
 
-| Path                           | Description                                          |
-| ------------------------------ | ---------------------------------------------------- |
-| `apps/docs/content/docs`       | Shared React/Vue documentation (MDX)                 |
-| `apps/www/registry/bases/newt` | React components, blocks, and examples               |
-| `apps/www/registry/meta`       | Metadata driving both generated framework registries |
-| `apps/vue/registry/bases/newt` | Vue components, blocks, and examples                 |
-| `packages/cli/src`             | Published multi-framework CLI implementation         |
-| `packages/cli/registry/html`   | Original HTML/CSS sources and `tokens.css`           |
-| `packages/elements`            | Private spike: Custom Elements (#140), not published |
+| Path                           | Description                                                    |
+| ------------------------------ | -------------------------------------------------------------- |
+| `apps/docs/content/docs`       | Shared React/Vue documentation (MDX)                           |
+| `apps/www/registry/bases/newt` | React components, blocks, and examples                         |
+| `apps/www/registry/meta`       | Metadata driving both generated framework registries           |
+| `apps/vue/registry/bases/newt` | Vue components, blocks, and examples                           |
+| `packages/cli/src`             | Published multi-framework CLI implementation                   |
+| `packages/cli/registry/html`   | Original HTML/CSS sources and `tokens.css`                     |
+| `packages/elements`            | Private spike: Custom Elements (#140), not published           |
+| `packages/*-types`             | Private: generated types for the elements (React, Vue, Svelte) |
 
 ## Development
 

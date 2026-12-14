@@ -1,4 +1,5 @@
 import { NewtElement, define, part } from "./base"
+import type { ElementMeta } from "./base"
 
 import css from "../../cli/registry/html/components/spoiler.css?raw"
 
@@ -14,6 +15,7 @@ const host = `:host{display:inline}`
 export class NewtSpoiler extends NewtElement {
   protected readonly styles = [css, host]
   static observedAttributes = ["revealed", "label"]
+  static meta: ElementMeta = { flags: ["revealed"], events: ["change"] }
 
   #chip?: HTMLElement
   #content?: HTMLElement

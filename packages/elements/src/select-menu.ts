@@ -1,4 +1,5 @@
 import { NewtElement, define, part } from "./base"
+import type { ElementMeta } from "./base"
 
 import css from "../../cli/registry/html/components/select-menu.css?raw"
 
@@ -19,6 +20,8 @@ const optionDisabled = (option: Element) => option.hasAttribute("disabled")
 
 /** `<newt-option value="one" disabled>Option one</newt-option>` */
 export class NewtOption extends HTMLElement {
+  static meta: ElementMeta = { attributes: ["value"], flags: ["disabled"] }
+
   get value() {
     return optionValue(this)
   }
@@ -51,6 +54,11 @@ export class NewtSelectMenu extends NewtElement {
   protected readonly styles = [css, host]
   static formAssociated = true
   static observedAttributes = ["value", "placeholder", "disabled", "required"]
+  static meta: ElementMeta = {
+    attributes: ["name"],
+    flags: ["disabled", "required"],
+    events: ["input", "change"],
+  }
 
   #internals = this.attachInternals()
   #fieldsetDisabled = false

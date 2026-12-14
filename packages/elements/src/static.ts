@@ -1,4 +1,5 @@
 import { NewtElement, define, oneOf, part } from "./base"
+import type { ElementMeta } from "./base"
 
 /**
  * The host shows no box of its own: the element inside the shadow root is the
@@ -25,6 +26,8 @@ export interface StaticSpec {
   flags?: readonly string[]
   /** Other attributes `apply` reads. */
   attributes?: readonly string[]
+  /** What the `attributes` hold, for the generated types; `enums` and `flags` are added. */
+  meta?: Pick<ElementMeta, "enums" | "numbers">
   /** Runs after the modifier classes are set, and again on every change. */
   apply?: (host: HTMLElement, node: HTMLElement, root: ShadowRoot) => void
 }
@@ -61,6 +64,11 @@ export function defineStatic(spec: StaticSpec) {
       ...flags,
       ...(spec.attributes ?? []),
     ]
+    static meta: ElementMeta = {
+      enums: { ...spec.enums, ...spec.meta?.enums },
+      flags: spec.flags,
+      numbers: spec.meta?.numbers,
+    }
 
     #node?: HTMLElement
 

@@ -47,6 +47,9 @@ jobs:
             cli
             mcp
             elements
+            react-types
+            vue-types
+            svelte-types
             module
             registry
             templates
