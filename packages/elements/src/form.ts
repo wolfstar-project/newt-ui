@@ -37,6 +37,18 @@ export abstract class NewtFormElement extends NewtElement {
 
   protected readonly internals: ElementInternals = this.attachInternals()
 
+  /**
+   * Set on first connection. Until then a subclass is still being built, and
+   * its `formValue` and `validate` cannot be called.
+   */
+  protected live = false
+
+  override connectedCallback() {
+    super.connectedCallback()
+    this.live = true
+    this.syncForm()
+  }
+
   constructor() {
     super()
     this.name = ""
@@ -105,8 +117,7 @@ export abstract class NewtFormElement extends NewtElement {
     options?: PropertyDeclaration
   ) {
     super.requestUpdate(name, oldValue, options)
-    // `LitElement`'s own constructor calls this before `internals` exists.
-    if (this.internals) this.syncForm()
+    if (this.live) this.syncForm()
   }
   // oxlint-enable anti-slop/no-unknown-parameters
 

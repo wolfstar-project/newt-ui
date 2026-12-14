@@ -2,6 +2,7 @@ import { unsafeCSS } from "lit"
 import type { CSSResult, TemplateResult } from "lit"
 
 import { NewtElement, define, sheet } from "./base"
+import type { ExpressionItem } from "./expressions-data"
 
 export interface Prop {
   type?: BooleanConstructor | NumberConstructor | StringConstructor
@@ -41,7 +42,7 @@ export interface StaticSpec<P> {
  */
 export const hostCss = (display: string): CSSResult =>
   unsafeCSS(
-    `:host{display:${display}}:host([hidden]){display:none}[hidden]{display:none!important}`
+    `:host{display:${display}}:host([hidden]){display:none}[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}`
   )
 
 const isEmpty = (nodes: readonly Node[]) =>
@@ -151,9 +152,17 @@ export function defineStatic<
 }
 
 /** What an element's event can carry in `detail`. */
-export type Detail = Readonly<
-  Record<string, string | number | boolean | readonly string[] | undefined>
->
+/** What an event's detail may hold. */
+export type DetailValue =
+  | string
+  | number
+  | boolean
+  | readonly string[]
+  | ExpressionItem
+  | null
+  | undefined
+
+export type Detail = Readonly<Record<string, DetailValue>>
 
 /** Fires a bubbling, composed `CustomEvent`; `false` when it was cancelled. */
 export function fire(element: Element, type: string, detail?: Detail) {

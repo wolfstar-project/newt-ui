@@ -38,7 +38,7 @@ final tag once they are removed.
   `select-menu.css` **unchanged**. The only extra CSS is a short reset in
   `modal` that turns the `<dialog>` into a transparent frame, and
   `:host { display: block }` plus `slot { display: none }` in `select-menu`.
-- 29 jsdom tests.
+- jsdom tests for the behaviour of every interactive element.
 
 ## Measured
 
@@ -125,6 +125,45 @@ Every registry component without behaviour is an element, built on
   `::part()`.
 - Attribute names avoid the global HTML ones: a heading is `heading`, never
   `title`.
+
+## Phase 3: interactive and form elements
+
+Every interactive component of the registry has an element.
+
+- **Form controls** are form-associated and submit like native ones: `input`,
+  `textarea`, `select`, `switch`, `checkbox`, `radio-group`, `slider`,
+  `number-input`, `pin-input`, `tag-input`, `color-picker`, `token-field`,
+  `file-upload`, `entity-select`, `permission`, `calendar`, `composer`.
+- **A text control keeps its label, help and error in its own shadow root**
+  (`src/field.ts`), because `for` and `aria-describedby` cannot cross roots.
+  There is no separate `newt-label`.
+- **Where ARIA IDs must link author elements, the hosts carry the roles**
+  (`tabs`, `tree`, menus), so both ends stay in the light DOM. Where they must
+  link to a control inside a shadow root (`command-palette`, `entity-select`),
+  the rows are data-only children rendered inside that root.
+- **`tooltip` cannot use `aria-describedby`**; it sets `aria-description` on the
+  trigger, which browser and screen reader support unevenly.
+- **Dialogs** (`modal`, `drawer`, `command-palette`, `expressions-picker`) use a
+  native `<dialog>`. `channel-info` and `app-launcher` are shown in place and
+  share `src/panel.ts`, which uses `inert` for the modal variant instead of the
+  hand-written focus trap of the HTML scripts.
+- **`markdown`** keeps the parser of the React and Vue registries
+  (`src/markdown-syntax.ts`) and renders its tree with other elements.
+- A form element must not sync its value before it connects: Lit runs property
+  setters from the base constructor, before a subclass's private members exist.
+
+### Differences from the React and Vue components
+
+Simplified in this port, and worth a look before those registries are removed:
+
+- `expressions-picker`: no category rail, no collapsible sections, fixed English
+  labels.
+- `markdown`: code blocks are not highlighted.
+- `popover`, `dropdown`, `context-menu`: CSS positioning only, without the
+  collision handling the Radix and Reka primitives did.
+- `app-launcher`: no `AppLauncherPromoCard` element.
+- `calendar`, `command-palette`, `pagination`: nav glyphs are text characters
+  and the palette's footer hints are fixed English.
 
 ## Suggested next steps
 
