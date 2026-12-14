@@ -348,6 +348,9 @@ HTML forms stay the source of truth. If you touch it, the conventions so far
   `packages/cli/registry/html/components/<name>.css` (imported with `?raw`) in
   `static styles` through `sheet()`, and render the same `.newt-*` classes. Do
   not fork the CSS.
+- A component with no behaviour is a `defineStatic()` call (`src/static.ts`):
+  attributes plus a template. Register it in `src/index.ts` and in the
+  package's `exports`.
 - Declare the API in `static properties` and give each field with `declare`,
   set in the constructor: a class field initialiser would overwrite Lit's
   accessor. Attributes are the API. An enum lists its `values` in the property

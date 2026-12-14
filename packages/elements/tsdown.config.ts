@@ -21,7 +21,7 @@ const raw = {
 // element and the shared base only. The component stylesheets are the
 // registry's own `.css` files, imported as text.
 export default defineConfig({
-  entry: ["src/button.ts", "src/modal.ts", "src/select-menu.ts"],
+  entry: ["src/*.ts", "!src/*.test.ts", "!src/*.d.ts", "!src/test-*.ts"],
   format: "esm",
   platform: "browser",
   dts: false,
