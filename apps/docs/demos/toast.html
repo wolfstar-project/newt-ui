@@ -1,0 +1,17 @@
+<newt-button id="toast-add">Show a toast</newt-button>
+<newt-toast-viewport id="toast-region" inline>
+  <newt-toast
+    heading="Message deleted"
+    description="It is gone for everyone."
+    duration="0"
+  >
+    <newt-button slot="action" variant="secondary" size="sm">Undo</newt-button>
+  </newt-toast>
+</newt-toast-viewport>
+<script>
+  document.getElementById("toast-add").addEventListener("click", () => {
+    const toast = document.createElement("newt-toast")
+    toast.setAttribute("heading", "Saved")
+    document.getElementById("toast-region").append(toast)
+  })
+</script>

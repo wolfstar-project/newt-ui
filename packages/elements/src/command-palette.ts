@@ -1,16 +1,23 @@
 import { css as litCss, html, nothing } from "lit"
 
 import { define, part, sheet } from "./base"
+import type { ElementMeta } from "./base"
 import { NewtDialogElement } from "./modal"
 import { fire } from "./static"
 
 import css from "../../cli/registry/html/components/command-palette.css?raw"
 
 /** A row of a `<newt-command-palette>`; its text is the label. */
-export class NewtPaletteItem extends HTMLElement {}
+export class NewtPaletteItem extends HTMLElement {
+  static meta: ElementMeta = {
+    attributes: ["value", "prefix-text", "description", "shortcut", "keywords"],
+  }
+}
 
 /** A headed group of rows: `label`. */
-export class NewtPaletteGroup extends HTMLElement {}
+export class NewtPaletteGroup extends HTMLElement {
+  static meta: ElementMeta = { attributes: ["label"] }
+}
 
 const text = (element: Element) => element.textContent?.trim() ?? ""
 const attr = (element: Element, name: string) =>

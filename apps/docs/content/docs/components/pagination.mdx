@@ -3,63 +3,19 @@ title: "Pagination"
 description: "Numbered page buttons with previous/next controls, plus a divider-style load-more row."
 ---
 
-Numbered page buttons with previous/next controls, plus a divider-style load-more row. Compose it from the exported registry parts so local content and behaviour stay in the application while the visual contract stays token-driven.
-
 <ComponentPreview name="pagination" />
 
 ## Installation
 
 <Installation name="pagination" />
 
-## Usage
-
-<Usage name="pagination" />
-
-## Examples
-
-### With an ellipsis
-
-When the pages do not fit in a row, show the first, the last, the current one and its neighbours, and put a `PaginationEllipsis` where pages are left out.
-
-<ComponentPreview name="pagination" variant="ellipsis" />
-
-### Previous and next
-
-When nobody needs to jump to a page, two labelled buttons and the position are enough. `disabled` stops each button at its end of the range.
-
-<ComponentPreview name="pagination" variant="prev-next" />
-
-### Load more
-
-`LoadMore` is a row between two rules, not a button. Give it the control while there is more to fetch, and a closing line once the list has reached its end.
-
-<ComponentPreview name="pagination" variant="load-more" />
-
 ## API reference
 
-<PropsTable
-  of="Pagination"
-  rows={[
-    {
-      name: "children / default slot",
-      type: "React.ReactNode / Vue slot",
-      description: "Content rendered inside the component.",
-    },
-    {
-      name: "className / class",
-      type: "string",
-      description: "Additional classes merged with the component defaults.",
-    },
-  ]}
-/>
-
-The registry exports `Pagination`, `PaginationButton`, `PaginationEllipsis`, `LoadMore`. Parts without a table accept the native attributes for the element they render; React uses `className`, while Vue uses `class` and fallthrough attributes.
+<ElementApi name="pagination" />
 
 ## Accessibility
 
-Label the navigation region and mark the current page with `aria-current="page"`. Previous and next controls need descriptive accessible names.
-
-Pass `aria-label` to `Pagination` to replace its English name, `Pagination`. [Translating labels](/docs/translating-labels) lists every English default.
+It is a navigation landmark named by `label`, and the current page is marked.
 
 ## Tokens
 

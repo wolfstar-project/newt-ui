@@ -77,6 +77,19 @@
       "entry": ["src/*.ts!"],
       "project": ["src/**/*.ts"],
     },
+    // Types only: the `.d.ts` is generated, and `check.ts` is what type-checks it.
+    "packages/react-types": {
+      "entry": ["check.tsx"],
+      "project": ["*.{ts,tsx}"],
+    },
+    "packages/svelte-types": {
+      "entry": ["check.ts"],
+      "project": ["*.ts"],
+    },
+    "packages/vue-types": {
+      "entry": ["check.ts"],
+      "project": ["*.ts"],
+    },
     "packages/mcp": {
       "entry": ["src/index.ts"],
       "project": ["src/**/*.ts"],

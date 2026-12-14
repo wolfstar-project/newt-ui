@@ -3,59 +3,19 @@ title: "Poll"
 description: "A question, its answers, and the share of the vote behind each one."
 ---
 
-A question, its answers, and the share of the vote behind each one. Compose it from the exported registry parts so local content and behaviour stay in the application while the visual contract stays token-driven.
-
 <ComponentPreview name="poll" />
 
 ## Installation
 
 <Installation name="poll" />
 
-## Usage
-
-<Usage name="poll" />
-
-## Examples
-
-### Multiple answers
-
-With `multiple`, every answer toggles on its own and a second click takes the vote back. Leave `showResults` off while the poll is still collecting votes.
-
-<ComponentPreview name="poll" variant="multiple" />
-
-### Results after voting
-
-Control the selection to show the results only once the reader has voted. The percentages come from `total` and each answer's `votes`, so add the reader's own vote to both.
-
-<ComponentPreview name="poll" variant="reveal" />
-
-### Closed poll
-
-When a poll has ended, keep `showResults` on and set `disabled` on every answer. The reader's choice keeps its outline.
-
-<ComponentPreview name="poll" variant="closed" />
-
 ## API reference
 
-<PropsTable
-  of="Poll"
-  rows={[
-    {
-      name: "children / default slot",
-      type: "React.ReactNode / Vue slot",
-      description: "Content rendered inside the component.",
-    },
-    {
-      name: "className / class",
-      type: "string",
-      description: "Additional classes merged with the component defaults.",
-    },
-  ]}
-/>
+<ElementApi name="poll" />
 
 ## Accessibility
 
-Preserve the native semantics of the rendered elements and pass through ARIA attributes when the surrounding context needs a label or description. Any interactive child needs a visible focus indicator, and meaning must not rely on colour alone.
+The element adds no behaviour of its own. Keep interactive content focusable and named, and do not let colour alone carry meaning.
 
 ## Tokens
 

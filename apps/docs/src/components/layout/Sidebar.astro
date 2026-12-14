@@ -1,6 +1,5 @@
 ---
 import { COMPONENTS } from "../../lib/registry"
-import FrameworkSwitcher from "../site/FrameworkSwitcher"
 
 /*
  * Blume's `Sidebar` layout slot, drawn the way the site drew it before the
@@ -9,8 +8,6 @@ import FrameworkSwitcher from "../site/FrameworkSwitcher"
  * it built from `navigation.sidebar` in `blume.config.ts`, so the order and
  * the labels are still the ones `NAV` declares; this file only draws them.
  * The drawer around it — fixed on mobile, sticky on desktop — is Blume's.
- * Under 48rem the header has no room for the React/Vue switch, so the drawer
- * carries it at the top.
  *
  * The tree holds two books — the guides and the component reference — and a
  * reader is only ever in one of them. Showing both made the component list
@@ -74,13 +71,6 @@ const sections = [
 ---
 
 <div class="sidebar-nav">
-  {
-    inReference && (
-      <div class="sidebar-framework">
-        <FrameworkSwitcher client:load />
-      </div>
-    )
-  }
   <nav class="sidebar-sections" aria-label="Documentation sections">
     {
       sections.map((section) => (

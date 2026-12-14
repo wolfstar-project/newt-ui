@@ -1,7 +1,5 @@
 ---
-import { findComponent } from "../../lib/registry"
-import ReactDemo from "../demo/ReactDemo"
-import VueDemo from "../demo/VueDemo.vue"
+import { demoSource, findComponent } from "../../lib/registry"
 
 /*
  * One tile of the builder's canvas: a live demo and its name, nothing else.
@@ -27,8 +25,13 @@ if (meta === undefined) {
   <header class="create-card-head">
     <a href={`/docs/components/${name}`}>{meta.title}</a>
   </header>
-  <div class="create-card-body newt-root not-prose" data-demo={name}>
-    <ReactDemo client:only="react" demo={meta.reactDemo} />
-    <VueDemo client:only="vue" demo={meta.vueDemo} />
-  </div>
+  <div
+    class="create-card-body newt-root not-prose"
+    data-demo={name}
+    set:html={demoSource(name)}
+  />
 </article>
+
+<script>
+  import "@newtui/elements"
+</script>

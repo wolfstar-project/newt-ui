@@ -3,74 +3,19 @@ title: "Divider"
 description: "A horizontal rule with an optional centered label, spacing steps and a line-less mode."
 ---
 
-A rule between two groups of content, with an optional label in its centre. Use it for the date line in a message list or between sections of a dense panel.
-
-It is built on [Radix Separator](https://www.radix-ui.com/primitives/docs/components/separator) in React and [Reka UI Separator](https://reka-ui.com/docs/components/separator) in Vue. The primitive sets the role and the orientation. The look comes from `dividerVariants`.
-
 <ComponentPreview name="divider" />
-
-A Components V2 separator has two steps. Use `spacing="small"` for 4px and `spacing="large"` for 8px. The `sm`, `md` and `lg` steps still work for other layouts.
 
 ## Installation
 
 <Installation name="divider" />
 
-## Usage
-
-<Usage name="divider" />
-
 ## API reference
 
-<PropsTable
-  of="Divider"
-  rows={[
-    {
-      name: "spacing",
-      type: '"small" | "large" | "sm" | "md" | "lg"',
-      description:
-        "Margin around the rule. `small` and `large` are the 4px and 8px steps of a Components V2 separator. `sm`, `md` and `lg` are 4px, 16px and 24px.",
-      default: '"md"',
-    },
-    {
-      name: "line",
-      type: "boolean",
-      description:
-        "Set it to `false` to keep the spacing and the label and remove the rules.",
-      default: "true",
-    },
-    {
-      name: "orientation",
-      type: '"horizontal" | "vertical"',
-      description:
-        "Direction of the rule. A vertical divider stretches to the height of its flex row.",
-      default: '"horizontal"',
-    },
-    {
-      name: "decorative",
-      type: "boolean",
-      description:
-        "Set it to `true` when the rule is only visual. Assistive technology then ignores it.",
-      default: "false",
-    },
-    {
-      name: "children / default slot",
-      type: "React.ReactNode / Vue slot",
-      description: "Optional label in the centre of the rule.",
-    },
-    {
-      name: "asChild / as-child",
-      type: "boolean",
-      description: "Puts the divider classes and role on the child element.",
-      default: "false",
-    },
-  ]}
-/>
-
-`Divider` renders a `<div>` and accepts its native attributes. React uses `className`, while Vue uses `class`. `dividerVariants` gives the same classes to an element of your own.
+<ElementApi name="divider" />
 
 ## Accessibility
 
-The divider has `role="separator"`. A vertical divider also has `aria-orientation="vertical"`. A screen reader announces the separator and can ignore its content. If the label carries meaning, such as a date, repeat it in an `aria-label` on the divider. Set `decorative` when the rule only adds space, and the divider leaves the accessibility tree.
+The element adds no behaviour of its own. Keep interactive content focusable and named, and do not let colour alone carry meaning.
 
 ## Tokens
 

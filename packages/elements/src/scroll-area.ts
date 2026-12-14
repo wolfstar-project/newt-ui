@@ -49,7 +49,8 @@ export class NewtScrollArea extends NewtElement {
 
   #timer: number | undefined
   #drag: { y: number; top: number; ratio: number } | undefined
-  #resize = new ResizeObserver(() => this.#draw())
+  // Made on first use: only the overlay variant measures.
+  #resize: ResizeObserver | undefined
 
   constructor() {
     super()
@@ -61,7 +62,7 @@ export class NewtScrollArea extends NewtElement {
 
   override disconnectedCallback() {
     super.disconnectedCallback()
-    this.#resize.disconnect()
+    this.#resize?.disconnect()
     clearTimeout(this.#timer)
   }
 
@@ -74,9 +75,10 @@ export class NewtScrollArea extends NewtElement {
   }
 
   #watch = () => {
-    this.#resize.disconnect()
+    this.#resize?.disconnect()
     const viewport = this.viewport
     if (!viewport || !this.overlay) return
+    this.#resize ??= new ResizeObserver(() => this.#draw())
     for (const element of [viewport, ...this.children])
       this.#resize.observe(element)
   }

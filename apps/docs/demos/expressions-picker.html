@@ -1,0 +1,21 @@
+<newt-expressions-picker id="expressions" label="Add an expression">
+  <span slot="trigger">Emoji</span>
+</newt-expressions-picker>
+<script>
+  customElements.whenDefined("newt-expressions-picker").then(() => {
+    const picker = document.getElementById("expressions")
+    picker.categories = [{ id: "people", kind: "emoji", label: "People" }]
+    picker.items = [
+      ["wave", "👋"],
+      ["smile", "😄"],
+      ["party", "🥳"],
+      ["eyes", "👀"],
+    ].map(([id, value]) => ({
+      id,
+      kind: "emoji",
+      category: "people",
+      label: id,
+      value,
+    }))
+  })
+</script>

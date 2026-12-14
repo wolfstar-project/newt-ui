@@ -33,11 +33,10 @@ const group = NAV.find((entry) =>
   entry.items.some((item) => item.href === route)
 )
 
-/* Only the two framework files: the header follows the React/Vue switch. */
 const sources =
   meta === undefined
     ? []
-    : componentSources(meta).filter((source) => source.id !== "html")
+    : componentSources(meta).filter((source) => source.id === "element")
 ---
 
 <div class="docs-page-top">
@@ -61,7 +60,6 @@ const sources =
           href={source.href}
           target="_blank"
           rel="noreferrer"
-          data-framework={source.id}
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path

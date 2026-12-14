@@ -73,4 +73,25 @@ describe("newt-button", () => {
     expect(requestSubmit).toHaveBeenCalledOnce()
     expect(reset).toHaveBeenCalledOnce()
   })
+
+  it("renders a link with href, and drops the href while disabled", async () => {
+    const el = await mount(
+      `<newt-button href="/docs" target="_blank">Docs</newt-button>`
+    )
+    const link = () => part(el.shadowRoot!, "a", HTMLAnchorElement)
+    expect(link().getAttribute("href")).toBe("/docs")
+    expect(link().getAttribute("rel")).toBe("noreferrer")
+    el.disabled = true
+    await settled()
+    expect(link().hasAttribute("href")).toBe(false)
+    expect(link().getAttribute("aria-disabled")).toBe("true")
+  })
+
+  it("names an icon-only button from its label", async () => {
+    const el = await mount(
+      `<newt-button size="icon" label="Close">×</newt-button>`
+    )
+    expect(inner(el).getAttribute("aria-label")).toBe("Close")
+    expect(inner(el).className).toContain("newt-btn--icon")
+  })
 })

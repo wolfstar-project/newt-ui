@@ -9,6 +9,8 @@ export interface Prop {
   attribute?: string
   /** The values of an enum attribute; the types packages read them. */
   values?: readonly string[]
+  /** A string the element parses as a number itself; typed as `number`. */
+  numeric?: boolean
 }
 
 type Value<P> = P extends { type: BooleanConstructor }

@@ -1,6 +1,7 @@
 import { css as litCss, html, nothing } from "lit"
 
 import { define, part, sheet } from "./base"
+import type { ElementMeta } from "./base"
 import { NewtFormElement, emitInput, missing } from "./form"
 
 import css from "../../cli/registry/html/components/select-menu.css?raw"
@@ -35,6 +36,11 @@ const optionDisabled = (option: Element) => option.hasAttribute("disabled")
 
 /** `<newt-option value="one" disabled>Option one</newt-option>` */
 export class NewtOption extends HTMLElement {
+  static meta: ElementMeta = {
+    attributes: ["value", "color", "count"],
+    flags: ["disabled"],
+  }
+
   get value() {
     return optionValue(this)
   }

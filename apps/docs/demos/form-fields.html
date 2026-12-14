@@ -1,0 +1,26 @@
+<form style="display: grid; gap: 16px; inline-size: min(360px, 100%)">
+  <newt-input
+    label="Channel name"
+    name="name"
+    help="Lowercase, no spaces"
+    required
+  ></newt-input>
+  <newt-textarea label="Topic" name="topic" maxlength="120"></newt-textarea>
+  <newt-select label="Region" name="region">
+    <option value="eu">Europe</option>
+    <option value="us">United States</option>
+  </newt-select>
+  <div
+    style="
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    "
+  >
+    <span>Private channel</span>
+    <newt-switch label="Private channel" name="private"></newt-switch>
+  </div>
+  <newt-checkbox name="nsfw">Age restricted</newt-checkbox>
+  <newt-button type="submit">Create</newt-button>
+</form>

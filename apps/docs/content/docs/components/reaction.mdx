@@ -3,115 +3,19 @@ title: "Reaction Pill"
 description: "A toggleable emoji reaction pill, plus the group that rows them under a message."
 ---
 
-A toggleable emoji reaction pill, plus the group that rows them under a message. Compose it from the exported registry parts so local content and behaviour stay in the application while the visual contract stays token-driven.
-
 <ComponentPreview name="reaction" />
 
 ## Installation
 
 <Installation name="reaction" />
 
-## Usage
-
-<Usage name="reaction" />
-
-## Examples
-
-### Controlled
-
-Bind `active` to own the toggle. The pill never changes `count` by itself, so add the reader's reaction to the number you pass.
-
-<ComponentPreview name="reaction" variant="controlled" />
-
-### Custom emoji
-
-`emojiSrc` draws an image in place of the `emoji` text, for a server's own emoji. Give it an `emojiAlt` so the accessible name says which one it is.
-
-<ComponentPreview name="reaction" variant="custom-emoji" />
-
-### Icon emoji
-
-Pass the emoji as children in React, or in the default slot in Vue, to draw it with an icon or an image component. The slot wins over `emoji` and `emojiSrc`. Set `emojiAlt` so the accessible name says which emoji it is.
-
-<ComponentPreview name="reaction" variant="icon" />
-
-### Read-only
-
-`readonly` renders a tally that cannot be toggled or focused. Use it in feeds and previews where the reader cannot react.
-
-<ComponentPreview name="reaction" variant="readonly" />
-
 ## API reference
 
-<PropsTable
-  of="Reaction"
-  rows={[
-    {
-      name: "children / default slot",
-      type: "React.ReactNode / Vue slot",
-      description:
-        "The emoji, drawn by an icon or an image component. Wins over `emoji` and `emojiSrc`. Name it with `emojiAlt`.",
-    },
-    {
-      name: "emoji",
-      type: "React.ReactNode (React) / string (Vue)",
-      description:
-        "Emoji or icon rendered on the left. Optional with `emojiSrc`.",
-    },
-    {
-      name: "emojiSrc",
-      type: "string | undefined",
-      description:
-        "Image URL of a server (custom) emoji, rendered instead of `emoji`.",
-    },
-    {
-      name: "emojiAlt",
-      type: "string | undefined",
-      description: "Name of the emoji for the accessible name, such as `wolf`.",
-    },
-    {
-      name: "count",
-      type: "number",
-      description: "Number of users who reacted.",
-    },
-    {
-      name: "active",
-      type: "boolean | undefined",
-      description: "Controlled active state.",
-    },
-    {
-      name: "defaultActive",
-      type: "boolean | undefined",
-      description: "Initial active state when uncontrolled.",
-    },
-    {
-      name: "onActiveChange",
-      type: "(active: boolean) => void | undefined",
-      description: "Called with the next active state when toggled.",
-    },
-    {
-      name: "readonly",
-      type: "boolean",
-      default: "false",
-      description:
-        "Show the count without a toggle: a `<span>` that is not focusable and ignores clicks.",
-    },
-    {
-      name: "formatLabel",
-      type: "(state: { emoji: string; count: number; active: boolean }) => string",
-      description:
-        'Builds the accessible name. The English default reads "wolf reaction, 3 people"; pass a translation here. `aria-label` still wins when both are set.',
-    },
-  ]}
-/>
-
-The registry exports `Reaction`, `ReactionGroup`. Parts without a table accept the native attributes for the element they render; React uses `className`, while Vue uses `class` and fallthrough attributes.
+<ElementApi name="reaction" />
 
 ## Accessibility
 
-The reaction is a real button and publishes its toggled state through `aria-pressed`. A `readonly` reaction is an image with the same accessible name instead, so a feed that only shows counts adds no tab stops. Translate the name with `formatLabel` when the page is not in English. Keep the emoji name and count understandable to screen readers.
-
-[Translating labels](/docs/translating-labels) lists every English default.
+The element adds no behaviour of its own. Keep interactive content focusable and named, and do not let colour alone carry meaning.
 
 ## Tokens
 
