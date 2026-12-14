@@ -1,9 +1,14 @@
-import { NewtElement, define, oneOf, part } from "./base"
+import { html, nothing } from "lit"
+import { classMap } from "lit/directives/class-map.js"
+
+import { define, oneOf, sheet } from "./base"
+import { NewtFormElement } from "./form"
 
 import css from "../../cli/registry/html/components/button.css?raw"
 
 const VARIANTS = ["primary", "secondary", "success", "danger", "link"] as const
 const SIZES = ["xs", "sm", "md", "lg"] as const
+const TYPES = ["button", "submit", "reset"] as const
 
 /**
  * `<newt-button variant="danger" size="sm" loading>Delete</newt-button>`
@@ -12,61 +17,28 @@ const SIZES = ["xs", "sm", "md", "lg"] as const
  * `button.css` is adopted unchanged. Form behaviour is the element's job, not
  * the inner `<button>`'s: that button lives in a shadow root, outside the form.
  */
-export class NewtButton extends NewtElement {
-  protected readonly styles = [css]
-  static formAssociated = true
-  static observedAttributes = [
-    "variant",
-    "size",
-    "type",
-    "disabled",
-    "loading",
-    "full",
-  ]
+export class NewtButton extends NewtFormElement {
+  static override styles = [sheet(css)]
 
-  #internals = this.attachInternals()
-  #button!: HTMLButtonElement
-  #fieldsetDisabled = false
-
-  protected render() {
-    this.root.innerHTML = `<button part="button" class="newt-btn"><span class="newt-btn__label"><slot></slot></span></button>`
+  static override properties = {
+    ...NewtFormElement.properties,
+    variant: { type: String, reflect: true, values: VARIANTS },
+    size: { type: String, reflect: true, values: SIZES },
+    type: { type: String, reflect: true, values: TYPES },
+    loading: { type: Boolean, reflect: true },
+    full: { type: Boolean, reflect: true },
   }
 
-  protected override hydrate() {
-    this.#button = part(this.root, "button", HTMLButtonElement)
-    this.#button.addEventListener("click", this.#onClick)
-    this.#sync()
-  }
+  declare variant: string | undefined
+  declare size: string | undefined
+  declare type: string | undefined
+  declare loading: boolean
+  declare full: boolean
 
-  attributeChangedCallback() {
-    if (this.#button) this.#sync()
-  }
-
-  /** `variant`, defaulting to `primary`; an unknown value falls back to it. */
-  get variant() {
-    return oneOf(VARIANTS, this.getAttribute("variant")) ?? "primary"
-  }
-  set variant(value: string) {
-    this.setAttribute("variant", value)
-  }
-
-  get loading() {
-    return this.hasAttribute("loading")
-  }
-  set loading(value: boolean) {
-    this.toggleAttribute("loading", value)
-  }
-
-  get disabled() {
-    return this.hasAttribute("disabled")
-  }
-  set disabled(value: boolean) {
-    this.toggleAttribute("disabled", value)
-  }
-
-  get type(): "button" | "submit" | "reset" {
-    const value = this.getAttribute("type")
-    return value === "submit" || value === "reset" ? value : "button"
+  constructor() {
+    super()
+    this.loading = false
+    this.full = false
   }
 
   /**
@@ -74,46 +46,41 @@ export class NewtButton extends NewtElement {
    * click is stopped before it reaches the page's listeners or the form.
    */
   #onClick = (event: Event) => {
-    if (this.loading || this.disabled) {
+    if (this.loading || this.isDisabled) {
       event.preventDefault()
       event.stopImmediatePropagation()
       return
     }
-    const form = this.#internals.form
-    if (!form) return
-    if (this.type === "submit") form.requestSubmit()
-    else if (this.type === "reset") form.reset()
+    if (this.type === "submit") this.form?.requestSubmit()
+    else if (this.type === "reset") this.form?.reset()
   }
 
-  #sync() {
-    const button = this.#button
-    const size = oneOf(SIZES, this.getAttribute("size"))
-    button.className = [
-      "newt-btn",
-      `newt-btn--${this.variant}`,
-      size && `newt-btn--${size}`,
-      this.loading && "newt-btn--loading",
-      this.hasAttribute("full") && "newt-btn--full",
-    ]
-      .filter(Boolean)
-      .join(" ")
+  override render() {
+    const size = oneOf(SIZES, this.size)
+    const classes = {
+      "newt-btn": true,
+      [`newt-btn--${oneOf(VARIANTS, this.variant) ?? "primary"}`]: true,
+      [`newt-btn--${size}`]: Boolean(size),
+      "newt-btn--loading": this.loading,
+      "newt-btn--full": this.full,
+    }
     // Loading does not set `disabled`: the button has to keep focus.
-    button.disabled = this.disabled || this.#fieldsetDisabled
-    if (this.loading) button.setAttribute("aria-busy", "true")
-    else button.removeAttribute("aria-busy")
-    const dots = button.querySelector(".newt-btn__dots")
-    if (this.loading && !dots) {
-      button.insertAdjacentHTML(
-        "beforeend",
-        `<span class="newt-btn__dots" aria-hidden="true"><span></span><span></span><span></span></span>`
-      )
-    } else if (!this.loading) dots?.remove()
-  }
-
-  /** Called when an ancestor `<fieldset disabled>` changes. */
-  formDisabledCallback(disabled: boolean) {
-    this.#fieldsetDisabled = disabled
-    if (this.#button) this.#sync()
+    return html`<button
+      part="button"
+      type="button"
+      class=${classMap(classes)}
+      ?disabled=${this.isDisabled}
+      aria-busy=${this.loading ? "true" : nothing}
+      @click=${this.#onClick}
+    >
+      <span class="newt-btn__label"><slot></slot></span>${
+        this.loading
+          ? html`<span class="newt-btn__dots" aria-hidden="true"
+              ><span></span><span></span><span></span
+            ></span>`
+          : nothing
+      }
+    </button>`
   }
 }
 
