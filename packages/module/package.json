@@ -1,6 +1,6 @@
 {
   "name": "@newtui/nuxt",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "description": "Nuxt module for newt/ui — registers the newt/ui custom elements, loads the --newt-* design tokens and can restyle Nuxt UI.",
   "keywords": [
     "design-system",
