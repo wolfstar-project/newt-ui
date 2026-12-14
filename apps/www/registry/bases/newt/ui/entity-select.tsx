@@ -124,7 +124,10 @@ const EntitySelect = React.forwardRef<HTMLDivElement, EntitySelectProps>(
 
     const id = React.useId()
     const listboxId = `${id}-listbox`
-    const optionId = (index: number) => `${id}-option-${index}`
+    const optionId = React.useCallback(
+      (index: number) => `${id}-option-${index}`,
+      [id]
+    )
 
     const triggerRef = React.useRef<HTMLButtonElement>(null)
     const listRef = React.useRef<HTMLUListElement>(null)
@@ -177,17 +180,19 @@ const EntitySelect = React.forwardRef<HTMLDivElement, EntitySelectProps>(
       [options.length, selectable]
     )
 
-    const scrollToActive = (index: number) => {
-      listRef.current
-        ?.querySelector(`#${CSS.escape(optionId(index))}`)
-        ?.scrollIntoView({ block: "nearest" })
-    }
+    const scrollToActive = React.useCallback(
+      (index: number) => {
+        listRef.current
+          ?.querySelector(`#${CSS.escape(optionId(index))}`)
+          ?.scrollIntoView({ block: "nearest" })
+      },
+      [optionId]
+    )
 
     React.useEffect(() => {
       if (active < 0) return
       scrollToActive(active)
-      // eslint-disable-next-line react-hooks/exhaustive-deps -- optionId is derived from a stable id
-    }, [active])
+    }, [active, scrollToActive])
 
     const openMenu = () => {
       if (disabled || open) return

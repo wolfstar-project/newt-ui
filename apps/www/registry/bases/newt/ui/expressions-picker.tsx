@@ -417,21 +417,21 @@ const ExpressionsPicker = React.forwardRef<
       0
     )
 
-    const currentItem = React.useMemo(() => {
-      if (!current) return null
-      const item = items.find(
-        (entry) =>
-          entry.kind === kind &&
-          (entry.value === current || entry.skins?.includes(current))
-      )
-      if (!item) return null
-      return {
-        item,
-        where:
-          categories.find((category) => category.id === item.category)?.label ??
-          "",
-      }
-    }, [categories, current, items, kind])
+    const selected = current
+      ? items.find(
+          (entry) =>
+            entry.kind === kind &&
+            (entry.value === current || entry.skins?.includes(current))
+        )
+      : undefined
+    const currentItem = selected
+      ? {
+          item: selected,
+          where:
+            categories.find((category) => category.id === selected.category)
+              ?.label ?? "",
+        }
+      : null
     const preview = hovered ?? currentItem
 
     function toggleSection(key: string) {
