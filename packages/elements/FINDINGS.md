@@ -209,3 +209,42 @@ and `@newtui/mcp` are untouched.
 - **Not done:** a `ref`-typed element (`HTMLElementTagNameMap` exists in each
   source file but is not emitted), `@vue/language-tools` checking in an SFC
   (the check reads `$props` directly), Svelte 4 `on:` events, and publishing.
+
+## Phase 5 (first slice): `newtui migrate elements`
+
+Only the migration path is done. **Nothing is removed**: `apps/www/registry`,
+`apps/vue/registry`, their builders and the React and Vue CLI paths stay, and
+no major release is cut.
+
+- **Why nothing is removed.** About 16 of roughly 90 components exist as
+  elements, the Phase 0 decisions (distribution, shadow vs light DOM, the old
+  line, wolfstar.rocks#658) are unanswered, and `@newtui/elements` is private
+  and unpublished. Deleting the registries now would leave the library with
+  fewer components than it has today.
+- **`newtui migrate elements [--dry-run]`** (`packages/cli/src/utils/elements.ts`)
+  reads each source file under the project (not `node_modules`, build output or
+  the installed `ui` folder), finds the `Button` and `Badge` it imported from a
+  `…/ui/button` or `…/ui/badge` path, and rewrites their tags, their import
+  (to `@newtui/elements/<name>`) and the props that were renamed:
+  `fullWidth`/`full-width` → `full`, and a badge's `variant` → `tone` (the
+  default value is dropped).
+- **It reports rather than guesses.** `as`, `asChild`, `href`, `target`, `rel`,
+  `emoji*`, `leading`, `trailing`, `launchIcon`, spread props, and a button
+  `size` of `icon` or `message` are left as written and listed as review notes.
+  A name used outside a tag (`styled(Button)`) keeps its import.
+- **Limits.** It is text based, not a parser: it follows braces and quotes to
+  find a tag's end but does not understand JSX or a Vue template. A bound prop
+  (`:full-width="x"`) is renamed and flagged, not checked. Events, slots and
+  the compound components are not mapped. It was run on test strings only, not
+  on a real React or Vue project, and `@newtui/elements` cannot be installed
+  yet, so the output has not been compiled.
+- **Also flagged, not fixed:** Vue `<template #leading>` slots, a bound
+  `:dot`/`:full-width` (the element reads the attribute, so a bound `false`
+  may still count in Vue), `variant="link"` (the registry button draws a
+  launch icon the element does not), and `v-bind`. Not handled and not
+  verified: SSR (the rewritten import runs on the server in a Next server
+  component or Nuxt `<script setup>`), Vue's `compilerOptions.isCustomElement`
+  for `newt-*`, and whether `className` reaches `class` under React 18.
+- **Not done:** the other ported elements (`avatar`, `card`, `divider`,
+  `progress`, …), `init` installing `@newtui/elements`, the migration guide,
+  the removal, the docs updates and the `@next` prerelease.

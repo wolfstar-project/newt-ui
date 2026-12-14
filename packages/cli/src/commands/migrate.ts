@@ -4,12 +4,13 @@ import path from "node:path"
 
 import { intro, outro } from "@clack/prompts"
 
+import { rewriteElements } from "../utils/elements.js"
 import { resolveCwd } from "../utils/fileSystem.js"
 import { getConfig } from "../utils/get-config.js"
 import { highlighter, logger } from "../utils/logger.js"
 import { rewriteRtl } from "../utils/rtl.js"
 
-export const MIGRATIONS = ["rtl"] as const
+export const MIGRATIONS = ["rtl", "elements"] as const
 export type Migration = (typeof MIGRATIONS)[number]
 
 export function isMigration(value: string): value is Migration {
@@ -24,14 +25,28 @@ export interface MigrateOptions {
 
 const SOURCE = /\.(tsx|jsx|ts|js|vue)$/
 
-/** Every source file under the ui directory, however deeply it nests. */
-async function collect(dir: string): Promise<string[]> {
+/** Folders no migration reads: dependencies and build output. */
+const SKIPPED = new Set([
+  "node_modules",
+  ".git",
+  ".next",
+  ".nuxt",
+  ".output",
+  ".turbo",
+  "dist",
+])
+
+/** Every source file under `dir`, however deeply it nests, except `skip`. */
+async function collect(dir: string, skip?: string): Promise<string[]> {
   const entries = await readdir(dir, { withFileTypes: true })
   const files: string[] = []
   for (const entry of entries) {
     const full = path.join(dir, entry.name)
-    if (entry.isDirectory()) files.push(...(await collect(full)))
-    else if (SOURCE.test(entry.name)) files.push(full)
+    if (entry.isDirectory()) {
+      if (!SKIPPED.has(entry.name) && full !== skip) {
+        files.push(...(await collect(full, skip)))
+      }
+    } else if (SOURCE.test(entry.name)) files.push(full)
   }
   return files
 }
@@ -54,6 +69,10 @@ export async function migrate(options: MigrateOptions): Promise<void> {
   }
 
   const uiDir = config.resolvedPaths.ui
+  if (options.migration === "elements") {
+    await migrateElements(cwd, uiDir, options.dryRun)
+    return
+  }
   if (!existsSync(uiDir)) {
     logger.error(`No components at ${uiDir}. Nothing to migrate.`)
     process.exitCode = 1
@@ -85,5 +104,49 @@ export async function migrate(options: MigrateOptions): Promise<void> {
       : options.dryRun
         ? `${touched} file${touched === 1 ? "" : "s"} would change. Run without --dry-run to apply.`
         : `${touched} file${touched === 1 ? "" : "s"} rewritten. Check them under \`dir="rtl"\` before committing.`
+  )
+}
+
+/**
+ * Rewrites a project's own files, not the installed components: every use of a
+ * registry component that `@newtui/elements` has ported becomes its element.
+ * The installed component files are the thing being replaced, so they stay.
+ */
+async function migrateElements(
+  cwd: string,
+  uiDir: string,
+  dryRun: boolean
+): Promise<void> {
+  intro(
+    highlighter.bold(
+      dryRun ? "Migrate to elements (dry run)" : "Migrate to elements"
+    )
+  )
+
+  let touched = 0
+  let toReview = 0
+  for (const file of await collect(cwd, uiDir)) {
+    const source = await readFile(file, "utf8")
+    const { code, changes, review } = rewriteElements(source)
+    if (changes.length === 0) continue
+
+    touched += 1
+    logger.info(highlighter.info(path.relative(cwd, file)))
+    for (const change of new Set(changes)) logger.info(`  ${change}`)
+    for (const note of new Set(review)) {
+      toReview += 1
+      logger.warn(`  review: ${note}`)
+    }
+    if (!dryRun) await writeFile(file, code, "utf8")
+  }
+
+  outro(
+    touched === 0
+      ? "Nothing to change: no file uses a component that has an element yet."
+      : `${touched} file${touched === 1 ? "" : "s"} ${dryRun ? "would change. Run without --dry-run to apply" : "rewritten"}. ${
+          toReview === 0
+            ? "Nothing needs review."
+            : `${toReview} ${toReview === 1 ? "note needs" : "notes need"} a look.`
+        }`
   )
 }
