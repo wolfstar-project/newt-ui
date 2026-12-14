@@ -43,6 +43,9 @@
      * the task never hits its cache. What is listed is what the tools read.
      */
     "//#lint": {
+      // Type-aware rules resolve `@newtui/elements` through its `dist/`, so the
+      // package has to be built before oxlint reads the modules that import it.
+      "dependsOn": ["@newtui/elements#build"],
       "inputs": [
         ".oxlintrc.json",
         "tooling/oxc/**",
@@ -59,7 +62,10 @@
         "!**/public/legacy/**",
       ],
     },
-    "//#lint:fix": { "cache": false },
+    "//#lint:fix": {
+      "cache": false,
+      "dependsOn": ["@newtui/elements#build"],
+    },
     "//#format:check": {
       "inputs": [
         "tooling/oxc/.oxfmtrc.json",
