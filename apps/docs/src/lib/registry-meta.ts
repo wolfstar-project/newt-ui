@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { resolve } from "node:path"
 
 import { z } from "zod"
@@ -89,6 +89,8 @@ function buildComponents(): readonly ComponentMeta[] {
       const raw = files.get(name)
       /* listed in the taxonomy but not yet written up — skip it */
       if (raw === undefined) continue
+      /* no demo, no page: `direction` was a React and Vue provider only */
+      if (!existsSync(resolve(process.cwd(), `demos/${name}.html`))) continue
       components.push({
         ...raw,
         vueDependencies: raw.vueDependencies ?? raw.dependencies,

@@ -1,0 +1,15 @@
+<div style="display: grid; gap: 12px; inline-size: min(560px, 100%)">
+  <newt-chat label="Assistant">
+    <newt-message-group author="you" time="Today at 10:02">
+      <newt-avatar slot="avatar">Y</newt-avatar>
+      Draft a welcome message.
+    </newt-message-group>
+    <newt-message-group author="assistant" time="Today at 10:02" bot>
+      <newt-avatar slot="avatar">✦</newt-avatar>
+      <newt-markdown
+        content="**Welcome!** Read the rules, then say hello in <#general>."
+      ></newt-markdown>
+    </newt-message-group>
+    <newt-composer slot="footer" placeholder="Ask anything"></newt-composer>
+  </newt-chat>
+</div>

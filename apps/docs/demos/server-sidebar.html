@@ -1,0 +1,27 @@
+<nav
+  aria-label="Servers"
+  style="
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    inline-size: 72px;
+    padding-block: 12px;
+    background: var(--newt-bg-tertiary);
+    border-radius: var(--newt-radius-md);
+  "
+>
+  <newt-tooltip text="Home" side="end"
+    ><newt-avatar>⌂</newt-avatar></newt-tooltip
+  >
+  <newt-divider size="sm"></newt-divider>
+  <newt-status status="online" label="newt builders has unread messages">
+    <newt-avatar>NB</newt-avatar>
+  </newt-status>
+  <newt-avatar>DX</newt-avatar>
+  <newt-tooltip text="Add a server" side="end"
+    ><newt-button variant="secondary" size="icon" label="Add a server"
+      >+</newt-button
+    ></newt-tooltip
+  >
+</nav>

@@ -1,0 +1,10 @@
+<newt-button id="drawer-open" variant="secondary">Member details</newt-button>
+<newt-drawer id="drawer" heading="ada" side="end">
+  Joined two months ago.
+  <newt-button slot="footer" data-newt-close>Done</newt-button>
+</newt-drawer>
+<script>
+  document.getElementById("drawer-open").addEventListener("click", () => {
+    document.getElementById("drawer").open = true
+  })
+</script>

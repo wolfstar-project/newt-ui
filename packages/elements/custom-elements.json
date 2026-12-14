@@ -1021,6 +1021,18 @@
               }
             },
             {
+              "name": "href",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
               "name": "loading",
               "type": {
                 "text": "boolean"
@@ -1028,6 +1040,12 @@
             },
             {
               "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "rel",
               "type": {
                 "text": "string"
               }
@@ -1041,7 +1059,13 @@
             {
               "name": "size",
               "type": {
-                "text": "\"xs\" | \"sm\" | \"md\" | \"lg\""
+                "text": "\"xs\" | \"sm\" | \"md\" | \"message\" | \"lg\" | \"icon\""
+              }
+            },
+            {
+              "name": "target",
+              "type": {
+                "text": "string"
               }
             },
             {

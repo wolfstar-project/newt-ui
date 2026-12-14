@@ -108,7 +108,9 @@
     "./user-panel": "./dist/user-panel.js",
     "./user-profile": "./dist/user-profile.js",
     "./v2-container": "./dist/v2-container.js",
-    "./voice-channel": "./dist/voice-channel.js"
+    "./voice-channel": "./dist/voice-channel.js",
+    "./tokens.css": "./dist/tokens.css",
+    "./custom-elements.json": "./custom-elements.json"
   },
   "scripts": {
     "build": "tsdown",

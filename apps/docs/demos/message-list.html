@@ -1,0 +1,19 @@
+<div style="display: grid; gap: 12px; inline-size: min(520px, 100%)">
+  <newt-message-list label="Messages in general">
+    <newt-message-group author="ada" time="Today at 14:23" color="#f0b232">
+      <newt-avatar slot="avatar">A</newt-avatar>
+      The release is out.
+    </newt-message-group>
+    <newt-message-group author="deploy" time="Today at 14:24" bot verified>
+      <newt-avatar slot="avatar">D</newt-avatar>
+      <newt-reply slot="reply" author="@ada">The release is out.</newt-reply>
+      All checks passed.
+      <newt-reaction
+        slot="reactions"
+        emoji="🚀"
+        count="3"
+        pressed
+      ></newt-reaction>
+    </newt-message-group>
+  </newt-message-list>
+</div>

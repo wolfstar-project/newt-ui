@@ -10,7 +10,8 @@ const SIZES = ["sm", "lg", "small", "large"] as const
 /** `<newt-divider>September 4, 2026</newt-divider>`; with no content it is a plain rule. */
 export const NewtDivider = defineStatic({
   tag: "newt-divider",
-  css: [css],
+  // With no label there is nothing to make room for between the two rules.
+  css: [css, ":host(:empty) .newt-divider{gap:0}"],
   display: "block",
   properties: {
     size: { values: SIZES },

@@ -3,39 +3,19 @@ title: "V2 Container"
 description: "The Components V2 block that groups text, separators and action rows behind one accent bar."
 ---
 
-The Components V2 block that groups text, separators and action rows behind one accent bar. Compose it from the exported registry parts so local content and behaviour stay in the application while the visual contract stays token-driven.
-
 <ComponentPreview name="v2-container" />
-
-Build the content from the other message parts: `TextDisplay` for text, `Divider` with `spacing="small"` or `spacing="large"` for a separator, `Section` and `MediaGallery` for media, and `ActionRow` with `Button size="message"` for actions.
 
 ## Installation
 
 <Installation name="v2-container" />
 
-## Usage
-
-<Usage name="v2-container" />
-
 ## API reference
 
-<PropsTable
-  of="V2Container"
-  rows={[
-    {
-      name: "accentColor",
-      type: "string | undefined",
-      description:
-        "Accent colour of the left bar. Without one, the bar takes `--newt-border`, the same default as `Embed`.",
-    },
-  ]}
-/>
-
-The registry exports `V2Container`. Parts without a table accept the native attributes for the element they render; React uses `className`, while Vue uses `class` and fallthrough attributes.
+<ElementApi name="v2-container" />
 
 ## Accessibility
 
-Preserve the native semantics of the rendered elements and pass through ARIA attributes when the surrounding context needs a label or description. Any interactive child needs a visible focus indicator, and meaning must not rely on colour alone.
+The element adds no behaviour of its own. Keep interactive content focusable and named, and do not let colour alone carry meaning.
 
 ## Tokens
 

@@ -1,16 +1,14 @@
 ---
 title: "Theming"
-description: "One layer of --newt-* custom properties drives every component in every flavour. Override a variable rather than a component."
+description: "One layer of --newt-* custom properties drives every element. Override a variable rather than a component."
 ---
 
 Every colour, radius, shadow, font and duration in newt/ui is a CSS custom
 property. There is no theme object, no provider and no build step involved in
 changing one: the components read variables, so the variables are the theme.
 
-The values live in one file,
-`packages/cli/registry/html/tokens.css`, and everything else reads from it —
-the Tailwind theme maps its namespaces onto the same variables, and the plain
-CSS components use `var(--newt-brand)` directly.
+The values live in one file, `tokens.css`, which `@newtui/elements/tokens.css`
+ships. Import it once; every element reads the variables from the page.
 
 ## Token convention [#convention]
 
@@ -38,7 +36,7 @@ Every value in the dark palette, with its light counterpart, is listed on
 ## Override a token [#override]
 
 Put the override after the token block in your own stylesheet. It reaches every
-component that reads it, in all three flavours, at once.
+component that reads it, at once.
 
 ```css title="app/globals.css"
 :root {
@@ -58,8 +56,8 @@ Scope it to a subtree instead, and only that subtree changes:
 ```
 
 <Callout type="warning">
-  Do not restyle a component by editing its file — you lose the next `newtui
-  diff` and the next upgrade with it. Override a token, or pass a class.
+  Do not restyle an element by copying its source. Override a token, or style
+  one of its parts, and the next upgrade keeps working.
 </Callout>
 
 ## The light palette [#light]
@@ -82,92 +80,23 @@ the live demos change together.
 See [Dark mode](/docs/dark-mode) for wiring a persisted toggle in your own
 project.
 
-## Tailwind v3 and v4 [#tailwind]
+## Customise one element [#parts]
 
-The registry ships the theme three ways so one registry serves both majors, and
-`newtui init` writes whichever your project needs.
-
-<div data-framework="react">
-
-On Tailwind v3 the tokens arrive as a preset merged into `theme.extend`:
-
-```ts title="tailwind.config.ts"
-import { newtPreset } from "./newt-preset"
-
-export default {
-  presets: [newtPreset],
-  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
-}
-```
-
-</div>
-
-<div data-framework="vue">
-
-On Tailwind v4 there is no JS config. The tokens are an `@theme` block, and the
-utilities are generated from the namespaced properties in it:
-
-```css title="assets/css/tailwind.css"
-@import "tailwindcss";
-
-@theme {
-  --color-newt-brand: var(--newt-brand);
-  --color-newt-bg-base: var(--newt-bg-base);
-  /* … */
-}
-```
-
-</div>
-
-Either way the utilities are the same: `bg-newt-brand`, `text-newt-text-muted`,
-`border-newt-border`, `shadow-elevation-high`, `duration-fast`, `ease-newt`.
-
-The theme `newtui init` writes maps only names Tailwind does not already use:
-the `newt-*` colours, `font-display`, the `elevation-*` shadows, the `newt`
-easing and the `fast` and `base` durations. It never redefines `--radius-*`,
-`--font-sans` or `--font-mono`, which would restyle every page of the app that
-installs it.
-
-If a component uses a theme name your stylesheet does not declare, `add` lists
-it and prints the block to paste. `npx newtui tokens` writes that block for you.
-See [the CLI](/docs/cli#tokens).
-
-## Radii and type in a host app [#host-scale]
-
-The components read their radii and their sans and mono stacks from the tokens
-directly, not from Tailwind's `rounded-*` and `font-*` scale:
-
-```html
-<div
-  class="rounded-[var(--newt-radius-md)] font-[family-name:var(--newt-font-sans)]"
-></div>
-```
-
-The host's scale therefore leaves them alone. In an app with Nuxt UI,
-`rounded-md` is 12px, but a newt/ui popout keeps the 8px of
-`--newt-radius-md`. The same holds on Tailwind v3, where `rounded-md` is a
-fixed 6px. Your own pages keep your scale.
-
-To give newt/ui components your scale instead, set the tokens to it. Put the
-block after the newt/ui tokens:
+Each element draws itself in a shadow root, so a selector of yours does not
+reach inside it. The tokens do, because custom properties are inherited. For a
+change a token cannot express, every element names its parts, and `::part()`
+styles them:
 
 ```css
-:root {
-  --newt-radius-sm: 6px;
-  --newt-radius-md: 12px;
-  --newt-radius-lg: 16px;
-  --newt-font-sans: "Your Sans", system-ui, sans-serif;
+newt-button::part(button) {
+  text-transform: uppercase;
 }
 ```
 
-To change one surface only, set the same properties on a selector of that
-surface. A popout renders at the end of `<body>`, outside that selector, so
-pass the element to its `container` prop to keep it inside.
+The parts of each element are listed in the API reference on its page.
 
 ## Adding a token [#adding]
 
 If a value you need has no token, add the token rather than the value. Edit
-`tokens.css` first — it is the source — then run `node scripts/gen-registry.mjs`
-so the Tailwind v3 and v4 projections and the registry theme item pick it up.
-A hardcoded hex is the one way to end up with a component that no longer follows
-the rest.
+`tokens.css`, which is the source. A hardcoded hex is the one way to end up with
+a component that no longer follows the rest.

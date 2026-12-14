@@ -1,8 +1,12 @@
 ---
 import CodeBlock from "blume/components/content/CodeBlock.astro"
 
-import { findComponent, registryFiles, type ComponentMeta } from "../../lib/registry"
-import { SITE } from "../../lib/site"
+import {
+  demoSource,
+  findComponent,
+  PACKAGE,
+  type ComponentMeta,
+} from "../../lib/registry"
 
 /*
  * One block of the gallery: a toolbar, and under it either the block itself
@@ -10,12 +14,11 @@ import { SITE } from "../../lib/site"
  *
  * The preview is a frame onto `/blocks/view/<name>` rather than the demo
  * mounted in place, so the three widths in the toolbar are real viewports and
- * the block answers them with its own breakpoints. The code view lists the
- * files `add` writes, for both frameworks; which set shows follows the
- * `data-framework` attribute like every other piece of source on the site.
+ * the block answers them with its own breakpoints. The code view is the HTML
+ * the frame renders.
  *
- * Nothing here is an island. The state — which view, which width, which file —
- * is three attributes on the root, written by one delegated listener.
+ * Nothing here is an island. The state — which view and which width — is two
+ * attributes on the root, written by one delegated listener.
  */
 interface Props {
   readonly block: ComponentMeta
@@ -23,26 +26,14 @@ interface Props {
 
 const { block } = Astro.props
 
-const FRAMEWORKS = ["react", "vue"] as const
-/* The three kinds of file a registry item is made of are their own grammar. */
-const LANGS = new Set(["tsx", "ts", "vue"])
-
-function langOf(path: string): string {
-  const extension = path.slice(path.lastIndexOf(".") + 1)
-  return LANGS.has(extension) ? extension : "txt"
-}
-
-const files = FRAMEWORKS.map((framework) => ({
-  framework,
-  files: registryFiles(framework, block),
-}))
+const code = demoSource(block.name)
 
 const parts = block.registryDependencies.flatMap((name) => {
   const part = findComponent(name)
   return part === undefined ? [] : [part]
 })
 
-const command = `${SITE.cli} add ${block.name}`
+const command = `npm install ${PACKAGE}`
 /* The frame shows the block at its own size; a new tab shows it enlarged. */
 const frameUrl = `/blocks/view/${block.name}`
 const zoomUrl = `/view/${block.name}`
@@ -181,41 +172,9 @@ const VIEWPORTS = [
   </div>
 
   <div class="block-viewer-code" data-block-panel="code" hidden>
-    {
-      files.map(({ framework, files: list }) => (
-        <div class="block-viewer-files" data-framework={framework}>
-          <ul class="block-viewer-tree" aria-label="Files">
-            {list.map((file, index) => (
-              <li>
-                <button
-                  type="button"
-                  data-block-file={`${framework}-${index}`}
-                  aria-pressed={index === 0 ? "true" : "false"}
-                  title={file.path}
-                >
-                  <span>{file.path.slice(0, file.path.lastIndexOf("/") + 1)}</span>
-                  {file.path.slice(file.path.lastIndexOf("/") + 1)}
-                </button>
-              </li>
-            ))}
-          </ul>
-          <div class="block-viewer-source">
-            {list.map((file, index) => (
-              <div
-                data-block-source={`${framework}-${index}`}
-                hidden={index !== 0}
-              >
-                {file.source === undefined ? (
-                  <p class="demo-error">No source for {file.path}.</p>
-                ) : (
-                  <CodeBlock code={file.source} lang={langOf(file.path)} />
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      ))
-    }
+    <div class="block-viewer-source">
+      <CodeBlock code={code} lang="html" title={`${block.name}.html`} />
+    </div>
   </div>
 
   {
@@ -295,19 +254,6 @@ const VIEWPORTS = [
       if (viewport) {
         viewer.dataset.viewport = viewport.dataset.blockViewport
         press(viewer.querySelectorAll("[data-block-viewport]"), viewport)
-        return
-      }
-
-      const file = target.closest<HTMLElement>("[data-block-file]")
-      if (file) {
-        const list = file.closest(".block-viewer-files")
-        if (!list) return
-        press(list.querySelectorAll("[data-block-file]"), file)
-        for (const source of list.querySelectorAll<HTMLElement>(
-          "[data-block-source]"
-        )) {
-          source.hidden = source.dataset.blockSource !== file.dataset.blockFile
-        }
         return
       }
 

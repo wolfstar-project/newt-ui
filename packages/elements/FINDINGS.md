@@ -199,6 +199,37 @@ Simplified in this port, and worth a look before those registries are removed:
 - **Turbo.** The `gen` test reads the three `index.d.ts` files outside the
   package, so `turbo.jsonc` lists them as inputs of `@newtui/elements#test`.
 
+## Phase 4: documentation site
+
+- **One demo per page.** Each component and block has one HTML file in
+  `apps/docs/demos/`, shown live and as code. The React and Vue variant
+  examples are gone.
+- **Component pages are generated.** `pnpm --filter docs docs:gen --force`
+  rewrote all 97 pages: a preview, installation, the API read from the
+  manifest and doc comments, tokens and accessibility notes. The hand-written
+  React and Vue prose on the old pages was removed, not ported.
+- **Guides are only partly rewritten.** `rtl` and `theming` describe the
+  elements; installation, CLI, registry, forms and framework guides still
+  describe the React and Vue copies and belong to phase 5.
+- **Open Graph images were not built locally**: the renderer fetches Google
+  Fonts, which the build environment blocks. The rest of the build and its
+  checks pass with them turned off.
+
+## Gaps against the React components
+
+Most differences are names (`variant` became `tone`, `pill`, `narrow`,
+`sheet` or `type`) or content that is now slotted. These are missing
+behaviour, found by comparing React props with element attributes; the
+comparison was not exhaustive:
+
+- **Translation.** Many strings are fixed English (close and dismiss buttons,
+  previous and next in calendar and pagination, the steppers in number input,
+  reveal and copy in token field, the composer and palette names). The React
+  components took `*Label` props for them.
+- `newt-gallery` has no spoiler or "+N" count, and `newt-section` no spoiler.
+- `newt-table` only styles a native table: no sort or selection helpers.
+- Also see the phase 3 list above.
+
 ## Suggested next steps
 
 1. Add a browser test runner to CI and run these tests there.

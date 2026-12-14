@@ -29,6 +29,8 @@ export default defineConfig({
   minify: true,
   target: "es2022",
   plugins: [raw],
+  // The `--newt-*` tokens the elements read; one stylesheet for the page.
+  copy: [{ from: "../cli/registry/html/tokens.css", to: "dist" }],
   attw: { enabled: false },
   publint: { enabled: false },
 })

@@ -1,0 +1,33 @@
+<section
+  aria-label="#general"
+  style="
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    inline-size: 100%;
+    min-block-size: 480px;
+    background: var(--newt-bg-primary);
+    border-radius: var(--newt-radius-md);
+  "
+>
+  <newt-channel-header name="general" topic="Say hello" online="128 Online">
+    <newt-channel-action slot="actions" label="Pinned messages"
+      >📌</newt-channel-action
+    >
+  </newt-channel-header>
+  <newt-message-list label="Messages in general">
+    <newt-channel-welcome heading="Welcome to #general"
+      >This is the start of the channel.</newt-channel-welcome
+    >
+    <newt-message-group author="ada" time="Today at 14:23">
+      <newt-avatar slot="avatar">A</newt-avatar>
+      The release is out.
+    </newt-message-group>
+    <newt-message-group author="deploy" time="Today at 14:24" bot verified>
+      <newt-avatar slot="avatar">D</newt-avatar>
+      All checks passed.
+    </newt-message-group>
+  </newt-message-list>
+  <div style="padding: 0 16px 16px">
+    <newt-composer placeholder="Message #general"></newt-composer>
+  </div>
+</section>

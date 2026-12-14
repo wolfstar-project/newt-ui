@@ -25,7 +25,8 @@ const manifestOfPackage = JSON.parse(
 
 /** One entry per export of the package, `.` aside. */
 const ENTRIES = Object.keys(manifestOfPackage.exports)
-  .filter((name) => name !== ".")
+  // `.` registers everything; the dotted ones are files, not entry points.
+  .filter((name) => name !== "." && !name.slice(2).includes("."))
   .map((name) => name.slice("./".length))
 
 const json = (value: Manifest) => `${JSON.stringify(value, null, 2)}\n`

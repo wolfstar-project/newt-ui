@@ -92,10 +92,14 @@ declare module "react" {
       "newt-button": NewtProps<{
         disabled?: boolean
         full?: boolean
+        href?: string
+        label?: string
         loading?: boolean
         name?: string
+        rel?: string
         required?: boolean
-        size?: "xs" | "sm" | "md" | "lg"
+        size?: "xs" | "sm" | "md" | "message" | "lg" | "icon"
+        target?: string
         type?: "button" | "submit" | "reset"
         variant?: "primary" | "secondary" | "success" | "danger" | "link"
       }>
