@@ -19,43 +19,45 @@ const OUT = {
   svelte: "../../../svelte-types/index.d.ts",
 }
 
-const ENTRIES = {
-  avatar: () => import("../avatar"),
-  badge: () => import("../badge"),
-  button: () => import("../button"),
-  card: () => import("../card"),
-  divider: () => import("../divider"),
-  "inline-code": () => import("../inline-code"),
-  "kbd-tag": () => import("../kbd-tag"),
-  modal: () => import("../modal"),
-  "notif-badge": () => import("../notif-badge"),
-  progress: () => import("../progress"),
-  radio: () => import("../radio"),
-  "role-tag": () => import("../role-tag"),
-  "select-menu": () => import("../select-menu"),
-  skeleton: () => import("../skeleton"),
-  spoiler: () => import("../spoiler"),
-  "typing-indicator": () => import("../typing-indicator"),
-}
+const manifestOfPackage = JSON.parse(
+  readFileSync(resolve(import.meta.dirname, "../../package.json"), "utf8")
+)
+
+/** One entry per export of the package, `.` aside. */
+const ENTRIES = Object.keys(manifestOfPackage.exports)
+  .filter((name) => name !== ".")
+  .map((name) => name.slice("./".length))
 
 const json = (value: Manifest) => `${JSON.stringify(value, null, 2)}\n`
 
 let manifest: Manifest
 
-/** Imports each entry on its own, and records which tags it defined. */
+const defined = new Map<CustomElementConstructor, string>()
+
+/**
+ * An entry's elements are the defined classes it exports: importing it also
+ * defines whatever it depends on, which belongs to another entry.
+ */
 async function load() {
-  const modules: Record<string, Map<string, ElementClass>> = {}
   const define = customElements.define.bind(customElements)
-  let current = new Map<string, ElementClass>()
   customElements.define = (name, ctor, options) => {
-    current.set(name, ctor)
+    defined.set(ctor, name)
     define(name, ctor, options)
   }
+  const modules: Record<string, Map<string, ElementClass>> = {}
   try {
-    for (const [entry, importer] of Object.entries(ENTRIES)) {
-      current = new Map()
-      await importer()
-      modules[entry] = current
+    for (const entry of ENTRIES) {
+      // oxlint-disable-next-line eslint/no-await-in-loop -- definition order matters
+      const module: Record<string, ElementClass> = await import(
+        `../${entry}.ts`
+      )
+      // An export that is not a defined element class has no tag.
+      modules[entry] = new Map(
+        Object.values(module).flatMap((value) => {
+          const tag = defined.get(value)
+          return tag ? [[tag, value] as const] : []
+        })
+      )
     }
   } finally {
     customElements.define = define
@@ -71,33 +73,27 @@ afterAll(() => {
   document.body.replaceChildren()
 })
 
+const elements = () => manifest.modules.flatMap((module) => module.declarations)
+
 describe("entry points", () => {
-  it("are the package's exports", () => {
-    const file = resolve(import.meta.dirname, "../../package.json")
-    // SAFETY: the package's own manifest, read for its `exports` keys only.
-    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- file we own
-    const pkg = JSON.parse(readFileSync(file, "utf8")) as {
-      exports: Record<string, string>
-    }
-    expect(Object.keys(ENTRIES).toSorted()).toEqual(
-      Object.keys(pkg.exports)
-        .map((name) => name.slice("./".length))
-        .toSorted()
-    )
+  it("export every element the package defines", () => {
+    const listed = new Set(elements().map((element) => element.tagName))
+    expect([...defined.values()].filter((tag) => !listed.has(tag))).toEqual([])
   })
 })
 
 describe("manifest", () => {
   it("has an element in every entry", () => {
-    for (const module of manifest.modules) {
-      expect(module.declarations, module.path).not.toHaveLength(0)
-    }
+    const empty = manifest.modules
+      .filter((module) => module.declarations.length === 0)
+      .map((module) => module.path)
+    expect(empty).toEqual([])
   })
 
   it("types an attribute from the element's meta", () => {
-    const button = manifest.modules
-      .flatMap((module) => module.declarations)
-      .find((element) => element.tagName === "newt-button")
+    const button = elements().find(
+      (element) => element.tagName === "newt-button"
+    )
     const type = (name: string) =>
       button?.attributes.find((attribute) => attribute.name === name)?.type.text
     expect(type("loading")).toBe("boolean")
@@ -107,9 +103,7 @@ describe("manifest", () => {
   })
 
   it("reads slots and parts from the shadow tree", () => {
-    const modal = manifest.modules
-      .flatMap((module) => module.declarations)
-      .find((element) => element.tagName === "newt-modal")
+    const modal = elements().find((element) => element.tagName === "newt-modal")
     expect(modal?.slots.map((slot) => slot.name)).toEqual([
       "",
       "description",

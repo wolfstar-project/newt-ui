@@ -1,3 +1,6 @@
+import { LitElement } from "lit"
+import type { PropertyDeclaration } from "lit"
+
 import type { ElementMeta } from "../base"
 
 /**
@@ -5,7 +8,8 @@ import type { ElementMeta } from "../base"
  * packages read. `@custom-elements-manifest/analyzer` cannot produce it here:
  * it reads classes, and `defineStatic` makes them at runtime. So the manifest
  * comes from the elements themselves, loaded in a DOM and asked what they
- * declare (`observedAttributes`, `static meta`) and what they render.
+ * declare (`static properties`, `static events`, or `static meta` for the
+ * data-only elements) and what they render.
  */
 export interface Manifest {
   schemaVersion: "2.1.0"
@@ -35,10 +39,22 @@ export interface ManifestElement {
   cssParts: { name: string }[]
 }
 
+/** A Lit property declaration, with what `defineStatic` adds to it. */
+type Declaration = PropertyDeclaration & {
+  values?: readonly string[]
+  numeric?: boolean
+}
+
 /** An element class as `customElements.define` receives it. */
 export type ElementClass = CustomElementConstructor & {
-  observedAttributes?: readonly string[]
+  elementProperties?: ReadonlyMap<PropertyKey, Declaration>
+  events?: readonly string[]
   meta?: ElementMeta
+}
+
+interface Attribute {
+  name: string
+  type: { text: string }
 }
 
 const byName = (a: { name: string }, b: { name: string }) =>
@@ -54,13 +70,32 @@ export const className = (tag: string) =>
 const union = (values: readonly string[]) =>
   values.map((value) => JSON.stringify(value)).join(" | ")
 
-/** What an attribute holds, from `static meta`; a string unless it says so. */
-function attributeType(name: string, meta: ElementMeta) {
-  const values = meta.enums?.[name]
-  if (values) return union(values)
-  if (meta.flags?.includes(name)) return "boolean"
-  if (meta.numbers?.includes(name)) return "number"
-  return "string"
+/** What an attribute holds, from its property declaration. */
+function propertyType(declaration: Declaration) {
+  if (declaration.values) return union(declaration.values)
+  if (declaration.type === Boolean) return "boolean"
+  const numeric = declaration.type === Number || declaration.numeric
+  return numeric ? "number" : "string"
+}
+
+/** The attributes a class declares. */
+function attributesOf(ctor: ElementClass): Attribute[] {
+  const found = new Map<string, string>()
+  for (const [key, declaration] of ctor.elementProperties ?? []) {
+    if (declaration.state || declaration.attribute === false) continue
+    const { attribute } = declaration
+    const name =
+      attribute === undefined || attribute === true
+        ? String(key).toLowerCase()
+        : attribute
+    // `data-*` attributes are the elements talking to each other.
+    if (!name.startsWith("data-")) found.set(name, propertyType(declaration))
+  }
+  for (const name of ctor.meta?.attributes ?? []) found.set(name, "string")
+  for (const name of ctor.meta?.flags ?? []) found.set(name, "boolean")
+  return [...found]
+    .map(([name, text]) => ({ name, type: { text } }))
+    .toSorted(byName)
 }
 
 /** The slot names and part names of a connected element's shadow tree. */
@@ -84,21 +119,13 @@ function shadowOf(element: Element) {
  * renders: slots and parts are read from the shadow tree it builds, not
  * declared a second time.
  */
-export function describeElement(
+export async function describeElement(
   tag: string,
   ctor: ElementClass
-): ManifestElement {
-  const meta = ctor.meta ?? {}
-  const names = new Set<string>([
-    // `data-*` observed attributes are the elements talking to each other.
-    ...(ctor.observedAttributes ?? []).filter((n) => !n.startsWith("data-")),
-    ...(meta.attributes ?? []),
-    ...(meta.flags ?? []),
-    ...(meta.numbers ?? []),
-    ...Object.keys(meta.enums ?? {}),
-  ])
+): Promise<ManifestElement> {
   const element = document.createElement(tag)
   document.body.append(element)
+  if (element instanceof LitElement) await element.updateComplete
   const { slots, parts } = shadowOf(element)
   element.remove()
   return {
@@ -106,10 +133,8 @@ export function describeElement(
     name: className(tag),
     tagName: tag,
     customElement: true,
-    attributes: [...names]
-      .map((name) => ({ name, type: { text: attributeType(name, meta) } }))
-      .toSorted(byName),
-    events: (meta.events ?? []).map((name) => ({
+    attributes: attributesOf(ctor),
+    events: (ctor.events ?? []).map((name) => ({
       name,
       type: { text: "Event" },
     })),
@@ -118,30 +143,32 @@ export function describeElement(
   }
 }
 
-/** One module per entry point, each with the elements it defines. */
-export function buildManifest(
+/** One module per entry point, each with the elements it exports. */
+export async function buildManifest(
   modules: Readonly<Record<string, ReadonlyMap<string, ElementClass>>>
-): Manifest {
-  return {
-    schemaVersion: "2.1.0",
-    readme: "",
-    modules: Object.entries(modules)
-      .toSorted(([a], [b]) => a.localeCompare(b))
-      .map(([entry, elements]): ManifestModule => {
-        const path = `src/${entry}.ts`
-        const declarations = [...elements]
-          .map(([tag, ctor]) => describeElement(tag, ctor))
-          .toSorted((a, b) => a.tagName.localeCompare(b.tagName))
-        return {
-          kind: "javascript-module",
-          path,
-          declarations,
-          exports: declarations.map((declaration) => ({
-            kind: "custom-element-definition",
-            name: declaration.tagName,
-            declaration: { name: declaration.name, module: path },
-          })),
-        }
-      }),
+): Promise<Manifest> {
+  const built: ManifestModule[] = []
+  for (const [entry, elements] of Object.entries(modules).toSorted(([a], [b]) =>
+    a.localeCompare(b)
+  )) {
+    const path = `src/${entry}.ts`
+    const declarations: ManifestElement[] = []
+    for (const [tag, ctor] of [...elements].toSorted(([a], [b]) =>
+      a.localeCompare(b)
+    )) {
+      // oxlint-disable-next-line eslint/no-await-in-loop -- one element in the DOM at a time
+      declarations.push(await describeElement(tag, ctor))
+    }
+    built.push({
+      kind: "javascript-module",
+      path,
+      declarations,
+      exports: declarations.map((declaration) => ({
+        kind: "custom-element-definition",
+        name: declaration.tagName,
+        declaration: { name: declaration.name, module: path },
+      })),
+    })
   }
+  return { schemaVersion: "2.1.0", readme: "", modules: built }
 }

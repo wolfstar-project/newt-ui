@@ -17,9 +17,12 @@ const elementsOf = (manifest: Manifest) =>
     .flatMap((module) => module.declarations)
     .toSorted((a, b) => a.tagName.localeCompare(b.tagName))
 
-/** `onChange` for `change`: how Vue spells a listener. */
+/** `onCopyToken` for `copy-token`: how Vue spells a listener. */
 const vueListener = (event: string) =>
-  `on${event.charAt(0).toUpperCase()}${event.slice(1)}`
+  `on${event
+    .split("-")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join("")}`
 
 function attributeLines(element: ManifestElement) {
   return element.attributes.map(
@@ -101,7 +104,7 @@ export function svelteTypes(manifest: Manifest) {
     const own = [
       ...attributeLines(element),
       ...element.events.map(
-        (event) => `on${event.name}?: (event: Event) => void`
+        (event) => `${key(`on${event.name}`)}?: (event: Event) => void`
       ),
     ]
     return `    "${element.tagName}": NewtProps<${literal(own, "    ")}>`

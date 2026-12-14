@@ -74,7 +74,7 @@
     },
     "packages/elements": {
       // The `exports` map points at `dist`, which knip does not scan.
-      "entry": ["src/button.ts", "src/modal.ts", "src/select-menu.ts"],
+      "entry": ["src/*.ts!"],
       "project": ["src/**/*.ts"],
     },
     // Types only: the `.d.ts` is generated, and `check.ts` is what type-checks it.
