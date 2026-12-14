@@ -1,4 +1,4 @@
-import spawn from "cross-spawn"
+import { spawn } from "cross-spawn"
 import { resolveCommand } from "package-manager-detector/commands"
 import { detect } from "package-manager-detector/detect"
 

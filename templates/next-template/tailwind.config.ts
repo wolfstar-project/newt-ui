@@ -7,7 +7,7 @@ import type { Config } from "tailwindcss"
  * packages/cli/registry/html/tokens.css).
  */
 const newtPreset: Omit<Config, "content"> = {
-  darkMode: ["class"],
+  darkMode: "class",
   theme: {
     extend: {
       colors: {
