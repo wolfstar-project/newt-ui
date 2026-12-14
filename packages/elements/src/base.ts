@@ -1,89 +1,25 @@
-/**
- * The spike's base class: no framework, a shadow root, constructable
- * stylesheets and one render hook. Everything an element needs beyond that is
- * written in the element itself, so the cost of each choice stays visible.
- */
+import { LitElement, unsafeCSS } from "lit"
+import type { CSSResult } from "lit"
 
-const sheets = new Map<string, CSSStyleSheet>()
-
-/** One `CSSStyleSheet` per source string, shared by every shadow root. */
-function sheetFor(css: string): CSSStyleSheet {
-  let sheet = sheets.get(css)
-  if (!sheet) {
-    sheet = new CSSStyleSheet()
-    sheet.replaceSync(css)
-    sheets.set(css, sheet)
-  }
-  return sheet
-}
+/** A registry stylesheet, imported as text, as a Lit `CSSResult`. */
+export const sheet = (text: string): CSSResult => unsafeCSS(text)
 
 /**
- * Adopts the stylesheets, or, where constructable stylesheets do not exist,
- * appends one `<style>` each. The CSS is the same either way.
+ * The base of every element: a Lit element whose shadow root adopts the
+ * registry's own stylesheet. Lit reuses a Declarative Shadow DOM root; a
+ * server-rendered page also needs `@lit-labs/ssr-client`'s hydration support.
  */
-export function adoptStyles(root: ShadowRoot, styles: readonly string[]) {
-  if (
-    "CSSStyleSheet" in globalThis &&
-    "replaceSync" in CSSStyleSheet.prototype &&
-    "adoptedStyleSheets" in root
-  ) {
-    root.adoptedStyleSheets = styles.map(sheetFor)
-    return
-  }
-  for (const css of styles) {
-    const style = document.createElement("style")
-    style.textContent = css
-    root.append(style)
-  }
-}
-
-export abstract class NewtElement extends HTMLElement {
-  /** Stylesheet sources, adopted into every instance's shadow root. */
-  protected abstract readonly styles: readonly string[]
-
-  #rendered = false
-
-  /**
-   * Reuses a shadow root the parser already attached (Declarative Shadow DOM),
-   * so a server-rendered element is upgraded in place instead of throwing.
-   */
-  protected readonly root: ShadowRoot =
-    this.shadowRoot ?? this.attachShadow({ mode: "open" })
-
-  /** Builds the shadow tree, once, the first time the element connects. */
-  protected abstract render(): void
-
-  connectedCallback() {
-    if (this.#rendered) return
-    this.#rendered = true
-    // A Declarative Shadow DOM root arrives with its markup and no adopted
-    // sheets: adopt them, but leave the markup alone.
-    adoptStyles(this.root, this.styles)
-    if (this.root.childElementCount === 0) this.render()
-    this.hydrate()
-  }
-
-  /** Runs after `render()`, or in place of it for a server-rendered root. */
-  protected hydrate(): void {}
-}
+export class NewtElement extends LitElement {}
 
 /** Defines the element unless something already did; safe to import twice. */
 export function define(name: string, ctor: CustomElementConstructor) {
   if (!customElements.get(name)) customElements.define(name, ctor)
 }
 
-/** Reads a boolean attribute. */
-export const flag = (el: Element, name: string) => el.hasAttribute(name)
-
-/** Sets or removes a boolean attribute. */
-export function setFlag(el: Element, name: string, on: boolean) {
-  el.toggleAttribute(name, on)
-}
-
 /** Narrows a value to one of a fixed list, e.g. an attribute to its enum. */
 export function oneOf<const T extends string>(
   list: readonly T[],
-  value: string | null
+  value: string | null | undefined
 ): T | undefined {
   return list.find((item) => item === value)
 }

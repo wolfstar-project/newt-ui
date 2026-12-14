@@ -1,17 +1,27 @@
 # Spike findings: `button`, `modal`, `select-menu`
 
-Scope of issue #140, Phase 1. This records what was built, what was measured and,
-just as important, what was **not** tested. There is no go/no-go in here: the
-open decisions in the plan (distribution, shadow vs light DOM, Lit, old-line
-policy) still need a maintainer, and several of the criteria below need a real
-browser and a screen reader, which this spike did not have.
+Issue #140, Phase 1.
+
+## Phase 0 decisions
+
+Settled by the maintainer on 2026-12-14:
+
+| Question           | Decision                                                                     |
+| ------------------ | ---------------------------------------------------------------------------- |
+| Distribution       | npm only: `@newtui/elements`. `newtui add` stops copying component source.   |
+| Rendering          | Shadow DOM.                                                                  |
+| Base class         | Lit.                                                                         |
+| wolfstar.rocks#658 | Waits. It is looked at only after this rebuild is approved (by @RedStar071). |
+| Types packages     | In this monorepo (assumed from the plan's recommendation; not asked).        |
+
+Still open: whether the old React and Vue registries stay installable from a
+final tag once they are removed.
 
 ## What exists
 
-- `NewtElement` (`src/base.ts`): about 100 lines, no dependencies. A shadow root
-  (reusing a Declarative Shadow DOM root if the parser made one), constructable
-  stylesheets with a `<style>` fallback, a render-once hook, `define()`,
-  `oneOf()` and `part()` helpers.
+- `NewtElement` (`src/base.ts`): a `LitElement`, plus `define()`, `oneOf()`,
+  `sheet()` and `part()` helpers. `NewtFormElement` (`src/form.ts`) adds form
+  association: value, validity, disabled fieldsets, reset and restore.
 - `<newt-button>`: shadow DOM around the registry's `.newt-btn` markup,
   form-associated, with `type="submit|reset"`, the loading state of `button.js`
   and `disabled` handling.
@@ -33,18 +43,17 @@ browser and a screen reader, which this spike did not have.
 ## Measured
 
 `pnpm --filter @newtui/elements build` (tsdown, minified, CSS embedded as an
-unminified string), sizes as printed by the build:
+unminified string), sizes as printed by the build. `lit` is a dependency and is
+not included: it is loaded once for the whole library.
 
 | Entry         | Size    | gzip   |
 | ------------- | ------- | ------ |
-| `button`      | 9.0 kB  | 3.1 kB |
-| `modal`       | 8.5 kB  | 2.9 kB |
-| `select-menu` | 17.9 kB | 5.6 kB |
-| shared `base` | 0.8 kB  | 0.5 kB |
+| `button`      | 8.6 kB  | 2.9 kB |
+| `modal`       | 8.8 kB  | 3.1 kB |
+| `select-menu` | 17.3 kB | 5.5 kB |
 
 Most of each file is the component stylesheet, so a CSS minifier would help
-more than any choice of base class. This says nothing yet about Lit, because no
-Lit variant was built.
+more than anything else.
 
 ## Learned while building
 
@@ -86,21 +95,17 @@ Lit variant was built.
 | Criterion                                  | Status                                                                                                                                                                                                |
 | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Screen readers (VoiceOver, NVDA, JAWS)     | Not tested. Roles and states follow the registry markup, but `aria-describedby` (modal), the listbox label and `aria-invalid` (select-menu) are not carried over, and none of it was verified by ear. |
-| Real focus trap / `inert` / Escape         | Not tested: relies on the browser's `<dialog>`. Declarative Shadow DOM reuse in `base.ts` only covers upgrade after parse.                                                                            |
+| Real focus trap / `inert` / Escape         | Not tested: relies on the browser's `<dialog>`. Server-rendered roots need `@lit-labs/ssr-client` hydration support.                                                                                  |
 | Popover API, anchor positioning            | Not used. `select-menu` still uses the registry's absolute positioning plus a manual flip.                                                                                                            |
 | Collision-aware positioning                | Only above/below; no horizontal flip, no scroll-parent handling.                                                                                                                                      |
 | SSR / Declarative Shadow DOM in Nuxt, Next | Not tested. The base class tolerates a pre-attached root, but no server renders one yet.                                                                                                              |
 | `::part()` surface                         | Part names are set; no consumer styling was tried.                                                                                                                                                    |
-| Lit vs hand-rolled                         | Only the hand-rolled base was built. No comparison exists.                                                                                                                                            |
-| Shadow vs light DOM                        | Only shadow DOM was built. No light DOM variant exists to compare.                                                                                                                                    |
 | Form submission, `FormData`, autofill      | Only against stubs.                                                                                                                                                                                   |
 | Framework interop (React 19, Vue, Svelte)  | Not tried; no types package exists yet.                                                                                                                                                               |
 
 ## Suggested next steps
 
-1. Maintainers answer the Phase 0 questions on the issue.
-2. Add a browser test runner and re-run these tests there; fix what breaks.
-3. Build the Lit and light DOM variants for at least `modal`, and compare with the
-   numbers above, before choosing.
-4. Test the three elements with a screen reader on at least one platform.
-5. Only then decide go/no-go for Phase 2.
+1. Add a browser test runner to CI and run these tests there.
+2. Test the overlays and form controls with a screen reader on at least one
+   platform.
+3. Verify server rendering with `@lit-labs/ssr` and its hydration support.
