@@ -30,6 +30,9 @@
       "outputs": ["dist/**"],
     },
     "dev": { "cache": false, "persistent": true },
+    // Writes `.nuxt/`, which the Nuxt template's `tsconfig.json` extends. It
+    // loads `@newtui/nuxt` from its `dist/`, so it cannot run on install.
+    "dev:prepare": { "dependsOn": ["^build"], "cache": false },
 
     /*
      * Lint and format run once over the whole repo rather than once per
@@ -45,7 +48,8 @@
     "//#lint": {
       // Type-aware rules resolve `@newtui/elements` through its `dist/`, so the
       // package has to be built before oxlint reads the modules that import it.
-      "dependsOn": ["@newtui/elements#build"],
+      // They also read the Nuxt template's generated `tsconfig.json`.
+      "dependsOn": ["@newtui/elements#build", "nuxt-template#dev:prepare"],
       "inputs": [
         ".oxlintrc.json",
         "tooling/oxc/**",
@@ -64,7 +68,7 @@
     },
     "//#lint:fix": {
       "cache": false,
-      "dependsOn": ["@newtui/elements#build"],
+      "dependsOn": ["@newtui/elements#build", "nuxt-template#dev:prepare"],
     },
     "//#format:check": {
       "inputs": [

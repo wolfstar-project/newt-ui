@@ -78,7 +78,7 @@ pnpm format               # oxfmt --write everywhere
 pnpm format:check         # oxfmt --check
 pnpm quality              # turbo: lint + format:check, both cached
 pnpm quality:fix          # turbo: lint:fix + format
-pnpm knip                 # unused files/exports/dependencies
+pnpm knip                 # builds what the templates need, then unused files/dependencies
 pnpm test                 # turbo: unit tests (per package)
 pnpm --filter newtui test # one package's tests
 pnpm --filter @newtui/elements gen  # custom-elements.json and the types packages

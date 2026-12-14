@@ -10,7 +10,7 @@
     "dev": "turbo run dev --parallel",
     "format": "oxfmt -c tooling/oxc/.oxfmtrc.json --ignore-path .oxfmtignore .",
     "format:check": "oxfmt -c tooling/oxc/.oxfmtrc.json --ignore-path .oxfmtignore --check .",
-    "knip": "knip",
+    "knip": "turbo run dev:prepare && knip",
     "lint": "oxlint .",
     "lint:ci": "turbo run //#lint //#format:check",
     "lint:fix": "oxlint --fix .",
