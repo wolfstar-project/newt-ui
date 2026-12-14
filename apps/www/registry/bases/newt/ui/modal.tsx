@@ -1,98 +1,167 @@
 "use client"
 
+import { cva, type VariantProps } from "class-variance-authority"
+import { Dialog as DialogPrimitive } from "radix-ui"
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
-type ModalContextValue = {
-  close: () => void
-  titleId: string
-}
+/*
+ * Radix owns the behaviour: open state, the focus trap, Escape and outside
+ * press, scroll lock, hiding the page from screen readers, and giving focus
+ * back to the trigger. Only the look is newt/ui's.
+ */
+const Modal = DialogPrimitive.Root
 
-const ModalContext = React.createContext<ModalContextValue | null>(null)
+/*
+ * It has no look of its own. Pass `asChild` to put the state on your own
+ * button: `<ModalTrigger asChild><Button>Open</Button></ModalTrigger>`.
+ * Focus returns to the trigger when the modal closes. A modal opened from
+ * state alone has no trigger, so pass `onCloseAutoFocus` to `ModalContent`
+ * to say where focus goes.
+ */
+const ModalTrigger = DialogPrimitive.Trigger
 
-function useModalContext() {
-  const ctx = React.useContext(ModalContext)
-  if (!ctx) {
-    throw new Error("Modal components must be rendered inside <Modal>")
-  }
-  return ctx
-}
+/**
+ * Closes the modal when activated. Wrap a Button with `asChild` to keep its styling:
+ * `<ModalClose asChild><Button variant="secondary">Cancel</Button></ModalClose>`
+ */
+const ModalClose = DialogPrimitive.Close
 
-export interface ModalProps extends React.ComponentProps<"div"> {
-  /** Whether the modal is shown. */
-  open?: boolean
-  /** Called with `false` when the overlay is clicked, Escape is pressed or a ModalClose is activated. */
-  onOpenChange?: (open: boolean) => void
-}
-
-const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
-  ({ className, open = false, onOpenChange, children, ...props }, ref) => {
-    const titleId = React.useId()
-    const close = React.useCallback(() => onOpenChange?.(false), [onOpenChange])
-
-    React.useEffect(() => {
-      if (!open) return
-      const onKeyDown = (e: KeyboardEvent) => {
-        if (e.key === "Escape") close()
-      }
-      document.addEventListener("keydown", onKeyDown)
-      return () => document.removeEventListener("keydown", onKeyDown)
-    }, [open, close])
-
-    if (!open) return null
-
-    return (
-      <ModalContext.Provider value={{ close, titleId }}>
-        <div
-          data-state="open"
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) close()
-          }}
-        >
-          <div
-            ref={ref}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby={titleId}
-            className={cn(
-              "w-[440px] max-w-[90vw] rounded-lg bg-newt-bg-elevated shadow-elevation-high",
-              className
-            )}
-            {...props}
-          >
-            {children}
-          </div>
-        </div>
-      </ModalContext.Provider>
-    )
+/*
+ * The panel is centred with `inset-0` and `m-auto`, not with a transform, so
+ * the open and close animations can scale it freely. It keeps a 24px margin to
+ * the viewport and never grows past its height: `ModalBody` scrolls instead.
+ * A `<form>` child is `display: contents`, so a form around the body and the
+ * footer changes nothing. Another wrapper keeps the body from shrinking; then
+ * the whole panel scrolls, and nothing is cut off.
+ * Opening fades and scales up from 0.95 in `--newt-duration-slow`; closing
+ * plays it backwards in `--newt-duration-fast`, and the primitive keeps the
+ * panel mounted until the animation ends. Reduced motion turns both off.
+ */
+const modalContentVariants = cva(
+  "fixed inset-0 z-[100] m-auto box-border flex h-fit w-[calc(100%-2*var(--newt-space-6))] flex-col overflow-y-auto overflow-x-hidden rounded-[var(--newt-radius-lg)] pb-[var(--newt-space-4)] border border-solid border-newt-border-subtle bg-newt-bg-floating text-newt-text-secondary shadow-elevation-high outline-none [&>form]:contents data-[state=open]:animate-[newt-modal-in_var(--newt-duration-slow)_var(--newt-ease-overlay)] data-[state=closed]:animate-[newt-modal-out_var(--newt-duration-fast)_var(--newt-ease-overlay)_forwards] motion-reduce:data-[state=open]:animate-none motion-reduce:data-[state=closed]:animate-none",
+  {
+    variants: {
+      /* Each width is a maximum; a narrower viewport gets a narrower panel. */
+      size: {
+        sm: "max-h-[min(720px,calc(100%-2*var(--newt-space-6)))] max-w-[400px]",
+        md: "max-h-[min(800px,calc(100%-2*var(--newt-space-6)))] max-w-[480px]",
+        lg: "max-h-[calc(100%-2*var(--newt-space-6))] max-w-[680px]",
+      },
+    },
+    defaultVariants: { size: "md" },
   }
 )
-Modal.displayName = "Modal"
+
+type ModalSize = NonNullable<VariantProps<typeof modalContentVariants>["size"]>
+
+const overlayClassName =
+  "fixed inset-0 z-[100] bg-newt-overlay data-[state=open]:animate-[newt-modal-overlay-in_var(--newt-duration-slow)_var(--newt-ease-overlay)] data-[state=closed]:animate-[newt-modal-overlay-out_var(--newt-duration-fast)_var(--newt-ease-overlay)_forwards] motion-reduce:data-[state=open]:animate-none motion-reduce:data-[state=closed]:animate-none"
+
+/* `scale` leaves `transform` free for a caller that positions the panel. */
+const keyframes = `
+@keyframes newt-modal-in { from { opacity: 0; scale: 0.95; } }
+@keyframes newt-modal-out { to { opacity: 0; scale: 0.95; } }
+@keyframes newt-modal-overlay-in { from { opacity: 0; } }
+@keyframes newt-modal-overlay-out { to { opacity: 0; } }`
+
+type ModalContentProps = React.ComponentPropsWithoutRef<
+  typeof DialogPrimitive.Content
+> & {
+  /**
+   * The panel's maximum width: `sm` 400px, `md` 480px, `lg` 680px.
+   * @default "md"
+   */
+  size?: ModalSize
+  /**
+   * The element the overlay and panel are portalled into. Defaults to
+   * `document.body`. A modal opened below a `DirectionProvider` or a themed
+   * wrapper passes that element, so it keeps the direction and the palette.
+   */
+  container?: React.ComponentProps<typeof DialogPrimitive.Portal>["container"]
+}
+
+const ModalContent = React.forwardRef<
+  React.ComponentRef<typeof DialogPrimitive.Content>,
+  ModalContentProps
+>(({ className, children, container, size = "md", ...props }, ref) => (
+  <DialogPrimitive.Portal container={container}>
+    <style>{keyframes}</style>
+    <DialogPrimitive.Overlay className={overlayClassName} />
+    <DialogPrimitive.Content
+      ref={ref}
+      data-size={size}
+      className={cn(modalContentVariants({ size }), className)}
+      {...props}
+    >
+      {children}
+    </DialogPrimitive.Content>
+  </DialogPrimitive.Portal>
+))
+ModalContent.displayName = "ModalContent"
 
 const ModalHeader = React.forwardRef<
   HTMLDivElement,
   React.ComponentProps<"div">
->(({ className, ...props }, ref) => {
-  const { titleId } = useModalContext()
-  return (
-    <div
-      ref={ref}
-      id={titleId}
-      className={cn("px-4 pt-4 text-xl font-semibold", className)}
-      {...props}
-    />
-  )
-})
+>(({ className, ...props }, ref) => (
+  <div
+    ref={ref}
+    className={cn(
+      "flex shrink-0 flex-col gap-[var(--newt-space-2)] break-words px-[var(--newt-space-6)] pb-[var(--newt-space-2)] pt-[var(--newt-space-6)]",
+      className
+    )}
+    {...props}
+  />
+))
 ModalHeader.displayName = "ModalHeader"
 
+/** The dialog's accessible name. Give it real text. */
+const ModalTitle = React.forwardRef<
+  React.ComponentRef<typeof DialogPrimitive.Title>,
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>
+>(({ className, ...props }, ref) => (
+  <DialogPrimitive.Title
+    ref={ref}
+    className={cn(
+      "m-0 text-[length:var(--newt-font-size-lg)] font-[number:var(--newt-font-weight-semibold)] leading-[var(--newt-line-height-tight)] text-newt-text-primary",
+      className
+    )}
+    {...props}
+  />
+))
+ModalTitle.displayName = "ModalTitle"
+
+/**
+ * Radix links it to the dialog with `aria-describedby`. A modal without one
+ * passes `aria-describedby={undefined}` to `ModalContent` to say so.
+ */
+const ModalDescription = React.forwardRef<
+  React.ComponentRef<typeof DialogPrimitive.Description>,
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Description>
+>(({ className, ...props }, ref) => (
+  <DialogPrimitive.Description
+    ref={ref}
+    className={cn(
+      "m-0 text-[length:var(--newt-font-size-md)] font-[number:var(--newt-font-weight-normal)] leading-[var(--newt-line-height-tight)] text-newt-text-secondary",
+      className
+    )}
+    {...props}
+  />
+))
+ModalDescription.displayName = "ModalDescription"
+
+/*
+ * The part that scrolls when the panel reaches the viewport height. The header
+ * and the footer keep their size. A form that wraps the body and the footer
+ * needs nothing: a form child of the panel is `display: contents`.
+ */
 const ModalBody = React.forwardRef<HTMLDivElement, React.ComponentProps<"div">>(
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
       className={cn(
-        "p-4 text-sm leading-5 text-newt-text-secondary",
+        "min-h-0 flex-[0_1_auto] overflow-y-auto overscroll-contain break-words px-[var(--newt-space-6)] pb-[var(--newt-space-2)] pt-[var(--newt-space-4)] text-[length:var(--newt-font-size-md)] leading-[var(--newt-line-height-tight)] text-newt-text-secondary",
         className
       )}
       {...props}
@@ -108,7 +177,7 @@ const ModalFooter = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "flex justify-end gap-2 rounded-b-lg bg-newt-bg-surface p-4",
+      "flex shrink-0 flex-wrap justify-end gap-[var(--newt-space-2)] px-[var(--newt-space-6)] pb-0 pt-[var(--newt-space-4)]",
       className
     )}
     {...props}
@@ -116,45 +185,16 @@ const ModalFooter = React.forwardRef<
 ))
 ModalFooter.displayName = "ModalFooter"
 
-export interface ModalCloseProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  /** Render the child element instead of a button, injecting the click handler. */
-  asChild?: boolean
+export {
+  Modal,
+  ModalTrigger,
+  ModalContent,
+  ModalHeader,
+  ModalTitle,
+  ModalDescription,
+  ModalBody,
+  ModalFooter,
+  ModalClose,
+  modalContentVariants,
 }
-
-/**
- * Closes the modal when activated. Wrap a Button with `asChild` to keep its styling:
- * `<ModalClose asChild><Button variant="secondary">Cancel</Button></ModalClose>`
- */
-const ModalClose = React.forwardRef<HTMLButtonElement, ModalCloseProps>(
-  ({ asChild, onClick, children, ...props }, ref) => {
-    const { close } = useModalContext()
-    const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-      onClick?.(e)
-      if (!e.defaultPrevented) close()
-    }
-    if (asChild && React.isValidElement(children)) {
-      // SAFETY: asChild renders an arbitrary child element and must inject an
-      // onClick handler; React.isValidElement only narrows to
-      // ReactElement<unknown>, so the caller-supplied element's prop shape
-      // can't be verified from ReactNode alone.
-      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-      const child = children as React.ReactElement<{
-        onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void
-      }>
-      return React.cloneElement(child, {
-        onClick: (e: React.MouseEvent<HTMLButtonElement>) => {
-          child.props.onClick?.(e)
-          handleClick(e)
-        },
-      })
-    }
-    return (
-      <button ref={ref} type="button" onClick={handleClick} {...props}>
-        {children}
-      </button>
-    )
-  }
-)
-ModalClose.displayName = "ModalClose"
-
-export { Modal, ModalHeader, ModalBody, ModalFooter, ModalClose }
+export type { ModalContentProps, ModalSize }

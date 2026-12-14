@@ -52,17 +52,28 @@ import {
 } from "../utils/preset.js"
 import { promptConfirm, promptSelect, promptText } from "../utils/prompts.js"
 import {
+  DARK_SELECTOR_PRESETS,
+  DEFAULT_DARK_SELECTOR,
   detectTailwindMajor,
+  findTailwindEntry,
+  loadsTailwind,
   renderItemCss,
+  resolveDarkSelector,
   tailwindPreamble,
+  tailwindV3DarkMode,
   type TailwindMajor,
 } from "../utils/tailwind.js"
 import { scaffoldTemplate, templateDefaults } from "../utils/templates.js"
 import { getTokensCssBlock, TOKENS_MARKER } from "../utils/tokens.js"
+import {
+  barrelFileName,
+  componentsOption,
+  stringLiteral,
+  updateNuxtConfig,
+  type NuxtBarrels,
+} from "../utils/updaters/update-nuxt-config.js"
 import { updatePresetCss } from "../utils/updaters/update-preset.js"
-
-/** The registry item that carries the design tokens. */
-const THEME_ITEM = "theme-newt"
+import { THEME_ITEM } from "../utils/updaters/update-theme-names.js"
 
 export interface InitOptions {
   cwd: string
@@ -70,6 +81,8 @@ export interface InitOptions {
   defaults: boolean
   skipInstall: boolean
   css?: string
+  /** `class`, `data-theme`, `media` or a literal selector for dark tokens. */
+  darkSelector?: string
   framework?: Framework
   bundler?: Bundler
   registry?: string
@@ -222,6 +235,7 @@ async function buildDefaults(
       baseColor: "neutral",
       cssVariables: true,
       prefix: "",
+      darkSelector: options.darkSelector ?? DEFAULT_DARK_SELECTOR,
     },
     aliases: {
       components: DEFAULT_COMPONENTS,
@@ -301,6 +315,20 @@ async function promptForConfig(
     `Where is your ${highlighter.info("global CSS")} file?`,
     frameworkDefaults.tailwind.css
   )
+  const darkSelector =
+    options.darkSelector ??
+    (await promptSelect(
+      `How does your app switch to ${highlighter.info("dark mode")}?`,
+      [
+        { value: "class", label: `A class (${DARK_SELECTOR_PRESETS.class})` },
+        {
+          value: "data-theme",
+          label: `An attribute (${DARK_SELECTOR_PRESETS["data-theme"]})`,
+        },
+        { value: "media", label: "The system preference" },
+      ],
+      frameworkDefaults.tailwind.darkSelector ?? DEFAULT_DARK_SELECTOR
+    ))
   const components = await promptText(
     `Configure the import alias for ${highlighter.info("components")}:`,
     frameworkDefaults.aliases.components
@@ -320,6 +348,7 @@ async function promptForConfig(
       ...frameworkDefaults.tailwind,
       config: tailwindConfig,
       css: tailwindCss,
+      darkSelector,
     },
     aliases: {
       ...frameworkDefaults.aliases,
@@ -387,28 +416,71 @@ async function runInit(
     options.registry,
     config.style
   )
+  const darkSelector = config.tailwind.darkSelector
+  /*
+   * A token file of its own (`newt.css` next to an app's `main.css`) must not
+   * load Tailwind a second time: the preamble only goes into a new stylesheet
+   * when nothing else in the project already loads Tailwind.
+   */
+  const tailwindEntry =
+    existingCss.length === 0 || !loadsTailwind(existingCss)
+      ? await findTailwindEntry(cwd, cssPath)
+      : undefined
   if (existingCss.includes(TOKENS_MARKER)) {
     cssSpinner.stop(
-      `${relativePath(cwd, cssPath)} already contains newt tokens, skipped.`
+      `${relativePath(cwd, cssPath)} already contains newt tokens, skipped. Run ${highlighter.info("npx newtui tokens")} to add the ones it is missing.`
     )
   } else {
     const header =
-      existingCss.length === 0 ? tailwindPreamble(major) : existingCss
+      existingCss.length === 0 && tailwindEntry === undefined
+        ? tailwindPreamble(major)
+        : existingCss
+    const tokens = await tokensCssBlock(theme, major, darkSelector)
     await writeFileAt(
       cssPath,
-      header.replace(/\s*$/, "\n") + (await tokensCssBlock(theme, major))
+      header.length === 0
+        ? tokens.replace(/^\n+/, "")
+        : header.replace(/\s*$/, "\n") + tokens
     )
     cssSpinner.stop(
       `Added tokens to ${highlighter.info(relativePath(cwd, cssPath))} (Tailwind v${major}).`
     )
+    if (tailwindEntry !== undefined) {
+      logger.info(
+        `${highlighter.info(relativePath(cwd, tailwindEntry))} already loads Tailwind, so ${relativePath(cwd, cssPath)} does not. Import it from there, after Tailwind: ${highlighter.info(`@import "${importPath(tailwindEntry, cssPath)}";`)}`
+      )
+    }
   }
+
+  /* the stylesheet the app has to load: Tailwind's entry when it is not ours */
+  const stylesheetEntry =
+    tailwindEntry === undefined
+      ? config.tailwind.css
+      : relativePath(cwd, tailwindEntry)
 
   // preset overrides, after the tokens they override
   if (options.preset) {
-    const kind = await updatePresetCss(cssPath, options.preset)
+    const kind = await updatePresetCss(
+      cssPath,
+      options.preset,
+      resolveDarkSelector(darkSelector)
+    )
     logger.success(
       `${kind === "replaced" ? "Replaced" : "Added"} the preset block in ${relativePath(cwd, cssPath)}.`
     )
+  }
+
+  // nuxt.config: keep the barrels `add` writes out of Nuxt's component scan
+  const isNuxt =
+    config.framework === "vue" && (config.bundler ?? DEFAULT_BUNDLER) === "nuxt"
+  const barrels = isNuxt ? await updateNuxtConfig(config) : undefined
+  const barrelsIn = `${barrelFileName(config.typescript)} barrels in ${relativePath(cwd, config.resolvedPaths.ui)}`
+  if (barrels?._tag === "Edited") {
+    logger.success(
+      `Added the components option to ${highlighter.info(barrels.file)}. Nuxt now skips the ${barrelsIn}.`
+    )
+  } else if (barrels?._tag === "AlreadyIgnored") {
+    logger.info(`${barrels.file} already ignores the ${barrelsIn}, skipped.`)
   }
 
   // dependencies
@@ -424,14 +496,13 @@ async function runInit(
     config.framework,
     config.tailwind.config,
     major,
-    theme
+    theme,
+    darkSelector
   )
-  if (config.framework === "vue") {
-    if ((config.bundler ?? DEFAULT_BUNDLER) === "nuxt") {
-      printNuxtInstructions(config.tailwind.css)
-    } else {
-      printViteInstructions(config.tailwind.css)
-    }
+  if (barrels !== undefined) {
+    printNuxtInstructions(stylesheetEntry, barrels, barrelsIn)
+  } else if (config.framework === "vue") {
+    printViteInstructions(stylesheetEntry)
   }
 }
 
@@ -458,11 +529,21 @@ async function fetchTheme(
   }
 }
 
+/** A relative `@import` path from one stylesheet to another. */
+function importPath(from: string, to: string): string {
+  const relative = path
+    .relative(path.dirname(from), to)
+    .split(path.sep)
+    .join("/")
+  return relative.startsWith(".") ? relative : `./${relative}`
+}
+
 async function tokensCssBlock(
   theme: RegistryItem | null,
-  major: TailwindMajor
+  major: TailwindMajor,
+  darkSelector: string | undefined
 ): Promise<string> {
-  const rendered = theme ? renderItemCss(theme, major) : ""
+  const rendered = theme ? renderItemCss(theme, major, darkSelector) : ""
   if (rendered.length > 0) {
     return [
       "",
@@ -471,20 +552,21 @@ async function tokensCssBlock(
     ].join("\n")
   }
   // Offline fallback: the `:root` block shipped inside this package.
-  return getTokensCssBlock()
+  return getTokensCssBlock(darkSelector)
 }
 
 function printTailwindInstructions(
   framework: Framework,
   tailwindConfig: string,
   major: TailwindMajor,
-  theme: RegistryItem | null
+  theme: RegistryItem | null,
+  darkSelector: string | undefined
 ): void {
   logger.log(highlighter.bold("Tailwind setup"))
 
   if (major === 4) {
     logger.log(
-      `Nothing else to configure — Tailwind v4 reads the ${highlighter.info("@theme")} block just written to your stylesheet, which is what generates ${highlighter.info("bg-newt-bg-elevated")}, ${highlighter.info("rounded-md")} and the rest.`
+      `Nothing else to configure — Tailwind v4 reads the ${highlighter.info("@theme")} block just written to your stylesheet, which is what generates ${highlighter.info("bg-newt-bg-elevated")}, ${highlighter.info("shadow-elevation-high")} and the rest. It maps only newt names, so your own ${highlighter.info("rounded-*")} and ${highlighter.info("font-*")} scale is left as it is.`
     )
     if (!theme) {
       logger.warn(
@@ -514,7 +596,7 @@ function printTailwindInstructions(
     highlighter.dim(`  import type { Config } from "tailwindcss"
 
   const newtPreset = {
-    darkMode: ["class"],
+    darkMode: ${tailwindV3DarkMode(darkSelector)},
     theme: { extend: ${JSON.stringify(extend, null, 2).split("\n").join("\n    ")} },
   } satisfies Omit<Config, "content">
 
@@ -526,7 +608,11 @@ function printTailwindInstructions(
   )
 }
 
-function printNuxtInstructions(css: string): void {
+function printNuxtInstructions(
+  css: string,
+  barrels: NuxtBarrels,
+  barrelsIn: string
+): void {
   const cssAlias = toNuxtCssAlias(css)
   logger.log(highlighter.bold("Nuxt setup"))
   logger.log(
@@ -540,9 +626,58 @@ function printNuxtInstructions(css: string): void {
     vite: { plugins: [tailwindcss()] },
   })`)
   )
+  if (barrels._tag === "Manual") printBarrelInstructions(barrels, barrelsIn)
   logger.log(
     highlighter.dim(
       "  Tip: @newtui/nuxt auto-imports every component in your ui directory — see https://newtui.dev"
+    )
+  )
+}
+
+/**
+ * `init` only edits a `nuxt.config` it can edit without guessing. Everything
+ * else gets the exact text to add, and the reason it is needed.
+ */
+function printBarrelInstructions(
+  barrels: Extract<NuxtBarrels, { _tag: "Manual" }>,
+  /** For example "index.ts barrels in app/components/ui". */
+  barrelsIn: string
+): void {
+  const file = highlighter.info(barrels.file)
+  logger.log(
+    `Nuxt reads the ${barrelsIn} as components too. It then warns that two files resolve to the same name (NUXT_B3011).`
+  )
+  if (barrels.reason === "components-option") {
+    logger.log(
+      `${file} already sets ${highlighter.info("components")}, so init left it unchanged. Add this to the entry for your components directory:`
+    )
+    logger.log(highlighter.dim(`  ignore: [${stringLiteral(barrels.ignore)}]`))
+    return
+  }
+  if (barrels.reason === "missing-file") {
+    logger.log(`Create ${file} with:`)
+    const option = componentsOption(barrels.ignore)
+      .split("\n")
+      .map((line) => `    ${line}`)
+      .join("\n")
+    logger.log(
+      highlighter.dim(`  export default defineNuxtConfig({\n${option},\n  })`)
+    )
+    return
+  }
+  if (barrels.reason === "spread") {
+    logger.log(
+      `${file} spreads another object into its config, so init left it unchanged. If that object sets ${highlighter.info("components")}, add the ignore there. Otherwise add this option after the spread:`
+    )
+  } else {
+    logger.log(`init could not edit ${file} safely. Add this option to it:`)
+  }
+  logger.log(
+    highlighter.dim(
+      `${componentsOption(barrels.ignore)},`
+        .split("\n")
+        .map((line) => `  ${line}`)
+        .join("\n")
     )
   )
 }

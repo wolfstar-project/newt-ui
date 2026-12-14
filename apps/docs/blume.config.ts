@@ -1,3 +1,4 @@
+import type { AstroIntegration } from "astro"
 import { defineConfig } from "blume"
 import type { ComponentMarkdown } from "blume"
 import { z } from "zod"
@@ -82,10 +83,13 @@ const installation: ComponentMarkdown = ({ props }) => {
   if (meta === undefined) return null
   const react = targetPaths("react", meta)
   const vue = targetPaths("vue", meta)
+  const reactPackages = meta.dependencies.join(", ")
+  const vuePackages = meta.vueDependencies.join(", ")
+  const perFramework = `React: ${reactPackages || "none"}. Vue: ${vuePackages || "none"}.`
   const dependencies =
-    meta.dependencies.length > 0
-      ? `\n\nnpm dependencies: ${meta.dependencies.join(", ")}.`
-      : ""
+    reactPackages === "" && vuePackages === ""
+      ? ""
+      : `\n\nnpm dependencies: ${reactPackages === vuePackages ? `${reactPackages}.` : perFramework}`
   const registryDependencies =
     meta.registryDependencies.length > 0
       ? ` Registry dependencies, installed with it: ${meta.registryDependencies.join(", ")}.`
@@ -122,11 +126,19 @@ const tokensNote: ComponentMarkdown = ({ props }) => {
   return `${meta.title} reads its colours, radii and motion from the \`--newt-*\` tokens. Override a token rather than editing the component.`
 }
 
-const PmTabsProps = z.object({ cmd: z.string() })
+const PmTabsProps = z.union([
+  z.object({ cmd: z.string() }),
+  z.object({ install: z.string() }),
+])
 
 const pmTabs: ComponentMarkdown = ({ props }) => {
   const parsed = PmTabsProps.safeParse(props)
-  return parsed.success ? `\`\`\`bash\nnpx ${parsed.data.cmd}\n\`\`\`` : null
+  if (!parsed.success) return null
+  const line =
+    "cmd" in parsed.data
+      ? `npx ${parsed.data.cmd}`
+      : `npm install ${parsed.data.install}`
+  return `\`\`\`bash\n${line}\n\`\`\``
 }
 
 const pathTabs: ComponentMarkdown = ({ children }) =>
@@ -202,6 +214,24 @@ const componentIndex: ComponentMarkdown = () =>
     .filter(Boolean)
     .join("\n\n")
 
+/* ------------------------------------------------------------------ *
+ * One copy of each primitive library
+ *
+ * The demo frames and the registry's `DirectionProvider` set the direction
+ * of the Radix and Reka primitives through their providers. A provider
+ * reaches a primitive only through the same module copy, so Vite resolves
+ * one copy of each, whichever workspace the import comes from. Blume passes
+ * no Vite options of its own; an Astro integration is its hook for them.
+ * ------------------------------------------------------------------ */
+const onePrimitiveCopy: AstroIntegration = {
+  name: "newt-ui:one-primitive-copy",
+  hooks: {
+    "astro:config:setup": ({ updateConfig }) => {
+      updateConfig({ vite: { resolve: { dedupe: ["radix-ui", "reka-ui"] } } })
+    },
+  },
+}
+
 export default defineConfig({
   title: SITE.name,
   description: SITE.tagline,
@@ -268,13 +298,16 @@ export default defineConfig({
   seo: {
     og: {
       logo: "/logo.svg",
-      /* The `--newt-*` dark palette, spelled out: the card has no cascade. */
+      /*
+       * The `--newt-*` dark palette, spelled out: the card has no cascade.
+       * The border token is translucent, so this is it laid over bg-base.
+       */
       palette: {
         accent: "#5865f2",
-        background: "#1e1f22",
-        foreground: "#f2f3f5",
-        muted: "#949ba4",
-        border: "#3f4147",
+        background: "#2c2d32",
+        foreground: "#ffffff",
+        muted: "#abacb2",
+        border: "#414248",
       },
       titles: {
         "/blocks": "Blocks",
@@ -292,6 +325,7 @@ export default defineConfig({
   redirects: [
     { from: "/colors", to: "/docs/colors" },
     { from: "/docs/changelog", to: "/changelog" },
+    { from: "/docs/directory", to: "/docs/cli#add-third-party" },
     {
       from: "/docs/changelog/2026-08-components-rework",
       to: "/changelog/2026-08-components-rework",
@@ -301,6 +335,8 @@ export default defineConfig({
       to: "/changelog/2026-08-npm-oidc",
     },
   ],
+
+  integrations: [onePrimitiveCopy],
 
   deployment: { site: SITE.url },
 })

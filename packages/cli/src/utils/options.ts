@@ -17,6 +17,7 @@ export const COMMANDS = [
   "migrate",
   "apply",
   "preset",
+  "tokens",
 ] as const
 export type CommandName = (typeof COMMANDS)[number]
 
@@ -55,6 +56,7 @@ export const STRING_FLAGS = [
   "client",
   "css",
   "cwd",
+  "dark-selector",
   "framework",
   "path",
   "preset",

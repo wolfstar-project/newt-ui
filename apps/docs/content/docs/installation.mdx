@@ -128,7 +128,11 @@ components/ui/button/Button.vue     add button
 components/ui/button/index.ts
 
 components/ui/modal/Modal.vue       add modal badge
+components/ui/modal/ModalTrigger.vue
+components/ui/modal/ModalContent.vue
 components/ui/modal/ModalHeader.vue
+components/ui/modal/ModalTitle.vue
+components/ui/modal/ModalDescription.vue
 components/ui/modal/ModalBody.vue
 components/ui/modal/ModalFooter.vue
 components/ui/modal/ModalClose.vue
@@ -214,12 +218,15 @@ stylesheets.
 -f, --framework <name> react or vue (init, list)
 -b, --bundler <name>   the Vue build tool: nuxt or vite (init)
     --css <path>       path to your global css file (init)
+    --dark-selector <s>  where dark tokens go: class, data-theme, media
+                       or a selector (init; default class)
     --skip-install     skip installing dependencies (init, add)
 -o, --overwrite        overwrite existing files (add)
 -a, --all              add every available component (add)
 -p, --path <path>      the path to add the component to (add)
 -t, --type <type>      filter by registry item type (list)
     --json             output as JSON (list)
+    --dry-run          report what would change, write nothing (tokens)
     --legacy           use the HTML/CSS CLI (same as newtui-html)
 -h, --help             display the help
 -v, --version          display the version number
@@ -228,9 +235,10 @@ stylesheets.
 `--registry` overrides where items are fetched from, and so does the
 `NEWT_REGISTRY_URL` environment variable. The defaults are
 `https://newtui.dev/r` for React and `https://newtui.dev/vue/r` for Vue. Beyond
-`init` and `add` there are two more commands: `list`, which prints the registry,
-and `diff`, which compares a component you have against the one the registry
-currently ships.
+`init` and `add` there are three more commands: `list`, which prints the
+registry; `diff`, which compares a component you have against the one the
+registry currently ships; and `tokens`, which adds the theme names your
+stylesheet is missing.
 
 [The button page](/docs/components/button) is the shortest way to see what one
 of these files looks like once it is in your project. The registry, both CLIs

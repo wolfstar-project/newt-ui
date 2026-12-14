@@ -3,12 +3,100 @@ import type { Registry } from "@/registry/schema"
 
 export const examples: Registry = [
   {
+    name: "accordion-demo",
+    type: "registry:example",
+    registryDependencies: ["accordion"],
+    files: [
+      {
+        path: "examples/accordion-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "accordion-multiple-demo",
+    type: "registry:example",
+    registryDependencies: ["accordion"],
+    files: [
+      {
+        path: "examples/accordion-multiple-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "accordion-custom-title-demo",
+    type: "registry:example",
+    registryDependencies: ["accordion", "badge"],
+    files: [
+      {
+        path: "examples/accordion-custom-title-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "action-row-demo",
     type: "registry:example",
-    registryDependencies: ["action-row"],
+    registryDependencies: ["action-row", "button"],
     files: [
       {
         path: "examples/action-row-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "ai-chat-demo",
+    type: "registry:example",
+    registryDependencies: ["ai-chat"],
+    files: [
+      {
+        path: "examples/ai-chat-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "alert-demo",
+    type: "registry:example",
+    registryDependencies: ["alert", "button"],
+    files: [
+      {
+        path: "examples/alert-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "alert-actions-demo",
+    type: "registry:example",
+    registryDependencies: ["alert", "button"],
+    files: [
+      {
+        path: "examples/alert-actions-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "alert-dismissible-demo",
+    type: "registry:example",
+    registryDependencies: ["alert", "button"],
+    files: [
+      {
+        path: "examples/alert-dismissible-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "app-invite-demo",
+    type: "registry:example",
+    registryDependencies: ["app-invite", "button"],
+    files: [
+      {
+        path: "examples/app-invite-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -25,12 +113,45 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "app-launcher-sheet-demo",
+    type: "registry:example",
+    registryDependencies: ["app-launcher", "button"],
+    files: [
+      {
+        path: "examples/app-launcher-sheet-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "app-launcher-drill-in-demo",
+    type: "registry:example",
+    registryDependencies: ["app-launcher"],
+    files: [
+      {
+        path: "examples/app-launcher-drill-in-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "attachment-demo",
     type: "registry:example",
-    registryDependencies: ["attachment"],
+    registryDependencies: ["attachment", "button"],
     files: [
       {
         path: "examples/attachment-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "audit-log-demo",
+    type: "registry:example",
+    registryDependencies: ["audit-log"],
+    files: [
+      {
+        path: "examples/audit-log-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -47,6 +168,50 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "avatar-image-demo",
+    type: "registry:example",
+    registryDependencies: ["avatar"],
+    files: [
+      {
+        path: "examples/avatar-image-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "avatar-fallback-demo",
+    type: "registry:example",
+    registryDependencies: ["avatar"],
+    files: [
+      {
+        path: "examples/avatar-fallback-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "avatar-with-name-demo",
+    type: "registry:example",
+    registryDependencies: ["avatar"],
+    files: [
+      {
+        path: "examples/avatar-with-name-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "avatar-group-demo",
+    type: "registry:example",
+    registryDependencies: ["avatar-group", "avatar"],
+    files: [
+      {
+        path: "examples/avatar-group-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "badge-demo",
     type: "registry:example",
     registryDependencies: ["badge"],
@@ -58,12 +223,45 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "badge-variants-demo",
+    type: "registry:example",
+    registryDependencies: ["badge"],
+    files: [
+      {
+        path: "examples/badge-variants-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "badge-counts-demo",
+    type: "registry:example",
+    registryDependencies: ["badge"],
+    files: [
+      {
+        path: "examples/badge-counts-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "bot-command-card-demo",
     type: "registry:example",
-    registryDependencies: ["bot-command-card"],
+    registryDependencies: ["bot-command-card", "badge"],
     files: [
       {
         path: "examples/bot-command-card-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "breadcrumb-demo",
+    type: "registry:example",
+    registryDependencies: ["breadcrumb"],
+    files: [
+      {
+        path: "examples/breadcrumb-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -80,12 +278,133 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "button-sizes-demo",
+    type: "registry:example",
+    registryDependencies: ["button"],
+    files: [
+      {
+        path: "examples/button-sizes-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "button-loading-demo",
+    type: "registry:example",
+    registryDependencies: ["button"],
+    files: [
+      {
+        path: "examples/button-loading-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "button-full-width-demo",
+    type: "registry:example",
+    registryDependencies: ["button"],
+    files: [
+      {
+        path: "examples/button-full-width-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "button-slots-demo",
+    type: "registry:example",
+    registryDependencies: ["button"],
+    files: [
+      {
+        path: "examples/button-slots-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "button-disabled-demo",
+    type: "registry:example",
+    registryDependencies: ["button"],
+    files: [
+      {
+        path: "examples/button-disabled-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "button-link-demo",
+    type: "registry:example",
+    registryDependencies: ["button"],
+    files: [
+      {
+        path: "examples/button-link-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "calendar-demo",
+    type: "registry:example",
+    registryDependencies: ["calendar"],
+    files: [
+      {
+        path: "examples/calendar-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "calendar-range-demo",
+    type: "registry:example",
+    registryDependencies: ["calendar"],
+    files: [
+      {
+        path: "examples/calendar-range-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "calendar-locale-demo",
+    type: "registry:example",
+    registryDependencies: ["calendar"],
+    files: [
+      {
+        path: "examples/calendar-locale-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "card-demo",
     type: "registry:example",
     registryDependencies: ["card"],
     files: [
       {
         path: "examples/card-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "card-actions-demo",
+    type: "registry:example",
+    registryDependencies: ["card", "button"],
+    files: [
+      {
+        path: "examples/card-actions-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "card-profile-demo",
+    type: "registry:example",
+    registryDependencies: ["card", "avatar", "badge"],
+    files: [
+      {
+        path: "examples/card-profile-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -102,12 +421,56 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "channel-header-narrow-demo",
+    type: "registry:example",
+    registryDependencies: ["channel-header"],
+    files: [
+      {
+        path: "examples/channel-header-narrow-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "channel-header-decorative-demo",
+    type: "registry:example",
+    registryDependencies: ["channel-header"],
+    files: [
+      {
+        path: "examples/channel-header-decorative-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "channel-info-demo",
     type: "registry:example",
-    registryDependencies: ["channel-info"],
+    registryDependencies: ["channel-info", "tabs"],
     files: [
       {
         path: "examples/channel-info-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "channel-info-dialog-demo",
+    type: "registry:example",
+    registryDependencies: ["channel-info", "button"],
+    files: [
+      {
+        path: "examples/channel-info-dialog-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "channel-sidebar-demo",
+    type: "registry:example",
+    registryDependencies: ["channel-sidebar", "tree"],
+    files: [
+      {
+        path: "examples/channel-sidebar-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -137,7 +500,13 @@ export const examples: Registry = [
   {
     name: "chat-demo",
     type: "registry:example",
-    registryDependencies: ["chat"],
+    registryDependencies: [
+      "chat",
+      "avatar",
+      "message-composer",
+      "message-group",
+      "message-list",
+    ],
     files: [
       {
         path: "examples/chat-demo.tsx",
@@ -168,12 +537,78 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "checkbox-group-descriptions-demo",
+    type: "registry:example",
+    registryDependencies: ["checkbox-group"],
+    files: [
+      {
+        path: "examples/checkbox-group-descriptions-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "checkbox-group-indeterminate-demo",
+    type: "registry:example",
+    registryDependencies: ["checkbox-group"],
+    files: [
+      {
+        path: "examples/checkbox-group-indeterminate-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "checkbox-group-controlled-demo",
+    type: "registry:example",
+    registryDependencies: ["checkbox-group", "button"],
+    files: [
+      {
+        path: "examples/checkbox-group-controlled-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "checkbox-group-inline-demo",
+    type: "registry:example",
+    registryDependencies: ["checkbox-group"],
+    files: [
+      {
+        path: "examples/checkbox-group-inline-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "code-block-demo",
     type: "registry:example",
     registryDependencies: ["code-block"],
     files: [
       {
         path: "examples/code-block-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "color-picker-demo",
+    type: "registry:example",
+    registryDependencies: ["color-picker", "role-tag"],
+    files: [
+      {
+        path: "examples/color-picker-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "command-palette-demo",
+    type: "registry:example",
+    registryDependencies: ["command-palette", "button"],
+    files: [
+      {
+        path: "examples/command-palette-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -225,10 +660,26 @@ export const examples: Registry = [
   {
     name: "direction-demo",
     type: "registry:example",
-    registryDependencies: ["direction"],
+    registryDependencies: [
+      "direction",
+      "avatar",
+      "message-composer",
+      "message-group",
+    ],
     files: [
       {
         path: "examples/direction-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "direction-tabs-demo",
+    type: "registry:example",
+    registryDependencies: ["direction", "tabs"],
+    files: [
+      {
+        path: "examples/direction-tabs-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -245,12 +696,56 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "drawer-demo",
+    type: "registry:example",
+    registryDependencies: ["drawer", "button"],
+    files: [
+      {
+        path: "examples/drawer-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "dropdown-demo",
     type: "registry:example",
-    registryDependencies: ["dropdown"],
+    registryDependencies: ["dropdown", "button"],
     files: [
       {
         path: "examples/dropdown-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "dropdown-simple-demo",
+    type: "registry:example",
+    registryDependencies: ["dropdown", "button"],
+    files: [
+      {
+        path: "examples/dropdown-simple-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "dropdown-status-demo",
+    type: "registry:example",
+    registryDependencies: ["dropdown", "button"],
+    files: [
+      {
+        path: "examples/dropdown-status-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "dropdown-trigger-demo",
+    type: "registry:example",
+    registryDependencies: ["dropdown", "button"],
+    files: [
+      {
+        path: "examples/dropdown-trigger-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -262,6 +757,39 @@ export const examples: Registry = [
     files: [
       {
         path: "examples/embed-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "embed-colors-demo",
+    type: "registry:example",
+    registryDependencies: ["embed"],
+    files: [
+      {
+        path: "examples/embed-colors-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "embed-fields-demo",
+    type: "registry:example",
+    registryDependencies: ["embed"],
+    files: [
+      {
+        path: "examples/embed-fields-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "embed-minimal-demo",
+    type: "registry:example",
+    registryDependencies: ["embed"],
+    files: [
+      {
+        path: "examples/embed-minimal-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -300,6 +828,17 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "expressions-picker-demo",
+    type: "registry:example",
+    registryDependencies: ["expressions-picker"],
+    files: [
+      {
+        path: "examples/expressions-picker-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "file-upload-demo",
     type: "registry:example",
     registryDependencies: ["file-upload"],
@@ -322,6 +861,83 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "form-fields-error-demo",
+    type: "registry:example",
+    registryDependencies: ["form-fields"],
+    files: [
+      {
+        path: "examples/form-fields-error-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "form-fields-sizes-demo",
+    type: "registry:example",
+    registryDependencies: ["form-fields"],
+    files: [
+      {
+        path: "examples/form-fields-sizes-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "form-fields-accessories-demo",
+    type: "registry:example",
+    registryDependencies: ["form-fields"],
+    files: [
+      {
+        path: "examples/form-fields-accessories-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "form-fields-disabled-demo",
+    type: "registry:example",
+    registryDependencies: ["form-fields"],
+    files: [
+      {
+        path: "examples/form-fields-disabled-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "form-fields-textarea-demo",
+    type: "registry:example",
+    registryDependencies: ["form-fields"],
+    files: [
+      {
+        path: "examples/form-fields-textarea-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "form-fields-select-demo",
+    type: "registry:example",
+    registryDependencies: ["form-fields"],
+    files: [
+      {
+        path: "examples/form-fields-select-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "form-fields-toggles-demo",
+    type: "registry:example",
+    registryDependencies: ["form-fields"],
+    files: [
+      {
+        path: "examples/form-fields-toggles-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "inline-code-demo",
     type: "registry:example",
     registryDependencies: ["inline-code"],
@@ -335,10 +951,21 @@ export const examples: Registry = [
   {
     name: "invite-demo",
     type: "registry:example",
-    registryDependencies: ["invite"],
+    registryDependencies: ["invite", "button"],
     files: [
       {
         path: "examples/invite-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "invite-router-demo",
+    type: "registry:example",
+    registryDependencies: ["invite", "button"],
+    files: [
+      {
+        path: "examples/invite-router-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -350,6 +977,17 @@ export const examples: Registry = [
     files: [
       {
         path: "examples/kbd-tag-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "markdown-demo",
+    type: "registry:example",
+    registryDependencies: ["markdown"],
+    files: [
+      {
+        path: "examples/markdown-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -368,10 +1006,26 @@ export const examples: Registry = [
   {
     name: "member-list-demo",
     type: "registry:example",
-    registryDependencies: ["member-list"],
+    registryDependencies: [
+      "member-list",
+      "avatar",
+      "role-tag",
+      "status-indicator",
+    ],
     files: [
       {
         path: "examples/member-list-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "member-list-interactive-demo",
+    type: "registry:example",
+    registryDependencies: ["member-list", "avatar", "status-indicator"],
+    files: [
+      {
+        path: "examples/member-list-interactive-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -399,9 +1053,37 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "message-composer-input-demo",
+    type: "registry:example",
+    registryDependencies: ["message-composer", "slash-command"],
+    files: [
+      {
+        path: "examples/message-composer-input-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "message-composer-narrow-demo",
+    type: "registry:example",
+    registryDependencies: ["message-composer"],
+    files: [
+      {
+        path: "examples/message-composer-narrow-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "message-group-demo",
     type: "registry:example",
-    registryDependencies: ["message-group"],
+    registryDependencies: [
+      "message-group",
+      "avatar",
+      "reaction",
+      "reply-preview",
+      "status-indicator",
+    ],
     files: [
       {
         path: "examples/message-group-demo.tsx",
@@ -410,9 +1092,42 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "message-group-list-demo",
+    type: "registry:example",
+    registryDependencies: ["message-group", "avatar"],
+    files: [
+      {
+        path: "examples/message-group-list-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "message-group-app-demo",
+    type: "registry:example",
+    registryDependencies: ["message-group", "avatar"],
+    files: [
+      {
+        path: "examples/message-group-app-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "message-group-reply-demo",
+    type: "registry:example",
+    registryDependencies: ["message-group", "avatar", "reply-preview"],
+    files: [
+      {
+        path: "examples/message-group-reply-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "message-list-demo",
     type: "registry:example",
-    registryDependencies: ["message-list"],
+    registryDependencies: ["message-list", "avatar", "message-group"],
     files: [
       {
         path: "examples/message-list-demo.tsx",
@@ -423,7 +1138,7 @@ export const examples: Registry = [
   {
     name: "modal-demo",
     type: "registry:example",
-    registryDependencies: ["modal"],
+    registryDependencies: ["modal", "button"],
     files: [
       {
         path: "examples/modal-demo.tsx",
@@ -432,9 +1147,53 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "modal-sizes-demo",
+    type: "registry:example",
+    registryDependencies: ["modal", "button"],
+    files: [
+      {
+        path: "examples/modal-sizes-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "modal-form-demo",
+    type: "registry:example",
+    registryDependencies: ["modal", "button", "form-fields"],
+    files: [
+      {
+        path: "examples/modal-form-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "modal-close-button-demo",
+    type: "registry:example",
+    registryDependencies: ["modal", "button"],
+    files: [
+      {
+        path: "examples/modal-close-button-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "modal-long-content-demo",
+    type: "registry:example",
+    registryDependencies: ["modal", "button"],
+    files: [
+      {
+        path: "examples/modal-long-content-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "notif-badge-demo",
     type: "registry:example",
-    registryDependencies: ["notif-badge"],
+    registryDependencies: ["notif-badge", "avatar"],
     files: [
       {
         path: "examples/notif-badge-demo.tsx",
@@ -443,12 +1202,106 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "number-input-demo",
+    type: "registry:example",
+    registryDependencies: ["number-input", "form-fields"],
+    files: [
+      {
+        path: "examples/number-input-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "number-input-decimal-demo",
+    type: "registry:example",
+    registryDependencies: ["number-input", "form-fields"],
+    files: [
+      {
+        path: "examples/number-input-decimal-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "number-input-invalid-demo",
+    type: "registry:example",
+    registryDependencies: ["number-input", "form-fields"],
+    files: [
+      {
+        path: "examples/number-input-invalid-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "number-input-disabled-demo",
+    type: "registry:example",
+    registryDependencies: ["number-input", "form-fields"],
+    files: [
+      {
+        path: "examples/number-input-disabled-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "onboarding-demo",
+    type: "registry:example",
+    registryDependencies: [
+      "onboarding",
+      "alert",
+      "checkbox-group",
+      "form-fields",
+      "radio",
+    ],
+    files: [
+      {
+        path: "examples/onboarding-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "pagination-demo",
+    type: "registry:example",
+    registryDependencies: ["pagination", "button"],
+    files: [
+      {
+        path: "examples/pagination-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "pagination-ellipsis-demo",
     type: "registry:example",
     registryDependencies: ["pagination"],
     files: [
       {
-        path: "examples/pagination-demo.tsx",
+        path: "examples/pagination-ellipsis-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "pagination-prev-next-demo",
+    type: "registry:example",
+    registryDependencies: ["pagination"],
+    files: [
+      {
+        path: "examples/pagination-prev-next-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "pagination-load-more-demo",
+    type: "registry:example",
+    registryDependencies: ["pagination", "button"],
+    files: [
+      {
+        path: "examples/pagination-load-more-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -465,12 +1318,100 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "pin-input-demo",
+    type: "registry:example",
+    registryDependencies: ["pin-input"],
+    files: [
+      {
+        path: "examples/pin-input-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "pin-input-mask-demo",
+    type: "registry:example",
+    registryDependencies: ["pin-input"],
+    files: [
+      {
+        path: "examples/pin-input-mask-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "pin-input-alphanumeric-demo",
+    type: "registry:example",
+    registryDependencies: ["pin-input"],
+    files: [
+      {
+        path: "examples/pin-input-alphanumeric-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "pin-input-invalid-demo",
+    type: "registry:example",
+    registryDependencies: ["pin-input", "form-fields"],
+    files: [
+      {
+        path: "examples/pin-input-invalid-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "poll-demo",
     type: "registry:example",
     registryDependencies: ["poll"],
     files: [
       {
         path: "examples/poll-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "poll-multiple-demo",
+    type: "registry:example",
+    registryDependencies: ["poll"],
+    files: [
+      {
+        path: "examples/poll-multiple-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "poll-reveal-demo",
+    type: "registry:example",
+    registryDependencies: ["poll"],
+    files: [
+      {
+        path: "examples/poll-reveal-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "poll-closed-demo",
+    type: "registry:example",
+    registryDependencies: ["poll"],
+    files: [
+      {
+        path: "examples/poll-closed-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "popover-demo",
+    type: "registry:example",
+    registryDependencies: ["popover", "button"],
+    files: [
+      {
+        path: "examples/popover-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -487,6 +1428,39 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "progress-variants-demo",
+    type: "registry:example",
+    registryDependencies: ["progress"],
+    files: [
+      {
+        path: "examples/progress-variants-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "progress-max-demo",
+    type: "registry:example",
+    registryDependencies: ["progress"],
+    files: [
+      {
+        path: "examples/progress-max-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "progress-controlled-demo",
+    type: "registry:example",
+    registryDependencies: ["progress", "button"],
+    files: [
+      {
+        path: "examples/progress-controlled-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "radio-demo",
     type: "registry:example",
     registryDependencies: ["radio"],
@@ -498,12 +1472,89 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "radio-controlled-demo",
+    type: "registry:example",
+    registryDependencies: ["radio"],
+    files: [
+      {
+        path: "examples/radio-controlled-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "radio-inline-demo",
+    type: "registry:example",
+    registryDependencies: ["radio"],
+    files: [
+      {
+        path: "examples/radio-inline-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "radio-disabled-demo",
+    type: "registry:example",
+    registryDependencies: ["radio"],
+    files: [
+      {
+        path: "examples/radio-disabled-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "reaction-demo",
     type: "registry:example",
     registryDependencies: ["reaction"],
     files: [
       {
         path: "examples/reaction-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "reaction-controlled-demo",
+    type: "registry:example",
+    registryDependencies: ["reaction"],
+    files: [
+      {
+        path: "examples/reaction-controlled-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "reaction-custom-emoji-demo",
+    type: "registry:example",
+    registryDependencies: ["reaction"],
+    files: [
+      {
+        path: "examples/reaction-custom-emoji-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "reaction-icon-demo",
+    type: "registry:example",
+    registryDependencies: ["reaction"],
+    files: [
+      {
+        path: "examples/reaction-icon-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "reaction-readonly-demo",
+    type: "registry:example",
+    registryDependencies: ["reaction"],
+    files: [
+      {
+        path: "examples/reaction-readonly-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -531,12 +1582,56 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "role-tag-plain-demo",
+    type: "registry:example",
+    registryDependencies: ["role-tag"],
+    files: [
+      {
+        path: "examples/role-tag-plain-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "role-tag-list-demo",
+    type: "registry:example",
+    registryDependencies: ["role-tag"],
+    files: [
+      {
+        path: "examples/role-tag-list-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "scrollbar-demo",
     type: "registry:example",
     registryDependencies: ["scrollbar"],
     files: [
       {
         path: "examples/scrollbar-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "scrollbar-overlay-demo",
+    type: "registry:example",
+    registryDependencies: ["scrollbar"],
+    files: [
+      {
+        path: "examples/scrollbar-overlay-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "scrollbar-auto-hide-demo",
+    type: "registry:example",
+    registryDependencies: ["scrollbar"],
+    files: [
+      {
+        path: "examples/scrollbar-auto-hide-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -564,9 +1659,97 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "select-menu-sizes-demo",
+    type: "registry:example",
+    registryDependencies: ["select-menu"],
+    files: [
+      {
+        path: "examples/select-menu-sizes-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "select-menu-invalid-demo",
+    type: "registry:example",
+    registryDependencies: ["select-menu", "form-fields"],
+    files: [
+      {
+        path: "examples/select-menu-invalid-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "select-menu-placeholder-demo",
+    type: "registry:example",
+    registryDependencies: ["select-menu"],
+    files: [
+      {
+        path: "examples/select-menu-placeholder-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "select-menu-message-demo",
+    type: "registry:example",
+    registryDependencies: ["select-menu"],
+    files: [
+      {
+        path: "examples/select-menu-message-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "select-menu-disabled-demo",
+    type: "registry:example",
+    registryDependencies: ["select-menu"],
+    files: [
+      {
+        path: "examples/select-menu-disabled-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "select-menu-above-demo",
+    type: "registry:example",
+    registryDependencies: ["select-menu"],
+    files: [
+      {
+        path: "examples/select-menu-above-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "select-menu-description-demo",
+    type: "registry:example",
+    registryDependencies: ["select-menu"],
+    files: [
+      {
+        path: "examples/select-menu-description-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "select-menu-item-demo",
+    type: "registry:example",
+    registryDependencies: ["select-menu"],
+    files: [
+      {
+        path: "examples/select-menu-item-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "server-banner-demo",
     type: "registry:example",
-    registryDependencies: ["server-banner"],
+    registryDependencies: ["server-banner", "button"],
     files: [
       {
         path: "examples/server-banner-demo.tsx",
@@ -586,12 +1769,67 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "settings-layout-demo",
+    type: "registry:example",
+    registryDependencies: ["settings-layout", "alert", "button", "form-fields"],
+    files: [
+      {
+        path: "examples/settings-layout-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "side-nav-demo",
+    type: "registry:example",
+    registryDependencies: ["side-nav"],
+    files: [
+      {
+        path: "examples/side-nav-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "skeleton-demo",
     type: "registry:example",
     registryDependencies: ["skeleton"],
     files: [
       {
         path: "examples/skeleton-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "skeleton-variants-demo",
+    type: "registry:example",
+    registryDependencies: ["skeleton"],
+    files: [
+      {
+        path: "examples/skeleton-variants-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "skeleton-card-demo",
+    type: "registry:example",
+    registryDependencies: ["skeleton", "card"],
+    files: [
+      {
+        path: "examples/skeleton-card-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "skeleton-loading-demo",
+    type: "registry:example",
+    registryDependencies: ["skeleton", "avatar", "button"],
+    files: [
+      {
+        path: "examples/skeleton-loading-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -610,10 +1848,76 @@ export const examples: Registry = [
   {
     name: "slash-command-suggestions-demo",
     type: "registry:example",
-    registryDependencies: ["slash-command-suggestions"],
+    registryDependencies: ["slash-command-suggestions", "slash-command"],
     files: [
       {
         path: "examples/slash-command-suggestions-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "slash-command-suggestions-narrow-demo",
+    type: "registry:example",
+    registryDependencies: ["slash-command-suggestions", "slash-command"],
+    files: [
+      {
+        path: "examples/slash-command-suggestions-narrow-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "slider-demo",
+    type: "registry:example",
+    registryDependencies: ["slider"],
+    files: [
+      {
+        path: "examples/slider-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "slider-steps-demo",
+    type: "registry:example",
+    registryDependencies: ["slider"],
+    files: [
+      {
+        path: "examples/slider-steps-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "slider-range-demo",
+    type: "registry:example",
+    registryDependencies: ["slider"],
+    files: [
+      {
+        path: "examples/slider-range-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "slider-min-max-demo",
+    type: "registry:example",
+    registryDependencies: ["slider"],
+    files: [
+      {
+        path: "examples/slider-min-max-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "slider-disabled-demo",
+    type: "registry:example",
+    registryDependencies: ["slider"],
+    files: [
+      {
+        path: "examples/slider-disabled-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -643,10 +1947,43 @@ export const examples: Registry = [
   {
     name: "status-indicator-demo",
     type: "registry:example",
-    registryDependencies: ["status-indicator"],
+    registryDependencies: ["status-indicator", "avatar"],
     files: [
       {
         path: "examples/status-indicator-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "status-indicator-streaming-demo",
+    type: "registry:example",
+    registryDependencies: ["status-indicator", "avatar"],
+    files: [
+      {
+        path: "examples/status-indicator-streaming-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "status-indicator-members-demo",
+    type: "registry:example",
+    registryDependencies: ["status-indicator", "avatar"],
+    files: [
+      {
+        path: "examples/status-indicator-members-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "stepper-demo",
+    type: "registry:example",
+    registryDependencies: ["stepper", "button"],
+    files: [
+      {
+        path: "examples/stepper-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -663,12 +2000,100 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "table-demo",
+    type: "registry:example",
+    registryDependencies: ["table"],
+    files: [
+      {
+        path: "examples/table-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "tabs-demo",
     type: "registry:example",
     registryDependencies: ["tabs"],
     files: [
       {
         path: "examples/tabs-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "tabs-pill-demo",
+    type: "registry:example",
+    registryDependencies: ["tabs"],
+    files: [
+      {
+        path: "examples/tabs-pill-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "tabs-controlled-demo",
+    type: "registry:example",
+    registryDependencies: ["tabs"],
+    files: [
+      {
+        path: "examples/tabs-controlled-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "tabs-panels-demo",
+    type: "registry:example",
+    registryDependencies: ["tabs"],
+    files: [
+      {
+        path: "examples/tabs-panels-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "tabs-disabled-demo",
+    type: "registry:example",
+    registryDependencies: ["tabs"],
+    files: [
+      {
+        path: "examples/tabs-disabled-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "tabs-overflow-demo",
+    type: "registry:example",
+    registryDependencies: ["tabs"],
+    files: [
+      {
+        path: "examples/tabs-overflow-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "tag-input-demo",
+    type: "registry:example",
+    registryDependencies: ["tag-input", "form-fields"],
+    files: [
+      {
+        path: "examples/tag-input-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "text-display-demo",
+    type: "registry:example",
+    registryDependencies: ["text-display", "divider", "v2-container"],
+    files: [
+      {
+        path: "examples/text-display-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -709,7 +2134,7 @@ export const examples: Registry = [
   {
     name: "toast-demo",
     type: "registry:example",
-    registryDependencies: ["toast"],
+    registryDependencies: ["toast", "button"],
     files: [
       {
         path: "examples/toast-demo.tsx",
@@ -718,9 +2143,53 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "toast-variants-demo",
+    type: "registry:example",
+    registryDependencies: ["toast"],
+    files: [
+      {
+        path: "examples/toast-variants-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "toast-long-demo",
+    type: "registry:example",
+    registryDependencies: ["toast"],
+    files: [
+      {
+        path: "examples/toast-long-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "toast-controlled-demo",
+    type: "registry:example",
+    registryDependencies: ["toast", "button"],
+    files: [
+      {
+        path: "examples/toast-controlled-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "toast-action-demo",
+    type: "registry:example",
+    registryDependencies: ["toast", "button"],
+    files: [
+      {
+        path: "examples/toast-action-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "token-field-demo",
     type: "registry:example",
-    registryDependencies: ["token-field"],
+    registryDependencies: ["token-field", "form-fields"],
     files: [
       {
         path: "examples/token-field-demo.tsx",
@@ -735,6 +2204,61 @@ export const examples: Registry = [
     files: [
       {
         path: "examples/tooltip-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "tooltip-toolbar-demo",
+    type: "registry:example",
+    registryDependencies: ["tooltip"],
+    files: [
+      {
+        path: "examples/tooltip-toolbar-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "tooltip-shortcut-demo",
+    type: "registry:example",
+    registryDependencies: ["tooltip", "button", "kbd-tag"],
+    files: [
+      {
+        path: "examples/tooltip-shortcut-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "tooltip-sides-demo",
+    type: "registry:example",
+    registryDependencies: ["tooltip", "button"],
+    files: [
+      {
+        path: "examples/tooltip-sides-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "tooltip-long-demo",
+    type: "registry:example",
+    registryDependencies: ["tooltip", "button"],
+    files: [
+      {
+        path: "examples/tooltip-long-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "tree-demo",
+    type: "registry:example",
+    registryDependencies: ["tree"],
+    files: [
+      {
+        path: "examples/tree-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -762,9 +2286,26 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "user-panel-demo",
+    type: "registry:example",
+    registryDependencies: ["user-panel", "avatar", "status-indicator"],
+    files: [
+      {
+        path: "examples/user-panel-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "user-profile-demo",
     type: "registry:example",
-    registryDependencies: ["user-profile"],
+    registryDependencies: [
+      "user-profile",
+      "avatar",
+      "button",
+      "role-tag",
+      "status-indicator",
+    ],
     files: [
       {
         path: "examples/user-profile-demo.tsx",
@@ -775,7 +2316,13 @@ export const examples: Registry = [
   {
     name: "v2-container-demo",
     type: "registry:example",
-    registryDependencies: ["v2-container"],
+    registryDependencies: [
+      "v2-container",
+      "action-row",
+      "button",
+      "divider",
+      "text-display",
+    ],
     files: [
       {
         path: "examples/v2-container-demo.tsx",
@@ -786,7 +2333,7 @@ export const examples: Registry = [
   {
     name: "voice-channel-demo",
     type: "registry:example",
-    registryDependencies: ["voice-channel"],
+    registryDependencies: ["voice-channel", "avatar"],
     files: [
       {
         path: "examples/voice-channel-demo.tsx",

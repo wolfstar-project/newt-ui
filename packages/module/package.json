@@ -1,6 +1,6 @@
 {
   "name": "@newtui/nuxt",
-  "version": "1.0.1",
+  "version": "2.0.1",
   "description": "Nuxt module for newt/ui — auto-imports your Discord-native newt/ui components and injects the --newt-* design tokens.",
   "keywords": [
     "design-system",
@@ -46,13 +46,13 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@nuxt/kit": "^4.6.1"
+    "@nuxt/kit": "^4.6.4"
   },
   "devDependencies": {
-    "@nuxt/module-builder": "^1.0.2",
-    "@nuxt/schema": "4.6.1",
+    "@nuxt/module-builder": "^1.0.4",
+    "@nuxt/schema": "4.6.4",
     "@types/node": "^22.10.2",
-    "nuxt": "^4.6.1",
+    "nuxt": "^4.6.4",
     "typescript": "^5.7.2"
   },
   "engines": {

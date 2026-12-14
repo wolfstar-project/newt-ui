@@ -17,7 +17,7 @@ concurrency:
 jobs:
   publish:
     name: 📦 Publish preview packages
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     timeout-minutes: 15
     if: github.repository_owner == 'wolfstar-project'
 
@@ -28,10 +28,12 @@ jobs:
           persist-credentials: false
 
       - name: Setup pnpm + Node.js v24
-        uses: pnpm/setup@fbda4c85fc2e1e08721cd8763afea8f48d60f024 # v3.0.0
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          runtime: node@24
-          cache: true
+          runtime: node@26
+          # This workflow publishes what it builds, so it never restores a
+          # cache another branch could have written (zizmor: cache-poisoning).
+          cache: false
           install: false
 
       - name: Install Dependencies

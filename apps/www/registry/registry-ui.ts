@@ -3,6 +3,20 @@ import type { Registry } from "@/registry/schema"
 
 export const ui: Registry = [
   {
+    name: "accordion",
+    type: "registry:ui",
+    title: "Accordion",
+    description:
+      "Sections that open and close under their headings, one at a time or independently.",
+    dependencies: ["radix-ui"],
+    files: [
+      {
+        path: "ui/accordion.tsx",
+        type: "registry:ui",
+      },
+    ],
+  },
+  {
     name: "action-row",
     type: "registry:ui",
     title: "Action Row",
@@ -16,11 +30,64 @@ export const ui: Registry = [
     ],
   },
   {
+    name: "ai-chat",
+    type: "registry:block",
+    title: "AI chat",
+    description:
+      "A conversation with an assistant: starter prompts, markdown replies, a typing state and the composer, composed from the registry.",
+    registryDependencies: [
+      "chat",
+      "message-list",
+      "message-group",
+      "message-composer",
+      "markdown",
+      "typing-indicator",
+      "avatar",
+      "button",
+    ],
+    files: [
+      {
+        path: "blocks/ai-chat/ai-chat.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
+    name: "alert",
+    type: "registry:ui",
+    title: "Alert",
+    description:
+      "An inline notice with an icon and a coloured edge, in info, success, warning and danger kinds.",
+    dependencies: ["class-variance-authority"],
+    files: [
+      {
+        path: "ui/alert.tsx",
+        type: "registry:ui",
+      },
+    ],
+  },
+  {
+    name: "app-invite",
+    type: "registry:ui",
+    title: "App Invite",
+    description:
+      "The app directory card a link to an app unfurls into inside a message: cover banner, icon, name and a call to action.",
+    registryDependencies: ["button"],
+    files: [
+      {
+        path: "ui/app-invite.tsx",
+        type: "registry:ui",
+      },
+    ],
+  },
+  {
     name: "app-launcher",
     type: "registry:ui",
     title: "App Launcher",
     description:
-      "The Apps popout, with search, a recents strip and the apps installed in a server.",
+      "The Apps launcher, as a desktop popout or a bottom sheet, with search, a recents strip and the apps installed in a server.",
+    dependencies: ["class-variance-authority", "radix-ui"],
+    registryDependencies: ["scrollbar"],
     files: [
       {
         path: "ui/app-launcher.tsx",
@@ -43,15 +110,43 @@ export const ui: Registry = [
     ],
   },
   {
+    name: "audit-log",
+    type: "registry:ui",
+    title: "Audit Log",
+    description:
+      "A list of who changed what and when, with entries that open to show each change.",
+    registryDependencies: ["avatar"],
+    files: [
+      {
+        path: "ui/audit-log.tsx",
+        type: "registry:ui",
+      },
+    ],
+  },
+  {
     name: "avatar",
     type: "registry:ui",
     title: "Avatar",
     description:
-      "A circular user avatar with image support and initials fallback in three sizes.",
-    dependencies: ["class-variance-authority"],
+      "A circular user avatar with image support and initials fallback in five sizes.",
+    dependencies: ["class-variance-authority", "radix-ui"],
     files: [
       {
         path: "ui/avatar.tsx",
+        type: "registry:ui",
+      },
+    ],
+  },
+  {
+    name: "avatar-group",
+    type: "registry:ui",
+    title: "Avatar Group",
+    description:
+      "A row of overlapping avatars with a count for the members not shown.",
+    registryDependencies: ["avatar"],
+    files: [
+      {
+        path: "ui/avatar-group.tsx",
         type: "registry:ui",
       },
     ],
@@ -84,15 +179,41 @@ export const ui: Registry = [
     ],
   },
   {
+    name: "breadcrumb",
+    type: "registry:ui",
+    title: "Breadcrumb",
+    description:
+      "The path from the top of a section to the current page, as a row of links.",
+    files: [
+      {
+        path: "ui/breadcrumb.tsx",
+        type: "registry:ui",
+      },
+    ],
+  },
+  {
     name: "button",
     type: "registry:ui",
     title: "Button",
     description:
-      "Displays a Discord-styled button with brand, secondary, success, danger, link and icon variants.",
+      "Displays a Discord-styled button with brand, secondary, success, danger, link and icon variants, five sizes, a loading state and a full-width option.",
     dependencies: ["class-variance-authority"],
     files: [
       {
         path: "ui/button.tsx",
+        type: "registry:ui",
+      },
+    ],
+  },
+  {
+    name: "calendar",
+    type: "registry:ui",
+    title: "Calendar",
+    description:
+      "A month grid for picking one day, with keyboard navigation and optional first and last selectable dates.",
+    files: [
+      {
+        path: "ui/calendar.tsx",
         type: "registry:ui",
       },
     ],
@@ -128,11 +249,26 @@ export const ui: Registry = [
     title: "Channel Info",
     description:
       "The channel detail panel that covers a channel on narrow screens.",
+    dependencies: ["radix-ui"],
     registryDependencies: ["tabs"],
     files: [
       {
         path: "ui/channel-info.tsx",
         type: "registry:ui",
+      },
+    ],
+  },
+  {
+    name: "channel-sidebar",
+    type: "registry:block",
+    title: "Channel sidebar",
+    description:
+      "The column a server is navigated from: its name, its channels as a tree and the user panel at the foot.",
+    registryDependencies: ["tree", "user-panel", "status-indicator", "avatar"],
+    files: [
+      {
+        path: "blocks/channel-sidebar/channel-sidebar.tsx",
+        type: "registry:block",
       },
     ],
   },
@@ -202,7 +338,9 @@ export const ui: Registry = [
     type: "registry:ui",
     title: "Checkbox Group",
     description:
-      "Several answers out of a visible list, each with an optional description.",
+      "A Discord-inspired list of checkboxes for several answers, each with a label, an optional description and a mixed state.",
+    dependencies: ["radix-ui"],
+    registryDependencies: ["form-fields"],
     files: [
       {
         path: "ui/checkbox-group.tsx",
@@ -220,6 +358,33 @@ export const ui: Registry = [
     files: [
       {
         path: "ui/code-block.tsx",
+        type: "registry:ui",
+      },
+    ],
+  },
+  {
+    name: "color-picker",
+    type: "registry:ui",
+    title: "Color Picker",
+    description:
+      "A palette of swatches with a custom colour tile, for role and accent colours.",
+    files: [
+      {
+        path: "ui/color-picker.tsx",
+        type: "registry:ui",
+      },
+    ],
+  },
+  {
+    name: "command-palette",
+    type: "registry:ui",
+    title: "Command Palette",
+    description:
+      "A searchable quick switcher of grouped destinations and actions, driven from the keyboard.",
+    dependencies: ["radix-ui"],
+    files: [
+      {
+        path: "ui/command-palette.tsx",
         type: "registry:ui",
       },
     ],
@@ -243,8 +408,8 @@ export const ui: Registry = [
     type: "registry:ui",
     title: "Context Menu",
     description:
-      "A floating right-click style menu with items, keyboard shortcuts, dividers and a danger variant.",
-    dependencies: ["class-variance-authority"],
+      "A menu that opens on a right click, with items, keyboard shortcuts, separators and a danger variant.",
+    dependencies: ["class-variance-authority", "radix-ui"],
     files: [
       {
         path: "ui/context-menu.tsx",
@@ -285,6 +450,7 @@ export const ui: Registry = [
     title: "Direction",
     description:
       "Sets the writing direction for a subtree and exposes it to the components that need to know which way is forward.",
+    dependencies: ["radix-ui"],
     files: [
       {
         path: "ui/direction.tsx",
@@ -298,10 +464,24 @@ export const ui: Registry = [
     title: "Divider",
     description:
       "A horizontal rule with an optional centered label, spacing steps and a line-less mode.",
-    dependencies: ["class-variance-authority"],
+    dependencies: ["class-variance-authority", "radix-ui"],
     files: [
       {
         path: "ui/divider.tsx",
+        type: "registry:ui",
+      },
+    ],
+  },
+  {
+    name: "drawer",
+    type: "registry:ui",
+    title: "Drawer",
+    description:
+      "A modal panel that slides against an edge of the screen and closes on Escape, overlay click or an explicit close control.",
+    dependencies: ["radix-ui"],
+    files: [
+      {
+        path: "ui/drawer.tsx",
         type: "registry:ui",
       },
     ],
@@ -311,7 +491,8 @@ export const ui: Registry = [
     type: "registry:ui",
     title: "Dropdown Menu",
     description:
-      "A floating menu panel with icon, label and description items that highlight in brand color.",
+      "A menu that opens from a button, with icon, label and description items that highlight in brand color.",
+    dependencies: ["class-variance-authority", "radix-ui"],
     files: [
       {
         path: "ui/dropdown.tsx",
@@ -351,9 +532,24 @@ export const ui: Registry = [
     title: "Entity Select",
     description:
       "The picker for a server's own members, roles and channels, with chips when more than one may be chosen.",
+    dependencies: ["radix-ui"],
     files: [
       {
         path: "ui/entity-select.tsx",
+        type: "registry:ui",
+      },
+    ],
+  },
+  {
+    name: "expressions-picker",
+    type: "registry:ui",
+    title: "Expressions Picker",
+    description:
+      "A Discord-inspired picker for Unicode emoji and caller-supplied stickers and GIFs.",
+    dependencies: ["class-variance-authority"],
+    files: [
+      {
+        path: "ui/expressions-picker.tsx",
         type: "registry:ui",
       },
     ],
@@ -375,7 +571,8 @@ export const ui: Registry = [
     type: "registry:ui",
     title: "Form Fields",
     description:
-      "Inputs, textareas, selects, labels, helper text, switches and checkboxes styled for the newt/ui dark theme.",
+      "Inputs, textareas, selects, labels, helper and error text, switches and checkboxes, with two sizes, leading and trailing accessories, and ids wired by the field.",
+    dependencies: ["radix-ui", "class-variance-authority"],
     files: [
       {
         path: "ui/form-fields.tsx",
@@ -416,6 +613,33 @@ export const ui: Registry = [
     files: [
       {
         path: "ui/kbd-tag.tsx",
+        type: "registry:ui",
+      },
+    ],
+  },
+  {
+    name: "markdown",
+    type: "registry:ui",
+    title: "Markdown",
+    description:
+      "Renders a message written in chat markdown — formatting, mentions, timestamps, spoilers, code blocks — with the library's own parts.",
+    registryDependencies: [
+      "button",
+      "code-block",
+      "custom-emoji",
+      "inline-code",
+      "mention",
+      "modal",
+      "spoiler",
+      "timestamp",
+    ],
+    files: [
+      {
+        path: "ui/markdown.tsx",
+        type: "registry:ui",
+      },
+      {
+        path: "ui/markdown-syntax.ts",
         type: "registry:ui",
       },
     ],
@@ -467,6 +691,7 @@ export const ui: Registry = [
     title: "Message Composer",
     description:
       "The channel input bar: attachment control, text field with combobox hooks, and send.",
+    dependencies: ["class-variance-authority"],
     files: [
       {
         path: "ui/message-composer.tsx",
@@ -512,7 +737,8 @@ export const ui: Registry = [
     type: "registry:ui",
     title: "Modal",
     description:
-      "A centered dialog over a dimmed overlay that closes on Escape, overlay click or an explicit close control.",
+      "A Discord-inspired centred dialog in three sizes, with a fixed header and footer around a body that scrolls, that closes on Escape, an overlay press or an explicit close control.",
+    dependencies: ["radix-ui", "class-variance-authority"],
     registryDependencies: ["button"],
     files: [
       {
@@ -533,6 +759,33 @@ export const ui: Registry = [
       {
         path: "ui/notif-badge.tsx",
         type: "registry:ui",
+      },
+    ],
+  },
+  {
+    name: "number-input",
+    type: "registry:ui",
+    title: "Number Input",
+    description:
+      "A number field with decrement and increment buttons that respect min, max and step.",
+    files: [
+      {
+        path: "ui/number-input.tsx",
+        type: "registry:ui",
+      },
+    ],
+  },
+  {
+    name: "onboarding",
+    type: "registry:block",
+    title: "Onboarding",
+    description:
+      "A short setup flow: a stepper, the current step's content and the buttons that move through it.",
+    registryDependencies: ["stepper", "button"],
+    files: [
+      {
+        path: "blocks/onboarding/onboarding.tsx",
+        type: "registry:block",
       },
     ],
   },
@@ -565,6 +818,19 @@ export const ui: Registry = [
     ],
   },
   {
+    name: "pin-input",
+    type: "registry:ui",
+    title: "Pin Input",
+    description:
+      "A short code entered one character to a box, for two-factor and verification codes.",
+    files: [
+      {
+        path: "ui/pin-input.tsx",
+        type: "registry:ui",
+      },
+    ],
+  },
+  {
     name: "poll",
     type: "registry:ui",
     title: "Poll",
@@ -578,12 +844,26 @@ export const ui: Registry = [
     ],
   },
   {
+    name: "popover",
+    type: "registry:ui",
+    title: "Popover",
+    description:
+      "A small panel anchored to the button that opens it, closed by Escape or a press outside.",
+    dependencies: ["radix-ui"],
+    files: [
+      {
+        path: "ui/popover.tsx",
+        type: "registry:ui",
+      },
+    ],
+  },
+  {
     name: "progress",
     type: "registry:ui",
     title: "Progress Bar",
     description:
       "A gradient progress bar for boosts, uploads and other long-running tasks.",
-    dependencies: ["class-variance-authority"],
+    dependencies: ["class-variance-authority", "radix-ui"],
     files: [
       {
         path: "ui/progress.tsx",
@@ -597,6 +877,7 @@ export const ui: Registry = [
     title: "Radio",
     description:
       "One choice out of a short, visible list, with the ring and dot the client's settings panels use.",
+    dependencies: ["radix-ui"],
     files: [
       {
         path: "ui/radio.tsx",
@@ -649,10 +930,18 @@ export const ui: Registry = [
     type: "registry:ui",
     title: "Scrollbar Utility",
     description:
-      "Discord-styled scrollbars for any scrollable container, with an optional keyboard-focusable viewport.",
+      "Discord-styled scrollbars for any scrollable container, with an overlay thumb, auto-hide and an optional keyboard-focusable viewport.",
     files: [
       {
         path: "ui/scrollbar.tsx",
+        type: "registry:ui",
+      },
+      {
+        path: "ui/scroll-area.tsx",
+        type: "registry:ui",
+      },
+      {
+        path: "ui/scrollbar-classes.ts",
         type: "registry:ui",
       },
     ],
@@ -676,6 +965,8 @@ export const ui: Registry = [
     title: "Select Menu",
     description:
       "A Discord-inspired string select: combobox trigger, keyboard-driven listbox and a portalled panel.",
+    dependencies: ["radix-ui"],
+    registryDependencies: ["form-fields"],
     files: [
       {
         path: "ui/select-menu.tsx",
@@ -719,6 +1010,33 @@ export const ui: Registry = [
     ],
   },
   {
+    name: "settings-layout",
+    type: "registry:block",
+    title: "Settings layout",
+    description:
+      "A settings screen: grouped sections down the side and the chosen section's breadcrumb, heading and content beside them.",
+    registryDependencies: ["side-nav", "breadcrumb"],
+    files: [
+      {
+        path: "blocks/settings-layout/settings-layout.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
+    name: "side-nav",
+    type: "registry:ui",
+    title: "Side Nav",
+    description:
+      "A vertical list of grouped links for the sections of a settings screen.",
+    files: [
+      {
+        path: "ui/side-nav.tsx",
+        type: "registry:ui",
+      },
+    ],
+  },
+  {
     name: "skeleton",
     type: "registry:ui",
     title: "Skeleton Loader",
@@ -751,10 +1069,24 @@ export const ui: Registry = [
     description:
       "The command picker that opens above the composer, with an app rail, grouped options and a matched-command preview.",
     dependencies: ["class-variance-authority"],
-    registryDependencies: ["slash-command"],
+    registryDependencies: ["slash-command", "scrollbar"],
     files: [
       {
         path: "ui/slash-command-suggestions.tsx",
+        type: "registry:ui",
+      },
+    ],
+  },
+  {
+    name: "slider",
+    type: "registry:ui",
+    title: "Slider",
+    description:
+      "A range control with a filled track, a grabber and optional labelled marks, for volumes and thresholds.",
+    dependencies: ["radix-ui"],
+    files: [
+      {
+        path: "ui/slider.tsx",
         type: "registry:ui",
       },
     ],
@@ -764,7 +1096,7 @@ export const ui: Registry = [
     type: "registry:ui",
     title: "Spoiler",
     description:
-      "Inline text hidden behind a dark block until the reader clicks to reveal it.",
+      "Inline text hidden behind a solid block until the reader clicks to reveal it.",
     files: [
       {
         path: "ui/spoiler.tsx",
@@ -802,6 +1134,19 @@ export const ui: Registry = [
     ],
   },
   {
+    name: "stepper",
+    type: "registry:ui",
+    title: "Stepper",
+    description:
+      "Progress through a fixed sequence of steps, horizontal or stacked.",
+    files: [
+      {
+        path: "ui/stepper.tsx",
+        type: "registry:ui",
+      },
+    ],
+  },
+  {
     name: "system-message",
     type: "registry:ui",
     title: "System Message",
@@ -816,13 +1161,54 @@ export const ui: Registry = [
     ],
   },
   {
+    name: "table",
+    type: "registry:ui",
+    title: "Table",
+    description:
+      "A bordered data table with sortable headings, selectable rows and a caption.",
+    files: [
+      {
+        path: "ui/table.tsx",
+        type: "registry:ui",
+      },
+    ],
+  },
+  {
     name: "tabs",
     type: "registry:ui",
     title: "Tabs",
-    description: "A pill-style tab list that switches the active tab on click.",
+    description:
+      "Discord-inspired tabs that switch between panels, with a line variant that underlines the active tab and a pill variant that fills it.",
+    dependencies: ["radix-ui", "class-variance-authority"],
     files: [
       {
         path: "ui/tabs.tsx",
+        type: "registry:ui",
+      },
+    ],
+  },
+  {
+    name: "tag-input",
+    type: "registry:ui",
+    title: "Tag Input",
+    description: "A text field that keeps what was typed as removable chips.",
+    files: [
+      {
+        path: "ui/tag-input.tsx",
+        type: "registry:ui",
+      },
+    ],
+  },
+  {
+    name: "text-display",
+    type: "registry:ui",
+    title: "Text Display",
+    description:
+      "A block of message text that keeps its line breaks, with the chat markdown heading and subtext sizes.",
+    dependencies: ["class-variance-authority"],
+    files: [
+      {
+        path: "ui/text-display.tsx",
         type: "registry:ui",
       },
     ],
@@ -872,8 +1258,9 @@ export const ui: Registry = [
     type: "registry:ui",
     title: "Toast",
     description:
-      "A transient notification with a status icon that auto-dismisses after a timeout or when closed.",
-    dependencies: ["class-variance-authority"],
+      "A Discord-inspired transient notification in four variants, info, success, warning and danger, that slides in, wraps long text and dismisses itself after a timeout, on a swipe or when closed.",
+    dependencies: ["class-variance-authority", "radix-ui"],
+    registryDependencies: ["button"],
     files: [
       {
         path: "ui/toast.tsx",
@@ -900,10 +1287,24 @@ export const ui: Registry = [
     type: "registry:ui",
     title: "Tooltip",
     description:
-      "A small floating label that appears above an element on hover or focus.",
+      "A Discord-inspired floating label with an arrow that points at its element, shown on hover or keyboard focus.",
+    dependencies: ["radix-ui"],
     files: [
       {
         path: "ui/tooltip.tsx",
+        type: "registry:ui",
+      },
+    ],
+  },
+  {
+    name: "tree",
+    type: "registry:ui",
+    title: "Tree",
+    description:
+      "A collapsible, keyboard-driven list of nested rows, such as categories and their channels.",
+    files: [
+      {
+        path: "ui/tree.tsx",
         type: "registry:ui",
       },
     ],
@@ -913,12 +1314,11 @@ export const ui: Registry = [
     type: "registry:ui",
     title: "Typeset",
     description:
-      "Styles rendered markdown with three variables — size, leading and flow — over the --newt-* tokens.",
+      "Styles the HTML a markdown renderer emits — CommonMark and GFM — with three variables: size, leading and flow.",
     dependencies: ["class-variance-authority"],
-    registryDependencies: ["spoiler"],
     css: {
       "@layer components":
-        "/* newt-ui · Typeset */\n\n/*\n * Typeset styles rendered markdown — a message body, an embed description, a\n * changelog entry, a documentation page — with three variables rather than a\n * rule per element:\n *\n *   --typeset-size     the base font size everything else is an `em` of\n *   --typeset-leading  the line height\n *   --typeset-flow     the space between block children\n *\n * Everything else resolves to a --newt-* token, so a typeset block follows the\n * palette, the light surfaces and a preset without knowing they exist.\n */\n\n.typeset {\n  --typeset-size: 1em;\n  --typeset-leading: 1.75;\n  --typeset-flow: 1.25em;\n  --typeset-font-body: var(--newt-font-sans);\n  --typeset-font-heading: var(--newt-font-display);\n  --typeset-font-mono: var(--newt-font-mono);\n\n  font-family: var(--typeset-font-body);\n  font-size: var(--typeset-size);\n  line-height: var(--typeset-leading);\n  color: var(--newt-text-secondary);\n  text-wrap: pretty;\n}\n\n/*\n * One rule owns the rhythm: every block child carries the same trailing space\n * and nothing carries a leading one, so a block's spacing never depends on\n * what happens to precede it.\n *\n * Quotes and list items hold blocks of their own — a multi-line quote is\n * several paragraphs, not one — so they keep the same rhythm inside rather\n * than falling back to the browser's margins.\n */\n.typeset > :where(*),\n.typeset :where(blockquote, li) > :where(*) {\n  margin-block: 0 var(--typeset-flow);\n}\n\n.typeset > :where(*:last-child),\n.typeset :where(blockquote, li) > :where(*:last-child) {\n  margin-block-end: 0;\n}\n\n.typeset :where(h1, h2, h3, h4, h5, h6) {\n  font-family: var(--typeset-font-heading);\n  font-weight: 700;\n  line-height: 1.25;\n  color: var(--newt-text-primary);\n  text-wrap: balance;\n}\n\n.typeset > :where(h1, h2, h3, h4, h5, h6) {\n  margin-block-start: calc(var(--typeset-flow) * 1.6);\n}\n\n.typeset > :where(:first-child) {\n  margin-block-start: 0;\n}\n\n/* A heading and the paragraph under it are one unit, not two. */\n.typeset :where(h1, h2, h3, h4, h5, h6) + :where(*) {\n  margin-block-start: 0;\n}\n\n.typeset :where(h1) {\n  font-size: 2em;\n  letter-spacing: -0.02em;\n}\n.typeset :where(h2) {\n  font-size: 1.5em;\n  letter-spacing: -0.015em;\n}\n.typeset :where(h3) {\n  font-size: 1.25em;\n}\n.typeset :where(h4) {\n  font-size: 1.125em;\n}\n.typeset :where(h5, h6) {\n  font-size: 1em;\n}\n\n.typeset :where(strong) {\n  font-weight: 600;\n  color: var(--newt-text-primary);\n}\n\n/*\n * The rest of the inline set a chat markdown parser emits. Emphasis and\n * strikethrough would inherit the browser's defaults, but they are stated here\n * so the offset under an underline is the one the links use rather than the\n * one the font happens to suggest.\n */\n.typeset :where(em) {\n  font-style: italic;\n}\n\n.typeset :where(u) {\n  text-decoration: underline;\n  text-underline-offset: 3px;\n}\n\n.typeset :where(s, del) {\n  text-decoration: line-through;\n  color: var(--newt-text-muted);\n}\n\n/*\n * Subtext: the aside under a message. Smaller and quieter, and `em` so it\n * shrinks against whatever it sits in rather than against the root.\n */\n.typeset :where(small) {\n  font-size: 0.8125em;\n  color: var(--newt-text-muted);\n}\n\n.typeset :where(a) {\n  color: var(--newt-text-link);\n  text-decoration: underline;\n  text-underline-offset: 3px;\n}\n\n.typeset :where(a:hover) {\n  text-decoration-thickness: 2px;\n}\n\n.typeset :where(ul, ol) {\n  padding-inline-start: 1.5em;\n}\n\n.typeset :where(ul) {\n  list-style: disc;\n}\n\n.typeset :where(ol) {\n  list-style: decimal;\n}\n\n.typeset :where(li) {\n  margin-block-end: calc(var(--typeset-flow) * 0.35);\n}\n\n/* A nested list belongs to its item, so it does not restate the block gap. */\n.typeset :where(li > ul, li > ol) {\n  margin-block: calc(var(--typeset-flow) * 0.35);\n}\n\n.typeset :where(blockquote) {\n  padding-inline-start: 1em;\n  border-inline-start: 4px solid var(--newt-border);\n  color: var(--newt-text-muted);\n}\n\n.typeset :where(hr) {\n  border: 0;\n  border-block-start: 1px solid var(--newt-border);\n}\n\n.typeset :where(code) {\n  padding: 0.15em 0.35em;\n  border-radius: var(--newt-radius-sm);\n  background: var(--newt-bg-surface);\n  font-family: var(--typeset-font-mono);\n  font-size: 0.875em;\n  color: var(--newt-text-primary);\n}\n\n.typeset :where(pre) {\n  padding: 1em 1.15em;\n  overflow-x: auto;\n  border: 1px solid var(--newt-border);\n  border-radius: var(--newt-radius-md);\n  background: var(--newt-bg-base);\n  font-family: var(--typeset-font-mono);\n  font-size: 0.875em;\n  line-height: 1.6;\n}\n\n.typeset :where(pre code) {\n  padding: 0;\n  border-radius: 0;\n  background: none;\n  font-size: inherit;\n}\n\n.typeset :where(kbd) {\n  padding: 0.1em 0.4em;\n  border: 1px solid var(--newt-border);\n  border-radius: var(--newt-radius-sm);\n  font-family: var(--typeset-font-mono);\n  font-size: 0.8em;\n}\n\n.typeset :where(img, video) {\n  max-inline-size: 100%;\n  height: auto;\n  border-radius: var(--newt-radius-md);\n}\n\n.typeset :where(table) {\n  inline-size: 100%;\n  border-collapse: collapse;\n  font-size: 0.9375em;\n}\n\n.typeset :where(th, td) {\n  padding: 0.5em 0.7em;\n  border-block-end: 1px solid var(--newt-border);\n  text-align: start;\n  vertical-align: top;\n}\n\n.typeset :where(th) {\n  color: var(--newt-text-primary);\n  font-weight: 600;\n}\n\n/*\n * A table is the one element that cannot reflow: below the narrow breakpoint\n * it scrolls sideways inside its own box rather than widening the page.\n */\n@media (max-width: 40rem) {\n  .typeset > :where(table) {\n    display: block;\n    overflow-x: auto;\n    white-space: nowrap;\n  }\n}\n\n/* --- presets ------------------------------------------------------------ */\n\n/* Long-form reading: the defaults, stated so a preset is always explicit. */\n.typeset-docs {\n  --typeset-size: 1em;\n  --typeset-leading: 1.75;\n  --typeset-flow: 1.25em;\n}\n\n/* Conversation: tighter, because the turn is the unit and it is short. */\n.typeset-chat {\n  --typeset-size: 0.9375em;\n  --typeset-leading: 1.375;\n  --typeset-flow: 0.5em;\n}\n\n/* Editorial: larger and airier, for text somebody sat down to read. */\n.typeset-article {\n  --typeset-size: 1.0625em;\n  --typeset-leading: 1.8;\n  --typeset-flow: 1.5em;\n}\n\n/* Line length is a property of the column, not of the type. */\n.typeset-measure {\n  max-inline-size: 68ch;\n}\n\n/* --- opting out --------------------------------------------------------- */\n\n/*\n * An island of interface inside a body of prose — a component, an embed, a\n * table of controls — should not inherit the rhythm. Marking it takes it back\n * out, including everything inside it.\n */\n.typeset :where(.not-typeset, .not-typeset *) {\n  margin-block: revert;\n  font-family: revert;\n  font-size: revert;\n  line-height: revert;\n  color: revert;\n}",
+        "/* newt-ui · Typeset */\n\n/*\n * Typeset styles the HTML a general markdown renderer emits — CommonMark and\n * GitHub-flavoured markdown through remark, markdown-it, marked, MDX or a CMS —\n * with three variables rather than a rule per element:\n *\n *   --typeset-size     the base font size everything else is an `em` of\n *   --typeset-leading  the line height\n *   --typeset-flow     the space between block children\n *\n * Everything else resolves to a --newt-* token, so a typeset block follows the\n * palette, the light surfaces and a preset without knowing they exist.\n *\n * A chat message written in chat markdown — mentions, timestamps, spoilers —\n * is not this stylesheet's job: the Markdown component parses that source and\n * renders it with the library's own parts.\n */\n\n.typeset {\n  --typeset-size: 1em;\n  --typeset-leading: 1.75;\n  --typeset-flow: 1.25em;\n  --typeset-font-body: var(--newt-font-sans);\n  --typeset-font-heading: var(--newt-font-display);\n  --typeset-font-mono: var(--newt-font-mono);\n\n  font-family: var(--typeset-font-body);\n  font-size: var(--typeset-size);\n  line-height: var(--typeset-leading);\n  color: var(--newt-text-secondary);\n  text-wrap: pretty;\n}\n\n/*\n * One rule owns the rhythm: every block child carries the same trailing space\n * and nothing carries a leading one, so a block's spacing never depends on\n * what happens to precede it.\n *\n * Quotes and list items hold blocks of their own — a multi-line quote is\n * several paragraphs, not one — so they keep the same rhythm inside rather\n * than falling back to the browser's margins.\n */\n.typeset > :where(*),\n.typeset :where(blockquote, li) > :where(*) {\n  margin-block: 0 var(--typeset-flow);\n}\n\n.typeset > :where(*:last-child),\n.typeset :where(blockquote, li) > :where(*:last-child) {\n  margin-block-end: 0;\n}\n\n.typeset :where(h1, h2, h3, h4, h5, h6) {\n  font-family: var(--typeset-font-heading);\n  font-weight: 700;\n  line-height: 1.25;\n  color: var(--newt-text-primary);\n  text-wrap: balance;\n}\n\n.typeset > :where(h1, h2, h3, h4, h5, h6) {\n  margin-block-start: calc(var(--typeset-flow) * 1.6);\n}\n\n.typeset > :where(:first-child) {\n  margin-block-start: 0;\n}\n\n/* A heading and the paragraph under it are one unit, not two. */\n.typeset :where(h1, h2, h3, h4, h5, h6) + :where(*) {\n  margin-block-start: 0;\n}\n\n.typeset :where(h1) {\n  font-size: 2em;\n  letter-spacing: -0.02em;\n}\n.typeset :where(h2) {\n  font-size: 1.5em;\n  letter-spacing: -0.015em;\n}\n.typeset :where(h3) {\n  font-size: 1.25em;\n}\n.typeset :where(h4) {\n  font-size: 1.125em;\n}\n.typeset :where(h5, h6) {\n  font-size: 1em;\n}\n\n.typeset :where(strong) {\n  font-weight: 600;\n  color: var(--newt-text-primary);\n}\n\n/*\n * The rest of the inline set. Emphasis and strikethrough would inherit the\n * browser's defaults, but they are stated here so the offset under an\n * underline — raw `<u>` is valid in markdown — is the one the links use rather\n * than the one the font happens to suggest.\n */\n.typeset :where(em) {\n  font-style: italic;\n}\n\n.typeset :where(u) {\n  text-decoration: underline;\n  text-underline-offset: 3px;\n}\n\n.typeset :where(s, del) {\n  text-decoration: line-through;\n  color: var(--newt-text-muted);\n}\n\n/*\n * Fine print. Smaller and quieter, and `em` so it shrinks against whatever it\n * sits in rather than against the root.\n */\n.typeset :where(small) {\n  font-size: 0.8125em;\n  color: var(--newt-text-muted);\n}\n\n/* Highlighted text: the brand hue, thinned so the words stay readable on it. */\n.typeset :where(mark) {\n  padding-inline: 0.15em;\n  border-radius: var(--newt-radius-sm);\n  background: color-mix(in oklab, var(--newt-brand) 30%, transparent);\n  color: var(--newt-text-primary);\n}\n\n/* A footnote reference must not push its line away from the one above. */\n.typeset :where(sup, sub) {\n  font-size: 0.75em;\n  line-height: 0;\n}\n\n.typeset :where(a) {\n  color: var(--newt-text-link);\n  text-decoration: underline;\n  text-underline-offset: 3px;\n}\n\n.typeset :where(a:hover) {\n  text-decoration-thickness: 2px;\n}\n\n.typeset :where(ul, ol) {\n  padding-inline-start: 1.5em;\n}\n\n.typeset :where(ul) {\n  list-style: disc;\n}\n\n.typeset :where(ol) {\n  list-style: decimal;\n}\n\n.typeset :where(li) {\n  margin-block-end: calc(var(--typeset-flow) * 0.35);\n}\n\n.typeset :where(li)::marker {\n  color: var(--newt-text-muted);\n}\n\n/*\n * GFM task lists: the renderer puts a checkbox first in the item, or first in\n * the item's paragraph when the list is loose. The box takes the bullet's\n * place in the indent, so the text lines up with the items around it.\n */\n.typeset\n  :where(\n    li:has(\n      > input[type=\"checkbox\"]:first-child,\n      > p:first-child > input[type=\"checkbox\"]:first-child\n    )\n  ) {\n  list-style: none;\n}\n\n.typeset :where(li input[type=\"checkbox\"]:first-child) {\n  margin-block: 0;\n  margin-inline: -1.35em 0.5em;\n  vertical-align: -0.1em;\n  accent-color: var(--newt-brand);\n}\n\n/* A nested list belongs to its item, so it does not restate the block gap. */\n.typeset :where(li > ul, li > ol) {\n  margin-block: calc(var(--typeset-flow) * 0.35);\n}\n\n.typeset :where(blockquote) {\n  margin-inline: 0;\n  padding-inline-start: 1em;\n  border-inline-start: 4px solid var(--newt-border);\n  color: var(--newt-text-muted);\n}\n\n.typeset :where(hr) {\n  border: 0;\n  border-block-start: 1px solid var(--newt-border);\n}\n\n.typeset :where(code) {\n  padding: 0.15em 0.35em;\n  border-radius: var(--newt-radius-sm);\n  background: var(--newt-bg-surface);\n  font-family: var(--typeset-font-mono);\n  font-size: 0.875em;\n  color: var(--newt-text-primary);\n}\n\n.typeset :where(pre) {\n  padding: 1em 1.15em;\n  overflow-x: auto;\n  border: 1px solid var(--newt-border);\n  border-radius: var(--newt-radius-md);\n  background: var(--newt-bg-base);\n  font-family: var(--typeset-font-mono);\n  font-size: 0.875em;\n  line-height: 1.6;\n}\n\n.typeset :where(pre code) {\n  padding: 0;\n  border-radius: 0;\n  background: none;\n  font-size: inherit;\n}\n\n.typeset :where(kbd) {\n  padding: 0.1em 0.4em;\n  border: 1px solid var(--newt-border);\n  border-radius: var(--newt-radius-sm);\n  font-family: var(--typeset-font-mono);\n  font-size: 0.8em;\n}\n\n/* Definition lists: the term reads as a label, the description hangs under it. */\n.typeset :where(dt) {\n  font-weight: 600;\n  color: var(--newt-text-primary);\n}\n\n.typeset :where(dd) {\n  margin-inline-start: 1.5em;\n}\n\n.typeset :where(dd + dt) {\n  margin-block-start: calc(var(--typeset-flow) * 0.5);\n}\n\n/* A disclosure: the summary is the control, so it says so. */\n.typeset :where(summary) {\n  cursor: pointer;\n  font-weight: 600;\n  color: var(--newt-text-primary);\n}\n\n.typeset :where(details[open] > summary) {\n  margin-block-end: calc(var(--typeset-flow) * 0.5);\n}\n\n.typeset :where(figure) {\n  margin-inline: 0;\n}\n\n.typeset :where(figcaption) {\n  margin-block-start: 0.5em;\n  font-size: 0.875em;\n  color: var(--newt-text-muted);\n}\n\n.typeset :where(img, video) {\n  max-inline-size: 100%;\n  height: auto;\n  border-radius: var(--newt-radius-md);\n}\n\n.typeset :where(table) {\n  inline-size: 100%;\n  border-collapse: collapse;\n  font-size: 0.9375em;\n}\n\n.typeset :where(th, td) {\n  padding: 0.5em 0.7em;\n  border-block-end: 1px solid var(--newt-border);\n  vertical-align: top;\n}\n\n/*\n * A GFM column written `:-:` or `--:` arrives as `align` on its cells. That\n * attribute loses to any author rule, so `start` only applies where none was\n * asked for.\n */\n.typeset :where(th:not([align]), td:not([align])) {\n  text-align: start;\n}\n\n.typeset :where(th) {\n  color: var(--newt-text-primary);\n  font-weight: 600;\n}\n\n/*\n * A table is the one element that cannot reflow: below the narrow breakpoint\n * it scrolls sideways inside its own box rather than widening the page.\n */\n@media (max-width: 40rem) {\n  .typeset > :where(table) {\n    display: block;\n    overflow-x: auto;\n    white-space: nowrap;\n  }\n}\n\n/*\n * Footnotes, as GFM renderers emit them: a section at the end of the body,\n * set apart and a step quieter than the text that cites them.\n */\n.typeset > :where([data-footnotes], .footnotes) {\n  padding-block-start: var(--typeset-flow);\n  border-block-start: 1px solid var(--newt-border);\n  font-size: 0.875em;\n  color: var(--newt-text-muted);\n}\n\n/* --- presets ------------------------------------------------------------ */\n\n/* Long-form reading: the defaults, stated so a preset is always explicit. */\n.typeset-docs {\n  --typeset-size: 1em;\n  --typeset-leading: 1.75;\n  --typeset-flow: 1.25em;\n}\n\n/*\n * Conversation: tighter, because the turn is the unit and it is short — an\n * assistant reply, a comment thread, a support transcript.\n */\n.typeset-chat {\n  --typeset-size: 0.9375em;\n  --typeset-leading: 1.375;\n  --typeset-flow: 0.5em;\n}\n\n/* Editorial: larger and airier, for text somebody sat down to read. */\n.typeset-article {\n  --typeset-size: 1.0625em;\n  --typeset-leading: 1.8;\n  --typeset-flow: 1.5em;\n}\n\n/* Line length is a property of the column, not of the type. */\n.typeset-measure {\n  max-inline-size: 68ch;\n}\n\n/* --- opting out --------------------------------------------------------- */\n\n/*\n * An island of interface inside a body of prose — a component, an embed, a\n * table of controls — should not inherit the rhythm. Marking it takes it back\n * out, including everything inside it.\n */\n.typeset :where(.not-typeset, .not-typeset *) {\n  margin-block: revert;\n  font-family: revert;\n  font-size: revert;\n  line-height: revert;\n  color: revert;\n}",
     },
     files: [
       {
@@ -936,6 +1336,19 @@ export const ui: Registry = [
     files: [
       {
         path: "ui/typing-indicator.tsx",
+        type: "registry:ui",
+      },
+    ],
+  },
+  {
+    name: "user-panel",
+    type: "registry:ui",
+    title: "User Panel",
+    description:
+      "The strip at the foot of a sidebar: the signed-in user and their mute, deafen and settings controls.",
+    files: [
+      {
+        path: "ui/user-panel.tsx",
         type: "registry:ui",
       },
     ],

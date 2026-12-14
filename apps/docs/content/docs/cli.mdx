@@ -15,23 +15,33 @@ Reads your project and writes three things: `components.json`, a `cn` helper at
 your utils alias, and the `--newt-*` token block appended to the global
 stylesheet it found.
 
+In a Nuxt project, `init` also adds a `components` option to `nuxt.config`. The
+option keeps the `index.ts` barrels out of Nuxt's component scan. See
+[Component barrels](/docs/installation/nuxt#barrels).
+
 ```bash
 npx newtui@latest init
 npx newtui@latest init --defaults
 npx newtui@latest init --framework vue --bundler nuxt --css src/assets/css/tailwind.css
 ```
 
-| Flag              | Effect                                              |
-| ----------------- | --------------------------------------------------- |
-| `-d, --defaults`  | Take every default instead of asking.               |
-| `-f, --framework` | `react` or `vue`, when detection would guess wrong. |
-| `-b, --bundler`   | `nuxt` or `vite`, for Vue projects.                 |
-| `--css <path>`    | The stylesheet to write the tokens into.            |
-| `--skip-install`  | Write the files, leave the package manager alone.   |
-| `-y, --yes`       | Skip confirmations.                                 |
+| Flag              | Effect                                                                                  |
+| ----------------- | --------------------------------------------------------------------------------------- |
+| `-d, --defaults`  | Take every default instead of asking.                                                   |
+| `-f, --framework` | `react` or `vue`, when detection would guess wrong.                                     |
+| `-b, --bundler`   | `nuxt` or `vite`, for Vue projects.                                                     |
+| `--css <path>`    | The stylesheet to write the tokens into.                                                |
+| `--dark-selector` | Where dark tokens go: `class` (`.dark`, default), `data-theme`, `media`, or a selector. |
+| `--skip-install`  | Write the files, leave the package manager alone.                                       |
+| `-y, --yes`       | Skip confirmations.                                                                     |
 
 Running it twice does not write the tokens twice: it looks for them in your
 stylesheet first and skips.
+
+The tokens can live in a file of their own. When `--css` names a new file and
+another stylesheet in the project already loads Tailwind, `init` leaves
+`@import "tailwindcss"` out of the new file and prints the `@import` line to
+add to your existing entry, so Tailwind is not loaded twice.
 
 ## add [#add]
 
@@ -58,6 +68,44 @@ whole tree and installed in one pass.
 
 A file already on disk is kept, not replaced: you are asked, and with `--yes` it
 is skipped and reported.
+
+After the files are written, `add` checks that your project declares every
+theme name the components use. A class such as `shadow-elevation-high` produces
+no CSS without `--shadow-elevation-high` in your theme, and Tailwind does not
+warn about it. `add` lists each missing name and prints the block to paste. Run
+[`tokens`](#tokens) to write it for you.
+
+### Third-party registries [#add-third-party]
+
+A name written `@registry/item` installs from somebody else's registry:
+
+```bash
+npx newtui@latest add @magicui/marquee      # React: the shadcn/ui directory
+npx newtui@latest add @ai-elements/message  # Vue: the shadcn-vue directory
+npx newtui@latest view @magicui/marquee     # read it first
+```
+
+The namespace resolves through `registries` in
+[`components.json`](/docs/components-json#registries), then through the
+community directory of your framework: the
+[shadcn/ui directory](https://ui.shadcn.com/docs/directory) for React, the
+[shadcn-vue directory](https://www.shadcn-vue.com/docs/directory) for Vue.
+
+These registries are other people's code. newt/ui does not review, host or
+endorse them: read what a component does before you install it.
+
+- **The item and what it depends on.** A third-party component names its
+  dependencies bare, such as `button` or `card`, and means the shadcn component
+  of that name. Those come from `@shadcn`, not from newt/ui. A file that already
+  exists is kept, so your newt/ui `button` stays unless you pass `--overwrite`.
+- **Imports.** `@/registry/<style>/ui/…` and its siblings are rewritten to your
+  aliases.
+- **Colours.** These components use shadcn's colour names, such as `bg-primary`.
+  On Tailwind v4 the first install appends one `@theme inline` block that maps
+  each name to the `--newt-*` token with the same role. On Tailwind v3 the CLI
+  says so and leaves the theme to your `tailwind.config`.
+- **Nothing outside the project.** A path that is absolute or climbs with `..`
+  is refused.
 
 ## list [#list]
 
@@ -127,6 +175,35 @@ ships, so an upgrade is a decision rather than a surprise.
 ```bash
 npx newtui@latest diff button
 ```
+
+`diff` also lists the theme names the registry's version uses that your project
+does not declare, the same check `add` runs.
+
+## tokens [#tokens]
+
+Adds the theme names your stylesheet is missing, and only those.
+
+```bash
+npx newtui@latest tokens                       # every name in the theme
+npx newtui@latest tokens app-launcher popover  # only what these components use
+npx newtui@latest tokens --dry-run             # print the block, write nothing
+```
+
+A project that ran an older `init`, or keeps its token file by hand, can lack
+names that newer components use. `tokens` reads your stylesheet and every file
+it imports with a relative path. It then appends the missing names in the shape
+your Tailwind major reads:
+
+- **Tailwind v4.** An `@theme` block with the missing entries, such as
+  `--shadow-elevation-high`, and the raw `--newt-*` variables they read.
+- **Tailwind v3.** The raw `--newt-*` variables. The CLI does not edit
+  `tailwind.config`, so it prints the `theme.extend` entries to add there.
+
+A second run finds nothing missing and writes nothing.
+
+| Flag        | Effect                                           |
+| ----------- | ------------------------------------------------ |
+| `--dry-run` | Print the missing names and the block, no write. |
 
 ## Global flags [#flags]
 

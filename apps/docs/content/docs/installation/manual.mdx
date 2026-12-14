@@ -13,7 +13,7 @@ the same four things by hand.
 
 <Step title="Install the dependencies">
 
-<PmTabs cmd="--yes class-variance-authority tailwindcss-animate" />
+<PmTabs install="class-variance-authority tailwindcss-animate" />
 
 Plus the class merger that matches your Tailwind major: `cn` on v4, or `clsx`
 with `tailwind-merge` on v3.
@@ -55,7 +55,9 @@ v4, a preset on v3. Both projections are in
 
 Take the source from the component's page — every one of them lists its files
 under Installation → Manual — and fix the two imports at the top: the `cn`
-helper, and any sibling component it builds on.
+helper, and any sibling component it builds on. Or let an assistant do it:
+Installation → Prompt copies a prompt with every file, its dependencies' files
+included and its imports already rewritten.
 
 </Step>
 

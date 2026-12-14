@@ -3,7 +3,11 @@ title: "Select Menu"
 description: "A Discord-inspired string select: combobox trigger, keyboard-driven listbox and a portalled panel."
 ---
 
-A complete combobox: a trigger, a search field, a keyboard-driven listbox and a panel that flips when it runs out of room below. This is the option picker from the client, not a styled `<select>`.
+A select for one value from a list: a trigger, a keyboard-driven listbox and a panel that flips when it runs out of room. This is the option picker from the client, not a styled `<select>`. Each option can carry an icon or an emoji, a description and a note.
+
+The trigger is the same box as [`Input`](/docs/components/form-fields): 40px tall, an 8px radius, a stronger edge on hover, an inset ring on focus and while the list is open, a danger edge when invalid. The panel fades in from 98% scale on the floating surface, and the highlighted row takes the hover background.
+
+It is built on [Radix Select](https://www.radix-ui.com/primitives/docs/components/select) in React and [Reka UI Select](https://reka-ui.com/docs/components/select) in Vue. The primitive owns the open state, the keyboard, typeahead and the placement. The component adds the look, the option model and the 25-option cap of a message select.
 
 <ComponentPreview name="select-menu" />
 
@@ -15,6 +19,64 @@ A complete combobox: a trigger, a search field, a keyboard-driven listbox and a 
 
 <Usage name="select-menu" />
 
+Pass the choices as `options`. In React, control the value with `value` and `onValueChange`, or pass `defaultValue`. In Vue, bind `v-model`, or pass `default-value`.
+
+## Examples
+
+### Sizes
+
+`size` sets the trigger height: `md` is 40px and `sm` is 32px, the same as `Input` and `Button`. The rows of the list keep their 40px height.
+
+<ComponentPreview name="select-menu" variant="sizes" />
+
+### Invalid
+
+Inside a `Field`, the menu reads the field's `invalid`. The trigger takes the danger edge and `aria-invalid`, and its `aria-describedby` lists the field's help line and, while invalid, its error line. Outside a field, set `invalid` on the menu. Without a `label`, the trigger takes its name from the field's `Label`. Pass `label` with the same text when the open list must say the same: `label` names the list as well as the trigger.
+
+<ComponentPreview name="select-menu" variant="invalid" />
+
+### Placeholder
+
+With no value, the trigger shows the `placeholder` in muted text until an option is picked. Options need only a `value` and a `label`.
+
+<ComponentPreview name="select-menu" variant="placeholder" />
+
+### Message variant
+
+`variant="message"` is the select attached to a message. The list is capped at 25 options and its scrollbar is always visible. No row keeps a tick, because the choice is submitted and not kept.
+
+<ComponentPreview name="select-menu" variant="message" />
+
+### Disabled
+
+`disabled` locks the trigger while still showing the option in force, including its `note`.
+
+<ComponentPreview name="select-menu" variant="disabled" />
+
+### Opening above
+
+`side` names the side of the trigger the panel opens on. A select under a message sits close to the composer, so `side="top"` opens it upwards. The panel still flips when that side has no room. `align` lines up a panel that is not as wide as the trigger.
+
+`triggerClassName` (`trigger-class` in Vue) merges classes onto the trigger. `contentClassName` (`content-class` in Vue) merges classes onto the panel.
+
+Each option carries an `emoji`: a unicode character drawn where the icon would be.
+
+<ComponentPreview name="select-menu" variant="above" />
+
+### Rich description
+
+`renderItemDescription` in React and the `#item-description` slot in Vue draw the description of an option. The option still needs a `description`: an option without one has no second line. Both receive the option, its `index` and whether it is `selected`.
+
+<ComponentPreview name="select-menu" variant="description" />
+
+### Custom rows
+
+`renderItem` in React and the `#item` slot in Vue draw the whole content of a row. The menu keeps the row itself, its highlight, its keyboard handling and its tick. The trigger still shows the `label` of the option, and typeahead still matches it.
+
+The highlighted row has the hover background behind it, so muted text in a custom row stays readable without a class of its own. The row is `group/item`: style a part of it for the highlighted row with `group-data-[highlighted]/item:`.
+
+<ComponentPreview name="select-menu" variant="item" />
+
 ## API reference
 
 <PropsTable
@@ -22,12 +84,19 @@ A complete combobox: a trigger, a search field, a keyboard-driven listbox and a 
   rows={[
     {
       name: "options",
-      type: "SelectOption[]",
+      type: "SelectMenuOption[]",
       description:
-        "The choices: `{ value, label, description?, icon?, disabled? }`.",
+        "The choices: `{ value, label, description?, icon?, emoji?, note?, disabled? }`. A `value` must not be an empty string.",
     },
     {
-      name: "value",
+      name: "variant",
+      type: '"settings" | "message"',
+      description:
+        "Where the menu is. `message` caps the list at 25 options, shows the scrollbar and ticks no row.",
+      default: '"settings"',
+    },
+    {
+      name: "value / v-model",
       type: "string",
       description: "The selected value, when you control it.",
     },
@@ -39,18 +108,33 @@ A complete combobox: a trigger, a search field, a keyboard-driven listbox and a 
     {
       name: "onValueChange",
       type: "(value: string) => void",
-      description: "Called with the chosen value.",
+      description:
+        "React only. Called with the chosen value. Vue emits `update:modelValue`, and `select` with the same value.",
     },
     {
       name: "placeholder",
       type: "string",
       description: "Shown on the trigger while nothing is selected.",
+      default: '"Make a selection"',
     },
     {
-      name: "searchable",
+      name: "size",
+      type: '"sm" | "md"',
+      description: "The trigger height: 32px or 40px.",
+      default: '"md"',
+    },
+    {
+      name: "invalid",
       type: "boolean",
-      description: "Adds the filter field above the list.",
-      default: "false",
+      description:
+        "Gives the trigger the danger edge and sets `aria-invalid`. Inside a `Field`, the field's `invalid` applies when this is not set.",
+    },
+    {
+      name: "label",
+      type: "string",
+      description:
+        "The accessible name of the trigger and the listbox. Inside a `Field`, the trigger takes its name from the field's `Label` when this is not set.",
+      default: '"Select an option"',
     },
     {
       name: "disabled",
@@ -58,14 +142,86 @@ A complete combobox: a trigger, a search field, a keyboard-driven listbox and a 
       description: "Makes the trigger inert.",
       default: "false",
     },
+    {
+      name: "container",
+      type: "HTMLElement",
+      description:
+        "Element the panel is portalled into. Pass the enclosing native `<dialog>` or a themed wrapper to keep it there.",
+      default: "document.body",
+    },
+    {
+      name: "side",
+      type: '"top" | "right" | "bottom" | "left"',
+      description:
+        "The side of the trigger the panel opens on. The panel flips to the opposite side when this one has no room.",
+      default: '"bottom"',
+    },
+    {
+      name: "align",
+      type: '"start" | "center" | "end"',
+      description: "How the panel lines up with the trigger along that side.",
+      default: '"start"',
+    },
+    {
+      name: "triggerClassName / triggerClass",
+      type: "string",
+      description:
+        "Classes merged onto the trigger button, to size or restyle it.",
+    },
+    {
+      name: "contentClassName / contentClass",
+      type: "string",
+      description: "Classes merged onto the panel.",
+    },
+    {
+      name: "renderItem / #item",
+      type: "(option, { index, selected }) => ReactNode / Vue slot",
+      description:
+        "Draws the content of every row, in place of the icon, the label and the description.",
+    },
+    {
+      name: "renderItemDescription / #item-description",
+      type: "(option, { index, selected }) => ReactNode / Vue slot",
+      description: "Draws the description of every option that has one.",
+    },
   ]}
 />
 
-Every part also accepts the native attributes of the element it renders, and a `className` that is merged rather than replaced.
+In React, `icon` is a node. In Vue, `icon` is a component. `emoji` is a unicode character in both, and `icon` wins when an option has both. The root also accepts the native attributes of a `<div>`, and a `className` (`class` in Vue) that is merged with the defaults.
+
+The trigger carries `data-slot="select-menu-trigger"` and the panel carries `data-slot="select-menu-content"`. Use them to find either part from a stylesheet or a test.
+
+## HTML and CSS
+
+Load `tokens.css`, `select-menu.css` and `select-menu.js` with the markup. Add `newt-select-menu--sm` to the root for the 32px trigger. Set `aria-invalid="true"` on the trigger, or `data-invalid` on an enclosing `newt-field`, for the danger edge. Set `data-side="top"` on the root to open the panel above the trigger. Set `data-align` to `center` or `end` on the panel when it is not as wide as the trigger.
+
+The panel carries `data-state="open"` or `"closed"`. The script hides it when the closing animation ends, or at once when there is no animation.
+
+Draw an emoji in a row with `newt-select-menu__option-emoji`. The script copies it to the trigger as `newt-select-menu__emoji`, and removes it when the chosen row has none. Mark the label of a row with `newt-select-menu__option-label`. The script copies that text to the trigger, so a row can hold more than its label.
 
 ## Accessibility
 
-The trigger is a `combobox` with `aria-expanded` and `aria-controls`; the panel is a `listbox` whose options carry `aria-selected`. `Up` and `Down` move the active option, `Home` and `End` jump to the ends, `Enter` selects, `Escape` closes and returns focus to the trigger. The active option is tracked with `aria-activedescendant`, so focus never leaves the trigger.
+The trigger is a `combobox` with `aria-expanded` and, while the panel is open, `aria-controls` pointing at it. The panel is a `listbox`, and both take their name from `label`. Each option carries `aria-selected`, and its description is linked with `aria-describedby`.
+
+`label` and `placeholder` default to English. [Translating labels](/docs/translating-labels) lists every English default.
+
+`Enter`, `Space`, `Up` and `Down` open the list. Focus moves to the selected option, or to the first option. `Up` and `Down` move through the options and skip disabled ones. `Home` and `End` jump to the ends. Typing a letter moves to the next option whose label starts with it. `Enter` or `Space` selects the focused option and returns focus to the trigger. `Escape` closes the list and returns focus to the trigger, and so does a press outside.
+
+While the list is open, the page behind it does not scroll and does not take pointer events. Inside a drawer or a modal, `Escape` closes the list first and the dialog on the next press.
+
+A row drawn with `renderItem` or `#item` names its option with all of its text, and no description is linked. Hide a decorative glyph in it with `aria-hidden`.
+
+The list opens in 100ms. In Vue and HTML it also closes in 100ms; in React, Radix removes it at once. With `prefers-reduced-motion: reduce`, it appears and disappears at once, and the chevron and the row highlight change without a transition. Focus moves into the list as soon as it opens: the animation never delays it.
+
+### Auditing an open list
+
+While the list is open, the primitive sets `aria-hidden` on everything outside it. A screen reader then stays inside the list. The trigger is outside the list, so it leaves the tab order with `tabindex="-1"` until the list closes. Focus still returns to it on close.
+
+An axe audit of a page with an open list can still report `aria-hidden-focus`. The rule finds the other links and buttons of the page inside the hidden regions. This finding is expected. The list holds focus, `Tab` does not leave it, and the primitive restores the page when the list closes. Audit the page with the list closed, and audit the open panel on its own.
+
+### Testing
+
+The list opens on `pointerdown`, and on `Enter`, `Space`, `Up` or `Down`. In Vue, a synthetic `click` does not open it. In a test, press a key on the focused trigger, or dispatch `pointerdown`.
 
 ## Tokens
 

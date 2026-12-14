@@ -1,29 +1,24 @@
 <script setup lang="ts">
+import { TabsContent, type TabsContentProps } from "reka-ui"
 import type { HTMLAttributes } from "vue"
-import { computed, inject } from "vue"
 
 import { cn } from "@/lib/utils"
 
-import { TABS_INJECTION_KEY } from "."
-
-const props = defineProps<{
-  value: string
-  class?: HTMLAttributes["class"]
-}>()
-
-const ctx = inject(TABS_INJECTION_KEY)
-if (!ctx) throw new Error("<TabsContent> must be used within <Tabs>")
-
-const active = computed(() => ctx.value.value === props.value)
+const { class: className, ...delegated } = defineProps<
+  TabsContentProps & { class?: HTMLAttributes["class"] }
+>()
 </script>
 
 <template>
-  <div
-    v-if="active"
-    role="tabpanel"
-    data-state="active"
-    :class="cn('mt-2', props.class)"
+  <TabsContent
+    v-bind="delegated"
+    :class="
+      cn(
+        'mt-[var(--newt-space-4)] rounded-[var(--newt-radius-sm)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-newt-focus-ring',
+        className
+      )
+    "
   >
     <slot />
-  </div>
+  </TabsContent>
 </template>

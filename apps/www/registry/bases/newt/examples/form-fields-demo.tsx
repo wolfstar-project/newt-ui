@@ -6,12 +6,16 @@ import {
   Switch,
 } from "@/registry/bases/newt/ui/form-fields"
 
+/*
+ * Inside a `Field`, the label, the input and the help line share ids: the
+ * label points at the input, and the input is described by the help line.
+ */
 export default function FormFieldsDemo() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-6">
       <Field>
-        <Label htmlFor="newt-input-example">Label</Label>
-        <Input id="newt-input-example" placeholder="Placeholder" />
+        <Label>Label</Label>
+        <Input placeholder="Placeholder" />
         <FieldHelp>Helper text</FieldHelp>
       </Field>
 

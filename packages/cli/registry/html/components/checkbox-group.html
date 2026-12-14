@@ -1,3 +1,8 @@
+<!--
+  Each row is a label around a native checkbox, so a press anywhere on the row
+  toggles it. A row with a description names its input with the label line
+  only (aria-labelledby) and links the description (aria-describedby).
+-->
 <div class="newt-checkgroup" role="group" aria-label="Which days are you free?">
   <label class="newt-checkgroup__row">
     <input
@@ -8,15 +13,25 @@
       checked
     />
     <span class="newt-checkgroup__box" aria-hidden="true">
-      <svg class="newt-checkgroup__check" viewBox="0 0 16 16">
+      <svg
+        class="newt-checkgroup__check"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
         <path
-          fill="currentColor"
-          d="M6.2 11.6 3.1 8.5a1 1 0 0 1 1.4-1.4l1.7 1.7 4.3-4.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0Z"
+          class="newt-checkgroup__tick"
+          d="M3 8.5 6.5 12 13 4.5"
+          pathLength="1"
         />
+        <path class="newt-checkgroup__dash" d="M4 8h8" pathLength="1" />
       </svg>
     </span>
     <span class="newt-checkgroup__text">
-      <span>Monday</span>
+      <span class="newt-checkgroup__label">Monday</span>
     </span>
   </label>
   <label class="newt-checkgroup__row">
@@ -25,20 +40,171 @@
       type="checkbox"
       name="days"
       value="sat"
+      aria-labelledby="newt-checkgroup-sat-label"
+      aria-describedby="newt-checkgroup-sat-description"
     />
     <span class="newt-checkgroup__box" aria-hidden="true">
-      <svg class="newt-checkgroup__check" viewBox="0 0 16 16">
+      <svg
+        class="newt-checkgroup__check"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
         <path
-          fill="currentColor"
-          d="M6.2 11.6 3.1 8.5a1 1 0 0 1 1.4-1.4l1.7 1.7 4.3-4.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0Z"
+          class="newt-checkgroup__tick"
+          d="M3 8.5 6.5 12 13 4.5"
+          pathLength="1"
         />
+        <path class="newt-checkgroup__dash" d="M4 8h8" pathLength="1" />
       </svg>
     </span>
     <span class="newt-checkgroup__text">
-      <span>Saturday</span>
-      <span class="newt-checkgroup__description"
+      <span class="newt-checkgroup__label" id="newt-checkgroup-sat-label"
+        >Saturday</span
+      >
+      <span
+        class="newt-checkgroup__description"
+        id="newt-checkgroup-sat-description"
         >Short notice, but possible</span
       >
+    </span>
+  </label>
+  <label class="newt-checkgroup__row">
+    <input
+      class="newt-checkgroup__input"
+      type="checkbox"
+      name="days"
+      value="sun"
+      disabled
+    />
+    <span class="newt-checkgroup__box" aria-hidden="true">
+      <svg
+        class="newt-checkgroup__check"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          class="newt-checkgroup__tick"
+          d="M3 8.5 6.5 12 13 4.5"
+          pathLength="1"
+        />
+        <path class="newt-checkgroup__dash" d="M4 8h8" pathLength="1" />
+      </svg>
+    </span>
+    <span class="newt-checkgroup__text">
+      <span class="newt-checkgroup__label">Sunday</span>
+    </span>
+  </label>
+</div>
+
+<!--
+  A row whose input carries data-newt-checkgroup-all stands for the other rows
+  of its group. checkbox-group.js ticks or clears them all from it, and sets
+  its indeterminate property (announced as mixed) while only some are ticked.
+  Without the script it is an ordinary checkbox.
+-->
+<div class="newt-checkgroup" role="group" aria-label="Notify me about">
+  <label class="newt-checkgroup__row">
+    <input
+      class="newt-checkgroup__input"
+      type="checkbox"
+      data-newt-checkgroup-all
+    />
+    <span class="newt-checkgroup__box" aria-hidden="true">
+      <svg
+        class="newt-checkgroup__check"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          class="newt-checkgroup__tick"
+          d="M3 8.5 6.5 12 13 4.5"
+          pathLength="1"
+        />
+        <path class="newt-checkgroup__dash" d="M4 8h8" pathLength="1" />
+      </svg>
+    </span>
+    <span class="newt-checkgroup__text">
+      <span class="newt-checkgroup__label">All notifications</span>
+    </span>
+  </label>
+  <label class="newt-checkgroup__row">
+    <input
+      class="newt-checkgroup__input"
+      type="checkbox"
+      name="notify"
+      value="mentions"
+      checked
+      aria-labelledby="newt-checkgroup-mentions-label"
+      aria-describedby="newt-checkgroup-mentions-description"
+    />
+    <span class="newt-checkgroup__box" aria-hidden="true">
+      <svg
+        class="newt-checkgroup__check"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          class="newt-checkgroup__tick"
+          d="M3 8.5 6.5 12 13 4.5"
+          pathLength="1"
+        />
+        <path class="newt-checkgroup__dash" d="M4 8h8" pathLength="1" />
+      </svg>
+    </span>
+    <span class="newt-checkgroup__text">
+      <span class="newt-checkgroup__label" id="newt-checkgroup-mentions-label"
+        >Mentions</span
+      >
+      <span
+        class="newt-checkgroup__description"
+        id="newt-checkgroup-mentions-description"
+        >When somebody names you or a role you hold.</span
+      >
+    </span>
+  </label>
+  <label class="newt-checkgroup__row">
+    <input
+      class="newt-checkgroup__input"
+      type="checkbox"
+      name="notify"
+      value="replies"
+    />
+    <span class="newt-checkgroup__box" aria-hidden="true">
+      <svg
+        class="newt-checkgroup__check"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          class="newt-checkgroup__tick"
+          d="M3 8.5 6.5 12 13 4.5"
+          pathLength="1"
+        />
+        <path class="newt-checkgroup__dash" d="M4 8h8" pathLength="1" />
+      </svg>
+    </span>
+    <span class="newt-checkgroup__text">
+      <span class="newt-checkgroup__label">Replies</span>
     </span>
   </label>
 </div>

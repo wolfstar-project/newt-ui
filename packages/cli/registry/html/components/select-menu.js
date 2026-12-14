@@ -4,6 +4,13 @@
  * Focus never leaves the trigger: the open listbox is driven through
  * `aria-activedescendant`, which is what lets Escape, Tab and click-outside
  * stay simple. Keys: Arrow up/down, Home, End, Enter, Space, Escape.
+ *
+ * `data-side="top"` on the root opens the panel above the trigger. Either
+ * side gives way to the other when it has no room.
+ *
+ * The panel carries `data-state="open"` or `"closed"`. Closing plays its
+ * animation first and hides the panel when it ends; with no animation (reduced
+ * motion, or a stylesheet without one) it hides at once.
  */
 document.querySelectorAll("[data-newt-select]").forEach((root) => {
   const trigger = root.querySelector(".newt-select-menu__trigger")
@@ -13,6 +20,8 @@ document.querySelectorAll("[data-newt-select]").forEach((root) => {
   if (!trigger || !panel || options.length === 0) return
 
   let active = -1
+  let isOpen = !panel.hidden
+  panel.dataset.state = isOpen ? "open" : "closed"
 
   const selectable = (index) =>
     options[index] && options[index].getAttribute("aria-disabled") !== "true"
@@ -46,16 +55,26 @@ document.querySelectorAll("[data-newt-select]").forEach((root) => {
     return -1
   }
 
-  /* Flip above the trigger when the panel would run past the viewport. */
+  /*
+   * The panel opens on the side the root asks for, and flips when it would
+   * run past the viewport there and the other side has more room.
+   */
   const place = () => {
     const box = trigger.getBoundingClientRect()
+    const above = box.top
     const below = window.innerHeight - box.bottom
-    panel.dataset.placement =
-      below < panel.offsetHeight && box.top > below ? "above" : "below"
+    const height = panel.offsetHeight
+    const opensAbove =
+      root.dataset.side === "top"
+        ? !(above < height && below > above)
+        : below < height && above > below
+    panel.dataset.placement = opensAbove ? "above" : "below"
   }
 
   const open = () => {
-    if (trigger.disabled || panel.hidden === false) return
+    if (trigger.disabled || isOpen) return
+    isOpen = true
+    panel.dataset.state = "open"
     panel.hidden = false
     trigger.setAttribute("aria-expanded", "true")
     place()
@@ -68,10 +87,31 @@ document.querySelectorAll("[data-newt-select]").forEach((root) => {
   }
 
   const close = () => {
-    if (panel.hidden) return
-    panel.hidden = true
+    if (!isOpen) return
+    isOpen = false
+    panel.dataset.state = "closed"
     trigger.setAttribute("aria-expanded", "false")
     setActive(-1)
+    const animation = getComputedStyle(panel).animationName
+    if (!animation || animation === "none") {
+      panel.hidden = true
+      return
+    }
+    /*
+     * Only the panel's own closing animation counts: one that bubbles up
+     * from a row is not the close, and neither is the opening animation the
+     * close cancels when it comes quickly. A cancelled closing animation ends
+     * the close too, or the panel would stay on screen without taking clicks.
+     */
+    const settle = (event) => {
+      if (event.target !== panel || event.animationName !== animation) return
+      panel.removeEventListener("animationend", settle)
+      panel.removeEventListener("animationcancel", settle)
+      /* Reopened while it was closing: the panel stays. */
+      if (!isOpen) panel.hidden = true
+    }
+    panel.addEventListener("animationend", settle)
+    panel.addEventListener("animationcancel", settle)
   }
 
   const select = (index) => {
@@ -83,8 +123,28 @@ document.querySelectorAll("[data-newt-select]").forEach((root) => {
       other.classList.toggle("newt-select-menu__option--selected", isChosen)
     })
     if (value) {
-      value.textContent = option.textContent.trim()
+      /* A row may hold more than its label, so the label is read by name. */
+      const label = option.querySelector(".newt-select-menu__option-label")
+      value.textContent = (label ?? option).textContent.trim()
       value.classList.remove("newt-select-menu__value--placeholder")
+    }
+    /*
+     * The trigger emoji follows the chosen row. It is made when a row has one
+     * and removed when the next row has none, so the markup can leave it out.
+     */
+    const chosen = option.querySelector(".newt-select-menu__option-emoji")
+    let emoji = trigger.querySelector(".newt-select-menu__emoji")
+    if (chosen) {
+      if (!emoji) {
+        emoji = document.createElement("span")
+        emoji.className = "newt-select-menu__emoji"
+        emoji.setAttribute("aria-hidden", "true")
+        if (value) value.before(emoji)
+        else trigger.prepend(emoji)
+      }
+      emoji.textContent = chosen.textContent
+    } else if (emoji) {
+      emoji.remove()
     }
     root.dispatchEvent(
       new CustomEvent("newt-select", {
@@ -97,7 +157,7 @@ document.querySelectorAll("[data-newt-select]").forEach((root) => {
   }
 
   trigger.addEventListener("click", () => {
-    panel.hidden ? open() : close()
+    isOpen ? close() : open()
   })
 
   trigger.addEventListener("keydown", (event) => {
@@ -105,7 +165,7 @@ document.querySelectorAll("[data-newt-select]").forEach((root) => {
       case "ArrowDown":
       case "ArrowUp": {
         event.preventDefault()
-        if (panel.hidden) {
+        if (!isOpen) {
           open()
           return
         }
@@ -113,23 +173,23 @@ document.querySelectorAll("[data-newt-select]").forEach((root) => {
         return
       }
       case "Home":
-        if (panel.hidden) return
+        if (!isOpen) return
         event.preventDefault()
         setActive(firstSelectable())
         return
       case "End":
-        if (panel.hidden) return
+        if (!isOpen) return
         event.preventDefault()
         setActive(lastSelectable())
         return
       case "Enter":
       case " ": {
         event.preventDefault()
-        panel.hidden ? open() : select(active)
+        isOpen ? select(active) : open()
         return
       }
       case "Escape":
-        if (panel.hidden) return
+        if (!isOpen) return
         event.preventDefault()
         close()
     }
@@ -149,6 +209,6 @@ document.querySelectorAll("[data-newt-select]").forEach((root) => {
   })
 
   window.addEventListener("resize", () => {
-    if (!panel.hidden) place()
+    if (isOpen) place()
   })
 })

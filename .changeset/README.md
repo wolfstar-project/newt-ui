@@ -35,21 +35,19 @@ pnpm changeset add --empty
 
 ## One-time setup (required before first release)
 
-### 1. Allow GitHub Actions to create pull requests
+### 1. Configure the WolfStar Automation GitHub App
 
-Under **Settings → Actions → General → Workflow permissions**, enable
-**Allow GitHub Actions to create and approve pull requests**.
+Install the organization-owned app on this repository with **Contents: Read and
+write** and **Pull requests: Read and write**. The workflows mint short-lived,
+repository-scoped installation tokens; the snapshot job's changelog lookup
+uses the built-in read-only workflow token instead.
 
-Without this, `changesets/action` fails when it attempts to open the release
-PR.
+In **Settings → Secrets and variables → Actions**, add the app's Client ID as
+the variable `APP_CLIENT_ID` and the PEM as the secret `APP_PRIVATE_KEY`.
+Configure both before merging the migration. Keep the legacy PAT until the
+release, label and Renovate workflows have been verified.
 
-### 2. Configure secrets
-
-Repository secrets (**Settings → Secrets and variables → Actions**):
-
-| Secret           | Description                                                                                                                                                                                                        |
-| :--------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `WOLFSTAR_TOKEN` | A GitHub PAT with `repo` and `workflow` scopes. Used by `changesets/action` to push commits and open PRs (the default `GITHUB_TOKEN` does not trigger other workflows). Also required by the `@next` snapshot job. |
+### 2. Configure npm trusted publishing
 
 npm publishing does **not** use a secret. `changeset publish` shells out to
 `pnpm publish` (the repo's `packageManager` is pnpm), which authenticates via
@@ -69,6 +67,33 @@ For each published package (`newtui`, `@newtui/nuxt`, `@newtui/mcp`), configure 
 - Repository: `newt-ui`
 - Workflow file: `release.yml`
 - Environment: _(leave empty — this workflow doesn't use a GitHub Environment)_
+
+#### A new package needs a manual first publish
+
+Trusted publishing cannot create a package: npm only lets you add a trusted
+publisher to a package that already exists. The first `release` run that
+includes a new package therefore fails with
+`E404 Not Found - PUT https://registry.npmjs.org/@scope%2fname`, and the
+`@next` snapshot job fails the same way when a pending changeset includes the
+new package. A maintainer publishes the first version once, by hand, then
+registers the trusted publisher:
+
+1. Sign in with `npm login` (an account that can publish to the scope), then
+   build and publish from the package directory:
+
+   ```sh
+   pnpm --filter <name> build
+   cd packages/<dir>
+   pnpm publish --access public --no-git-checks --provenance=false
+   ```
+
+   `--provenance=false` is needed because provenance attestations can only be
+   generated from a CI run with OIDC.
+
+2. Add the trusted publisher described above to the new package.
+3. Re-run the failed **Create Release PR or Publish** job, or trigger
+   **release** manually. `changeset publish` skips the version that is already
+   on npm.
 
 An old `NPM_PUBLISH_TOKEN` secret, if still present from before trusted
 publishing was set up, is unused now and can be removed from repo secrets.

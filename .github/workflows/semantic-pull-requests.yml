@@ -1,8 +1,9 @@
 name: Semantic Pull Requests
 
 on:
-  # zizmor: ignore[dangerous-triggers]
-  pull_request_target:
+  # `pull_request_target` is blocked on public repositories by default, and this
+  # workflow runs no pull request code and needs no elevated token for same-repo PRs.
+  pull_request:
     types:
       - opened
       - edited
@@ -25,7 +26,7 @@ jobs:
       statuses: write
     steps:
       - name: Validate PR title
-        uses: amannn/action-semantic-pull-request@48f256284bd46cdaab1048c3721360e808335d50 # v6.1.1
+        uses: amannn/action-semantic-pull-request@2252a14e810aa9b85c2d560bd7070c802206ecf6 # v6.1.2
         with:
           types: |
             feat

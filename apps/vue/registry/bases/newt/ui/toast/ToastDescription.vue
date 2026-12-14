@@ -1,17 +1,29 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from "vue"
+import {
+  ToastDescription,
+  useForwardProps,
+  type ToastDescriptionProps,
+} from "reka-ui"
+import { computed, type HTMLAttributes } from "vue"
 
 import { cn } from "@/lib/utils"
 
-const props = defineProps<{ class?: HTMLAttributes["class"] }>()
+const props = defineProps<
+  ToastDescriptionProps & { class?: HTMLAttributes["class"] }
+>()
+
+const delegated = computed(() => {
+  const { class: _class, ...rest } = props
+  return rest
+})
+const forwarded = useForwardProps(delegated)
 </script>
 
 <template>
-  <div
-    :class="
-      cn('mt-0.5 text-[13px] text-[var(--newt-text-secondary)]', props.class)
-    "
+  <ToastDescription
+    v-bind="forwarded"
+    :class="cn('text-newt-text-secondary', props.class)"
   >
     <slot />
-  </div>
+  </ToastDescription>
 </template>

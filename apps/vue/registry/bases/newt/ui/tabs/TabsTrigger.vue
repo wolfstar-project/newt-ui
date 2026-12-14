@@ -1,39 +1,58 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from "vue"
-import { computed, inject } from "vue"
+import { TabsTrigger, useForwardProps, type TabsTriggerProps } from "reka-ui"
+import { inject, ref, type HTMLAttributes } from "vue"
 
 import { cn } from "@/lib/utils"
 
-import { TABS_INJECTION_KEY } from "."
+import { tabsTriggerVariants, tabsVariantKey } from "."
 
-const props = defineProps<{
-  value: string
-  class?: HTMLAttributes["class"]
-}>()
+const { class: className, ...delegated } = defineProps<
+  TabsTriggerProps & { class?: HTMLAttributes["class"] }
+>()
 
-const ctx = inject(TABS_INJECTION_KEY)
-if (!ctx) throw new Error("<TabsTrigger> must be used within <Tabs>")
+const emit = defineEmits<{ focus: [event: FocusEvent] }>()
 
-const active = computed(() => ctx.value.value === props.value)
+const forwarded = useForwardProps(delegated)
+const variant = inject(tabsVariantKey, ref("line"))
+
+/*
+ * The browser leaves a half-hidden trigger where it is when it takes focus;
+ * scroll the list just far enough to show all of it. Only for keyboard
+ * focus, so a press with the mouse does not move the page, and not when your
+ * own `@focus` handler, which runs first, prevented the default.
+ */
+const reveal = (event: FocusEvent) => {
+  /*
+   * A focus event is not cancelable, so `preventDefault()` leaves
+   * `defaultPrevented` false. The call is recorded here instead, as React's
+   * synthetic event does.
+   */
+  let prevented = false
+  const preventDefault = event.preventDefault.bind(event)
+  Object.defineProperty(event, "preventDefault", {
+    configurable: true,
+    value: () => {
+      prevented = true
+      preventDefault()
+    },
+  })
+  emit("focus", event)
+  const trigger = event.currentTarget
+  if (
+    !prevented &&
+    trigger instanceof HTMLElement &&
+    trigger.matches(":focus-visible")
+  )
+    trigger.scrollIntoView({ block: "nearest", inline: "nearest" })
+}
 </script>
 
 <template>
-  <button
-    type="button"
-    role="tab"
-    :aria-selected="active"
-    :data-state="active ? 'active' : 'inactive'"
-    :tabindex="active ? 0 : -1"
-    :class="
-      cn(
-        'cursor-pointer rounded-sm border-0 bg-transparent px-3.5 py-1.5 text-[13px] font-medium text-newt-text-muted transition-all duration-fast ease-newt',
-        'data-[state=active]:bg-newt-bg-elevated data-[state=active]:text-newt-text-primary',
-        'data-[state=inactive]:hover:text-newt-text-secondary',
-        props.class
-      )
-    "
-    @click="ctx.setValue(props.value)"
+  <TabsTrigger
+    v-bind="forwarded"
+    :class="cn(tabsTriggerVariants({ variant }), className)"
+    @focus="reveal"
   >
     <slot />
-  </button>
+  </TabsTrigger>
 </template>

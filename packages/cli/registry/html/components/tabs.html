@@ -1,7 +1,99 @@
-<div class="newt-tabs" role="tablist">
-  <button class="newt-tab newt-tab--active" role="tab" aria-selected="true">
-    Tab one
+<!--
+  Line tabs (the default). Each tab names its panel with aria-controls;
+  tabs.js shows that panel and hides the others. Only the active tab is in
+  the tab order: arrow keys, Home and End move between tabs.
+-->
+<div class="newt-tabs" role="tablist" aria-label="Server settings">
+  <button
+    type="button"
+    id="newt-tab-overview"
+    class="newt-tab newt-tab--active"
+    role="tab"
+    aria-selected="true"
+    aria-controls="newt-tab-panel-overview"
+  >
+    Overview
   </button>
-  <button class="newt-tab" role="tab" aria-selected="false">Tab two</button>
-  <button class="newt-tab" role="tab" aria-selected="false">Tab three</button>
+  <button
+    type="button"
+    id="newt-tab-roles"
+    class="newt-tab"
+    role="tab"
+    aria-selected="false"
+    aria-controls="newt-tab-panel-roles"
+    tabindex="-1"
+  >
+    Roles
+  </button>
+  <button
+    type="button"
+    id="newt-tab-insights"
+    class="newt-tab"
+    role="tab"
+    aria-selected="false"
+    aria-controls="newt-tab-panel-insights"
+    tabindex="-1"
+    disabled
+  >
+    Insights
+  </button>
+</div>
+<div
+  id="newt-tab-panel-overview"
+  class="newt-tab-panel"
+  role="tabpanel"
+  aria-labelledby="newt-tab-overview"
+  tabindex="0"
+>
+  Rename the server, change its icon and pick the channel new members land in.
+</div>
+<div
+  id="newt-tab-panel-roles"
+  class="newt-tab-panel"
+  role="tabpanel"
+  aria-labelledby="newt-tab-roles"
+  tabindex="0"
+  hidden
+>
+  Three roles. Drag one above another to give it precedence.
+</div>
+<div
+  id="newt-tab-panel-insights"
+  class="newt-tab-panel"
+  role="tabpanel"
+  aria-labelledby="newt-tab-insights"
+  tabindex="0"
+  hidden
+>
+  Insights open once the server has 500 members.
+</div>
+
+<!-- Pill tabs: add .newt-tabs--pill to the list. -->
+<div class="newt-tabs newt-tabs--pill" role="tablist" aria-label="Friends">
+  <button
+    type="button"
+    class="newt-tab newt-tab--active"
+    role="tab"
+    aria-selected="true"
+  >
+    Online
+  </button>
+  <button
+    type="button"
+    class="newt-tab"
+    role="tab"
+    aria-selected="false"
+    tabindex="-1"
+  >
+    All
+  </button>
+  <button
+    type="button"
+    class="newt-tab"
+    role="tab"
+    aria-selected="false"
+    tabindex="-1"
+  >
+    Pending
+  </button>
 </div>

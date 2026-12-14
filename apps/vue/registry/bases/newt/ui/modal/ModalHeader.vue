@@ -1,21 +1,21 @@
 <script setup lang="ts">
-import { inject, type HTMLAttributes } from "vue"
+import type { HTMLAttributes } from "vue"
 
 import { cn } from "@/lib/utils"
-
-import { MODAL_CONTEXT_KEY } from "."
 
 const props = defineProps<{
   class?: HTMLAttributes["class"]
 }>()
-
-const ctx = inject(MODAL_CONTEXT_KEY, null)
 </script>
 
 <template>
   <div
-    :id="ctx?.titleId"
-    :class="cn('px-4 pt-4 text-xl font-semibold', props.class)"
+    :class="
+      cn(
+        'flex shrink-0 flex-col gap-[var(--newt-space-2)] break-words px-[var(--newt-space-6)] pb-[var(--newt-space-2)] pt-[var(--newt-space-6)]',
+        props.class
+      )
+    "
   >
     <slot />
   </div>

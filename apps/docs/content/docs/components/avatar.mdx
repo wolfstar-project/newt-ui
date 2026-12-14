@@ -1,9 +1,11 @@
 ---
 title: "Avatar"
-description: "A circular user avatar with image support and initials fallback in three sizes."
+description: "A circular user avatar with image support and initials fallback in five sizes."
 ---
 
-An image, or the initials that stand in for one. Three sizes, all circles, all sized in the same steps the rest of the library uses.
+An image, or the initials that stand in for one. Five sizes, all circles: `xs` for a reply line, `sm` for a compact row, `md` for a member row, `default` for a message, and `lg` for a profile.
+
+It is built on [Radix Avatar](https://www.radix-ui.com/primitives/docs/components/avatar) in React and [Reka UI Avatar](https://reka-ui.com/docs/components/avatar) in Vue. The primitive tracks the image. `AvatarFallback` shows while the image loads and when the load fails.
 
 <ComponentPreview name="avatar" />
 
@@ -15,6 +17,26 @@ An image, or the initials that stand in for one. Three sizes, all circles, all s
 
 <Usage name="avatar" />
 
+## Examples
+
+### With an image
+
+`AvatarImage` fills the circle at every size and is cropped to it. Give it an `alt` when the avatar stands on its own.
+
+<ComponentPreview name="avatar" variant="image" />
+
+### Initials
+
+`AvatarFallback` centres initials when there is no image. The fill is the brand colour unless a token utility on the avatar says otherwise; a lone avatar takes `role="img"` and an `aria-label`, because initials are not a name.
+
+<ComponentPreview name="avatar" variant="fallback" />
+
+### Beside a name
+
+Next to a visible name the avatar is decoration: the image takes `alt=""` and the initials are hidden from screen readers, so the name is read once.
+
+<ComponentPreview name="avatar" variant="with-name" />
+
 ## API reference
 
 <PropsTable
@@ -22,29 +44,62 @@ An image, or the initials that stand in for one. Three sizes, all circles, all s
   rows={[
     {
       name: "size",
-      type: '"sm" | "default" | "lg"',
-      description: "24px, 40px or 80px.",
+      type: '"xs" | "sm" | "md" | "default" | "lg"',
+      description: "16px, 24px, 32px, 40px or 80px.",
       default: '"default"',
     },
     {
-      name: "src",
-      type: "string",
+      name: "asChild / as-child",
+      type: "boolean",
       description:
-        "Image URL. Falls back to the children when it fails to load.",
-    },
-    {
-      name: "alt",
-      type: "string",
-      description: "Accessible name for the image.",
+        "Puts the avatar classes on the child element. Use it to make the avatar a link or a button.",
+      default: "false",
     },
   ]}
 />
 
-Every part also accepts the native attributes of the element it renders, and a `className` that is merged rather than replaced.
+<PropsTable
+  of="AvatarImage"
+  rows={[
+    {
+      name: "src",
+      type: "string",
+      description:
+        "Image URL. The image appears after it loads. If the load fails, the fallback stays.",
+    },
+    {
+      name: "alt",
+      type: "string",
+      description:
+        "Accessible name for the image. Leave it empty beside a visible name.",
+      default: '""',
+    },
+    {
+      name: "onLoadingStatusChange",
+      type: '(status: "idle" | "loading" | "loaded" | "error") => void',
+      description:
+        "React only. Called when the load state changes. Vue emits `loadingStatusChange`.",
+    },
+  ]}
+/>
+
+<PropsTable
+  of="AvatarFallback"
+  rows={[
+    {
+      name: "delayMs",
+      type: "number",
+      description:
+        "Milliseconds to wait before the fallback appears. Use it to prevent a flash on fast connections.",
+    },
+  ]}
+/>
+
+`Avatar` and `AvatarFallback` render a `<span>`. `AvatarImage` renders an `<img>`. Every part also accepts the native attributes of the element it renders, and a `className` that is merged rather than replaced. `avatarVariants` gives the same classes to an element of your own.
 
 ## Accessibility
 
-An avatar next to a name is decorative: the name is the accessible name, so `alt=""` is correct and repeating it is noise. An avatar that stands alone — a stack of participants, an author with no byline — needs a real `alt`.
+An avatar next to a name is decorative: the name is the accessible name, so `alt=""` is correct and repeating it is noise. An avatar that stands alone (a stack of participants, an author with no byline) needs a real `alt`. An avatar that shows only initials needs `role="img"` and an `aria-label` on `Avatar`. If the image can fail, give `Avatar` the name, because the fallback initials are not a name.
 
 ## Tokens
 

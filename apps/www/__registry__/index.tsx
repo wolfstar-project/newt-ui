@@ -15,6 +15,16 @@ interface RegistryIndexEntry {
 // indexable by an arbitrary string without widening away the entry type.
 const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
   [
+    "accordion",
+    {
+      name: "accordion",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: ["registry/bases/newt/ui/accordion.tsx"],
+      component: React.lazy(() => import("@/registry/bases/newt/ui/accordion")),
+    },
+  ],
+  [
     "action-row",
     {
       name: "action-row",
@@ -27,11 +37,54 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "ai-chat",
+    {
+      name: "ai-chat",
+      type: "registry:block",
+      registryDependencies: [
+        "chat",
+        "message-list",
+        "message-group",
+        "message-composer",
+        "markdown",
+        "typing-indicator",
+        "avatar",
+        "button",
+      ],
+      files: ["registry/bases/newt/blocks/ai-chat/ai-chat.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/blocks/ai-chat/ai-chat")
+      ),
+    },
+  ],
+  [
+    "alert",
+    {
+      name: "alert",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: ["registry/bases/newt/ui/alert.tsx"],
+      component: React.lazy(() => import("@/registry/bases/newt/ui/alert")),
+    },
+  ],
+  [
+    "app-invite",
+    {
+      name: "app-invite",
+      type: "registry:ui",
+      registryDependencies: ["button"],
+      files: ["registry/bases/newt/ui/app-invite.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/ui/app-invite")
+      ),
+    },
+  ],
+  [
     "app-launcher",
     {
       name: "app-launcher",
       type: "registry:ui",
-      registryDependencies: [],
+      registryDependencies: ["scrollbar"],
       files: ["registry/bases/newt/ui/app-launcher.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/ui/app-launcher")
@@ -51,6 +104,16 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "audit-log",
+    {
+      name: "audit-log",
+      type: "registry:ui",
+      registryDependencies: ["avatar"],
+      files: ["registry/bases/newt/ui/audit-log.tsx"],
+      component: React.lazy(() => import("@/registry/bases/newt/ui/audit-log")),
+    },
+  ],
+  [
     "avatar",
     {
       name: "avatar",
@@ -58,6 +121,18 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       registryDependencies: [],
       files: ["registry/bases/newt/ui/avatar.tsx"],
       component: React.lazy(() => import("@/registry/bases/newt/ui/avatar")),
+    },
+  ],
+  [
+    "avatar-group",
+    {
+      name: "avatar-group",
+      type: "registry:ui",
+      registryDependencies: ["avatar"],
+      files: ["registry/bases/newt/ui/avatar-group.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/ui/avatar-group")
+      ),
     },
   ],
   [
@@ -83,6 +158,18 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "breadcrumb",
+    {
+      name: "breadcrumb",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: ["registry/bases/newt/ui/breadcrumb.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/ui/breadcrumb")
+      ),
+    },
+  ],
+  [
     "button",
     {
       name: "button",
@@ -90,6 +177,16 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       registryDependencies: [],
       files: ["registry/bases/newt/ui/button.tsx"],
       component: React.lazy(() => import("@/registry/bases/newt/ui/button")),
+    },
+  ],
+  [
+    "calendar",
+    {
+      name: "calendar",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: ["registry/bases/newt/ui/calendar.tsx"],
+      component: React.lazy(() => import("@/registry/bases/newt/ui/calendar")),
     },
   ],
   [
@@ -123,6 +220,24 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       files: ["registry/bases/newt/ui/channel-info.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/ui/channel-info")
+      ),
+    },
+  ],
+  [
+    "channel-sidebar",
+    {
+      name: "channel-sidebar",
+      type: "registry:block",
+      registryDependencies: [
+        "tree",
+        "user-panel",
+        "status-indicator",
+        "avatar",
+      ],
+      files: ["registry/bases/newt/blocks/channel-sidebar/channel-sidebar.tsx"],
+      component: React.lazy(
+        () =>
+          import("@/registry/bases/newt/blocks/channel-sidebar/channel-sidebar")
       ),
     },
   ],
@@ -184,7 +299,7 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "checkbox-group",
       type: "registry:ui",
-      registryDependencies: [],
+      registryDependencies: ["form-fields"],
       files: ["registry/bases/newt/ui/checkbox-group.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/ui/checkbox-group")
@@ -200,6 +315,30 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       files: ["registry/bases/newt/ui/code-block.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/ui/code-block")
+      ),
+    },
+  ],
+  [
+    "color-picker",
+    {
+      name: "color-picker",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: ["registry/bases/newt/ui/color-picker.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/ui/color-picker")
+      ),
+    },
+  ],
+  [
+    "command-palette",
+    {
+      name: "command-palette",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: ["registry/bases/newt/ui/command-palette.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/ui/command-palette")
       ),
     },
   ],
@@ -272,6 +411,16 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "drawer",
+    {
+      name: "drawer",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: ["registry/bases/newt/ui/drawer.tsx"],
+      component: React.lazy(() => import("@/registry/bases/newt/ui/drawer")),
+    },
+  ],
+  [
     "dropdown",
     {
       name: "dropdown",
@@ -312,6 +461,18 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       files: ["registry/bases/newt/ui/entity-select.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/ui/entity-select")
+      ),
+    },
+  ],
+  [
+    "expressions-picker",
+    {
+      name: "expressions-picker",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: ["registry/bases/newt/ui/expressions-picker.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/ui/expressions-picker")
       ),
     },
   ],
@@ -369,6 +530,28 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       registryDependencies: [],
       files: ["registry/bases/newt/ui/kbd-tag.tsx"],
       component: React.lazy(() => import("@/registry/bases/newt/ui/kbd-tag")),
+    },
+  ],
+  [
+    "markdown",
+    {
+      name: "markdown",
+      type: "registry:ui",
+      registryDependencies: [
+        "button",
+        "code-block",
+        "custom-emoji",
+        "inline-code",
+        "mention",
+        "modal",
+        "spoiler",
+        "timestamp",
+      ],
+      files: [
+        "registry/bases/newt/ui/markdown.tsx",
+        "registry/bases/newt/ui/markdown-syntax.ts",
+      ],
+      component: React.lazy(() => import("@/registry/bases/newt/ui/markdown")),
     },
   ],
   [
@@ -469,6 +652,30 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "number-input",
+    {
+      name: "number-input",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: ["registry/bases/newt/ui/number-input.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/ui/number-input")
+      ),
+    },
+  ],
+  [
+    "onboarding",
+    {
+      name: "onboarding",
+      type: "registry:block",
+      registryDependencies: ["stepper", "button"],
+      files: ["registry/bases/newt/blocks/onboarding/onboarding.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/blocks/onboarding/onboarding")
+      ),
+    },
+  ],
+  [
     "pagination",
     {
       name: "pagination",
@@ -493,6 +700,16 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "pin-input",
+    {
+      name: "pin-input",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: ["registry/bases/newt/ui/pin-input.tsx"],
+      component: React.lazy(() => import("@/registry/bases/newt/ui/pin-input")),
+    },
+  ],
+  [
     "poll",
     {
       name: "poll",
@@ -500,6 +717,16 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       registryDependencies: [],
       files: ["registry/bases/newt/ui/poll.tsx"],
       component: React.lazy(() => import("@/registry/bases/newt/ui/poll")),
+    },
+  ],
+  [
+    "popover",
+    {
+      name: "popover",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: ["registry/bases/newt/ui/popover.tsx"],
+      component: React.lazy(() => import("@/registry/bases/newt/ui/popover")),
     },
   ],
   [
@@ -560,7 +787,11 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       name: "scrollbar",
       type: "registry:ui",
       registryDependencies: [],
-      files: ["registry/bases/newt/ui/scrollbar.tsx"],
+      files: [
+        "registry/bases/newt/ui/scrollbar.tsx",
+        "registry/bases/newt/ui/scroll-area.tsx",
+        "registry/bases/newt/ui/scrollbar-classes.ts",
+      ],
       component: React.lazy(() => import("@/registry/bases/newt/ui/scrollbar")),
     },
   ],
@@ -579,7 +810,7 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "select-menu",
       type: "registry:ui",
-      registryDependencies: [],
+      registryDependencies: ["form-fields"],
       files: ["registry/bases/newt/ui/select-menu.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/ui/select-menu")
@@ -618,6 +849,29 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "settings-layout",
+    {
+      name: "settings-layout",
+      type: "registry:block",
+      registryDependencies: ["side-nav", "breadcrumb"],
+      files: ["registry/bases/newt/blocks/settings-layout/settings-layout.tsx"],
+      component: React.lazy(
+        () =>
+          import("@/registry/bases/newt/blocks/settings-layout/settings-layout")
+      ),
+    },
+  ],
+  [
+    "side-nav",
+    {
+      name: "side-nav",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: ["registry/bases/newt/ui/side-nav.tsx"],
+      component: React.lazy(() => import("@/registry/bases/newt/ui/side-nav")),
+    },
+  ],
+  [
     "skeleton",
     {
       name: "skeleton",
@@ -644,11 +898,21 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "slash-command-suggestions",
       type: "registry:ui",
-      registryDependencies: ["slash-command"],
+      registryDependencies: ["slash-command", "scrollbar"],
       files: ["registry/bases/newt/ui/slash-command-suggestions.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/ui/slash-command-suggestions")
       ),
+    },
+  ],
+  [
+    "slider",
+    {
+      name: "slider",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: ["registry/bases/newt/ui/slider.tsx"],
+      component: React.lazy(() => import("@/registry/bases/newt/ui/slider")),
     },
   ],
   [
@@ -686,6 +950,16 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "stepper",
+    {
+      name: "stepper",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: ["registry/bases/newt/ui/stepper.tsx"],
+      component: React.lazy(() => import("@/registry/bases/newt/ui/stepper")),
+    },
+  ],
+  [
     "system-message",
     {
       name: "system-message",
@@ -698,6 +972,16 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "table",
+    {
+      name: "table",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: ["registry/bases/newt/ui/table.tsx"],
+      component: React.lazy(() => import("@/registry/bases/newt/ui/table")),
+    },
+  ],
+  [
     "tabs",
     {
       name: "tabs",
@@ -705,6 +989,28 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       registryDependencies: [],
       files: ["registry/bases/newt/ui/tabs.tsx"],
       component: React.lazy(() => import("@/registry/bases/newt/ui/tabs")),
+    },
+  ],
+  [
+    "tag-input",
+    {
+      name: "tag-input",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: ["registry/bases/newt/ui/tag-input.tsx"],
+      component: React.lazy(() => import("@/registry/bases/newt/ui/tag-input")),
+    },
+  ],
+  [
+    "text-display",
+    {
+      name: "text-display",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: ["registry/bases/newt/ui/text-display.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/ui/text-display")
+      ),
     },
   ],
   [
@@ -744,7 +1050,7 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "toast",
       type: "registry:ui",
-      registryDependencies: [],
+      registryDependencies: ["button"],
       files: ["registry/bases/newt/ui/toast.tsx"],
       component: React.lazy(() => import("@/registry/bases/newt/ui/toast")),
     },
@@ -772,11 +1078,21 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "tree",
+    {
+      name: "tree",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: ["registry/bases/newt/ui/tree.tsx"],
+      component: React.lazy(() => import("@/registry/bases/newt/ui/tree")),
+    },
+  ],
+  [
     "typeset",
     {
       name: "typeset",
       type: "registry:ui",
-      registryDependencies: ["spoiler"],
+      registryDependencies: [],
       files: ["registry/bases/newt/ui/typeset.tsx"],
       component: React.lazy(() => import("@/registry/bases/newt/ui/typeset")),
     },
@@ -790,6 +1106,18 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       files: ["registry/bases/newt/ui/typing-indicator.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/ui/typing-indicator")
+      ),
+    },
+  ],
+  [
+    "user-panel",
+    {
+      name: "user-panel",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: ["registry/bases/newt/ui/user-panel.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/ui/user-panel")
       ),
     },
   ],
@@ -835,14 +1163,111 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "accordion-demo",
+    {
+      name: "accordion-demo",
+      type: "registry:example",
+      registryDependencies: ["accordion"],
+      files: ["registry/bases/newt/examples/accordion-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/accordion-demo")
+      ),
+    },
+  ],
+  [
+    "accordion-multiple-demo",
+    {
+      name: "accordion-multiple-demo",
+      type: "registry:example",
+      registryDependencies: ["accordion"],
+      files: ["registry/bases/newt/examples/accordion-multiple-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/accordion-multiple-demo")
+      ),
+    },
+  ],
+  [
+    "accordion-custom-title-demo",
+    {
+      name: "accordion-custom-title-demo",
+      type: "registry:example",
+      registryDependencies: ["accordion", "badge"],
+      files: ["registry/bases/newt/examples/accordion-custom-title-demo.tsx"],
+      component: React.lazy(
+        () =>
+          import("@/registry/bases/newt/examples/accordion-custom-title-demo")
+      ),
+    },
+  ],
+  [
     "action-row-demo",
     {
       name: "action-row-demo",
       type: "registry:example",
-      registryDependencies: ["action-row"],
+      registryDependencies: ["action-row", "button"],
       files: ["registry/bases/newt/examples/action-row-demo.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/examples/action-row-demo")
+      ),
+    },
+  ],
+  [
+    "ai-chat-demo",
+    {
+      name: "ai-chat-demo",
+      type: "registry:example",
+      registryDependencies: ["ai-chat"],
+      files: ["registry/bases/newt/examples/ai-chat-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/ai-chat-demo")
+      ),
+    },
+  ],
+  [
+    "alert-demo",
+    {
+      name: "alert-demo",
+      type: "registry:example",
+      registryDependencies: ["alert", "button"],
+      files: ["registry/bases/newt/examples/alert-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/alert-demo")
+      ),
+    },
+  ],
+  [
+    "alert-actions-demo",
+    {
+      name: "alert-actions-demo",
+      type: "registry:example",
+      registryDependencies: ["alert", "button"],
+      files: ["registry/bases/newt/examples/alert-actions-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/alert-actions-demo")
+      ),
+    },
+  ],
+  [
+    "alert-dismissible-demo",
+    {
+      name: "alert-dismissible-demo",
+      type: "registry:example",
+      registryDependencies: ["alert", "button"],
+      files: ["registry/bases/newt/examples/alert-dismissible-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/alert-dismissible-demo")
+      ),
+    },
+  ],
+  [
+    "app-invite-demo",
+    {
+      name: "app-invite-demo",
+      type: "registry:example",
+      registryDependencies: ["app-invite", "button"],
+      files: ["registry/bases/newt/examples/app-invite-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/app-invite-demo")
       ),
     },
   ],
@@ -859,14 +1284,51 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "app-launcher-sheet-demo",
+    {
+      name: "app-launcher-sheet-demo",
+      type: "registry:example",
+      registryDependencies: ["app-launcher", "button"],
+      files: ["registry/bases/newt/examples/app-launcher-sheet-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/app-launcher-sheet-demo")
+      ),
+    },
+  ],
+  [
+    "app-launcher-drill-in-demo",
+    {
+      name: "app-launcher-drill-in-demo",
+      type: "registry:example",
+      registryDependencies: ["app-launcher"],
+      files: ["registry/bases/newt/examples/app-launcher-drill-in-demo.tsx"],
+      component: React.lazy(
+        () =>
+          import("@/registry/bases/newt/examples/app-launcher-drill-in-demo")
+      ),
+    },
+  ],
+  [
     "attachment-demo",
     {
       name: "attachment-demo",
       type: "registry:example",
-      registryDependencies: ["attachment"],
+      registryDependencies: ["attachment", "button"],
       files: ["registry/bases/newt/examples/attachment-demo.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/examples/attachment-demo")
+      ),
+    },
+  ],
+  [
+    "audit-log-demo",
+    {
+      name: "audit-log-demo",
+      type: "registry:example",
+      registryDependencies: ["audit-log"],
+      files: ["registry/bases/newt/examples/audit-log-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/audit-log-demo")
       ),
     },
   ],
@@ -883,6 +1345,54 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "avatar-image-demo",
+    {
+      name: "avatar-image-demo",
+      type: "registry:example",
+      registryDependencies: ["avatar"],
+      files: ["registry/bases/newt/examples/avatar-image-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/avatar-image-demo")
+      ),
+    },
+  ],
+  [
+    "avatar-fallback-demo",
+    {
+      name: "avatar-fallback-demo",
+      type: "registry:example",
+      registryDependencies: ["avatar"],
+      files: ["registry/bases/newt/examples/avatar-fallback-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/avatar-fallback-demo")
+      ),
+    },
+  ],
+  [
+    "avatar-with-name-demo",
+    {
+      name: "avatar-with-name-demo",
+      type: "registry:example",
+      registryDependencies: ["avatar"],
+      files: ["registry/bases/newt/examples/avatar-with-name-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/avatar-with-name-demo")
+      ),
+    },
+  ],
+  [
+    "avatar-group-demo",
+    {
+      name: "avatar-group-demo",
+      type: "registry:example",
+      registryDependencies: ["avatar-group", "avatar"],
+      files: ["registry/bases/newt/examples/avatar-group-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/avatar-group-demo")
+      ),
+    },
+  ],
+  [
     "badge-demo",
     {
       name: "badge-demo",
@@ -895,14 +1405,50 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "badge-variants-demo",
+    {
+      name: "badge-variants-demo",
+      type: "registry:example",
+      registryDependencies: ["badge"],
+      files: ["registry/bases/newt/examples/badge-variants-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/badge-variants-demo")
+      ),
+    },
+  ],
+  [
+    "badge-counts-demo",
+    {
+      name: "badge-counts-demo",
+      type: "registry:example",
+      registryDependencies: ["badge"],
+      files: ["registry/bases/newt/examples/badge-counts-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/badge-counts-demo")
+      ),
+    },
+  ],
+  [
     "bot-command-card-demo",
     {
       name: "bot-command-card-demo",
       type: "registry:example",
-      registryDependencies: ["bot-command-card"],
+      registryDependencies: ["bot-command-card", "badge"],
       files: ["registry/bases/newt/examples/bot-command-card-demo.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/examples/bot-command-card-demo")
+      ),
+    },
+  ],
+  [
+    "breadcrumb-demo",
+    {
+      name: "breadcrumb-demo",
+      type: "registry:example",
+      registryDependencies: ["breadcrumb"],
+      files: ["registry/bases/newt/examples/breadcrumb-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/breadcrumb-demo")
       ),
     },
   ],
@@ -919,6 +1465,114 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "button-sizes-demo",
+    {
+      name: "button-sizes-demo",
+      type: "registry:example",
+      registryDependencies: ["button"],
+      files: ["registry/bases/newt/examples/button-sizes-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/button-sizes-demo")
+      ),
+    },
+  ],
+  [
+    "button-loading-demo",
+    {
+      name: "button-loading-demo",
+      type: "registry:example",
+      registryDependencies: ["button"],
+      files: ["registry/bases/newt/examples/button-loading-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/button-loading-demo")
+      ),
+    },
+  ],
+  [
+    "button-full-width-demo",
+    {
+      name: "button-full-width-demo",
+      type: "registry:example",
+      registryDependencies: ["button"],
+      files: ["registry/bases/newt/examples/button-full-width-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/button-full-width-demo")
+      ),
+    },
+  ],
+  [
+    "button-slots-demo",
+    {
+      name: "button-slots-demo",
+      type: "registry:example",
+      registryDependencies: ["button"],
+      files: ["registry/bases/newt/examples/button-slots-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/button-slots-demo")
+      ),
+    },
+  ],
+  [
+    "button-disabled-demo",
+    {
+      name: "button-disabled-demo",
+      type: "registry:example",
+      registryDependencies: ["button"],
+      files: ["registry/bases/newt/examples/button-disabled-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/button-disabled-demo")
+      ),
+    },
+  ],
+  [
+    "button-link-demo",
+    {
+      name: "button-link-demo",
+      type: "registry:example",
+      registryDependencies: ["button"],
+      files: ["registry/bases/newt/examples/button-link-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/button-link-demo")
+      ),
+    },
+  ],
+  [
+    "calendar-demo",
+    {
+      name: "calendar-demo",
+      type: "registry:example",
+      registryDependencies: ["calendar"],
+      files: ["registry/bases/newt/examples/calendar-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/calendar-demo")
+      ),
+    },
+  ],
+  [
+    "calendar-range-demo",
+    {
+      name: "calendar-range-demo",
+      type: "registry:example",
+      registryDependencies: ["calendar"],
+      files: ["registry/bases/newt/examples/calendar-range-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/calendar-range-demo")
+      ),
+    },
+  ],
+  [
+    "calendar-locale-demo",
+    {
+      name: "calendar-locale-demo",
+      type: "registry:example",
+      registryDependencies: ["calendar"],
+      files: ["registry/bases/newt/examples/calendar-locale-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/calendar-locale-demo")
+      ),
+    },
+  ],
+  [
     "card-demo",
     {
       name: "card-demo",
@@ -927,6 +1581,30 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       files: ["registry/bases/newt/examples/card-demo.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/examples/card-demo")
+      ),
+    },
+  ],
+  [
+    "card-actions-demo",
+    {
+      name: "card-actions-demo",
+      type: "registry:example",
+      registryDependencies: ["card", "button"],
+      files: ["registry/bases/newt/examples/card-actions-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/card-actions-demo")
+      ),
+    },
+  ],
+  [
+    "card-profile-demo",
+    {
+      name: "card-profile-demo",
+      type: "registry:example",
+      registryDependencies: ["card", "avatar", "badge"],
+      files: ["registry/bases/newt/examples/card-profile-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/card-profile-demo")
       ),
     },
   ],
@@ -943,14 +1621,66 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "channel-header-narrow-demo",
+    {
+      name: "channel-header-narrow-demo",
+      type: "registry:example",
+      registryDependencies: ["channel-header"],
+      files: ["registry/bases/newt/examples/channel-header-narrow-demo.tsx"],
+      component: React.lazy(
+        () =>
+          import("@/registry/bases/newt/examples/channel-header-narrow-demo")
+      ),
+    },
+  ],
+  [
+    "channel-header-decorative-demo",
+    {
+      name: "channel-header-decorative-demo",
+      type: "registry:example",
+      registryDependencies: ["channel-header"],
+      files: [
+        "registry/bases/newt/examples/channel-header-decorative-demo.tsx",
+      ],
+      component: React.lazy(
+        () =>
+          import("@/registry/bases/newt/examples/channel-header-decorative-demo")
+      ),
+    },
+  ],
+  [
     "channel-info-demo",
     {
       name: "channel-info-demo",
       type: "registry:example",
-      registryDependencies: ["channel-info"],
+      registryDependencies: ["channel-info", "tabs"],
       files: ["registry/bases/newt/examples/channel-info-demo.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/examples/channel-info-demo")
+      ),
+    },
+  ],
+  [
+    "channel-info-dialog-demo",
+    {
+      name: "channel-info-dialog-demo",
+      type: "registry:example",
+      registryDependencies: ["channel-info", "button"],
+      files: ["registry/bases/newt/examples/channel-info-dialog-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/channel-info-dialog-demo")
+      ),
+    },
+  ],
+  [
+    "channel-sidebar-demo",
+    {
+      name: "channel-sidebar-demo",
+      type: "registry:example",
+      registryDependencies: ["channel-sidebar", "tree"],
+      files: ["registry/bases/newt/examples/channel-sidebar-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/channel-sidebar-demo")
       ),
     },
   ],
@@ -983,7 +1713,13 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "chat-demo",
       type: "registry:example",
-      registryDependencies: ["chat"],
+      registryDependencies: [
+        "chat",
+        "avatar",
+        "message-composer",
+        "message-group",
+        "message-list",
+      ],
       files: ["registry/bases/newt/examples/chat-demo.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/examples/chat-demo")
@@ -1015,6 +1751,64 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "checkbox-group-descriptions-demo",
+    {
+      name: "checkbox-group-descriptions-demo",
+      type: "registry:example",
+      registryDependencies: ["checkbox-group"],
+      files: [
+        "registry/bases/newt/examples/checkbox-group-descriptions-demo.tsx",
+      ],
+      component: React.lazy(
+        () =>
+          import("@/registry/bases/newt/examples/checkbox-group-descriptions-demo")
+      ),
+    },
+  ],
+  [
+    "checkbox-group-indeterminate-demo",
+    {
+      name: "checkbox-group-indeterminate-demo",
+      type: "registry:example",
+      registryDependencies: ["checkbox-group"],
+      files: [
+        "registry/bases/newt/examples/checkbox-group-indeterminate-demo.tsx",
+      ],
+      component: React.lazy(
+        () =>
+          import("@/registry/bases/newt/examples/checkbox-group-indeterminate-demo")
+      ),
+    },
+  ],
+  [
+    "checkbox-group-controlled-demo",
+    {
+      name: "checkbox-group-controlled-demo",
+      type: "registry:example",
+      registryDependencies: ["checkbox-group", "button"],
+      files: [
+        "registry/bases/newt/examples/checkbox-group-controlled-demo.tsx",
+      ],
+      component: React.lazy(
+        () =>
+          import("@/registry/bases/newt/examples/checkbox-group-controlled-demo")
+      ),
+    },
+  ],
+  [
+    "checkbox-group-inline-demo",
+    {
+      name: "checkbox-group-inline-demo",
+      type: "registry:example",
+      registryDependencies: ["checkbox-group"],
+      files: ["registry/bases/newt/examples/checkbox-group-inline-demo.tsx"],
+      component: React.lazy(
+        () =>
+          import("@/registry/bases/newt/examples/checkbox-group-inline-demo")
+      ),
+    },
+  ],
+  [
     "code-block-demo",
     {
       name: "code-block-demo",
@@ -1023,6 +1817,30 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       files: ["registry/bases/newt/examples/code-block-demo.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/examples/code-block-demo")
+      ),
+    },
+  ],
+  [
+    "color-picker-demo",
+    {
+      name: "color-picker-demo",
+      type: "registry:example",
+      registryDependencies: ["color-picker", "role-tag"],
+      files: ["registry/bases/newt/examples/color-picker-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/color-picker-demo")
+      ),
+    },
+  ],
+  [
+    "command-palette-demo",
+    {
+      name: "command-palette-demo",
+      type: "registry:example",
+      registryDependencies: ["command-palette", "button"],
+      files: ["registry/bases/newt/examples/command-palette-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/command-palette-demo")
       ),
     },
   ],
@@ -1079,10 +1897,27 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "direction-demo",
       type: "registry:example",
-      registryDependencies: ["direction"],
+      registryDependencies: [
+        "direction",
+        "avatar",
+        "message-composer",
+        "message-group",
+      ],
       files: ["registry/bases/newt/examples/direction-demo.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/examples/direction-demo")
+      ),
+    },
+  ],
+  [
+    "direction-tabs-demo",
+    {
+      name: "direction-tabs-demo",
+      type: "registry:example",
+      registryDependencies: ["direction", "tabs"],
+      files: ["registry/bases/newt/examples/direction-tabs-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/direction-tabs-demo")
       ),
     },
   ],
@@ -1099,14 +1934,62 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "drawer-demo",
+    {
+      name: "drawer-demo",
+      type: "registry:example",
+      registryDependencies: ["drawer", "button"],
+      files: ["registry/bases/newt/examples/drawer-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/drawer-demo")
+      ),
+    },
+  ],
+  [
     "dropdown-demo",
     {
       name: "dropdown-demo",
       type: "registry:example",
-      registryDependencies: ["dropdown"],
+      registryDependencies: ["dropdown", "button"],
       files: ["registry/bases/newt/examples/dropdown-demo.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/examples/dropdown-demo")
+      ),
+    },
+  ],
+  [
+    "dropdown-simple-demo",
+    {
+      name: "dropdown-simple-demo",
+      type: "registry:example",
+      registryDependencies: ["dropdown", "button"],
+      files: ["registry/bases/newt/examples/dropdown-simple-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/dropdown-simple-demo")
+      ),
+    },
+  ],
+  [
+    "dropdown-status-demo",
+    {
+      name: "dropdown-status-demo",
+      type: "registry:example",
+      registryDependencies: ["dropdown", "button"],
+      files: ["registry/bases/newt/examples/dropdown-status-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/dropdown-status-demo")
+      ),
+    },
+  ],
+  [
+    "dropdown-trigger-demo",
+    {
+      name: "dropdown-trigger-demo",
+      type: "registry:example",
+      registryDependencies: ["dropdown", "button"],
+      files: ["registry/bases/newt/examples/dropdown-trigger-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/dropdown-trigger-demo")
       ),
     },
   ],
@@ -1119,6 +2002,42 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       files: ["registry/bases/newt/examples/embed-demo.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/examples/embed-demo")
+      ),
+    },
+  ],
+  [
+    "embed-colors-demo",
+    {
+      name: "embed-colors-demo",
+      type: "registry:example",
+      registryDependencies: ["embed"],
+      files: ["registry/bases/newt/examples/embed-colors-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/embed-colors-demo")
+      ),
+    },
+  ],
+  [
+    "embed-fields-demo",
+    {
+      name: "embed-fields-demo",
+      type: "registry:example",
+      registryDependencies: ["embed"],
+      files: ["registry/bases/newt/examples/embed-fields-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/embed-fields-demo")
+      ),
+    },
+  ],
+  [
+    "embed-minimal-demo",
+    {
+      name: "embed-minimal-demo",
+      type: "registry:example",
+      registryDependencies: ["embed"],
+      files: ["registry/bases/newt/examples/embed-minimal-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/embed-minimal-demo")
       ),
     },
   ],
@@ -1159,6 +2078,18 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "expressions-picker-demo",
+    {
+      name: "expressions-picker-demo",
+      type: "registry:example",
+      registryDependencies: ["expressions-picker"],
+      files: ["registry/bases/newt/examples/expressions-picker-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/expressions-picker-demo")
+      ),
+    },
+  ],
+  [
     "file-upload-demo",
     {
       name: "file-upload-demo",
@@ -1183,6 +2114,91 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "form-fields-error-demo",
+    {
+      name: "form-fields-error-demo",
+      type: "registry:example",
+      registryDependencies: ["form-fields"],
+      files: ["registry/bases/newt/examples/form-fields-error-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/form-fields-error-demo")
+      ),
+    },
+  ],
+  [
+    "form-fields-sizes-demo",
+    {
+      name: "form-fields-sizes-demo",
+      type: "registry:example",
+      registryDependencies: ["form-fields"],
+      files: ["registry/bases/newt/examples/form-fields-sizes-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/form-fields-sizes-demo")
+      ),
+    },
+  ],
+  [
+    "form-fields-accessories-demo",
+    {
+      name: "form-fields-accessories-demo",
+      type: "registry:example",
+      registryDependencies: ["form-fields"],
+      files: ["registry/bases/newt/examples/form-fields-accessories-demo.tsx"],
+      component: React.lazy(
+        () =>
+          import("@/registry/bases/newt/examples/form-fields-accessories-demo")
+      ),
+    },
+  ],
+  [
+    "form-fields-disabled-demo",
+    {
+      name: "form-fields-disabled-demo",
+      type: "registry:example",
+      registryDependencies: ["form-fields"],
+      files: ["registry/bases/newt/examples/form-fields-disabled-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/form-fields-disabled-demo")
+      ),
+    },
+  ],
+  [
+    "form-fields-textarea-demo",
+    {
+      name: "form-fields-textarea-demo",
+      type: "registry:example",
+      registryDependencies: ["form-fields"],
+      files: ["registry/bases/newt/examples/form-fields-textarea-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/form-fields-textarea-demo")
+      ),
+    },
+  ],
+  [
+    "form-fields-select-demo",
+    {
+      name: "form-fields-select-demo",
+      type: "registry:example",
+      registryDependencies: ["form-fields"],
+      files: ["registry/bases/newt/examples/form-fields-select-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/form-fields-select-demo")
+      ),
+    },
+  ],
+  [
+    "form-fields-toggles-demo",
+    {
+      name: "form-fields-toggles-demo",
+      type: "registry:example",
+      registryDependencies: ["form-fields"],
+      files: ["registry/bases/newt/examples/form-fields-toggles-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/form-fields-toggles-demo")
+      ),
+    },
+  ],
+  [
     "inline-code-demo",
     {
       name: "inline-code-demo",
@@ -1199,10 +2215,22 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "invite-demo",
       type: "registry:example",
-      registryDependencies: ["invite"],
+      registryDependencies: ["invite", "button"],
       files: ["registry/bases/newt/examples/invite-demo.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/examples/invite-demo")
+      ),
+    },
+  ],
+  [
+    "invite-router-demo",
+    {
+      name: "invite-router-demo",
+      type: "registry:example",
+      registryDependencies: ["invite", "button"],
+      files: ["registry/bases/newt/examples/invite-router-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/invite-router-demo")
       ),
     },
   ],
@@ -1215,6 +2243,18 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       files: ["registry/bases/newt/examples/kbd-tag-demo.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/examples/kbd-tag-demo")
+      ),
+    },
+  ],
+  [
+    "markdown-demo",
+    {
+      name: "markdown-demo",
+      type: "registry:example",
+      registryDependencies: ["markdown"],
+      files: ["registry/bases/newt/examples/markdown-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/markdown-demo")
       ),
     },
   ],
@@ -1235,10 +2275,28 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "member-list-demo",
       type: "registry:example",
-      registryDependencies: ["member-list"],
+      registryDependencies: [
+        "member-list",
+        "avatar",
+        "role-tag",
+        "status-indicator",
+      ],
       files: ["registry/bases/newt/examples/member-list-demo.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/examples/member-list-demo")
+      ),
+    },
+  ],
+  [
+    "member-list-interactive-demo",
+    {
+      name: "member-list-interactive-demo",
+      type: "registry:example",
+      registryDependencies: ["member-list", "avatar", "status-indicator"],
+      files: ["registry/bases/newt/examples/member-list-interactive-demo.tsx"],
+      component: React.lazy(
+        () =>
+          import("@/registry/bases/newt/examples/member-list-interactive-demo")
       ),
     },
   ],
@@ -1267,14 +2325,82 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "message-composer-input-demo",
+    {
+      name: "message-composer-input-demo",
+      type: "registry:example",
+      registryDependencies: ["message-composer", "slash-command"],
+      files: ["registry/bases/newt/examples/message-composer-input-demo.tsx"],
+      component: React.lazy(
+        () =>
+          import("@/registry/bases/newt/examples/message-composer-input-demo")
+      ),
+    },
+  ],
+  [
+    "message-composer-narrow-demo",
+    {
+      name: "message-composer-narrow-demo",
+      type: "registry:example",
+      registryDependencies: ["message-composer"],
+      files: ["registry/bases/newt/examples/message-composer-narrow-demo.tsx"],
+      component: React.lazy(
+        () =>
+          import("@/registry/bases/newt/examples/message-composer-narrow-demo")
+      ),
+    },
+  ],
+  [
     "message-group-demo",
     {
       name: "message-group-demo",
       type: "registry:example",
-      registryDependencies: ["message-group"],
+      registryDependencies: [
+        "message-group",
+        "avatar",
+        "reaction",
+        "reply-preview",
+        "status-indicator",
+      ],
       files: ["registry/bases/newt/examples/message-group-demo.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/examples/message-group-demo")
+      ),
+    },
+  ],
+  [
+    "message-group-list-demo",
+    {
+      name: "message-group-list-demo",
+      type: "registry:example",
+      registryDependencies: ["message-group", "avatar"],
+      files: ["registry/bases/newt/examples/message-group-list-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/message-group-list-demo")
+      ),
+    },
+  ],
+  [
+    "message-group-app-demo",
+    {
+      name: "message-group-app-demo",
+      type: "registry:example",
+      registryDependencies: ["message-group", "avatar"],
+      files: ["registry/bases/newt/examples/message-group-app-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/message-group-app-demo")
+      ),
+    },
+  ],
+  [
+    "message-group-reply-demo",
+    {
+      name: "message-group-reply-demo",
+      type: "registry:example",
+      registryDependencies: ["message-group", "avatar", "reply-preview"],
+      files: ["registry/bases/newt/examples/message-group-reply-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/message-group-reply-demo")
       ),
     },
   ],
@@ -1283,7 +2409,7 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "message-list-demo",
       type: "registry:example",
-      registryDependencies: ["message-list"],
+      registryDependencies: ["message-list", "avatar", "message-group"],
       files: ["registry/bases/newt/examples/message-list-demo.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/examples/message-list-demo")
@@ -1295,10 +2421,58 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "modal-demo",
       type: "registry:example",
-      registryDependencies: ["modal"],
+      registryDependencies: ["modal", "button"],
       files: ["registry/bases/newt/examples/modal-demo.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/examples/modal-demo")
+      ),
+    },
+  ],
+  [
+    "modal-sizes-demo",
+    {
+      name: "modal-sizes-demo",
+      type: "registry:example",
+      registryDependencies: ["modal", "button"],
+      files: ["registry/bases/newt/examples/modal-sizes-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/modal-sizes-demo")
+      ),
+    },
+  ],
+  [
+    "modal-form-demo",
+    {
+      name: "modal-form-demo",
+      type: "registry:example",
+      registryDependencies: ["modal", "button", "form-fields"],
+      files: ["registry/bases/newt/examples/modal-form-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/modal-form-demo")
+      ),
+    },
+  ],
+  [
+    "modal-close-button-demo",
+    {
+      name: "modal-close-button-demo",
+      type: "registry:example",
+      registryDependencies: ["modal", "button"],
+      files: ["registry/bases/newt/examples/modal-close-button-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/modal-close-button-demo")
+      ),
+    },
+  ],
+  [
+    "modal-long-content-demo",
+    {
+      name: "modal-long-content-demo",
+      type: "registry:example",
+      registryDependencies: ["modal", "button"],
+      files: ["registry/bases/newt/examples/modal-long-content-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/modal-long-content-demo")
       ),
     },
   ],
@@ -1307,10 +2481,77 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "notif-badge-demo",
       type: "registry:example",
-      registryDependencies: ["notif-badge"],
+      registryDependencies: ["notif-badge", "avatar"],
       files: ["registry/bases/newt/examples/notif-badge-demo.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/examples/notif-badge-demo")
+      ),
+    },
+  ],
+  [
+    "number-input-demo",
+    {
+      name: "number-input-demo",
+      type: "registry:example",
+      registryDependencies: ["number-input", "form-fields"],
+      files: ["registry/bases/newt/examples/number-input-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/number-input-demo")
+      ),
+    },
+  ],
+  [
+    "number-input-decimal-demo",
+    {
+      name: "number-input-decimal-demo",
+      type: "registry:example",
+      registryDependencies: ["number-input", "form-fields"],
+      files: ["registry/bases/newt/examples/number-input-decimal-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/number-input-decimal-demo")
+      ),
+    },
+  ],
+  [
+    "number-input-invalid-demo",
+    {
+      name: "number-input-invalid-demo",
+      type: "registry:example",
+      registryDependencies: ["number-input", "form-fields"],
+      files: ["registry/bases/newt/examples/number-input-invalid-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/number-input-invalid-demo")
+      ),
+    },
+  ],
+  [
+    "number-input-disabled-demo",
+    {
+      name: "number-input-disabled-demo",
+      type: "registry:example",
+      registryDependencies: ["number-input", "form-fields"],
+      files: ["registry/bases/newt/examples/number-input-disabled-demo.tsx"],
+      component: React.lazy(
+        () =>
+          import("@/registry/bases/newt/examples/number-input-disabled-demo")
+      ),
+    },
+  ],
+  [
+    "onboarding-demo",
+    {
+      name: "onboarding-demo",
+      type: "registry:example",
+      registryDependencies: [
+        "onboarding",
+        "alert",
+        "checkbox-group",
+        "form-fields",
+        "radio",
+      ],
+      files: ["registry/bases/newt/examples/onboarding-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/onboarding-demo")
       ),
     },
   ],
@@ -1319,10 +2560,46 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "pagination-demo",
       type: "registry:example",
-      registryDependencies: ["pagination"],
+      registryDependencies: ["pagination", "button"],
       files: ["registry/bases/newt/examples/pagination-demo.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/examples/pagination-demo")
+      ),
+    },
+  ],
+  [
+    "pagination-ellipsis-demo",
+    {
+      name: "pagination-ellipsis-demo",
+      type: "registry:example",
+      registryDependencies: ["pagination"],
+      files: ["registry/bases/newt/examples/pagination-ellipsis-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/pagination-ellipsis-demo")
+      ),
+    },
+  ],
+  [
+    "pagination-prev-next-demo",
+    {
+      name: "pagination-prev-next-demo",
+      type: "registry:example",
+      registryDependencies: ["pagination"],
+      files: ["registry/bases/newt/examples/pagination-prev-next-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/pagination-prev-next-demo")
+      ),
+    },
+  ],
+  [
+    "pagination-load-more-demo",
+    {
+      name: "pagination-load-more-demo",
+      type: "registry:example",
+      registryDependencies: ["pagination", "button"],
+      files: ["registry/bases/newt/examples/pagination-load-more-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/pagination-load-more-demo")
       ),
     },
   ],
@@ -1339,6 +2616,55 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "pin-input-demo",
+    {
+      name: "pin-input-demo",
+      type: "registry:example",
+      registryDependencies: ["pin-input"],
+      files: ["registry/bases/newt/examples/pin-input-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/pin-input-demo")
+      ),
+    },
+  ],
+  [
+    "pin-input-mask-demo",
+    {
+      name: "pin-input-mask-demo",
+      type: "registry:example",
+      registryDependencies: ["pin-input"],
+      files: ["registry/bases/newt/examples/pin-input-mask-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/pin-input-mask-demo")
+      ),
+    },
+  ],
+  [
+    "pin-input-alphanumeric-demo",
+    {
+      name: "pin-input-alphanumeric-demo",
+      type: "registry:example",
+      registryDependencies: ["pin-input"],
+      files: ["registry/bases/newt/examples/pin-input-alphanumeric-demo.tsx"],
+      component: React.lazy(
+        () =>
+          import("@/registry/bases/newt/examples/pin-input-alphanumeric-demo")
+      ),
+    },
+  ],
+  [
+    "pin-input-invalid-demo",
+    {
+      name: "pin-input-invalid-demo",
+      type: "registry:example",
+      registryDependencies: ["pin-input", "form-fields"],
+      files: ["registry/bases/newt/examples/pin-input-invalid-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/pin-input-invalid-demo")
+      ),
+    },
+  ],
+  [
     "poll-demo",
     {
       name: "poll-demo",
@@ -1347,6 +2673,54 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       files: ["registry/bases/newt/examples/poll-demo.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/examples/poll-demo")
+      ),
+    },
+  ],
+  [
+    "poll-multiple-demo",
+    {
+      name: "poll-multiple-demo",
+      type: "registry:example",
+      registryDependencies: ["poll"],
+      files: ["registry/bases/newt/examples/poll-multiple-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/poll-multiple-demo")
+      ),
+    },
+  ],
+  [
+    "poll-reveal-demo",
+    {
+      name: "poll-reveal-demo",
+      type: "registry:example",
+      registryDependencies: ["poll"],
+      files: ["registry/bases/newt/examples/poll-reveal-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/poll-reveal-demo")
+      ),
+    },
+  ],
+  [
+    "poll-closed-demo",
+    {
+      name: "poll-closed-demo",
+      type: "registry:example",
+      registryDependencies: ["poll"],
+      files: ["registry/bases/newt/examples/poll-closed-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/poll-closed-demo")
+      ),
+    },
+  ],
+  [
+    "popover-demo",
+    {
+      name: "popover-demo",
+      type: "registry:example",
+      registryDependencies: ["popover", "button"],
+      files: ["registry/bases/newt/examples/popover-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/popover-demo")
       ),
     },
   ],
@@ -1363,6 +2737,42 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "progress-variants-demo",
+    {
+      name: "progress-variants-demo",
+      type: "registry:example",
+      registryDependencies: ["progress"],
+      files: ["registry/bases/newt/examples/progress-variants-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/progress-variants-demo")
+      ),
+    },
+  ],
+  [
+    "progress-max-demo",
+    {
+      name: "progress-max-demo",
+      type: "registry:example",
+      registryDependencies: ["progress"],
+      files: ["registry/bases/newt/examples/progress-max-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/progress-max-demo")
+      ),
+    },
+  ],
+  [
+    "progress-controlled-demo",
+    {
+      name: "progress-controlled-demo",
+      type: "registry:example",
+      registryDependencies: ["progress", "button"],
+      files: ["registry/bases/newt/examples/progress-controlled-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/progress-controlled-demo")
+      ),
+    },
+  ],
+  [
     "radio-demo",
     {
       name: "radio-demo",
@@ -1375,6 +2785,42 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "radio-controlled-demo",
+    {
+      name: "radio-controlled-demo",
+      type: "registry:example",
+      registryDependencies: ["radio"],
+      files: ["registry/bases/newt/examples/radio-controlled-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/radio-controlled-demo")
+      ),
+    },
+  ],
+  [
+    "radio-inline-demo",
+    {
+      name: "radio-inline-demo",
+      type: "registry:example",
+      registryDependencies: ["radio"],
+      files: ["registry/bases/newt/examples/radio-inline-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/radio-inline-demo")
+      ),
+    },
+  ],
+  [
+    "radio-disabled-demo",
+    {
+      name: "radio-disabled-demo",
+      type: "registry:example",
+      registryDependencies: ["radio"],
+      files: ["registry/bases/newt/examples/radio-disabled-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/radio-disabled-demo")
+      ),
+    },
+  ],
+  [
     "reaction-demo",
     {
       name: "reaction-demo",
@@ -1383,6 +2829,55 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       files: ["registry/bases/newt/examples/reaction-demo.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/examples/reaction-demo")
+      ),
+    },
+  ],
+  [
+    "reaction-controlled-demo",
+    {
+      name: "reaction-controlled-demo",
+      type: "registry:example",
+      registryDependencies: ["reaction"],
+      files: ["registry/bases/newt/examples/reaction-controlled-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/reaction-controlled-demo")
+      ),
+    },
+  ],
+  [
+    "reaction-custom-emoji-demo",
+    {
+      name: "reaction-custom-emoji-demo",
+      type: "registry:example",
+      registryDependencies: ["reaction"],
+      files: ["registry/bases/newt/examples/reaction-custom-emoji-demo.tsx"],
+      component: React.lazy(
+        () =>
+          import("@/registry/bases/newt/examples/reaction-custom-emoji-demo")
+      ),
+    },
+  ],
+  [
+    "reaction-icon-demo",
+    {
+      name: "reaction-icon-demo",
+      type: "registry:example",
+      registryDependencies: ["reaction"],
+      files: ["registry/bases/newt/examples/reaction-icon-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/reaction-icon-demo")
+      ),
+    },
+  ],
+  [
+    "reaction-readonly-demo",
+    {
+      name: "reaction-readonly-demo",
+      type: "registry:example",
+      registryDependencies: ["reaction"],
+      files: ["registry/bases/newt/examples/reaction-readonly-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/reaction-readonly-demo")
       ),
     },
   ],
@@ -1411,6 +2906,30 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "role-tag-plain-demo",
+    {
+      name: "role-tag-plain-demo",
+      type: "registry:example",
+      registryDependencies: ["role-tag"],
+      files: ["registry/bases/newt/examples/role-tag-plain-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/role-tag-plain-demo")
+      ),
+    },
+  ],
+  [
+    "role-tag-list-demo",
+    {
+      name: "role-tag-list-demo",
+      type: "registry:example",
+      registryDependencies: ["role-tag"],
+      files: ["registry/bases/newt/examples/role-tag-list-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/role-tag-list-demo")
+      ),
+    },
+  ],
+  [
     "scrollbar-demo",
     {
       name: "scrollbar-demo",
@@ -1419,6 +2938,30 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       files: ["registry/bases/newt/examples/scrollbar-demo.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/examples/scrollbar-demo")
+      ),
+    },
+  ],
+  [
+    "scrollbar-overlay-demo",
+    {
+      name: "scrollbar-overlay-demo",
+      type: "registry:example",
+      registryDependencies: ["scrollbar"],
+      files: ["registry/bases/newt/examples/scrollbar-overlay-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/scrollbar-overlay-demo")
+      ),
+    },
+  ],
+  [
+    "scrollbar-auto-hide-demo",
+    {
+      name: "scrollbar-auto-hide-demo",
+      type: "registry:example",
+      registryDependencies: ["scrollbar"],
+      files: ["registry/bases/newt/examples/scrollbar-auto-hide-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/scrollbar-auto-hide-demo")
       ),
     },
   ],
@@ -1447,11 +2990,109 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "select-menu-sizes-demo",
+    {
+      name: "select-menu-sizes-demo",
+      type: "registry:example",
+      registryDependencies: ["select-menu"],
+      files: ["registry/bases/newt/examples/select-menu-sizes-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/select-menu-sizes-demo")
+      ),
+    },
+  ],
+  [
+    "select-menu-invalid-demo",
+    {
+      name: "select-menu-invalid-demo",
+      type: "registry:example",
+      registryDependencies: ["select-menu", "form-fields"],
+      files: ["registry/bases/newt/examples/select-menu-invalid-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/select-menu-invalid-demo")
+      ),
+    },
+  ],
+  [
+    "select-menu-placeholder-demo",
+    {
+      name: "select-menu-placeholder-demo",
+      type: "registry:example",
+      registryDependencies: ["select-menu"],
+      files: ["registry/bases/newt/examples/select-menu-placeholder-demo.tsx"],
+      component: React.lazy(
+        () =>
+          import("@/registry/bases/newt/examples/select-menu-placeholder-demo")
+      ),
+    },
+  ],
+  [
+    "select-menu-message-demo",
+    {
+      name: "select-menu-message-demo",
+      type: "registry:example",
+      registryDependencies: ["select-menu"],
+      files: ["registry/bases/newt/examples/select-menu-message-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/select-menu-message-demo")
+      ),
+    },
+  ],
+  [
+    "select-menu-disabled-demo",
+    {
+      name: "select-menu-disabled-demo",
+      type: "registry:example",
+      registryDependencies: ["select-menu"],
+      files: ["registry/bases/newt/examples/select-menu-disabled-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/select-menu-disabled-demo")
+      ),
+    },
+  ],
+  [
+    "select-menu-above-demo",
+    {
+      name: "select-menu-above-demo",
+      type: "registry:example",
+      registryDependencies: ["select-menu"],
+      files: ["registry/bases/newt/examples/select-menu-above-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/select-menu-above-demo")
+      ),
+    },
+  ],
+  [
+    "select-menu-description-demo",
+    {
+      name: "select-menu-description-demo",
+      type: "registry:example",
+      registryDependencies: ["select-menu"],
+      files: ["registry/bases/newt/examples/select-menu-description-demo.tsx"],
+      component: React.lazy(
+        () =>
+          import("@/registry/bases/newt/examples/select-menu-description-demo")
+      ),
+    },
+  ],
+  [
+    "select-menu-item-demo",
+    {
+      name: "select-menu-item-demo",
+      type: "registry:example",
+      registryDependencies: ["select-menu"],
+      files: ["registry/bases/newt/examples/select-menu-item-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/select-menu-item-demo")
+      ),
+    },
+  ],
+  [
     "server-banner-demo",
     {
       name: "server-banner-demo",
       type: "registry:example",
-      registryDependencies: ["server-banner"],
+      registryDependencies: ["server-banner", "button"],
       files: ["registry/bases/newt/examples/server-banner-demo.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/examples/server-banner-demo")
@@ -1471,6 +3112,35 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "settings-layout-demo",
+    {
+      name: "settings-layout-demo",
+      type: "registry:example",
+      registryDependencies: [
+        "settings-layout",
+        "alert",
+        "button",
+        "form-fields",
+      ],
+      files: ["registry/bases/newt/examples/settings-layout-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/settings-layout-demo")
+      ),
+    },
+  ],
+  [
+    "side-nav-demo",
+    {
+      name: "side-nav-demo",
+      type: "registry:example",
+      registryDependencies: ["side-nav"],
+      files: ["registry/bases/newt/examples/side-nav-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/side-nav-demo")
+      ),
+    },
+  ],
+  [
     "skeleton-demo",
     {
       name: "skeleton-demo",
@@ -1479,6 +3149,42 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       files: ["registry/bases/newt/examples/skeleton-demo.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/examples/skeleton-demo")
+      ),
+    },
+  ],
+  [
+    "skeleton-variants-demo",
+    {
+      name: "skeleton-variants-demo",
+      type: "registry:example",
+      registryDependencies: ["skeleton"],
+      files: ["registry/bases/newt/examples/skeleton-variants-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/skeleton-variants-demo")
+      ),
+    },
+  ],
+  [
+    "skeleton-card-demo",
+    {
+      name: "skeleton-card-demo",
+      type: "registry:example",
+      registryDependencies: ["skeleton", "card"],
+      files: ["registry/bases/newt/examples/skeleton-card-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/skeleton-card-demo")
+      ),
+    },
+  ],
+  [
+    "skeleton-loading-demo",
+    {
+      name: "skeleton-loading-demo",
+      type: "registry:example",
+      registryDependencies: ["skeleton", "avatar", "button"],
+      files: ["registry/bases/newt/examples/skeleton-loading-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/skeleton-loading-demo")
       ),
     },
   ],
@@ -1499,13 +3205,88 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "slash-command-suggestions-demo",
       type: "registry:example",
-      registryDependencies: ["slash-command-suggestions"],
+      registryDependencies: ["slash-command-suggestions", "slash-command"],
       files: [
         "registry/bases/newt/examples/slash-command-suggestions-demo.tsx",
       ],
       component: React.lazy(
         () =>
           import("@/registry/bases/newt/examples/slash-command-suggestions-demo")
+      ),
+    },
+  ],
+  [
+    "slash-command-suggestions-narrow-demo",
+    {
+      name: "slash-command-suggestions-narrow-demo",
+      type: "registry:example",
+      registryDependencies: ["slash-command-suggestions", "slash-command"],
+      files: [
+        "registry/bases/newt/examples/slash-command-suggestions-narrow-demo.tsx",
+      ],
+      component: React.lazy(
+        () =>
+          import("@/registry/bases/newt/examples/slash-command-suggestions-narrow-demo")
+      ),
+    },
+  ],
+  [
+    "slider-demo",
+    {
+      name: "slider-demo",
+      type: "registry:example",
+      registryDependencies: ["slider"],
+      files: ["registry/bases/newt/examples/slider-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/slider-demo")
+      ),
+    },
+  ],
+  [
+    "slider-steps-demo",
+    {
+      name: "slider-steps-demo",
+      type: "registry:example",
+      registryDependencies: ["slider"],
+      files: ["registry/bases/newt/examples/slider-steps-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/slider-steps-demo")
+      ),
+    },
+  ],
+  [
+    "slider-range-demo",
+    {
+      name: "slider-range-demo",
+      type: "registry:example",
+      registryDependencies: ["slider"],
+      files: ["registry/bases/newt/examples/slider-range-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/slider-range-demo")
+      ),
+    },
+  ],
+  [
+    "slider-min-max-demo",
+    {
+      name: "slider-min-max-demo",
+      type: "registry:example",
+      registryDependencies: ["slider"],
+      files: ["registry/bases/newt/examples/slider-min-max-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/slider-min-max-demo")
+      ),
+    },
+  ],
+  [
+    "slider-disabled-demo",
+    {
+      name: "slider-disabled-demo",
+      type: "registry:example",
+      registryDependencies: ["slider"],
+      files: ["registry/bases/newt/examples/slider-disabled-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/slider-disabled-demo")
       ),
     },
   ],
@@ -1538,10 +3319,50 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "status-indicator-demo",
       type: "registry:example",
-      registryDependencies: ["status-indicator"],
+      registryDependencies: ["status-indicator", "avatar"],
       files: ["registry/bases/newt/examples/status-indicator-demo.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/examples/status-indicator-demo")
+      ),
+    },
+  ],
+  [
+    "status-indicator-streaming-demo",
+    {
+      name: "status-indicator-streaming-demo",
+      type: "registry:example",
+      registryDependencies: ["status-indicator", "avatar"],
+      files: [
+        "registry/bases/newt/examples/status-indicator-streaming-demo.tsx",
+      ],
+      component: React.lazy(
+        () =>
+          import("@/registry/bases/newt/examples/status-indicator-streaming-demo")
+      ),
+    },
+  ],
+  [
+    "status-indicator-members-demo",
+    {
+      name: "status-indicator-members-demo",
+      type: "registry:example",
+      registryDependencies: ["status-indicator", "avatar"],
+      files: ["registry/bases/newt/examples/status-indicator-members-demo.tsx"],
+      component: React.lazy(
+        () =>
+          import("@/registry/bases/newt/examples/status-indicator-members-demo")
+      ),
+    },
+  ],
+  [
+    "stepper-demo",
+    {
+      name: "stepper-demo",
+      type: "registry:example",
+      registryDependencies: ["stepper", "button"],
+      files: ["registry/bases/newt/examples/stepper-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/stepper-demo")
       ),
     },
   ],
@@ -1558,6 +3379,18 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "table-demo",
+    {
+      name: "table-demo",
+      type: "registry:example",
+      registryDependencies: ["table"],
+      files: ["registry/bases/newt/examples/table-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/table-demo")
+      ),
+    },
+  ],
+  [
     "tabs-demo",
     {
       name: "tabs-demo",
@@ -1566,6 +3399,90 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       files: ["registry/bases/newt/examples/tabs-demo.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/examples/tabs-demo")
+      ),
+    },
+  ],
+  [
+    "tabs-pill-demo",
+    {
+      name: "tabs-pill-demo",
+      type: "registry:example",
+      registryDependencies: ["tabs"],
+      files: ["registry/bases/newt/examples/tabs-pill-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/tabs-pill-demo")
+      ),
+    },
+  ],
+  [
+    "tabs-controlled-demo",
+    {
+      name: "tabs-controlled-demo",
+      type: "registry:example",
+      registryDependencies: ["tabs"],
+      files: ["registry/bases/newt/examples/tabs-controlled-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/tabs-controlled-demo")
+      ),
+    },
+  ],
+  [
+    "tabs-panels-demo",
+    {
+      name: "tabs-panels-demo",
+      type: "registry:example",
+      registryDependencies: ["tabs"],
+      files: ["registry/bases/newt/examples/tabs-panels-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/tabs-panels-demo")
+      ),
+    },
+  ],
+  [
+    "tabs-disabled-demo",
+    {
+      name: "tabs-disabled-demo",
+      type: "registry:example",
+      registryDependencies: ["tabs"],
+      files: ["registry/bases/newt/examples/tabs-disabled-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/tabs-disabled-demo")
+      ),
+    },
+  ],
+  [
+    "tabs-overflow-demo",
+    {
+      name: "tabs-overflow-demo",
+      type: "registry:example",
+      registryDependencies: ["tabs"],
+      files: ["registry/bases/newt/examples/tabs-overflow-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/tabs-overflow-demo")
+      ),
+    },
+  ],
+  [
+    "tag-input-demo",
+    {
+      name: "tag-input-demo",
+      type: "registry:example",
+      registryDependencies: ["tag-input", "form-fields"],
+      files: ["registry/bases/newt/examples/tag-input-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/tag-input-demo")
+      ),
+    },
+  ],
+  [
+    "text-display-demo",
+    {
+      name: "text-display-demo",
+      type: "registry:example",
+      registryDependencies: ["text-display", "divider", "v2-container"],
+      files: ["registry/bases/newt/examples/text-display-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/text-display-demo")
       ),
     },
   ],
@@ -1610,10 +3527,58 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "toast-demo",
       type: "registry:example",
-      registryDependencies: ["toast"],
+      registryDependencies: ["toast", "button"],
       files: ["registry/bases/newt/examples/toast-demo.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/examples/toast-demo")
+      ),
+    },
+  ],
+  [
+    "toast-variants-demo",
+    {
+      name: "toast-variants-demo",
+      type: "registry:example",
+      registryDependencies: ["toast"],
+      files: ["registry/bases/newt/examples/toast-variants-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/toast-variants-demo")
+      ),
+    },
+  ],
+  [
+    "toast-long-demo",
+    {
+      name: "toast-long-demo",
+      type: "registry:example",
+      registryDependencies: ["toast"],
+      files: ["registry/bases/newt/examples/toast-long-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/toast-long-demo")
+      ),
+    },
+  ],
+  [
+    "toast-controlled-demo",
+    {
+      name: "toast-controlled-demo",
+      type: "registry:example",
+      registryDependencies: ["toast", "button"],
+      files: ["registry/bases/newt/examples/toast-controlled-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/toast-controlled-demo")
+      ),
+    },
+  ],
+  [
+    "toast-action-demo",
+    {
+      name: "toast-action-demo",
+      type: "registry:example",
+      registryDependencies: ["toast", "button"],
+      files: ["registry/bases/newt/examples/toast-action-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/toast-action-demo")
       ),
     },
   ],
@@ -1622,7 +3587,7 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "token-field-demo",
       type: "registry:example",
-      registryDependencies: ["token-field"],
+      registryDependencies: ["token-field", "form-fields"],
       files: ["registry/bases/newt/examples/token-field-demo.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/examples/token-field-demo")
@@ -1638,6 +3603,66 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       files: ["registry/bases/newt/examples/tooltip-demo.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/examples/tooltip-demo")
+      ),
+    },
+  ],
+  [
+    "tooltip-toolbar-demo",
+    {
+      name: "tooltip-toolbar-demo",
+      type: "registry:example",
+      registryDependencies: ["tooltip"],
+      files: ["registry/bases/newt/examples/tooltip-toolbar-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/tooltip-toolbar-demo")
+      ),
+    },
+  ],
+  [
+    "tooltip-shortcut-demo",
+    {
+      name: "tooltip-shortcut-demo",
+      type: "registry:example",
+      registryDependencies: ["tooltip", "button", "kbd-tag"],
+      files: ["registry/bases/newt/examples/tooltip-shortcut-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/tooltip-shortcut-demo")
+      ),
+    },
+  ],
+  [
+    "tooltip-sides-demo",
+    {
+      name: "tooltip-sides-demo",
+      type: "registry:example",
+      registryDependencies: ["tooltip", "button"],
+      files: ["registry/bases/newt/examples/tooltip-sides-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/tooltip-sides-demo")
+      ),
+    },
+  ],
+  [
+    "tooltip-long-demo",
+    {
+      name: "tooltip-long-demo",
+      type: "registry:example",
+      registryDependencies: ["tooltip", "button"],
+      files: ["registry/bases/newt/examples/tooltip-long-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/tooltip-long-demo")
+      ),
+    },
+  ],
+  [
+    "tree-demo",
+    {
+      name: "tree-demo",
+      type: "registry:example",
+      registryDependencies: ["tree"],
+      files: ["registry/bases/newt/examples/tree-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/tree-demo")
       ),
     },
   ],
@@ -1666,11 +3691,29 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "user-panel-demo",
+    {
+      name: "user-panel-demo",
+      type: "registry:example",
+      registryDependencies: ["user-panel", "avatar", "status-indicator"],
+      files: ["registry/bases/newt/examples/user-panel-demo.tsx"],
+      component: React.lazy(
+        () => import("@/registry/bases/newt/examples/user-panel-demo")
+      ),
+    },
+  ],
+  [
     "user-profile-demo",
     {
       name: "user-profile-demo",
       type: "registry:example",
-      registryDependencies: ["user-profile"],
+      registryDependencies: [
+        "user-profile",
+        "avatar",
+        "button",
+        "role-tag",
+        "status-indicator",
+      ],
       files: ["registry/bases/newt/examples/user-profile-demo.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/examples/user-profile-demo")
@@ -1682,7 +3725,13 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "v2-container-demo",
       type: "registry:example",
-      registryDependencies: ["v2-container"],
+      registryDependencies: [
+        "v2-container",
+        "action-row",
+        "button",
+        "divider",
+        "text-display",
+      ],
       files: ["registry/bases/newt/examples/v2-container-demo.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/examples/v2-container-demo")
@@ -1694,7 +3743,7 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "voice-channel-demo",
       type: "registry:example",
-      registryDependencies: ["voice-channel"],
+      registryDependencies: ["voice-channel", "avatar"],
       files: ["registry/bases/newt/examples/voice-channel-demo.tsx"],
       component: React.lazy(
         () => import("@/registry/bases/newt/examples/voice-channel-demo")

@@ -14,8 +14,12 @@
  * typeset` copies into a consumer's project. Reached through the
  * `@newt-html/*` path alias in `tsconfig.json`, which Blume hands to Vite,
  * because a relative path would be read from the generated entry's directory.
+ *
+ * It goes into `components`, the layer `add typeset` writes it to. Unlayered,
+ * it lost to the `revert-layer` hand-back in section (e) inside every
+ * `not-prose` demo frame, and the preview showed bare preflight instead.
  */
-@import "@newt-html/components/typeset.css";
+@import "@newt-html/components/typeset.css" layer(components);
 
 /*
  * The two registries live outside this app and both are scanned: a demo
@@ -36,7 +40,7 @@
  * Source of truth for the token values:
  * packages/cli/registry/html/tokens.css
  * ------------------------------------------------------------------ */
-@theme {
+@theme inline {
   /* Surfaces */
   --color-newt-bg-base: var(--newt-bg-base);
   --color-newt-bg-surface: var(--newt-bg-surface);
@@ -46,13 +50,20 @@
   --color-newt-bg-input-elevated: var(--newt-bg-input-elevated);
   --color-newt-bg-hover: var(--newt-bg-hover);
   --color-newt-bg-active: var(--newt-bg-active);
+  --color-newt-bg-message-hover: var(--newt-bg-message-hover);
   --color-newt-border: var(--newt-border);
+  --color-newt-border-subtle: var(--newt-border-subtle);
+  --color-newt-border-strong: var(--newt-border-strong);
+  --color-newt-focus-ring: var(--newt-focus-ring);
 
   /* Text */
   --color-newt-text-primary: var(--newt-text-primary);
   --color-newt-text-secondary: var(--newt-text-secondary);
+  --color-newt-text-message: var(--newt-text-message);
   --color-newt-text-muted: var(--newt-text-muted);
   --color-newt-text-link: var(--newt-text-link);
+  --color-newt-text-danger: var(--newt-text-danger);
+  --color-newt-text-brand: var(--newt-text-brand);
 
   /* Brand */
   --color-newt-brand: var(--newt-brand);
@@ -61,15 +72,28 @@
 
   /* Status */
   --color-newt-online: var(--newt-online);
+  --color-newt-success: var(--newt-success);
   --color-newt-idle: var(--newt-idle);
   --color-newt-dnd: var(--newt-dnd);
   --color-newt-offline: var(--newt-offline);
+  --color-newt-streaming: var(--newt-streaming);
   --color-newt-danger: var(--newt-danger);
   --color-newt-danger-hover: var(--newt-danger-hover);
 
   /* Accents */
   --color-newt-mention-text: var(--newt-mention-text);
   --color-newt-mention-role: var(--newt-mention-role);
+  --color-newt-on-accent: var(--newt-on-accent);
+  --color-newt-overlay: var(--newt-overlay);
+  --color-newt-spoiler: var(--newt-spoiler);
+  --color-newt-spoiler-hover: var(--newt-spoiler-hover);
+  --color-newt-code-bg: var(--newt-code-bg);
+  --color-newt-embed-bg: var(--newt-embed-bg);
+  --color-newt-embed-border: var(--newt-embed-border);
+  --color-newt-code-keyword: var(--newt-code-keyword);
+  --color-newt-code-string: var(--newt-code-string);
+  --color-newt-code-comment: var(--newt-code-comment);
+  --color-newt-code-function: var(--newt-code-function);
 
   /* Radius */
   --radius-sm: var(--newt-radius-sm);
@@ -83,8 +107,27 @@
 
   /* Motion */
   --ease-newt: var(--newt-ease);
+  --ease-newt-in: var(--newt-ease-in);
+  --ease-newt-out: var(--newt-ease-out);
+  --ease-newt-overlay: var(--newt-ease-overlay);
+  --transition-duration-instant: var(--newt-duration-instant);
   --transition-duration-fast: var(--newt-duration-fast);
   --transition-duration-base: var(--newt-duration-base);
+  --transition-duration-slow: var(--newt-duration-slow);
+
+  /* Control heights: `h-newt-control-*` and `min-h-newt-control-*` */
+  --height-newt-control-xs: var(--newt-control-xs);
+  --height-newt-control-sm: var(--newt-control-sm);
+  --height-newt-control-md: var(--newt-control-md);
+
+  /*
+   * Fonts. The registry components ask for `font-sans`, `font-mono` and
+   * `font-display`, and both registry apps map those onto the tokens; without
+   * the same three here a demo keeps Blume's stack whatever the tokens say.
+   */
+  --font-sans: var(--newt-font-sans);
+  --font-mono: var(--newt-font-mono);
+  --font-display: var(--newt-font-display);
 
   /* The site's own names for the chrome around a demo. */
   --font-ui: var(--newt-font-sans);
@@ -104,40 +147,92 @@
 
 /* newt/ui design tokens — source of truth: packages/cli/registry/html/tokens.css */
 @layer base {
-  :root {
+  /*
+   * `data-newt-theme="dark"` is the builder's canvas asking for the dark set
+   * while the page around it is light; everywhere else `:root` is enough.
+   */
+  :root,
+  [data-newt-theme="dark"] {
+    /* Expressions picker geometry and shared spacing. */
+    --newt-space-1: 4px;
+    --newt-space-2: 8px;
+    --newt-space-3: 12px;
+    --newt-space-4: 16px;
+    --newt-space-5: 20px;
+    --newt-space-6: 24px;
+    --newt-space-8: 32px;
+    --newt-font-size-xs: 12px;
+    --newt-font-size-sm: 14px;
+    --newt-line-height-normal: 1.5;
+    --newt-font-size-md: 16px;
+    --newt-font-size-lg: 20px;
+    --newt-line-height-tight: 1.25;
+    --newt-font-weight-normal: 400;
+    --newt-font-weight-medium: 500;
+    --newt-font-weight-semibold: 600;
+    --newt-font-size-expression: 32px;
+    --newt-expressions-width: 512px;
+    --newt-expressions-height: 496px;
+    --newt-expressions-target-size: 48px;
+    --newt-expressions-preview-size: 96px;
+
     /* Surfaces */
-    --newt-bg-base: #1e1f22;
-    --newt-bg-surface: #2b2d31;
-    --newt-bg-elevated: #313338;
-    --newt-bg-floating: #1e1f22;
-    --newt-bg-input: #1e1f22;
-    --newt-bg-input-elevated: #383a40;
-    --newt-bg-hover: rgba(78, 80, 88, 0.4);
-    --newt-bg-active: rgba(78, 80, 88, 0.6);
-    --newt-border: #3f4147;
+    --newt-bg-base: #2c2d32;
+    --newt-bg-surface: #323339;
+    --newt-bg-elevated: #36373e;
+    --newt-bg-floating: #393a41;
+    --newt-bg-input: rgba(0, 0, 0, 0.078);
+    --newt-bg-input-elevated: #3c3d45;
+    --newt-bg-hover: rgba(151, 151, 159, 0.122);
+    --newt-bg-active: rgba(151, 151, 159, 0.161);
+    --newt-bg-message-hover: rgba(2, 2, 2, 0.06);
+    --newt-border: rgba(151, 151, 159, 0.2);
+    --newt-border-subtle: rgba(151, 151, 159, 0.122);
+    --newt-border-strong: rgba(151, 151, 159, 0.439);
+    --newt-focus-ring: #6aa8f4;
 
     /* Text */
-    --newt-text-primary: #f2f3f5;
-    --newt-text-secondary: #b5bac1;
-    --newt-text-muted: #949ba4;
-    --newt-text-link: #00a8fc;
+    --newt-text-primary: #ffffff;
+    --newt-text-secondary: #c5c6ca;
+    --newt-text-message: #f3f3f4;
+    --newt-text-muted: #abacb2;
+    --newt-text-link: #76aff6;
+    --newt-text-danger: #ffa09b;
+    --newt-text-brand: #94a8ff;
 
     /* Brand */
     --newt-brand: #5865f2;
-    --newt-brand-hover: #4752c4;
-    --newt-brand-active: #3c45a5;
+    --newt-brand-hover: #4452bb;
+    --newt-brand-active: #3a48a3;
 
     /* Status */
     --newt-online: #23a55a;
+    --newt-success: #1d8749;
     --newt-idle: #f0b232;
-    --newt-dnd: #f23f42;
+    --newt-dnd: #f23f43;
     --newt-offline: #80848e;
-    --newt-danger: #da373c;
-    --newt-danger-hover: #a12828;
+    --newt-streaming: #593695;
+    --newt-danger: #d22d39;
+    --newt-danger-hover: #a9232e;
 
     /* Accents */
-    --newt-mention-text: #b3baff;
+    --newt-mention-text: #cdd7ff;
     --newt-mention-role: #f3b95f;
+    --newt-on-accent: #ffffff;
+    --newt-overlay: rgba(0, 0, 0, 0.6);
+
+    /* Spoiler (hidden state) */
+    --newt-spoiler: #1a1a1e;
+    --newt-spoiler-hover: #232328;
+
+    /* Code block surface and syntax */
+    --newt-code-bg: rgba(88, 101, 242, 0.078);
+    --newt-embed-bg: rgba(255, 255, 255, 0.05);
+    --newt-embed-border: rgba(255, 255, 255, 0.08);
+    --newt-code-keyword: #75aede;
+    --newt-code-string: #d39c85;
+    --newt-code-comment: #8ab477;
+    --newt-code-function: #dcdcaa;
 
     /* Type */
     --newt-font-sans:
@@ -151,10 +246,14 @@
     --newt-radius-sm: 4px;
     --newt-radius-md: 8px;
     --newt-radius-lg: 12px;
+    --newt-radius-xl: 16px;
     --newt-radius-full: 9999px;
 
     /* Sizing */
     --newt-embed-max-width: 520px;
+    --newt-control-xs: 24px;
+    --newt-control-sm: 32px;
+    --newt-control-md: 40px;
 
     /* Shadows */
     --newt-shadow-elevation-low:
@@ -171,6 +270,11 @@
     --newt-dir: 1;
     --newt-duration-fast: 100ms;
     --newt-duration-base: 150ms;
+    --newt-duration-instant: 50ms;
+    --newt-duration-slow: 200ms;
+    --newt-ease-in: ease-in;
+    --newt-ease-out: ease-out;
+    --newt-ease-overlay: cubic-bezier(0.2, 0, 0, 1);
   }
 
   /*
@@ -184,38 +288,60 @@
   [data-newt-theme="light"],
   :root[data-theme="light"] {
     /* Surfaces */
-    --newt-bg-base: #e3e5e8;
-    --newt-bg-surface: #f2f3f5;
-    --newt-bg-elevated: #ffffff;
+    --newt-bg-base: #f3f3f4;
+    --newt-bg-surface: #fbfbfb;
+    --newt-bg-elevated: #fbfbfb;
     --newt-bg-floating: #ffffff;
-    --newt-bg-input: #ebedef;
+    --newt-bg-input: rgba(0, 0, 0, 0.02);
     --newt-bg-input-elevated: #ffffff;
-    --newt-bg-hover: rgba(6, 6, 7, 0.08);
-    --newt-bg-active: rgba(6, 6, 7, 0.12);
-    --newt-border: #d3d5d9;
+    --newt-bg-hover: rgba(151, 151, 159, 0.122);
+    --newt-bg-active: rgba(151, 151, 159, 0.161);
+    --newt-bg-message-hover: rgba(6, 6, 7, 0.03);
+    --newt-border: rgba(151, 151, 159, 0.4);
+    --newt-border-subtle: rgba(151, 151, 159, 0.278);
+    --newt-border-strong: rgba(151, 151, 159, 0.522);
+    --newt-focus-ring: #408eec;
 
     /* Text */
-    --newt-text-primary: #060607;
-    --newt-text-secondary: #4e5058;
-    --newt-text-muted: #5c5e66;
-    --newt-text-link: #006ce7;
+    --newt-text-primary: #28282d;
+    --newt-text-secondary: #595a63;
+    --newt-text-message: #2e2e34;
+    --newt-text-muted: #6c6d76;
+    --newt-text-link: #006dd4;
+    --newt-text-danger: #b92733;
+    --newt-text-brand: #525fe0;
 
     /* Brand */
     --newt-brand: #5865f2;
-    --newt-brand-hover: #4752c4;
-    --newt-brand-active: #3c45a5;
+    --newt-brand-hover: #4452bb;
+    --newt-brand-active: #3a48a3;
 
     /* Status */
-    --newt-online: #248046;
-    --newt-idle: #b58500;
-    --newt-dnd: #d83a3e;
+    --newt-online: #24934e;
+    --newt-success: #218747;
+    --newt-idle: #af7615;
+    --newt-dnd: #da373c;
     --newt-offline: #80848e;
-    --newt-danger: #d83a3e;
-    --newt-danger-hover: #a12828;
+    --newt-streaming: #593695;
+    --newt-danger: #d22d39;
+    --newt-danger-hover: #a9232e;
 
     /* Accents */
-    --newt-mention-text: #505cdc;
+    --newt-mention-text: #2e3c88;
     --newt-mention-role: #a06a00;
+
+    /* Spoiler (hidden state) */
+    --newt-spoiler: #d4d7dc;
+    --newt-spoiler-hover: #c4c9ce;
+
+    /* Code block surface and syntax */
+    --newt-code-bg: rgba(88, 101, 242, 0.039);
+    --newt-embed-bg: rgba(6, 6, 7, 0.03);
+    --newt-embed-border: rgba(6, 6, 7, 0.08);
+    --newt-code-keyword: #0000ff;
+    --newt-code-string: #a31515;
+    --newt-code-comment: #007e00;
+    --newt-code-function: #795e26;
 
     /* Shadows */
     --newt-shadow-elevation-low:
@@ -239,6 +365,18 @@
   .newt-root button:not(:disabled),
   .newt-root [role="button"]:not(:disabled) {
     cursor: pointer;
+  }
+
+  /*
+   * As in `tokens.css`: a right-to-left subtree, such as a demo frame with
+   * its direction toggle on, flips the sign of sideways transforms.
+   */
+  [dir="rtl"] {
+    --newt-dir: -1;
+  }
+  /* A left-to-right subtree inside a right-to-left page moves forward again. */
+  [dir="ltr"] {
+    --newt-dir: 1;
   }
 }
 
@@ -305,9 +443,17 @@
  * (c) base rules
  * ------------------------------------------------------------------ */
 
-/* Scrollbars, in the client's own idiom */
-* {
+/*
+ * Scrollbars, in the client's own idiom. These rules are unlayered, so they
+ * beat every utility. An element that states its own scrollbar with an
+ * arbitrary property, as the registry's components do, is left out: a demo
+ * of an overlay or auto-hiding scrollbar has to show what it installs.
+ */
+:where(:not([class*="[scrollbar-width:"])) {
   scrollbar-width: thin;
+}
+
+:where(:not([class*="[scrollbar-color:"])) {
   scrollbar-color: var(--newt-bg-active) transparent;
 }
 
@@ -657,10 +803,283 @@
 
   /* --- component index ------------------------------------------------ */
 
+  .component-index-bar {
+    position: sticky;
+    top: 3.5rem;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin: 0 0 0.5rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--newt-border);
+    background: var(--newt-bg-base);
+  }
+
+  .component-index-filter input {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--newt-border);
+    border-radius: var(--newt-radius-sm);
+    background: var(--newt-bg-input);
+    color: var(--newt-text-primary);
+    font: inherit;
+    font-size: 0.9rem;
+  }
+
+  .component-index-filter input::placeholder {
+    color: var(--newt-text-muted);
+  }
+
+  .component-index-filter input:focus-visible {
+    outline: 2px solid var(--newt-text-link);
+    outline-offset: 1px;
+  }
+
+  /* One row that scrolls sideways, so the sticky bar stays two rows tall. */
+  .component-index-jump {
+    display: flex;
+    gap: 0.35rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .component-index-jump a {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.15rem 0.5rem;
+    border: 1px solid var(--newt-border);
+    border-radius: var(--newt-radius-full);
+    color: var(--newt-text-secondary);
+    font-size: 0.75rem;
+    text-decoration: none;
+  }
+
+  .component-index-jump a:hover {
+    border-color: var(--newt-brand);
+    color: var(--newt-text-primary);
+  }
+
+  .component-index-jump span,
+  .component-index-group h2 span {
+    font-family: var(--newt-font-mono);
+    font-size: 0.7rem;
+    font-weight: 400;
+    color: var(--newt-text-muted);
+  }
+
+  .component-index-none {
+    margin: 2rem 0;
+    color: var(--newt-text-muted);
+  }
+
   .component-index-group h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
     margin: 2.5rem 0 1rem;
     font-size: 1.25rem;
     font-weight: 700;
+    color: var(--newt-text-primary);
+    scroll-margin-top: 10rem;
+  }
+
+  .component-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .component-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--newt-border);
+    border-radius: var(--newt-radius-md);
+    background: var(--newt-bg-surface);
+    color: inherit;
+    text-decoration: none;
+    overflow: hidden;
+    transition: border-color var(--newt-duration-fast) var(--newt-ease);
+  }
+
+  .component-tile:hover {
+    border-color: var(--newt-brand);
+  }
+
+  .component-tile[hidden] {
+    display: none;
+  }
+
+  .component-tile:focus-within {
+    outline: 2px solid var(--newt-text-link);
+    outline-offset: 2px;
+  }
+
+  /* The title is the link; it is stretched over the tile so all of it clicks. */
+  .component-tile-title::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .component-tile-title:focus-visible {
+    outline: none;
+  }
+
+  .component-tile-title {
+    text-decoration: none;
+    padding: 0.7rem 0.85rem 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--newt-text-primary);
+  }
+
+  .component-tile-note {
+    display: -webkit-box;
+    margin: 0.2rem 0 0.8rem;
+    padding: 0 0.85rem;
+    overflow: hidden;
+    color: var(--newt-text-muted);
+    font-size: 0.78rem;
+    line-height: 1.45;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  /*
+   * A thumbnail: the reference example, scaled down and clipped. The transform
+   * also makes the stage the containing block of a fixed-position example, so
+   * a modal's overlay covers its tile and not the page.
+   */
+  .thumb {
+    position: relative;
+    display: flex;
+    height: 8.5rem;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--newt-border);
+    background: var(--newt-bg-elevated);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .thumb-stage {
+    display: flex;
+    width: calc(100% / var(--thumb-scale, 0.8));
+    max-height: calc(100% / var(--thumb-scale, 0.8));
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 1rem;
+    transform: scale(var(--thumb-scale, 0.8));
+    contain: layout paint;
+  }
+
+  /* The wall's tiles: the example at its own size, clipped only if it is huge. */
+  .thumb-natural {
+    height: auto;
+    max-height: 22rem;
+    border-bottom: 0;
+    background: transparent;
+  }
+
+  .thumb-natural .thumb-stage {
+    max-height: none;
+    padding: 1.25rem 1rem;
+  }
+
+  /*
+   * A dialog example is fixed to the viewport and adds no height to its tile,
+   * and a popover's panel hangs outside its trigger; in a thumbnail both are
+   * laid out in the flow. The component stylesheets are unlayered and so
+   * outrank this layer, which is the one place `!important` is the tool.
+   */
+  .thumb [data-thumb-dialog] {
+    position: static !important;
+    inline-size: 100% !important;
+    block-size: auto !important;
+    max-block-size: 20rem !important;
+    margin: 0 !important;
+  }
+
+  /*
+   * The modal's overlay is the box its dialog is sized against. Fixed to the
+   * stage, it would be only as tall as the stage's padding. Its viewport
+   * margin is too wide for a tile.
+   */
+  .thumb .newt-modal-overlay {
+    position: static !important;
+    inline-size: 100%;
+    padding: var(--newt-space-2) !important;
+  }
+
+  .thumb .newt-popover {
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .thumb .newt-popover__content {
+    position: static !important;
+  }
+
+  .thumb [data-thumb-image] {
+    display: inline-block;
+    min-width: 1em;
+    min-height: 1em;
+    background: var(--newt-bg-active);
+  }
+
+  .thumb-empty {
+    font-family: var(--newt-font-mono);
+    font-size: 0.75rem;
+    color: var(--newt-text-muted);
+  }
+
+  /* --- the tokens a component reads ----------------------------------- */
+
+  .token-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .token-chips li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.15rem 0.5rem;
+    border: 1px solid var(--newt-border);
+    border-radius: var(--newt-radius-sm);
+    background: var(--newt-bg-surface);
+  }
+
+  .token-chips code {
+    font-family: var(--newt-font-mono);
+    font-size: 0.72rem;
+    color: var(--newt-text-secondary);
+  }
+
+  /* Only a colour token gets a swatch; the others are a name and nothing more. */
+  .token-chip-swatch {
+    width: 0.8rem;
+    height: 0.8rem;
+    flex: none;
+    border: 1px solid var(--newt-border);
+    border-radius: 2px;
   }
 
   /* --- token reference --------------------------------------------------- */
@@ -756,54 +1175,83 @@
   /* --- home ---------------------------------------------------------- */
 
   .home {
-    max-width: 60rem;
+    max-width: 76rem;
     margin: 0 auto;
-    padding: 4rem 1rem 5rem;
+    padding: 4.5rem 1.25rem 6rem;
+  }
+
+  /* A chosen brand hue brings its own hover and active shades with it. */
+  .home[data-branded] {
+    --newt-brand-hover: color-mix(in srgb, var(--newt-brand) 85%, #000);
+    --newt-brand-active: color-mix(in srgb, var(--newt-brand) 70%, #000);
+  }
+
+  .hero {
+    max-width: 50rem;
   }
 
   .hero h1 {
-    margin: 0.75rem 0 0;
-    font-size: clamp(2rem, 5vw, 3rem);
-    font-weight: 700;
-    letter-spacing: -0.03em;
+    margin: 1.25rem 0 0;
+    font-size: clamp(2.25rem, 5.5vw, 3.75rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
     color: var(--newt-text-primary);
   }
 
   .hero-eyebrow {
-    display: flex;
+    display: inline-flex;
+    align-items: center;
     gap: 0.5rem;
-    margin: 0;
-    font-family: var(--newt-font-mono);
-    font-size: 0.75rem;
-    color: var(--newt-text-muted);
+    padding: 0.2rem 0.7rem 0.2rem 0.2rem;
+    border: 1px solid var(--newt-border);
+    border-radius: var(--newt-radius-full);
+    background: var(--newt-bg-surface);
+    color: var(--newt-text-secondary);
+    font-size: 0.78rem;
+    text-decoration: none;
   }
 
-  .hero-eyebrow span + span::before {
-    content: "·";
-    margin-inline-end: 0.5rem;
+  .hero-eyebrow:hover {
+    border-color: var(--newt-brand);
+    color: var(--newt-text-primary);
+  }
+
+  .hero-eyebrow-tag {
+    padding: 0.1rem 0.5rem;
+    border-radius: var(--newt-radius-full);
+    background: var(--newt-brand);
+    color: #fff;
+    font-family: var(--newt-font-mono);
+    font-size: 0.7rem;
   }
 
   .hero-lead {
-    max-width: 42rem;
-    margin: 1rem 0 0;
+    max-width: 40rem;
+    margin: 1.25rem 0 0;
     color: var(--newt-text-secondary);
-    line-height: 1.7;
+    font-size: 1.1rem;
+    line-height: 1.65;
   }
 
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.6rem;
-    margin-top: 1.5rem;
+    margin-top: 1.75rem;
   }
 
   .button-primary,
   .button-secondary {
-    padding: 0.55rem 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.6rem 1.15rem;
     border-radius: var(--newt-radius-sm);
     font-size: 0.9rem;
     font-weight: 600;
     text-decoration: none;
+    transition: background-color var(--newt-duration-fast) var(--newt-ease);
   }
 
   .button-primary {
@@ -820,28 +1268,186 @@
     color: var(--newt-text-primary);
   }
 
-  .hero-manifest {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-    gap: 0.75rem;
-    margin: 2.5rem 0 0;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--newt-border);
-    font-family: var(--newt-font-mono);
-    font-size: 0.78rem;
+  .button-secondary:hover {
+    background: var(--newt-bg-hover);
   }
 
-  .hero-manifest dt {
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2.5rem;
+    margin: 2.5rem 0 0;
+  }
+
+  /* The term comes first in the markup; the figure is drawn above it. */
+  .hero-stats > div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .hero-stats dd {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--newt-text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero-stats dt {
+    font-size: 0.78rem;
     color: var(--newt-text-muted);
   }
 
-  .hero-manifest dd {
-    margin: 0.15rem 0 0;
+  /* --- home: the wall --- */
+
+  .home-wall {
+    margin-top: 4rem;
+  }
+
+  .home-wall-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .home-wall-bar h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     color: var(--newt-text-primary);
   }
 
+  .home-wall-bar p {
+    max-width: 34rem;
+    margin: 0.35rem 0 0;
+    color: var(--newt-text-secondary);
+  }
+
+  .brand-switch {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .brand-switch button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.65rem;
+    border: 1px solid var(--newt-border);
+    border-radius: var(--newt-radius-full);
+    background: transparent;
+    color: var(--newt-text-secondary);
+    font: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+
+  .brand-switch button:hover {
+    color: var(--newt-text-primary);
+  }
+
+  .brand-switch button[aria-pressed="true"] {
+    border-color: var(--newt-brand);
+    background: var(--newt-bg-surface);
+    color: var(--newt-text-primary);
+  }
+
+  .brand-switch button:focus-visible,
+  .wall-tile a:focus-visible,
+  .agent-grid a:focus-visible,
+  .home-next a:focus-visible {
+    outline: 2px solid var(--newt-text-link);
+    outline-offset: 2px;
+  }
+
+  /*
+   * The stock brand, resolved above the element the switch repaints, so the
+   * first dot keeps showing it whichever brand is picked.
+   */
+  body {
+    --home-stock-brand: var(--newt-brand);
+  }
+
+  .brand-switch-dot {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: var(--swatch, var(--home-stock-brand));
+  }
+
+  .brand-switch a {
+    margin-inline-start: 0.5rem;
+    color: var(--newt-text-link);
+    font-size: 0.8rem;
+    text-decoration: none;
+  }
+
+  .brand-switch a:hover {
+    text-decoration: underline;
+  }
+
+  .wall {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    columns: 3 19rem;
+    column-gap: 0.75rem;
+  }
+
+  .wall-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0.75rem;
+    border: 1px solid var(--newt-border);
+    border-radius: var(--newt-radius-md);
+    background: var(--newt-bg-elevated);
+    overflow: hidden;
+    break-inside: avoid;
+    transition: border-color var(--newt-duration-fast) var(--newt-ease);
+  }
+
+  .wall-tile:hover {
+    border-color: var(--newt-brand);
+  }
+
+  .wall-tile a {
+    padding: 0.4rem 0.75rem;
+    border-top: 1px solid var(--newt-border);
+    background: var(--newt-bg-surface);
+    color: var(--newt-text-muted);
+    font-family: var(--newt-font-mono);
+    font-size: 0.72rem;
+    text-decoration: none;
+  }
+
+  .wall-tile a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .wall-tile:hover a {
+    color: var(--newt-text-primary);
+  }
+
+  .home-wall-more {
+    display: flex;
+    justify-content: center;
+    margin: 1.25rem 0 0;
+  }
+
+  /* --- home: sections --- */
+
   .home-section {
-    margin-top: 4rem;
+    margin-top: 5.5rem;
   }
 
   .home-section h2 {
@@ -852,15 +1458,89 @@
     color: var(--newt-text-primary);
   }
 
-  .home-section > p {
+  .home-section > p,
+  .home-split p {
     max-width: 42rem;
     margin: 0 0 1.25rem;
     color: var(--newt-text-secondary);
     line-height: 1.7;
   }
 
-  .home-section a {
-    color: var(--newt-text-link);
+  .home-split {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 2.5rem 3rem;
+  }
+
+  .home-split > div {
+    min-width: 0;
+  }
+
+  .agent-grid,
+  .home-next {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 0.75rem;
+    margin-bottom: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .agent-grid a,
+  .home-next a {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.1rem 1.2rem;
+    border: 1px solid var(--newt-border);
+    border-radius: var(--newt-radius-md);
+    background: var(--newt-bg-surface);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color var(--newt-duration-fast) var(--newt-ease);
+  }
+
+  .agent-grid a:hover,
+  .home-next a:hover {
+    border-color: var(--newt-brand);
+  }
+
+  .agent-title,
+  .home-next-title {
+    font-weight: 600;
+    color: var(--newt-text-primary);
+  }
+
+  .agent-grid code {
+    align-self: start;
+    max-width: 100%;
+    padding: 0.2rem 0.5rem;
+    border-radius: var(--newt-radius-sm);
+    background: var(--newt-bg-base);
+    color: var(--newt-text-secondary);
+    font-family: var(--newt-font-mono);
+    font-size: 0.75rem;
+    overflow-wrap: anywhere;
+  }
+
+  .agent-body,
+  .home-next-body {
+    color: var(--newt-text-muted);
+    font-size: 0.85rem;
+    line-height: 1.55;
+  }
+
+  .home-next-kicker {
+    font-family: var(--newt-font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--newt-brand);
+  }
+
+  .home-next-title {
+    font-size: 1.05rem;
   }
 
   /* --- blocks ----------------------------------------------------------- */
@@ -893,43 +1573,971 @@
     color: var(--newt-text-link);
   }
 
-  .block-entry {
-    margin-top: 3.5rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--newt-border);
+  .blocks {
+    max-width: 88rem;
   }
 
-  .block-entry-head {
+  .blocks-header {
+    padding-block: 1.5rem 0.5rem;
+  }
+
+  .blocks-actions {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 1rem;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
   }
 
-  .block-entry h2 {
-    margin: 0 0 0.35rem;
-    font-size: 1.35rem;
-    font-weight: 700;
+  /*
+   * The category row. It sticks under the header, because the gallery is long
+   * and the filter is the only way to shorten it.
+   */
+  .blocks-filter {
+    position: sticky;
+    top: 3.5rem;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: 2rem;
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--newt-border);
+    background: var(--newt-bg-base);
+  }
+
+  .blocks-filter button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.75rem;
+    border: 0;
+    border-radius: var(--newt-radius-sm);
+    background: transparent;
+    color: var(--newt-text-secondary);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color var(--newt-duration-fast) var(--newt-ease),
+      color var(--newt-duration-fast) var(--newt-ease);
+  }
+
+  .blocks-filter button span {
+    color: var(--newt-text-muted);
+    font-family: var(--newt-font-mono);
+    font-size: 0.7rem;
+  }
+
+  .blocks-filter button:hover {
     color: var(--newt-text-primary);
   }
 
-  .block-entry p {
-    max-width: 42rem;
+  .blocks-filter button[aria-pressed="true"] {
+    background: var(--newt-bg-surface);
+    color: var(--newt-text-primary);
+  }
+
+  .blocks-filter-hint {
+    display: none;
+    margin-inline-start: auto;
+    color: var(--newt-text-muted);
+    font-family: var(--newt-font-mono);
+    font-size: 0.75rem;
+  }
+
+  .blocks-list {
+    /* A block linked by its anchor lands under the header and the filter. */
+    scroll-margin-top: 7rem;
+  }
+
+  /* --- one block --------------------------------------------------------- */
+
+  .block-viewer {
+    margin-top: 3rem;
+    scroll-margin-top: 7.5rem;
+  }
+
+  .block-viewer[hidden] {
+    display: none;
+  }
+
+  .block-viewer-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+  }
+
+  .block-viewer-head h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .block-viewer-head h2 a {
+    color: var(--newt-text-primary);
+    text-decoration: none;
+  }
+
+  .block-viewer-head h2 a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .block-viewer-head p {
+    max-width: 46rem;
     margin: 0;
     color: var(--newt-text-secondary);
     font-size: 0.9rem;
     line-height: 1.6;
   }
 
-  /* --- newt/create ------------------------------------------------------ */
-
-  .create-layout {
-    display: grid;
-    gap: 2.5rem;
-    margin-top: 2.5rem;
+  .block-viewer-docs {
+    flex-shrink: 0;
+    color: var(--newt-text-secondary);
+    font-size: 0.85rem;
+    text-decoration: none;
   }
 
+  .block-viewer-docs:hover {
+    color: var(--newt-text-primary);
+  }
+
+  .block-viewer-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .block-viewer-bar .segmented {
+    display: inline-flex;
+  }
+
+  .block-viewer-viewports {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.125rem;
+    margin-inline-start: auto;
+    padding: 0.125rem;
+    border: 1px solid var(--newt-border);
+    border-radius: var(--newt-radius-sm);
+    background: var(--newt-bg-surface);
+  }
+
+  /* A phone has no use for a tablet width, but keeps the link to the enlarged view. */
+  .block-viewer-viewports [data-block-viewport] {
+    display: none;
+  }
+
+  .block-viewer-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.6rem;
+    border: 0;
+    border-radius: calc(var(--newt-radius-sm) - 1px);
+    background: transparent;
+    color: var(--newt-text-muted);
+    cursor: pointer;
+    transition:
+      background-color var(--newt-duration-fast) var(--newt-ease),
+      color var(--newt-duration-fast) var(--newt-ease);
+  }
+
+  .block-viewer-icon svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .block-viewer-icon:hover {
+    color: var(--newt-text-primary);
+  }
+
+  .block-viewer-icon[aria-pressed="true"] {
+    background: var(--newt-bg-elevated);
+    color: var(--newt-text-primary);
+  }
+
+  /* The widths are a property of the preview, so they leave with it. */
+  .block-viewer[data-view="code"] [data-block-viewport] {
+    display: none;
+  }
+
+  .block-viewer-command {
+    position: relative;
+    display: inline-flex;
+    min-width: 0;
+    align-items: center;
+    gap: 0.5rem;
+    height: 1.95rem;
+    padding-inline: 0.6rem 0.75rem;
+    border: 1px solid var(--newt-border);
+    border-radius: var(--newt-radius-sm);
+    background: var(--newt-bg-surface);
+    color: var(--newt-text-secondary);
+    cursor: pointer;
+    transition:
+      border-color var(--newt-duration-fast) var(--newt-ease),
+      color var(--newt-duration-fast) var(--newt-ease);
+  }
+
+  .block-viewer-command:hover {
+    border-color: var(--newt-text-muted);
+    color: var(--newt-text-primary);
+  }
+
+  .block-viewer-command svg {
+    width: 0.95rem;
+    height: 0.95rem;
+    flex-shrink: 0;
+    color: var(--newt-text-muted);
+  }
+
+  .block-viewer-command code {
+    overflow: hidden;
+    font-family: var(--newt-font-mono);
+    font-size: 0.75rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* "Copied" covers the command rather than widening the row. */
+  .block-viewer-copied:not(:empty) {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border-radius: inherit;
+    background: var(--newt-bg-surface);
+    color: var(--newt-text-primary);
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .block-viewer-icon:focus-visible,
+  .block-viewer-command:focus-visible,
+  .blocks-filter button:focus-visible,
+  .block-viewer-tree button:focus-visible {
+    outline: 2px solid var(--newt-brand);
+    outline-offset: 1px;
+  }
+
+  /*
+   * The stage is the desk the frame sits on: a dotted ground wider than the
+   * frame, so a tablet or a phone width reads as a device and not as a gap.
+   */
+  .block-viewer-preview,
+  .block-viewer-code {
+    margin-top: 0.75rem;
+    border: 1px solid var(--newt-border);
+    border-radius: var(--newt-radius-md);
+    overflow: hidden;
+  }
+
+  .block-viewer-preview {
+    background-color: var(--newt-bg-surface);
+    background-image: radial-gradient(var(--newt-border) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+
+  .block-viewer-stage {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: auto;
+    background: var(--newt-bg-base);
+    transition: width var(--newt-duration-base) var(--newt-ease);
+  }
+
+  .block-viewer[data-viewport="tablet"] .block-viewer-stage {
+    width: 48rem;
+    border-inline: 1px solid var(--newt-border);
+  }
+
+  .block-viewer[data-viewport="mobile"] .block-viewer-stage {
+    width: 23.4375rem;
+    border-inline: 1px solid var(--newt-border);
+  }
+
+  .block-viewer-stage iframe {
+    display: block;
+    width: 100%;
+    height: 26rem;
+    border: 0;
+  }
+
+  .block-viewer-files {
+    display: grid;
+    max-height: 40rem;
+    background: var(--newt-bg-surface);
+  }
+
+  .block-viewer-tree {
+    display: flex;
+    gap: 0.125rem;
+    margin: 0;
+    padding: 0.5rem;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--newt-border);
+    list-style: none;
+  }
+
+  .block-viewer-tree button {
+    width: 100%;
+    padding: 0.35rem 0.6rem;
+    border: 0;
+    border-radius: var(--newt-radius-sm);
+    background: transparent;
+    color: var(--newt-text-secondary);
+    overflow: hidden;
+    font-family: var(--newt-font-mono);
+    font-size: 0.75rem;
+    text-align: start;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  /* The directory over the name: the name is what tells the files apart. */
+  .block-viewer-tree button span {
+    display: block;
+    overflow: hidden;
+    color: var(--newt-text-muted);
+    font-size: 0.68rem;
+    text-overflow: ellipsis;
+  }
+
+  .block-viewer-tree button:hover {
+    color: var(--newt-text-primary);
+  }
+
+  .block-viewer-tree button[aria-pressed="true"] {
+    background: var(--newt-bg-elevated);
+    color: var(--newt-text-primary);
+  }
+
+  .block-viewer-source {
+    min-width: 0;
+    overflow: auto;
+  }
+
+  .block-viewer-parts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0.75rem 0 0;
+    color: var(--newt-text-muted);
+    font-size: 0.78rem;
+  }
+
+  .block-viewer-parts a {
+    padding: 0.1rem 0.5rem;
+    border: 1px solid var(--newt-border);
+    border-radius: var(--newt-radius-sm);
+    color: var(--newt-text-secondary);
+    text-decoration: none;
+  }
+
+  .block-viewer-parts a:hover {
+    border-color: var(--newt-text-muted);
+    color: var(--newt-text-primary);
+  }
+
+  /*
+   * The block enlarged to fill a tab. The stage is as wide as the block wants
+   * to be (most ask for `w-full` up to a maximum, so it is offered a measure
+   * to fill) and is scaled from its centre by the page's script.
+   */
+  .block-zoom {
+    display: grid;
+    min-height: 100dvh;
+    place-items: center;
+    overflow: auto;
+    background: var(--newt-bg-base);
+  }
+
+  .block-zoom-stage {
+    display: flex;
+    width: 32rem;
+    max-width: 100%;
+    justify-content: center;
+    transform-origin: center;
+  }
+
+  /* The block alone at its own size, inside a frame. */
+  .block-view {
+    display: flex;
+    min-height: 20rem;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+
+  @media (min-width: 48rem) {
+    .blocks-filter-hint {
+      display: block;
+    }
+
+    .block-viewer-viewports [data-block-viewport] {
+      display: inline-grid;
+    }
+
+    .block-viewer-files {
+      grid-template-columns: 16rem minmax(0, 1fr);
+    }
+
+    .block-viewer-tree {
+      flex-direction: column;
+      overflow-x: visible;
+      border-bottom: 0;
+      border-inline-end: 1px solid var(--newt-border);
+    }
+  }
+
+  @media (max-width: 47.99rem) {
+    .block-viewer-command {
+      flex: 1 1 100%;
+    }
+  }
+
+  /* --- newt/create ------------------------------------------------------ */
+
+  /*
+   * A customizer beside a canvas. Below 64rem the panel sits on top and the
+   * canvas runs under it; from there up the panel is a sticky column and its
+   * lists open sideways, over the canvas, so the six rows never move.
+   */
+  .create-shell {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 104rem;
+    margin: 0 auto;
+    padding: 1.25rem 1rem 4rem;
+  }
+
+  .create-panel {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border: 1px solid var(--newt-border);
+    border-radius: var(--newt-radius-lg);
+    background: var(--newt-bg-surface);
+  }
+
+  .create-panel-head {
+    padding: 0.35rem 0.4rem 0;
+  }
+
+  .create-panel-head h1 {
+    margin: 0 0 0.3rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--newt-text-primary);
+  }
+
+  .create-panel-head p {
+    margin: 0;
+    color: var(--newt-text-muted);
+    font-size: 0.78rem;
+    line-height: 1.55;
+  }
+
+  .create-panel-head code {
+    font-family: var(--newt-font-mono);
+    font-size: 0.95em;
+    color: var(--newt-text-secondary);
+  }
+
+  .create-pickers {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  /* Related choices sit together, a hairline between one kind and the next. */
+  .create-group {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .create-group + .create-group {
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--newt-border);
+  }
+
+  /*
+   * The menu shares the head's first line with the title. Its list opens over
+   * the panel like a picker's, and sideways from 64rem up.
+   */
+  .create-panel-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 0.5rem;
+  }
+
+  .create-panel-head p {
+    grid-column: 1 / -1;
+  }
+
+  .create-menu {
+    position: relative;
+  }
+
+  .create-menu-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--newt-border);
+    border-radius: var(--newt-radius-sm);
+    background: var(--newt-bg-elevated);
+    color: var(--newt-text-secondary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .create-menu-trigger:hover,
+  .create-menu[data-open="true"] .create-menu-trigger {
+    color: var(--newt-text-primary);
+  }
+
+  .create-menu-trigger svg {
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+
+  .create-menu-popup {
+    position: absolute;
+    inset-block-start: calc(100% + 0.4rem);
+    inset-inline-end: 0;
+    z-index: 20;
+    display: grid;
+    width: 13.5rem;
+    padding: 0.3rem;
+    border: 1px solid var(--newt-border);
+    border-radius: var(--newt-radius-md);
+    background: var(--newt-bg-floating);
+    box-shadow: var(--newt-shadow-elevation-high);
+  }
+
+  .create-menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.4rem 0.55rem;
+    border: 0;
+    border-radius: var(--newt-radius-sm);
+    background: transparent;
+    color: var(--newt-text-secondary);
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .create-menu-item:hover,
+  .create-menu-item:focus-visible {
+    background: var(--newt-bg-hover);
+    color: var(--newt-text-primary);
+    outline: none;
+  }
+
+  .create-menu-item[data-separated="true"] {
+    margin-top: 0.3rem;
+    border-top: 1px solid var(--newt-border);
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+    padding-top: 0.55rem;
+  }
+
+  .create-menu-item kbd {
+    color: var(--newt-text-muted);
+    font-family: var(--newt-font-mono);
+    font-size: 0.7rem;
+  }
+
+  .create-menu-trigger:focus-visible {
+    outline: 2px solid var(--newt-brand);
+    outline-offset: 1px;
+  }
+
+  .picker {
+    position: relative;
+  }
+
+  .picker-trigger {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.45rem 0.6rem;
+    border: 1px solid var(--newt-border);
+    border-radius: var(--newt-radius-md);
+    background: var(--newt-bg-elevated);
+    color: var(--newt-text-primary);
+    text-align: start;
+    cursor: pointer;
+    transition: background-color var(--newt-duration-fast) var(--newt-ease);
+  }
+
+  .picker-trigger:hover,
+  .picker[data-open="true"] .picker-trigger {
+    background: var(--newt-bg-hover);
+  }
+
+  .picker-trigger:focus-visible,
+  .picker-option:focus-visible {
+    outline: 2px solid var(--newt-brand);
+    outline-offset: 1px;
+  }
+
+  .picker-text {
+    display: grid;
+    min-width: 0;
+  }
+
+  .picker-label {
+    color: var(--newt-text-muted);
+    font-size: 0.7rem;
+    line-height: 1.3;
+  }
+
+  .picker-value {
+    overflow: hidden;
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .picker-mark {
+    display: inline-flex;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    color: var(--newt-text-secondary);
+  }
+
+  .picker-mark .framework-glyph {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .picker-corner {
+    width: 0.8rem;
+    height: 0.8rem;
+    border-block-start: 2px solid currentColor;
+    border-inline-start: 2px solid currentColor;
+  }
+
+  .picker-sample {
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+
+  .theme-swatch-ring {
+    box-shadow: 0 0 0 1px var(--newt-text-muted);
+  }
+
+  .picker-shadow {
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 3px;
+    background: var(--newt-bg-elevated);
+  }
+
+  .picker-mode {
+    width: 0.85rem;
+    height: 0.85rem;
+    border: 1px solid var(--newt-border);
+    border-radius: var(--newt-radius-full);
+  }
+
+  /*
+   * The two surfaces as they are, whichever theme the page itself is in: the
+   * dark --newt-bg-base and the light --newt-bg-surface. A var() would follow
+   * the page theme, so these mirror tokens.css by hand.
+   */
+  .picker-mode[data-mode="dark"] {
+    background: #2c2d32;
+  }
+
+  .picker-mode[data-mode="light"] {
+    background: #fbfbfb;
+  }
+
+  .picker-popup {
+    position: absolute;
+    inset-block-start: calc(100% + 0.25rem);
+    inset-inline: 0;
+    z-index: 20;
+    max-height: 22rem;
+    overflow-y: auto;
+    padding: 0.25rem;
+    border: 1px solid var(--newt-border);
+    border-radius: var(--newt-radius-md);
+    background: var(--newt-bg-floating);
+    box-shadow: var(--newt-shadow-elevation-high);
+  }
+
+  .picker-option {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.5rem;
+    border: 0;
+    border-radius: var(--newt-radius-sm);
+    background: transparent;
+    color: var(--newt-text-secondary);
+    font-size: 0.82rem;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .picker-option:hover,
+  .picker-option:focus-visible {
+    background: var(--newt-bg-hover);
+    color: var(--newt-text-primary);
+  }
+
+  .picker-option[aria-selected="true"] {
+    background: var(--newt-bg-active);
+    color: var(--newt-text-primary);
+  }
+
+  .theme-swatch {
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: var(--newt-radius-full);
+  }
+
+  .theme-custom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+    padding: 0.5rem 0.5rem 0.25rem;
+    border-top: 1px solid var(--newt-border);
+    font-size: 0.82rem;
+    color: var(--newt-text-secondary);
+  }
+
+  .theme-custom input {
+    width: 2.25rem;
+    height: 1.75rem;
+    padding: 0;
+    border: 1px solid var(--newt-border);
+    border-radius: var(--newt-radius-sm);
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .create-panel-foot {
+    display: grid;
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--newt-border);
+  }
+
+  .create-preset {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.35rem 0.35rem 0.6rem;
+    border: 1px solid var(--newt-border);
+    border-radius: var(--newt-radius-md);
+    background: var(--newt-bg-input);
+  }
+
+  .create-preset code {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+    font-family: var(--newt-font-mono);
+    font-size: 0.72rem;
+    color: var(--newt-text-secondary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .create-panel-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .create-panel-foot .button-primary,
+  .create-panel-foot .button-secondary {
+    justify-content: center;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--newt-radius-md);
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+
+  .create-panel-foot .button-secondary {
+    background: transparent;
+  }
+
+  .create-panel-foot .button-primary {
+    border: 0;
+  }
+
+  /*
+   * The canvas is a `.newt-root` the island writes the preset onto, so every
+   * surface below is drawn from the tokens rather than from the chrome's: the
+   * tiles round with the radius scale and turn light with the surface choice.
+   */
+  .create-canvas {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--newt-border);
+    border-radius: var(--newt-radius-lg);
+    background: var(--newt-bg-base);
+  }
+
+  .create-cards {
+    columns: 1;
+    column-gap: 1rem;
+  }
+
+  .create-card {
+    margin: 0 0 1rem;
+    overflow: hidden;
+    border: 1px solid var(--newt-border);
+    border-radius: var(--newt-radius-lg);
+    background: var(--newt-bg-elevated);
+    /* The tiles are raised surfaces, so the shadow choice shows on them. */
+    box-shadow: var(--newt-shadow-elevation-low);
+    break-inside: avoid;
+  }
+
+  /* The heading font is a choice too; the tile names are what it sets. */
+  .create-card-head {
+    font-family: var(--newt-font-display);
+  }
+
+  .create-open-field {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    color: var(--newt-text-secondary);
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .create-open-field code {
+    font-family: var(--newt-font-mono);
+    font-size: 0.9em;
+  }
+
+  .create-open-field input {
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--newt-border);
+    border-radius: var(--newt-radius-md);
+    background: var(--newt-bg-input);
+    color: var(--newt-text-primary);
+    font-family: var(--newt-font-mono);
+    font-size: 0.8rem;
+  }
+
+  .create-open-field input:focus-visible {
+    border-color: var(--newt-brand);
+    outline: none;
+  }
+
+  .create-open-field input[aria-invalid="true"] {
+    border-color: var(--newt-danger);
+  }
+
+  .create-open-error {
+    margin: 0.5rem 0 0;
+    color: var(--newt-danger);
+    font-size: 0.8rem;
+  }
+
+  .create-dialog-open .create-submit {
+    width: 100%;
+    justify-content: center;
+    margin-top: 1rem;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .create-card-head {
+    padding: 0.6rem 0.9rem;
+    border-bottom: 1px solid var(--newt-border);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .create-card-head a {
+    color: var(--newt-text-muted);
+    text-decoration: none;
+  }
+
+  .create-card-head a:hover {
+    color: var(--newt-text-primary);
+  }
+
+  .create-card-body {
+    display: flex;
+    min-width: 0;
+    min-height: 6rem;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    overflow-x: auto;
+    padding: 1.5rem 1.25rem;
+  }
+
+  /* A block brings its own edges; padding would frame it twice. */
+  .create-card-flush .create-card-body {
+    display: block;
+    padding: 0;
+  }
+
+  .create-dialog {
+    /* Preflight zeroes the margin that centres a modal dialog. */
+    margin: auto;
+    width: min(40rem, calc(100vw - 2rem));
+    max-height: 85dvh;
+    padding: 0;
+    border: 1px solid var(--newt-border);
+    border-radius: var(--newt-radius-lg);
+    background: var(--newt-bg-elevated);
+    color: var(--newt-text-primary);
+    box-shadow: var(--newt-shadow-elevation-high);
+  }
+
+  .create-dialog::backdrop {
+    background: var(--newt-overlay);
+  }
+
+  .create-dialog-body {
+    padding: 1.25rem;
+  }
+
+  /* The labelled field the typeset builder draws its controls with. */
   .create-field {
     margin: 0 0 1.5rem;
     padding: 0;
@@ -950,103 +2558,8 @@
     display: flex;
   }
 
-  .create-frameworks {
-    display: grid;
-    gap: 0.4rem;
-    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
-  }
-
-  .create-framework {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.45rem 0.6rem;
-    border: 1px solid var(--newt-border);
-    border-radius: var(--newt-radius-md);
-    background: var(--newt-bg-surface);
-    color: var(--newt-text-secondary);
-    font-size: 0.82rem;
-    text-align: start;
-    cursor: pointer;
-  }
-
-  .create-framework:hover {
-    color: var(--newt-text-primary);
-  }
-
-  .create-framework[aria-pressed="true"] {
-    border-color: var(--newt-brand);
-    background: var(--newt-bg-elevated);
-    color: var(--newt-text-primary);
-  }
-
-  .create-framework .framework-glyph {
-    width: 1.1rem;
-    height: 1.1rem;
-    flex-shrink: 0;
-  }
-
-  .create-hues {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.4rem;
-  }
-
-  .create-hue {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.3rem 0.6rem;
-    border: 1px solid transparent;
-    border-radius: var(--newt-radius-sm);
-    background: transparent;
-    color: var(--newt-text-secondary);
-    font-size: 0.82rem;
-    cursor: pointer;
-  }
-
-  .create-hue[aria-pressed="true"] {
-    border-color: var(--newt-brand);
-    background: var(--newt-bg-elevated);
-    color: var(--newt-text-primary);
-  }
-
-  .theme-swatch {
-    width: 0.85rem;
-    height: 0.85rem;
-    border-radius: var(--newt-radius-full);
-  }
-
-  .theme-custom {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.82rem;
-    color: var(--newt-text-secondary);
-  }
-
-  .theme-custom input {
-    width: 2.25rem;
-    height: 1.75rem;
-    padding: 0;
-    border: 1px solid var(--newt-border);
-    border-radius: var(--newt-radius-sm);
-    background: transparent;
-    cursor: pointer;
-  }
-
-  .create-reset {
-    display: inline-block;
-    margin-bottom: 2rem;
-    border: 1px solid var(--newt-border);
-    background: transparent;
-    cursor: pointer;
-  }
-
   .create-output {
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--newt-border);
+    padding-top: 0.75rem;
   }
 
   .create-output-row {
@@ -1057,6 +2570,10 @@
     margin-bottom: 0.5rem;
   }
 
+  .create-output .create-output-row {
+    margin-top: 1.5rem;
+  }
+
   .create-output h2 {
     margin: 0;
     font-size: 1.1rem;
@@ -1065,13 +2582,15 @@
   }
 
   .create-output h3 {
-    margin: 2rem 0 0;
+    margin: 0;
     font-size: 0.95rem;
     font-weight: 600;
     color: var(--newt-text-primary);
   }
 
   .create-copy {
+    flex-shrink: 0;
+    white-space: nowrap;
     padding: 0.2rem 0.55rem;
     border: 1px solid var(--newt-border);
     border-radius: var(--newt-radius-sm);
@@ -1162,13 +2681,6 @@
     font-size: 0.75rem;
     line-height: 1.6;
     color: var(--newt-text-secondary);
-  }
-
-  .create-preview h2 {
-    margin: 0 0 1rem;
-    font-size: 1.35rem;
-    font-weight: 700;
-    color: var(--newt-text-primary);
   }
 
   /* --- typeset builder --------------------------------------------------- */
@@ -1271,17 +2783,46 @@
   }
 
   @media (min-width: 64rem) {
-    .create-layout,
     .typeset-app {
       grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
       align-items: start;
       gap: 3rem;
     }
 
-    .create-preview,
     .typeset-stage {
       position: sticky;
       top: 5rem;
+    }
+
+    .create-shell {
+      grid-template-columns: 17rem minmax(0, 1fr);
+      align-items: start;
+    }
+
+    .create-panel {
+      position: sticky;
+      top: 5rem;
+    }
+
+    .picker-popup {
+      inset-block-start: 0;
+      inset-inline: calc(100% + 0.75rem) auto;
+      width: 15rem;
+    }
+
+    .create-menu-popup {
+      inset-block-start: 0;
+      inset-inline: calc(100% + 1.4rem) auto;
+    }
+
+    .create-cards {
+      columns: 2;
+    }
+  }
+
+  @media (min-width: 96rem) {
+    .create-cards {
+      columns: 3;
     }
   }
 }
@@ -1496,6 +3037,29 @@ html[data-theme="light"] .theme-icon-light {
 
 /* --- sidebar --------------------------------------------------------- */
 
+.sidebar-sections {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin-bottom: 1.25rem;
+  padding: 2px;
+  border: 1px solid var(--newt-border);
+  border-radius: var(--newt-radius-sm);
+  background: var(--newt-bg-surface);
+}
+
+.sidebar-nav .sidebar-sections a {
+  justify-content: center;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.sidebar-nav .sidebar-sections a[aria-current="true"] {
+  background: var(--newt-bg-active);
+  color: var(--newt-text-primary);
+}
+
 .sidebar-group + .sidebar-group {
   margin-top: 1.5rem;
 }
@@ -1565,7 +3129,6 @@ html[data-theme="light"] .theme-icon-light {
 
 #blume-content > article > h1:first-of-type {
   margin: 0;
-  padding-inline-end: 9rem;
   font-size: 2rem;
   font-weight: 700;
   line-height: 1.25;
@@ -1581,25 +3144,215 @@ html[data-theme="light"] .theme-icon-light {
 }
 
 /*
- * The menu renders above the article and is lifted level with its `<h1>`:
- * a zero-height box the width of the measure, the menu pinned to its end.
+ * The row above the title: where the page is on one side, what to do with the
+ * page on the other. It shares the article's measure so the actions end where
+ * the text does.
  */
-.docs-copy-page {
-  position: relative;
+.docs-page-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
   max-width: 46rem;
-  height: 0;
+  min-height: 1.9rem;
+  margin-bottom: 0.6rem;
 }
 
-.docs-copy-page > .copy-page {
-  position: absolute;
-  top: 0.15rem;
-  inset-inline-end: 0;
-  z-index: 10;
+.docs-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  color: var(--newt-brand);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* The brand hue is too dark for small type on the dark surfaces. */
+:root:not([data-theme="light"]) .docs-eyebrow {
+  color: color-mix(in oklab, var(--newt-brand) 70%, var(--newt-text-primary));
+}
+
+.docs-eyebrow a {
+  color: var(--newt-text-muted);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.docs-eyebrow a:hover {
+  color: var(--newt-text-primary);
+}
+
+.docs-eyebrow span {
+  color: var(--newt-text-muted);
+  font-weight: 400;
+}
+
+.docs-page-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-inline-start: auto;
+}
+
+.docs-page-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--newt-border);
+  border-radius: var(--newt-radius-sm);
+  background: var(--newt-bg-surface);
+  color: var(--newt-text-secondary);
+  font-size: 0.78rem;
+  text-decoration: none;
+}
+
+.docs-page-action:hover {
+  border-color: var(--newt-text-muted);
+  color: var(--newt-text-primary);
+}
+
+.docs-page-action svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+/* --- the component changelog under the article ----------------------- */
+
+.component-changelog {
+  max-width: 46rem;
+  margin-top: 3rem;
+}
+
+.component-changelog h2 {
+  margin: 0 0 1rem;
+  scroll-margin-top: 5rem;
+  color: var(--newt-text-primary);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.component-changelog ol {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--newt-border);
+  border-radius: var(--newt-radius-md);
+  list-style: none;
+}
+
+.component-changelog li {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.88rem;
+}
+
+.component-changelog li + li {
+  border-top: 1px solid var(--newt-border);
+}
+
+.component-changelog-type {
+  color: var(--newt-text-muted);
+  font-family: var(--newt-font-mono);
+  font-size: 0.72rem;
+}
+
+.component-changelog-type[data-type="feat"] {
+  color: var(--newt-online);
+}
+
+.component-changelog-type[data-type="fix"] {
+  color: var(--newt-idle);
+}
+
+.component-changelog a {
+  color: var(--newt-text-primary);
+  text-decoration: none;
+}
+
+.component-changelog a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.component-changelog-ref {
+  margin-inline-start: 0.4rem;
+  color: var(--newt-text-muted);
+  font-family: var(--newt-font-mono);
+  font-size: 0.75rem;
+}
+
+.component-changelog time {
+  color: var(--newt-text-muted);
+  font-size: 0.78rem;
+  white-space: nowrap;
 }
 
 .copy-page {
   position: relative;
   flex-shrink: 0;
+}
+
+/* Installation → Prompt: the copy button that stands in for the CLI. */
+.install-prompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.install-prompt > p {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--newt-text-secondary);
+}
+
+.install-prompt-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  border: 0;
+  border-radius: var(--newt-radius-sm);
+  background: var(--newt-brand);
+  color: var(--newt-on-accent);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--newt-duration-fast) var(--newt-ease);
+}
+
+.install-prompt-copy:hover {
+  background: var(--newt-brand-hover);
+}
+
+.install-prompt-copy:active {
+  background: var(--newt-brand-active);
+}
+
+.install-prompt-copy:focus-visible {
+  outline: 2px solid var(--newt-text-link);
+  outline-offset: 2px;
+}
+
+.install-prompt-copy svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.install-prompt-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .copy-page-trigger {
@@ -1708,12 +3461,10 @@ html[data-theme="light"] .theme-icon-light {
 }
 
 .toc-title {
-  margin: 0 0 0.5rem;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--newt-text-muted);
+  margin: 0 0 0.6rem;
+  color: var(--newt-text-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
 }
 
 .toc ul {
@@ -1722,20 +3473,84 @@ html[data-theme="light"] .theme-icon-light {
   list-style: none;
 }
 
-.toc li[data-depth="3"] {
-  padding-inline-start: 0.75rem;
+/*
+ * The outline hangs off a hairline. Each link carries its own stretch of that
+ * line as its inline-start border, so marking the section being read is a
+ * matter of recolouring one stretch rather than moving a separate indicator.
+ */
+.toc-list a {
+  display: block;
+  overflow: hidden;
+  margin-inline-start: 0;
+  padding: 0.28rem 0 0.28rem 0.9rem;
+  border-inline-start: 1px solid var(--newt-border);
+  color: var(--newt-text-muted);
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition:
+    color var(--newt-duration-fast) var(--newt-ease),
+    border-color var(--newt-duration-fast) var(--newt-ease);
 }
 
-.toc a {
-  display: block;
-  padding: 0.2rem 0;
+.toc-list li[data-depth="3"] a {
+  padding-inline-start: 1.75rem;
+}
+
+.toc-list a:hover {
+  color: var(--newt-text-primary);
+}
+
+.toc-list a[data-active] {
+  border-inline-start-color: var(--newt-brand);
+  box-shadow: inset 1px 0 0 var(--newt-brand);
+  color: var(--newt-text-primary);
+  font-weight: 500;
+}
+
+[dir="rtl"] .toc-list a[data-active] {
+  box-shadow: inset -1px 0 0 var(--newt-brand);
+}
+
+.toc-links {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px dashed var(--newt-border);
+}
+
+.toc-links .toc-title {
+  margin-top: 1.25rem;
+}
+
+.toc-links a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
   color: var(--newt-text-muted);
   text-decoration: none;
 }
 
-.toc a:hover,
-.toc a[data-active] {
+.toc-links a:hover {
   color: var(--newt-text-primary);
+}
+
+.toc-links svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex-shrink: 0;
+}
+
+/*
+ * A block's source sits in a panel that already draws the frame, and the file
+ * list beside it already names the file, so Blume's code block gives up its
+ * own margin, border and corners there.
+ */
+.block-viewer-source .prose > *,
+.block-viewer-source pre.astro-code {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
 }
 
 /* --- pager ------------------------------------------------------------ */
@@ -1843,7 +3658,7 @@ blume-tabs [data-blume-tablist][role="tablist"] {
   background: var(--newt-bg-surface);
 }
 
-blume-tabs [role="tab"] {
+blume-tabs [data-blume-tablist] > [role="tab"] {
   margin: 0;
   padding: 0.28rem 0.7rem;
   border: 0;
@@ -1854,7 +3669,7 @@ blume-tabs [role="tab"] {
   font-weight: 400;
 }
 
-blume-tabs [role="tab"][aria-selected="true"] {
+blume-tabs [data-blume-tablist] > [role="tab"][aria-selected="true"] {
   background: var(--newt-bg-elevated);
   color: var(--newt-text-primary);
 }
@@ -1874,6 +3689,289 @@ blume-tabs [data-blume-tab-panel] {
 html[data-framework="react"] [data-framework="vue"],
 html[data-framework="vue"] [data-framework="react"] {
   display: none;
+}
+
+/* --- command block (PmTabs) -------------------------------------------- */
+
+/*
+ * Every variant of a command is in the markup; these rules show one. Package
+ * manager first (npm when `<html>` has no choice), then the CLI where the
+ * block offers both, then the framework. Each later rule is more specific than
+ * the one it overrides, so the order of the rules is not what decides.
+ */
+.command {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0;
+  padding: 0.4rem 0.4rem 0.4rem 0.5rem;
+  border: 1px solid var(--newt-border);
+  border-radius: var(--newt-radius-md);
+  background: var(--newt-bg-surface);
+}
+
+.command-lines {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: none;
+  border: 0;
+  font-family: var(--newt-font-mono);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  white-space: pre;
+  scrollbar-width: none;
+}
+
+.command-lines::-webkit-scrollbar {
+  display: none;
+}
+
+/* On a phone the command takes the first row and the menus the second. */
+@media (max-width: 40rem) {
+  .command {
+    flex-wrap: wrap;
+  }
+
+  .command-lines {
+    flex-basis: calc(100% - 2.5rem);
+  }
+
+  .command-pickers {
+    margin-left: auto;
+  }
+}
+
+.command-line {
+  display: none;
+  padding: 0;
+  background: none;
+  color: var(--newt-text-primary);
+}
+
+.command-prompt {
+  color: var(--newt-text-muted);
+  user-select: none;
+}
+
+html:not([data-pm]) .command .command-line[data-pm="npm"],
+html[data-pm="npm"] .command .command-line[data-pm="npm"],
+html[data-pm="pnpm"] .command .command-line[data-pm="pnpm"],
+html[data-pm="yarn"] .command .command-line[data-pm="yarn"],
+html[data-pm="bun"] .command .command-line[data-pm="bun"],
+html[data-pm="deno"] .command .command-line[data-pm="deno"],
+html[data-pm="vlt"] .command .command-line[data-pm="vlt"],
+html[data-pm="vp"] .command .command-line[data-pm="vp"],
+html[data-pm="nub"] .command .command-line[data-pm="nub"],
+html[data-pm="ni"] .command .command-line[data-pm="ni"],
+html[data-pm="upm"] .command .command-line[data-pm="upm"] {
+  display: block;
+}
+
+html:not([data-cli="shadcn"])
+  .command
+  .command-line[data-cli="shadcn"][data-pm],
+html[data-cli="shadcn"]
+  .command[data-clis="both"]
+  .command-line[data-cli="newtui"][data-pm],
+html:not([data-framework="vue"])
+  .command
+  .command-line[data-framework="vue"][data-pm],
+html[data-framework="vue"]
+  .command
+  .command-line[data-framework="react"][data-pm] {
+  display: none;
+}
+
+.command-pickers {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.35rem;
+}
+
+.command-picker {
+  position: relative;
+}
+
+.command-picker-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 2rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--newt-border);
+  border-radius: var(--newt-radius-sm);
+  background: var(--newt-bg-base);
+  color: var(--newt-text-secondary);
+  font-family: var(--newt-font-mono);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: color var(--newt-duration-fast) var(--newt-ease);
+}
+
+.command-picker-trigger:hover,
+.command-picker-trigger[aria-expanded="true"] {
+  color: var(--newt-text-primary);
+}
+
+/* The trigger holds every option's name; the chosen one shows. */
+.command-picker-current {
+  display: none;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+html:not([data-pm]) .command .command-picker-current[data-pm="npm"],
+html[data-pm="npm"] .command .command-picker-current[data-pm="npm"],
+html[data-pm="pnpm"] .command .command-picker-current[data-pm="pnpm"],
+html[data-pm="yarn"] .command .command-picker-current[data-pm="yarn"],
+html[data-pm="bun"] .command .command-picker-current[data-pm="bun"],
+html[data-pm="deno"] .command .command-picker-current[data-pm="deno"],
+html[data-pm="vlt"] .command .command-picker-current[data-pm="vlt"],
+html[data-pm="vp"] .command .command-picker-current[data-pm="vp"],
+html[data-pm="nub"] .command .command-picker-current[data-pm="nub"],
+html[data-pm="ni"] .command .command-picker-current[data-pm="ni"],
+html[data-pm="upm"] .command .command-picker-current[data-pm="upm"],
+html:not([data-cli="shadcn"])
+  .command
+  .command-picker-current[data-cli="newtui"],
+html[data-cli="shadcn"] .command .command-picker-current[data-cli="shadcn"] {
+  display: inline-flex;
+}
+
+.command-picker-mark {
+  flex-shrink: 0;
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.command-picker-chevron {
+  width: 0.75rem;
+  height: 0.75rem;
+  transition: transform var(--newt-duration-fast) var(--newt-ease);
+}
+
+.command-picker-trigger[aria-expanded="true"] .command-picker-chevron {
+  transform: rotate(180deg);
+}
+
+.command-picker-list {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  right: 0;
+  z-index: 30;
+  min-width: 9rem;
+  margin: 0;
+  padding: 0.25rem;
+  list-style: none;
+  border: 1px solid var(--newt-border);
+  border-radius: var(--newt-radius-md);
+  background: var(--newt-bg-floating);
+  box-shadow: var(--newt-shadow-elevation-high);
+}
+
+.command-picker-list[hidden] {
+  display: none;
+}
+
+.command-picker-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.4rem 0.5rem;
+  border-radius: var(--newt-radius-sm);
+  color: var(--newt-text-secondary);
+  font-family: var(--newt-font-mono);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.command-picker-option > span {
+  flex: 1;
+}
+
+.command-picker-option:hover,
+.command-picker-option:focus {
+  outline: none;
+  background: var(--newt-bg-hover);
+  color: var(--newt-text-primary);
+}
+
+.command-picker-option[aria-selected="true"] {
+  color: var(--newt-text-primary);
+}
+
+.command-picker-check {
+  width: 0.875rem;
+  height: 0.875rem;
+  visibility: hidden;
+  color: var(--newt-brand);
+}
+
+.command-picker-option[aria-selected="true"] .command-picker-check {
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .command-picker-chevron {
+    transition: none;
+  }
+}
+
+.command-copy {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--newt-border);
+  border-radius: var(--newt-radius-sm);
+  background: var(--newt-bg-base);
+  color: var(--newt-text-muted);
+  cursor: pointer;
+  transition: color var(--newt-duration-fast) var(--newt-ease);
+}
+
+.command-copy:hover,
+.command-copy[data-copied="true"] {
+  color: var(--newt-text-primary);
+}
+
+.command-copy svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.command-copy:focus-visible,
+.command-picker-trigger:focus-visible {
+  outline: 2px solid var(--newt-text-link);
+  outline-offset: 2px;
+}
+
+.command-hint {
+  display: none;
+  margin: -0.5rem 0 1rem;
+  color: var(--newt-text-secondary);
+  font-size: 0.8125rem;
+}
+
+html[data-cli="shadcn"] .command-hint {
+  display: block;
+}
+
+.command-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* --- callout and steps ------------------------------------------------- */
@@ -1942,6 +4040,24 @@ html[data-framework="vue"] [data-framework="react"] {
   line-height: revert-layer;
   text-decoration: revert-layer;
   text-underline-offset: revert-layer;
+}
+
+/*
+ * The same for a `pre` a demo renders, such as CodeBlock's: Blume gives every
+ * `pre` in an article its own border, padding, type and a transparent
+ * background, which hid the `--newt-code-*` surface. Its own highlighted
+ * blocks (`.astro-code`) keep Blume's look.
+ */
+.prose .not-prose pre:not(.astro-code) {
+  margin: revert-layer;
+  padding: revert-layer;
+  border: revert-layer;
+  border-radius: revert-layer;
+  background: revert-layer;
+  color: revert-layer;
+  font-family: revert-layer;
+  font-size: revert-layer;
+  line-height: revert-layer;
 }
 
 .prose {

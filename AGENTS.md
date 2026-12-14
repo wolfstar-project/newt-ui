@@ -41,8 +41,8 @@ quick-start and design-token overview.
 
 - **Language:** TypeScript through `typescript-native-bridge` (see Toolchain
   specifics), Node `^22.11 || ^24 || >=26` (the range required by Changesets
-  v3). `mise.toml` pins Node and pnpm for local work; CI runs Node 24.
-- **Package manager:** `pnpm` 11 (pinned via `packageManager` in the root
+  v3). `mise.toml` pins Node and pnpm for local work; CI runs Node 26.
+- **Package manager:** `pnpm` 12 (pinned via `packageManager` in the root
   `package.json`; Renovate bumps it — check that field for the exact pin, don't
   hardcode it here). Workspaces via `pnpm-workspace.yaml`.
 - **Monorepo runner:** `turbo` (`turbo.jsonc`).
@@ -111,9 +111,10 @@ pnpm changeset            # add a changeset (`pnpm changeset add --empty` when n
     for workflow changes.
   - Omit the scope when the change is too broad for a single one.
   - A new package must be added to the `scopes` list in that workflow. It runs
-    on `pull_request_target`, so it validates a PR title against the list on
-    the **base** branch: the PR that adds a package cannot use its own scope
-    yet.
+    on `pull_request`, so it reads the list from the PR merge commit: the PR
+    that adds a package can use its new scope.
+  - `labeler.yml` and the Renovate changeset job skip fork PRs and do not run PR code.
+    Only the Renovate changeset job uses the GitHub App private key.
 - PR description: always create PRs using
   [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) — fill
   in every section instead of writing a free-form body. Tick the checklist
@@ -161,7 +162,7 @@ pnpm changeset            # add a changeset (`pnpm changeset add --empty` when n
 
 ## Toolchain specifics
 
-- **Package manager**: pnpm 11. All `.npmrc`-style settings
+- **Package manager**: pnpm 12. All `.npmrc`-style settings
   (`autoInstallPeers`, `strictPeerDependencies`, `shamefullyHoist`) and the
   `typescript` override live in `pnpm-workspace.yaml`, not `.npmrc`.
 - **TypeScript**: `typescript` is overridden to `typescript-native-bridge`
@@ -194,12 +195,16 @@ pnpm changeset            # add a changeset (`pnpm changeset add --empty` when n
   `newt-ui-architecture`, `newt-ui-registry`, `newt-ui-cli`,
   `newt-ui-components`, `newt-ui-trademark`. Read the one that matches what you
   are touching before you start. Third-party skills are managed by
-  [skilld](https://skilld.dev) and pinned by `.skills/skilld-lock.yaml`; the
-  hand-written skills are deliberately not in that lockfile.
-  `pnpm skills:install` restores them from the lock file, `pnpm skills:list`
-  shows what's installed, and `pnpm skills:add <owner/repo> --skill <names>`
-  adds more. The `prepare` script runs `skilld prepare --agent claude-code`
-  automatically after `pnpm install`. Skill sets are aligned with
+  [skilld](https://skilld.dev) v3 and pinned to a source commit by
+  `.skills/skilld-lock.yaml`; the hand-written skills are deliberately not in
+  that lockfile. Every installed skill is committed, so `pnpm install` does not
+  run skilld and a fresh clone needs no network for them.
+  `pnpm skills:install` restores the lock file, `pnpm skills:list` shows what's
+  installed, `pnpm skills:update` moves them to their current source commit,
+  and `pnpm skills:add <owner/repo/skill>` adds one (find the selector with
+  `pnpm exec skilld search <query>`). The first request for a skill can answer
+  `SERVICE_UNAVAILABLE` while skilld.dev prepares it; run it again a minute
+  later. Skill sets are aligned with
   `wolfstar-project/agent-zero` and `wolfstar-project/wolfstar.rocks`.
 
 ## The docs site
@@ -231,17 +236,25 @@ means in practice:
   and `Callout` under `src/components/mdx/`, built on Blume's own `Tabs`,
   `Steps`, `TypeTable`, `Card` and `CodeBlock`. `ReactDemo` and `VueDemo` are
   registered as islands there so Blume wires up both renderers;
-  `ComponentPreview` mounts them itself. The layout slots in
+  `ComponentPreview` mounts them itself.
+  `ComponentIndex` and the home page's wall draw each component from its
+  reference HTML in `packages/cli/registry/html/components/` through
+  `src/lib/html-registry.ts` and `src/components/site/ComponentThumb.astro`
+  (static markup, no island), and `TokensNote` lists the `--newt-*` tokens
+  read out of the same component's stylesheet. The layout slots in
   `src/components/layout/` put back the chrome the site had before the Lotus
   port (commit `b31ac30`): `Header` (wordmark, primary links, Blume's search,
   the React/Vue switch, the theme toggle — it also carries the theme and
-  drawer click handling Blume's header owned), `Sidebar`, `TableOfContents`,
-  `Pagination`, `PageHeader` (the copy-page menu beside the title) and
-  `Footer` (with the trademark disclaimer); `Breadcrumbs` is emptied. Blume
+  drawer click handling Blume's header owned), `Sidebar` (which draws either the guides or the component reference,
+  whichever the current page belongs to), `TableOfContents`,
+  `Pagination`, `PageHeader` (the row above the title: the sidebar group the
+  page belongs to, the link to a component's source, the copy-page menu),
+  `PageFooter` (a component page's changelog) and `Footer` (with the
+  trademark disclaimer); `Breadcrumbs` is emptied. Blume
   keeps the grid, the drawer, search and the generated routes. Blume reads
   this file statically — every entry is a path string or an object literal.
 - **Pages that are not documents live in `pages/`**: the home page, `/blocks`,
-  `/create`, `/typeset` and `/typeset/preview`, each wrapped in
+  `/blocks/view/<name>`, `/view/<name>`, `/create`, `/typeset` and `/typeset/preview`, each wrapped in
   `pages/_site/SiteLayout.astro`, which renders Blume's `RootLayout` in its
   `custom` page mode with the site's `Header` and `Footer` and the resolved
   config from `blume:data` (`PageLayout` takes no layout slots, so it would
@@ -261,6 +274,32 @@ means in practice:
   `@newt-html/*` path alias in `tsconfig.json`, which Blume hands to Vite along
   with every other `paths` entry — that is also what lets the registry demos
   import `@/registry/...` unchanged from inside `.blume/`.
+- **`/blocks` frames each block.** `BlockViewer.astro` shows a block in an
+  `<iframe>` onto `/blocks/view/<name>` (`SiteLayout` with `bare`: no header,
+  no footer), so the desktop, tablet and mobile widths in its toolbar are real
+  viewports; the code view lists the files `add` writes for both frameworks.
+  The frame follows the framework and theme through the `storage` event.
+  "Open in a new tab" leads to `/view/<name>`, the same block scaled with a
+  transform until it fills the viewport. The
+  category filter reads `categories` from each block's meta file.
+- **Open Graph cards are redrawn after the build.** Blume renders one card
+  per route into `dist/og/**` with a fixed layout; `scripts/render-og.mjs`
+  runs straight after `blume build` and draws the site's own card over each
+  one (same URLs, same head tags), reading the title and description back
+  from the built page and the colours from `tokens.css`. `blume dev` still
+  serves Blume's cards.
+- **A component page's changelog is a snapshot.**
+  `src/data/component-history.json` is written by
+  `pnpm --filter docs history:sync` from `git log` over each item's sources
+  and committed, because the hosts that build the site clone one commit deep.
+  `PageFooter.astro` draws it and `Toc.astro` lists it; run the sync before a
+  release.
+- **`/create` is a customizer beside a canvas.** `CreateApp` (one React
+  island) writes the preset onto `[data-create-preview]` as custom properties;
+  the canvas is `CreateCard.astro` tiles of live registry demos. That only
+  works because the token bridge is `@theme inline`: a plain `@theme` resolves
+  `--color-newt-brand` on `:root`, and an override on a wrapper never reaches
+  the utilities.
 - **`pnpm typecheck` is `blume check`**, which regenerates the runtime, syncs
   Astro's types into `.blume/.astro/types.d.ts` (listed in `tsconfig.json`)
   and runs `astro check` over the project. `scripts/verify-dist.mjs` still
@@ -277,6 +316,21 @@ through the `newtPreset` in `tailwind.config.ts` (Tailwind v3), `apps/vue`
 through an `@theme` block in `app/assets/css/main.css` (Tailwind v4). Never
 hardcode a hex value that already exists as a token. See the
 `newt-ui-registry` skill for how one registry serves both majors.
+
+## The Nuxt UI theme
+
+`nuxt-ui-theme` is a Vue-only registry item that restyles Nuxt UI's own
+components from the `--newt-*` tokens. It is hand-written in
+`apps/vue/registry/registry-lib.ts`, not generated from `registry/meta`, and
+has two halves: `apps/vue/app/lib/nuxt-ui.ts`, the `ui` object for a
+consumer's `app.config.ts`, and `apps/vue/registry/registry-nuxt-ui.ts`, the
+`--ui-*` to `--newt-*` variable map that `add` appends to their stylesheet.
+Every value in both must be a token: `packages/cli/src/registry/nuxt-ui-theme.test.ts`
+fails on a `--newt-*` name that `tokens.css` does not declare. The slot and
+variant names follow Nuxt UI 4; check them against its `src/theme/` when
+bumping the major. The guide is `apps/docs/content/docs/nuxt-ui/`, and its
+before/after images in `apps/docs/public/nuxt-ui/` are screenshots of a real
+Nuxt UI build, to be retaken when the theme changes visibly.
 
 ## Adding or changing a component
 
@@ -324,7 +378,7 @@ framing in all copy) apply to every component, doc page, and example.
 
 ## Secrets, approvals, and definition of done
 
-- **Secrets:** never commit them. CI secrets (`WOLFSTAR_TOKEN`, AI provider
+- **Secrets:** never commit them. CI secrets (`APP_PRIVATE_KEY`, AI provider
   keys for the Pullfrog workflow) live in GitHub Actions secrets. npm
   publishing uses OIDC trusted publishing, so no npm token exists anywhere.
 - **Ask before:** publishing to npm or running `pnpm run publish` /

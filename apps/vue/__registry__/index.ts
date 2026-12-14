@@ -23,6 +23,21 @@ interface RegistryIndexEntry {
 // indexable by an arbitrary string without widening away the entry type.
 const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
   [
+    "accordion",
+    {
+      name: "accordion",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: [
+        "registry/bases/newt/ui/accordion/Accordion.vue",
+        "registry/bases/newt/ui/accordion/AccordionItem.vue",
+        "registry/bases/newt/ui/accordion/AccordionTrigger.vue",
+        "registry/bases/newt/ui/accordion/AccordionContent.vue",
+        "registry/bases/newt/ui/accordion/index.ts",
+      ],
+    },
+  ],
+  [
     "action-row",
     {
       name: "action-row",
@@ -35,15 +50,72 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "ai-chat",
+    {
+      name: "ai-chat",
+      type: "registry:block",
+      registryDependencies: [
+        "chat",
+        "message-list",
+        "message-group",
+        "message-composer",
+        "markdown",
+        "typing-indicator",
+        "avatar",
+        "button",
+      ],
+      files: [
+        "registry/bases/newt/blocks/ai-chat/AiChat.vue",
+        "registry/bases/newt/blocks/ai-chat/types.ts",
+        "registry/bases/newt/blocks/ai-chat/index.ts",
+      ],
+    },
+  ],
+  [
+    "alert",
+    {
+      name: "alert",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: [
+        "registry/bases/newt/ui/alert/Alert.vue",
+        "registry/bases/newt/ui/alert/AlertTitle.vue",
+        "registry/bases/newt/ui/alert/AlertDescription.vue",
+        "registry/bases/newt/ui/alert/AlertActions.vue",
+        "registry/bases/newt/ui/alert/index.ts",
+      ],
+    },
+  ],
+  [
+    "app-invite",
+    {
+      name: "app-invite",
+      type: "registry:ui",
+      registryDependencies: ["button"],
+      files: [
+        "registry/bases/newt/ui/app-invite/AppInvite.vue",
+        "registry/bases/newt/ui/app-invite/AppInviteBanner.vue",
+        "registry/bases/newt/ui/app-invite/AppInviteBody.vue",
+        "registry/bases/newt/ui/app-invite/AppInviteHeader.vue",
+        "registry/bases/newt/ui/app-invite/AppInviteIcon.vue",
+        "registry/bases/newt/ui/app-invite/AppInviteInfo.vue",
+        "registry/bases/newt/ui/app-invite/AppInviteName.vue",
+        "registry/bases/newt/ui/app-invite/AppInviteDescription.vue",
+        "registry/bases/newt/ui/app-invite/index.ts",
+      ],
+    },
+  ],
+  [
     "app-launcher",
     {
       name: "app-launcher",
       type: "registry:ui",
-      registryDependencies: [],
+      registryDependencies: ["scrollbar"],
       files: [
         "registry/bases/newt/ui/app-launcher/AppLauncher.vue",
         "registry/bases/newt/ui/app-launcher/AppLauncherHandle.vue",
         "registry/bases/newt/ui/app-launcher/AppLauncherHeader.vue",
+        "registry/bases/newt/ui/app-launcher/AppLauncherHeaderTitle.vue",
         "registry/bases/newt/ui/app-launcher/AppLauncherBack.vue",
         "registry/bases/newt/ui/app-launcher/AppLauncherSearch.vue",
         "registry/bases/newt/ui/app-launcher/AppLauncherSearchInput.vue",
@@ -57,6 +129,7 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
         "registry/bases/newt/ui/app-launcher/AppLauncherItemIcon.vue",
         "registry/bases/newt/ui/app-launcher/AppLauncherRecents.vue",
         "registry/bases/newt/ui/app-launcher/AppLauncherRecent.vue",
+        "registry/bases/newt/ui/app-launcher/AppLauncherPromoCard.vue",
         "registry/bases/newt/ui/app-launcher/index.ts",
       ],
     },
@@ -78,6 +151,20 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "audit-log",
+    {
+      name: "audit-log",
+      type: "registry:ui",
+      registryDependencies: ["avatar"],
+      files: [
+        "registry/bases/newt/ui/audit-log/AuditLog.vue",
+        "registry/bases/newt/ui/audit-log/AuditLogEntry.vue",
+        "registry/bases/newt/ui/audit-log/AuditLogChange.vue",
+        "registry/bases/newt/ui/audit-log/index.ts",
+      ],
+    },
+  ],
+  [
     "avatar",
     {
       name: "avatar",
@@ -88,6 +175,18 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
         "registry/bases/newt/ui/avatar/AvatarImage.vue",
         "registry/bases/newt/ui/avatar/AvatarFallback.vue",
         "registry/bases/newt/ui/avatar/index.ts",
+      ],
+    },
+  ],
+  [
+    "avatar-group",
+    {
+      name: "avatar-group",
+      type: "registry:ui",
+      registryDependencies: ["avatar"],
+      files: [
+        "registry/bases/newt/ui/avatar-group/AvatarGroup.vue",
+        "registry/bases/newt/ui/avatar-group/index.ts",
       ],
     },
   ],
@@ -121,6 +220,19 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "breadcrumb",
+    {
+      name: "breadcrumb",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: [
+        "registry/bases/newt/ui/breadcrumb/Breadcrumb.vue",
+        "registry/bases/newt/ui/breadcrumb/BreadcrumbItem.vue",
+        "registry/bases/newt/ui/breadcrumb/index.ts",
+      ],
+    },
+  ],
+  [
     "button",
     {
       name: "button",
@@ -129,6 +241,18 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       files: [
         "registry/bases/newt/ui/button/Button.vue",
         "registry/bases/newt/ui/button/index.ts",
+      ],
+    },
+  ],
+  [
+    "calendar",
+    {
+      name: "calendar",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: [
+        "registry/bases/newt/ui/calendar/Calendar.vue",
+        "registry/bases/newt/ui/calendar/index.ts",
       ],
     },
   ],
@@ -162,6 +286,8 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
         "registry/bases/newt/ui/channel-header/ChannelHeaderToolbar.vue",
         "registry/bases/newt/ui/channel-header/ChannelHeaderAction.vue",
         "registry/bases/newt/ui/channel-header/ChannelHeaderSearch.vue",
+        "registry/bases/newt/ui/channel-header/ChannelHeaderBack.vue",
+        "registry/bases/newt/ui/channel-header/ChannelHeaderTitle.vue",
         "registry/bases/newt/ui/channel-header/ChannelHeaderOnline.vue",
         "registry/bases/newt/ui/channel-header/index.ts",
       ],
@@ -188,6 +314,24 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
         "registry/bases/newt/ui/channel-info/ChannelInfoEmptyTitle.vue",
         "registry/bases/newt/ui/channel-info/ChannelInfoEmptyBody.vue",
         "registry/bases/newt/ui/channel-info/index.ts",
+      ],
+    },
+  ],
+  [
+    "channel-sidebar",
+    {
+      name: "channel-sidebar",
+      type: "registry:block",
+      registryDependencies: [
+        "tree",
+        "user-panel",
+        "status-indicator",
+        "avatar",
+      ],
+      files: [
+        "registry/bases/newt/blocks/channel-sidebar/ChannelSidebar.vue",
+        "registry/bases/newt/blocks/channel-sidebar/types.ts",
+        "registry/bases/newt/blocks/channel-sidebar/index.ts",
       ],
     },
   ],
@@ -263,7 +407,7 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "checkbox-group",
       type: "registry:ui",
-      registryDependencies: [],
+      registryDependencies: ["form-fields"],
       files: [
         "registry/bases/newt/ui/checkbox-group/CheckboxGroup.vue",
         "registry/bases/newt/ui/checkbox-group/CheckboxOption.vue",
@@ -281,6 +425,30 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
         "registry/bases/newt/ui/code-block/CodeBlock.vue",
         "registry/bases/newt/ui/code-block/CodeToken.vue",
         "registry/bases/newt/ui/code-block/index.ts",
+      ],
+    },
+  ],
+  [
+    "color-picker",
+    {
+      name: "color-picker",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: [
+        "registry/bases/newt/ui/color-picker/ColorPicker.vue",
+        "registry/bases/newt/ui/color-picker/index.ts",
+      ],
+    },
+  ],
+  [
+    "command-palette",
+    {
+      name: "command-palette",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: [
+        "registry/bases/newt/ui/command-palette/CommandPalette.vue",
+        "registry/bases/newt/ui/command-palette/index.ts",
       ],
     },
   ],
@@ -305,9 +473,13 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       registryDependencies: [],
       files: [
         "registry/bases/newt/ui/context-menu/ContextMenu.vue",
+        "registry/bases/newt/ui/context-menu/ContextMenuTrigger.vue",
+        "registry/bases/newt/ui/context-menu/ContextMenuContent.vue",
+        "registry/bases/newt/ui/context-menu/ContextMenuGroup.vue",
+        "registry/bases/newt/ui/context-menu/ContextMenuLabel.vue",
         "registry/bases/newt/ui/context-menu/ContextMenuItem.vue",
         "registry/bases/newt/ui/context-menu/ContextMenuShortcut.vue",
-        "registry/bases/newt/ui/context-menu/ContextMenuDivider.vue",
+        "registry/bases/newt/ui/context-menu/ContextMenuSeparator.vue",
         "registry/bases/newt/ui/context-menu/index.ts",
       ],
     },
@@ -365,6 +537,26 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "drawer",
+    {
+      name: "drawer",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: [
+        "registry/bases/newt/ui/drawer/Drawer.vue",
+        "registry/bases/newt/ui/drawer/DrawerTrigger.vue",
+        "registry/bases/newt/ui/drawer/DrawerContent.vue",
+        "registry/bases/newt/ui/drawer/DrawerHeader.vue",
+        "registry/bases/newt/ui/drawer/DrawerTitle.vue",
+        "registry/bases/newt/ui/drawer/DrawerDescription.vue",
+        "registry/bases/newt/ui/drawer/DrawerBody.vue",
+        "registry/bases/newt/ui/drawer/DrawerFooter.vue",
+        "registry/bases/newt/ui/drawer/DrawerClose.vue",
+        "registry/bases/newt/ui/drawer/index.ts",
+      ],
+    },
+  ],
+  [
     "dropdown",
     {
       name: "dropdown",
@@ -372,12 +564,18 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       registryDependencies: [],
       files: [
         "registry/bases/newt/ui/dropdown/Dropdown.vue",
-        "registry/bases/newt/ui/dropdown/DropdownItem.vue",
-        "registry/bases/newt/ui/dropdown/DropdownIcon.vue",
+        "registry/bases/newt/ui/dropdown/DropdownTrigger.vue",
         "registry/bases/newt/ui/dropdown/DropdownContent.vue",
+        "registry/bases/newt/ui/dropdown/DropdownGroup.vue",
         "registry/bases/newt/ui/dropdown/DropdownLabel.vue",
-        "registry/bases/newt/ui/dropdown/DropdownDescription.vue",
-        "registry/bases/newt/ui/dropdown/DropdownDivider.vue",
+        "registry/bases/newt/ui/dropdown/DropdownItem.vue",
+        "registry/bases/newt/ui/dropdown/DropdownRadioGroup.vue",
+        "registry/bases/newt/ui/dropdown/DropdownRadioItem.vue",
+        "registry/bases/newt/ui/dropdown/DropdownSeparator.vue",
+        "registry/bases/newt/ui/dropdown/DropdownIcon.vue",
+        "registry/bases/newt/ui/dropdown/DropdownItemText.vue",
+        "registry/bases/newt/ui/dropdown/DropdownItemLabel.vue",
+        "registry/bases/newt/ui/dropdown/DropdownItemDescription.vue",
         "registry/bases/newt/ui/dropdown/index.ts",
       ],
     },
@@ -432,6 +630,19 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       files: [
         "registry/bases/newt/ui/entity-select/EntitySelect.vue",
         "registry/bases/newt/ui/entity-select/index.ts",
+      ],
+    },
+  ],
+  [
+    "expressions-picker",
+    {
+      name: "expressions-picker",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: [
+        "registry/bases/newt/ui/expressions-picker/ExpressionsPicker.vue",
+        "registry/bases/newt/ui/expressions-picker/ExpressionArt.vue",
+        "registry/bases/newt/ui/expressions-picker/index.ts",
       ],
     },
   ],
@@ -506,6 +717,30 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       files: [
         "registry/bases/newt/ui/kbd-tag/KbdTag.vue",
         "registry/bases/newt/ui/kbd-tag/index.ts",
+      ],
+    },
+  ],
+  [
+    "markdown",
+    {
+      name: "markdown",
+      type: "registry:ui",
+      registryDependencies: [
+        "button",
+        "code-block",
+        "custom-emoji",
+        "inline-code",
+        "mention",
+        "modal",
+        "spoiler",
+        "timestamp",
+      ],
+      files: [
+        "registry/bases/newt/ui/markdown/Markdown.vue",
+        "registry/bases/newt/ui/markdown/MarkdownBlocks.vue",
+        "registry/bases/newt/ui/markdown/MarkdownInline.vue",
+        "registry/bases/newt/ui/markdown/markdown-syntax.ts",
+        "registry/bases/newt/ui/markdown/index.ts",
       ],
     },
   ],
@@ -614,7 +849,11 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       registryDependencies: ["button"],
       files: [
         "registry/bases/newt/ui/modal/Modal.vue",
+        "registry/bases/newt/ui/modal/ModalTrigger.vue",
+        "registry/bases/newt/ui/modal/ModalContent.vue",
         "registry/bases/newt/ui/modal/ModalHeader.vue",
+        "registry/bases/newt/ui/modal/ModalTitle.vue",
+        "registry/bases/newt/ui/modal/ModalDescription.vue",
         "registry/bases/newt/ui/modal/ModalBody.vue",
         "registry/bases/newt/ui/modal/ModalFooter.vue",
         "registry/bases/newt/ui/modal/ModalClose.vue",
@@ -631,6 +870,31 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       files: [
         "registry/bases/newt/ui/notif-badge/NotifBadge.vue",
         "registry/bases/newt/ui/notif-badge/index.ts",
+      ],
+    },
+  ],
+  [
+    "number-input",
+    {
+      name: "number-input",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: [
+        "registry/bases/newt/ui/number-input/NumberInput.vue",
+        "registry/bases/newt/ui/number-input/index.ts",
+      ],
+    },
+  ],
+  [
+    "onboarding",
+    {
+      name: "onboarding",
+      type: "registry:block",
+      registryDependencies: ["stepper", "button"],
+      files: [
+        "registry/bases/newt/blocks/onboarding/Onboarding.vue",
+        "registry/bases/newt/blocks/onboarding/types.ts",
+        "registry/bases/newt/blocks/onboarding/index.ts",
       ],
     },
   ],
@@ -666,6 +930,18 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "pin-input",
+    {
+      name: "pin-input",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: [
+        "registry/bases/newt/ui/pin-input/PinInput.vue",
+        "registry/bases/newt/ui/pin-input/index.ts",
+      ],
+    },
+  ],
+  [
     "poll",
     {
       name: "poll",
@@ -678,6 +954,21 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
         "registry/bases/newt/ui/poll/PollFooter.vue",
         "registry/bases/newt/ui/poll/PollQuestion.vue",
         "registry/bases/newt/ui/poll/index.ts",
+      ],
+    },
+  ],
+  [
+    "popover",
+    {
+      name: "popover",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: [
+        "registry/bases/newt/ui/popover/Popover.vue",
+        "registry/bases/newt/ui/popover/PopoverAnchor.vue",
+        "registry/bases/newt/ui/popover/PopoverTrigger.vue",
+        "registry/bases/newt/ui/popover/PopoverContent.vue",
+        "registry/bases/newt/ui/popover/index.ts",
       ],
     },
   ],
@@ -703,7 +994,6 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       files: [
         "registry/bases/newt/ui/radio/Radio.vue",
         "registry/bases/newt/ui/radio/RadioGroup.vue",
-        "registry/bases/newt/ui/radio/useRadioGroup.ts",
         "registry/bases/newt/ui/radio/index.ts",
       ],
     },
@@ -784,7 +1074,7 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "select-menu",
       type: "registry:ui",
-      registryDependencies: [],
+      registryDependencies: ["form-fields"],
       files: [
         "registry/bases/newt/ui/select-menu/SelectMenu.vue",
         "registry/bases/newt/ui/select-menu/index.ts",
@@ -828,6 +1118,33 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "settings-layout",
+    {
+      name: "settings-layout",
+      type: "registry:block",
+      registryDependencies: ["side-nav", "breadcrumb"],
+      files: [
+        "registry/bases/newt/blocks/settings-layout/SettingsLayout.vue",
+        "registry/bases/newt/blocks/settings-layout/types.ts",
+        "registry/bases/newt/blocks/settings-layout/index.ts",
+      ],
+    },
+  ],
+  [
+    "side-nav",
+    {
+      name: "side-nav",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: [
+        "registry/bases/newt/ui/side-nav/SideNav.vue",
+        "registry/bases/newt/ui/side-nav/SideNavGroup.vue",
+        "registry/bases/newt/ui/side-nav/SideNavItem.vue",
+        "registry/bases/newt/ui/side-nav/index.ts",
+      ],
+    },
+  ],
+  [
     "skeleton",
     {
       name: "skeleton",
@@ -856,18 +1173,31 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "slash-command-suggestions",
       type: "registry:ui",
-      registryDependencies: ["slash-command"],
+      registryDependencies: ["slash-command", "scrollbar"],
       files: [
         "registry/bases/newt/ui/slash-command-suggestions/SlashCommandSuggestions.vue",
         "registry/bases/newt/ui/slash-command-suggestions/SlashCommandSuggestionsRail.vue",
         "registry/bases/newt/ui/slash-command-suggestions/SlashCommandSuggestionsRailItem.vue",
         "registry/bases/newt/ui/slash-command-suggestions/SlashCommandSuggestionsList.vue",
         "registry/bases/newt/ui/slash-command-suggestions/SlashCommandSuggestionsHeader.vue",
+        "registry/bases/newt/ui/slash-command-suggestions/SlashCommandSuggestionsFooter.vue",
         "registry/bases/newt/ui/slash-command-suggestions/SlashCommandSuggestionGroup.vue",
         "registry/bases/newt/ui/slash-command-suggestions/SlashCommandAppIcon.vue",
         "registry/bases/newt/ui/slash-command-suggestions/SlashCommandSuggestion.vue",
         "registry/bases/newt/ui/slash-command-suggestions/SlashCommandSuggestionMatched.vue",
         "registry/bases/newt/ui/slash-command-suggestions/index.ts",
+      ],
+    },
+  ],
+  [
+    "slider",
+    {
+      name: "slider",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: [
+        "registry/bases/newt/ui/slider/Slider.vue",
+        "registry/bases/newt/ui/slider/index.ts",
       ],
     },
   ],
@@ -912,6 +1242,18 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "stepper",
+    {
+      name: "stepper",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: [
+        "registry/bases/newt/ui/stepper/Stepper.vue",
+        "registry/bases/newt/ui/stepper/index.ts",
+      ],
+    },
+  ],
+  [
     "system-message",
     {
       name: "system-message",
@@ -926,6 +1268,24 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "table",
+    {
+      name: "table",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: [
+        "registry/bases/newt/ui/table/Table.vue",
+        "registry/bases/newt/ui/table/TableHeader.vue",
+        "registry/bases/newt/ui/table/TableBody.vue",
+        "registry/bases/newt/ui/table/TableRow.vue",
+        "registry/bases/newt/ui/table/TableHead.vue",
+        "registry/bases/newt/ui/table/TableCell.vue",
+        "registry/bases/newt/ui/table/TableCaption.vue",
+        "registry/bases/newt/ui/table/index.ts",
+      ],
+    },
+  ],
+  [
     "tabs",
     {
       name: "tabs",
@@ -933,9 +1293,34 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       registryDependencies: [],
       files: [
         "registry/bases/newt/ui/tabs/Tabs.vue",
+        "registry/bases/newt/ui/tabs/TabsList.vue",
         "registry/bases/newt/ui/tabs/TabsTrigger.vue",
         "registry/bases/newt/ui/tabs/TabsContent.vue",
         "registry/bases/newt/ui/tabs/index.ts",
+      ],
+    },
+  ],
+  [
+    "tag-input",
+    {
+      name: "tag-input",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: [
+        "registry/bases/newt/ui/tag-input/TagInput.vue",
+        "registry/bases/newt/ui/tag-input/index.ts",
+      ],
+    },
+  ],
+  [
+    "text-display",
+    {
+      name: "text-display",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: [
+        "registry/bases/newt/ui/text-display/TextDisplay.vue",
+        "registry/bases/newt/ui/text-display/index.ts",
       ],
     },
   ],
@@ -989,13 +1374,16 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "toast",
       type: "registry:ui",
-      registryDependencies: [],
+      registryDependencies: ["button"],
       files: [
+        "registry/bases/newt/ui/toast/ToastProvider.vue",
+        "registry/bases/newt/ui/toast/ToastViewport.vue",
         "registry/bases/newt/ui/toast/Toast.vue",
         "registry/bases/newt/ui/toast/ToastIcon.vue",
         "registry/bases/newt/ui/toast/ToastContent.vue",
         "registry/bases/newt/ui/toast/ToastTitle.vue",
         "registry/bases/newt/ui/toast/ToastDescription.vue",
+        "registry/bases/newt/ui/toast/ToastAction.vue",
         "registry/bases/newt/ui/toast/ToastClose.vue",
         "registry/bases/newt/ui/toast/index.ts",
       ],
@@ -1021,9 +1409,22 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       registryDependencies: [],
       files: [
         "registry/bases/newt/ui/tooltip/Tooltip.vue",
+        "registry/bases/newt/ui/tooltip/TooltipProvider.vue",
         "registry/bases/newt/ui/tooltip/TooltipTrigger.vue",
         "registry/bases/newt/ui/tooltip/TooltipContent.vue",
         "registry/bases/newt/ui/tooltip/index.ts",
+      ],
+    },
+  ],
+  [
+    "tree",
+    {
+      name: "tree",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: [
+        "registry/bases/newt/ui/tree/Tree.vue",
+        "registry/bases/newt/ui/tree/index.ts",
       ],
     },
   ],
@@ -1032,7 +1433,7 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "typeset",
       type: "registry:ui",
-      registryDependencies: ["spoiler"],
+      registryDependencies: [],
       files: [
         "registry/bases/newt/ui/typeset/Typeset.vue",
         "registry/bases/newt/ui/typeset/index.ts",
@@ -1049,6 +1450,21 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
         "registry/bases/newt/ui/typing-indicator/TypingIndicator.vue",
         "registry/bases/newt/ui/typing-indicator/TypingIndicatorDots.vue",
         "registry/bases/newt/ui/typing-indicator/index.ts",
+      ],
+    },
+  ],
+  [
+    "user-panel",
+    {
+      name: "user-panel",
+      type: "registry:ui",
+      registryDependencies: [],
+      files: [
+        "registry/bases/newt/ui/user-panel/UserPanel.vue",
+        "registry/bases/newt/ui/user-panel/UserPanelInfo.vue",
+        "registry/bases/newt/ui/user-panel/UserPanelActions.vue",
+        "registry/bases/newt/ui/user-panel/UserPanelButton.vue",
+        "registry/bases/newt/ui/user-panel/index.ts",
       ],
     },
   ],
@@ -1110,14 +1526,112 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "AccordionDemo",
+    {
+      name: "AccordionDemo",
+      type: "registry:example",
+      registryDependencies: ["accordion"],
+      files: ["registry/bases/newt/examples/AccordionDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/AccordionDemo.vue")
+      ),
+    },
+  ],
+  [
+    "AccordionMultipleDemo",
+    {
+      name: "AccordionMultipleDemo",
+      type: "registry:example",
+      registryDependencies: ["accordion"],
+      files: ["registry/bases/newt/examples/AccordionMultipleDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/AccordionMultipleDemo.vue")
+      ),
+    },
+  ],
+  [
+    "AccordionCustomTitleDemo",
+    {
+      name: "AccordionCustomTitleDemo",
+      type: "registry:example",
+      registryDependencies: ["accordion", "badge"],
+      files: ["registry/bases/newt/examples/AccordionCustomTitleDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/AccordionCustomTitleDemo.vue")
+      ),
+    },
+  ],
+  [
     "ActionRowDemo",
     {
       name: "ActionRowDemo",
       type: "registry:example",
-      registryDependencies: ["action-row"],
+      registryDependencies: ["action-row", "button"],
       files: ["registry/bases/newt/examples/ActionRowDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/ActionRowDemo.vue")
+      ),
+    },
+  ],
+  [
+    "AiChatDemo",
+    {
+      name: "AiChatDemo",
+      type: "registry:example",
+      registryDependencies: ["ai-chat"],
+      files: ["registry/bases/newt/examples/AiChatDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/AiChatDemo.vue")
+      ),
+    },
+  ],
+  [
+    "AlertDemo",
+    {
+      name: "AlertDemo",
+      type: "registry:example",
+      registryDependencies: ["alert", "button"],
+      files: ["registry/bases/newt/examples/AlertDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/AlertDemo.vue")
+      ),
+    },
+  ],
+  [
+    "AlertActionsDemo",
+    {
+      name: "AlertActionsDemo",
+      type: "registry:example",
+      registryDependencies: ["alert", "button"],
+      files: ["registry/bases/newt/examples/AlertActionsDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/AlertActionsDemo.vue")
+      ),
+    },
+  ],
+  [
+    "AlertDismissibleDemo",
+    {
+      name: "AlertDismissibleDemo",
+      type: "registry:example",
+      registryDependencies: ["alert", "button"],
+      files: ["registry/bases/newt/examples/AlertDismissibleDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/AlertDismissibleDemo.vue")
+      ),
+    },
+  ],
+  [
+    "AppInviteDemo",
+    {
+      name: "AppInviteDemo",
+      type: "registry:example",
+      registryDependencies: ["app-invite", "button"],
+      files: ["registry/bases/newt/examples/AppInviteDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/AppInviteDemo.vue")
       ),
     },
   ],
@@ -1134,14 +1648,51 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "AppLauncherSheetDemo",
+    {
+      name: "AppLauncherSheetDemo",
+      type: "registry:example",
+      registryDependencies: ["app-launcher", "button"],
+      files: ["registry/bases/newt/examples/AppLauncherSheetDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/AppLauncherSheetDemo.vue")
+      ),
+    },
+  ],
+  [
+    "AppLauncherDrillInDemo",
+    {
+      name: "AppLauncherDrillInDemo",
+      type: "registry:example",
+      registryDependencies: ["app-launcher"],
+      files: ["registry/bases/newt/examples/AppLauncherDrillInDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/AppLauncherDrillInDemo.vue")
+      ),
+    },
+  ],
+  [
     "AttachmentDemo",
     {
       name: "AttachmentDemo",
       type: "registry:example",
-      registryDependencies: ["attachment"],
+      registryDependencies: ["attachment", "button"],
       files: ["registry/bases/newt/examples/AttachmentDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/AttachmentDemo.vue")
+      ),
+    },
+  ],
+  [
+    "AuditLogDemo",
+    {
+      name: "AuditLogDemo",
+      type: "registry:example",
+      registryDependencies: ["audit-log"],
+      files: ["registry/bases/newt/examples/AuditLogDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/AuditLogDemo.vue")
       ),
     },
   ],
@@ -1158,6 +1709,54 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "AvatarImageDemo",
+    {
+      name: "AvatarImageDemo",
+      type: "registry:example",
+      registryDependencies: ["avatar"],
+      files: ["registry/bases/newt/examples/AvatarImageDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/AvatarImageDemo.vue")
+      ),
+    },
+  ],
+  [
+    "AvatarFallbackDemo",
+    {
+      name: "AvatarFallbackDemo",
+      type: "registry:example",
+      registryDependencies: ["avatar"],
+      files: ["registry/bases/newt/examples/AvatarFallbackDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/AvatarFallbackDemo.vue")
+      ),
+    },
+  ],
+  [
+    "AvatarWithNameDemo",
+    {
+      name: "AvatarWithNameDemo",
+      type: "registry:example",
+      registryDependencies: ["avatar"],
+      files: ["registry/bases/newt/examples/AvatarWithNameDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/AvatarWithNameDemo.vue")
+      ),
+    },
+  ],
+  [
+    "AvatarGroupDemo",
+    {
+      name: "AvatarGroupDemo",
+      type: "registry:example",
+      registryDependencies: ["avatar-group", "avatar"],
+      files: ["registry/bases/newt/examples/AvatarGroupDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/AvatarGroupDemo.vue")
+      ),
+    },
+  ],
+  [
     "BadgeDemo",
     {
       name: "BadgeDemo",
@@ -1170,14 +1769,50 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "BadgeVariantsDemo",
+    {
+      name: "BadgeVariantsDemo",
+      type: "registry:example",
+      registryDependencies: ["badge"],
+      files: ["registry/bases/newt/examples/BadgeVariantsDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/BadgeVariantsDemo.vue")
+      ),
+    },
+  ],
+  [
+    "BadgeCountsDemo",
+    {
+      name: "BadgeCountsDemo",
+      type: "registry:example",
+      registryDependencies: ["badge"],
+      files: ["registry/bases/newt/examples/BadgeCountsDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/BadgeCountsDemo.vue")
+      ),
+    },
+  ],
+  [
     "BotCommandCardDemo",
     {
       name: "BotCommandCardDemo",
       type: "registry:example",
-      registryDependencies: ["bot-command-card"],
+      registryDependencies: ["bot-command-card", "badge"],
       files: ["registry/bases/newt/examples/BotCommandCardDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/BotCommandCardDemo.vue")
+      ),
+    },
+  ],
+  [
+    "BreadcrumbDemo",
+    {
+      name: "BreadcrumbDemo",
+      type: "registry:example",
+      registryDependencies: ["breadcrumb"],
+      files: ["registry/bases/newt/examples/BreadcrumbDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/BreadcrumbDemo.vue")
       ),
     },
   ],
@@ -1194,6 +1829,114 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "ButtonSizesDemo",
+    {
+      name: "ButtonSizesDemo",
+      type: "registry:example",
+      registryDependencies: ["button"],
+      files: ["registry/bases/newt/examples/ButtonSizesDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/ButtonSizesDemo.vue")
+      ),
+    },
+  ],
+  [
+    "ButtonLoadingDemo",
+    {
+      name: "ButtonLoadingDemo",
+      type: "registry:example",
+      registryDependencies: ["button"],
+      files: ["registry/bases/newt/examples/ButtonLoadingDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/ButtonLoadingDemo.vue")
+      ),
+    },
+  ],
+  [
+    "ButtonFullWidthDemo",
+    {
+      name: "ButtonFullWidthDemo",
+      type: "registry:example",
+      registryDependencies: ["button"],
+      files: ["registry/bases/newt/examples/ButtonFullWidthDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/ButtonFullWidthDemo.vue")
+      ),
+    },
+  ],
+  [
+    "ButtonSlotsDemo",
+    {
+      name: "ButtonSlotsDemo",
+      type: "registry:example",
+      registryDependencies: ["button"],
+      files: ["registry/bases/newt/examples/ButtonSlotsDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/ButtonSlotsDemo.vue")
+      ),
+    },
+  ],
+  [
+    "ButtonDisabledDemo",
+    {
+      name: "ButtonDisabledDemo",
+      type: "registry:example",
+      registryDependencies: ["button"],
+      files: ["registry/bases/newt/examples/ButtonDisabledDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/ButtonDisabledDemo.vue")
+      ),
+    },
+  ],
+  [
+    "ButtonLinkDemo",
+    {
+      name: "ButtonLinkDemo",
+      type: "registry:example",
+      registryDependencies: ["button"],
+      files: ["registry/bases/newt/examples/ButtonLinkDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/ButtonLinkDemo.vue")
+      ),
+    },
+  ],
+  [
+    "CalendarDemo",
+    {
+      name: "CalendarDemo",
+      type: "registry:example",
+      registryDependencies: ["calendar"],
+      files: ["registry/bases/newt/examples/CalendarDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/CalendarDemo.vue")
+      ),
+    },
+  ],
+  [
+    "CalendarRangeDemo",
+    {
+      name: "CalendarRangeDemo",
+      type: "registry:example",
+      registryDependencies: ["calendar"],
+      files: ["registry/bases/newt/examples/CalendarRangeDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/CalendarRangeDemo.vue")
+      ),
+    },
+  ],
+  [
+    "CalendarLocaleDemo",
+    {
+      name: "CalendarLocaleDemo",
+      type: "registry:example",
+      registryDependencies: ["calendar"],
+      files: ["registry/bases/newt/examples/CalendarLocaleDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/CalendarLocaleDemo.vue")
+      ),
+    },
+  ],
+  [
     "CardDemo",
     {
       name: "CardDemo",
@@ -1202,6 +1945,30 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       files: ["registry/bases/newt/examples/CardDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/CardDemo.vue")
+      ),
+    },
+  ],
+  [
+    "CardActionsDemo",
+    {
+      name: "CardActionsDemo",
+      type: "registry:example",
+      registryDependencies: ["card", "button"],
+      files: ["registry/bases/newt/examples/CardActionsDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/CardActionsDemo.vue")
+      ),
+    },
+  ],
+  [
+    "CardProfileDemo",
+    {
+      name: "CardProfileDemo",
+      type: "registry:example",
+      registryDependencies: ["card", "avatar", "badge"],
+      files: ["registry/bases/newt/examples/CardProfileDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/CardProfileDemo.vue")
       ),
     },
   ],
@@ -1218,14 +1985,65 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "ChannelHeaderNarrowDemo",
+    {
+      name: "ChannelHeaderNarrowDemo",
+      type: "registry:example",
+      registryDependencies: ["channel-header"],
+      files: ["registry/bases/newt/examples/ChannelHeaderNarrowDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/ChannelHeaderNarrowDemo.vue")
+      ),
+    },
+  ],
+  [
+    "ChannelHeaderDecorativeDemo",
+    {
+      name: "ChannelHeaderDecorativeDemo",
+      type: "registry:example",
+      registryDependencies: ["channel-header"],
+      files: ["registry/bases/newt/examples/ChannelHeaderDecorativeDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/ChannelHeaderDecorativeDemo.vue")
+      ),
+    },
+  ],
+  [
     "ChannelInfoDemo",
     {
       name: "ChannelInfoDemo",
       type: "registry:example",
-      registryDependencies: ["channel-info"],
+      registryDependencies: ["channel-info", "tabs"],
       files: ["registry/bases/newt/examples/ChannelInfoDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/ChannelInfoDemo.vue")
+      ),
+    },
+  ],
+  [
+    "ChannelInfoDialogDemo",
+    {
+      name: "ChannelInfoDialogDemo",
+      type: "registry:example",
+      registryDependencies: ["channel-info", "button"],
+      files: ["registry/bases/newt/examples/ChannelInfoDialogDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/ChannelInfoDialogDemo.vue")
+      ),
+    },
+  ],
+  [
+    "ChannelSidebarDemo",
+    {
+      name: "ChannelSidebarDemo",
+      type: "registry:example",
+      registryDependencies: ["channel-sidebar", "tree"],
+      files: ["registry/bases/newt/examples/ChannelSidebarDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/ChannelSidebarDemo.vue")
       ),
     },
   ],
@@ -1258,7 +2076,13 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "ChatDemo",
       type: "registry:example",
-      registryDependencies: ["chat"],
+      registryDependencies: [
+        "chat",
+        "avatar",
+        "message-composer",
+        "message-group",
+        "message-list",
+      ],
       files: ["registry/bases/newt/examples/ChatDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/ChatDemo.vue")
@@ -1290,6 +2114,60 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "CheckboxGroupDescriptionsDemo",
+    {
+      name: "CheckboxGroupDescriptionsDemo",
+      type: "registry:example",
+      registryDependencies: ["checkbox-group"],
+      files: ["registry/bases/newt/examples/CheckboxGroupDescriptionsDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/CheckboxGroupDescriptionsDemo.vue")
+      ),
+    },
+  ],
+  [
+    "CheckboxGroupIndeterminateDemo",
+    {
+      name: "CheckboxGroupIndeterminateDemo",
+      type: "registry:example",
+      registryDependencies: ["checkbox-group"],
+      files: [
+        "registry/bases/newt/examples/CheckboxGroupIndeterminateDemo.vue",
+      ],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/CheckboxGroupIndeterminateDemo.vue")
+      ),
+    },
+  ],
+  [
+    "CheckboxGroupControlledDemo",
+    {
+      name: "CheckboxGroupControlledDemo",
+      type: "registry:example",
+      registryDependencies: ["checkbox-group", "button"],
+      files: ["registry/bases/newt/examples/CheckboxGroupControlledDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/CheckboxGroupControlledDemo.vue")
+      ),
+    },
+  ],
+  [
+    "CheckboxGroupInlineDemo",
+    {
+      name: "CheckboxGroupInlineDemo",
+      type: "registry:example",
+      registryDependencies: ["checkbox-group"],
+      files: ["registry/bases/newt/examples/CheckboxGroupInlineDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/CheckboxGroupInlineDemo.vue")
+      ),
+    },
+  ],
+  [
     "CodeBlockDemo",
     {
       name: "CodeBlockDemo",
@@ -1298,6 +2176,30 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       files: ["registry/bases/newt/examples/CodeBlockDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/CodeBlockDemo.vue")
+      ),
+    },
+  ],
+  [
+    "ColorPickerDemo",
+    {
+      name: "ColorPickerDemo",
+      type: "registry:example",
+      registryDependencies: ["color-picker", "role-tag"],
+      files: ["registry/bases/newt/examples/ColorPickerDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/ColorPickerDemo.vue")
+      ),
+    },
+  ],
+  [
+    "CommandPaletteDemo",
+    {
+      name: "CommandPaletteDemo",
+      type: "registry:example",
+      registryDependencies: ["command-palette", "button"],
+      files: ["registry/bases/newt/examples/CommandPaletteDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/CommandPaletteDemo.vue")
       ),
     },
   ],
@@ -1354,10 +2256,27 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "DirectionDemo",
       type: "registry:example",
-      registryDependencies: ["direction"],
+      registryDependencies: [
+        "direction",
+        "avatar",
+        "message-composer",
+        "message-group",
+      ],
       files: ["registry/bases/newt/examples/DirectionDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/DirectionDemo.vue")
+      ),
+    },
+  ],
+  [
+    "DirectionTabsDemo",
+    {
+      name: "DirectionTabsDemo",
+      type: "registry:example",
+      registryDependencies: ["direction", "tabs"],
+      files: ["registry/bases/newt/examples/DirectionTabsDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/DirectionTabsDemo.vue")
       ),
     },
   ],
@@ -1374,14 +2293,62 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "DrawerDemo",
+    {
+      name: "DrawerDemo",
+      type: "registry:example",
+      registryDependencies: ["drawer", "button"],
+      files: ["registry/bases/newt/examples/DrawerDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/DrawerDemo.vue")
+      ),
+    },
+  ],
+  [
     "DropdownDemo",
     {
       name: "DropdownDemo",
       type: "registry:example",
-      registryDependencies: ["dropdown"],
+      registryDependencies: ["dropdown", "button"],
       files: ["registry/bases/newt/examples/DropdownDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/DropdownDemo.vue")
+      ),
+    },
+  ],
+  [
+    "DropdownSimpleDemo",
+    {
+      name: "DropdownSimpleDemo",
+      type: "registry:example",
+      registryDependencies: ["dropdown", "button"],
+      files: ["registry/bases/newt/examples/DropdownSimpleDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/DropdownSimpleDemo.vue")
+      ),
+    },
+  ],
+  [
+    "DropdownStatusDemo",
+    {
+      name: "DropdownStatusDemo",
+      type: "registry:example",
+      registryDependencies: ["dropdown", "button"],
+      files: ["registry/bases/newt/examples/DropdownStatusDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/DropdownStatusDemo.vue")
+      ),
+    },
+  ],
+  [
+    "DropdownTriggerDemo",
+    {
+      name: "DropdownTriggerDemo",
+      type: "registry:example",
+      registryDependencies: ["dropdown", "button"],
+      files: ["registry/bases/newt/examples/DropdownTriggerDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/DropdownTriggerDemo.vue")
       ),
     },
   ],
@@ -1394,6 +2361,42 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       files: ["registry/bases/newt/examples/EmbedDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/EmbedDemo.vue")
+      ),
+    },
+  ],
+  [
+    "EmbedColorsDemo",
+    {
+      name: "EmbedColorsDemo",
+      type: "registry:example",
+      registryDependencies: ["embed"],
+      files: ["registry/bases/newt/examples/EmbedColorsDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/EmbedColorsDemo.vue")
+      ),
+    },
+  ],
+  [
+    "EmbedFieldsDemo",
+    {
+      name: "EmbedFieldsDemo",
+      type: "registry:example",
+      registryDependencies: ["embed"],
+      files: ["registry/bases/newt/examples/EmbedFieldsDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/EmbedFieldsDemo.vue")
+      ),
+    },
+  ],
+  [
+    "EmbedMinimalDemo",
+    {
+      name: "EmbedMinimalDemo",
+      type: "registry:example",
+      registryDependencies: ["embed"],
+      files: ["registry/bases/newt/examples/EmbedMinimalDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/EmbedMinimalDemo.vue")
       ),
     },
   ],
@@ -1435,6 +2438,19 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "ExpressionsPickerDemo",
+    {
+      name: "ExpressionsPickerDemo",
+      type: "registry:example",
+      registryDependencies: ["expressions-picker"],
+      files: ["registry/bases/newt/examples/ExpressionsPickerDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/ExpressionsPickerDemo.vue")
+      ),
+    },
+  ],
+  [
     "FileUploadDemo",
     {
       name: "FileUploadDemo",
@@ -1459,6 +2475,94 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "FormFieldsErrorDemo",
+    {
+      name: "FormFieldsErrorDemo",
+      type: "registry:example",
+      registryDependencies: ["form-fields"],
+      files: ["registry/bases/newt/examples/FormFieldsErrorDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/FormFieldsErrorDemo.vue")
+      ),
+    },
+  ],
+  [
+    "FormFieldsSizesDemo",
+    {
+      name: "FormFieldsSizesDemo",
+      type: "registry:example",
+      registryDependencies: ["form-fields"],
+      files: ["registry/bases/newt/examples/FormFieldsSizesDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/FormFieldsSizesDemo.vue")
+      ),
+    },
+  ],
+  [
+    "FormFieldsAccessoriesDemo",
+    {
+      name: "FormFieldsAccessoriesDemo",
+      type: "registry:example",
+      registryDependencies: ["form-fields"],
+      files: ["registry/bases/newt/examples/FormFieldsAccessoriesDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/FormFieldsAccessoriesDemo.vue")
+      ),
+    },
+  ],
+  [
+    "FormFieldsDisabledDemo",
+    {
+      name: "FormFieldsDisabledDemo",
+      type: "registry:example",
+      registryDependencies: ["form-fields"],
+      files: ["registry/bases/newt/examples/FormFieldsDisabledDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/FormFieldsDisabledDemo.vue")
+      ),
+    },
+  ],
+  [
+    "FormFieldsTextareaDemo",
+    {
+      name: "FormFieldsTextareaDemo",
+      type: "registry:example",
+      registryDependencies: ["form-fields"],
+      files: ["registry/bases/newt/examples/FormFieldsTextareaDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/FormFieldsTextareaDemo.vue")
+      ),
+    },
+  ],
+  [
+    "FormFieldsSelectDemo",
+    {
+      name: "FormFieldsSelectDemo",
+      type: "registry:example",
+      registryDependencies: ["form-fields"],
+      files: ["registry/bases/newt/examples/FormFieldsSelectDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/FormFieldsSelectDemo.vue")
+      ),
+    },
+  ],
+  [
+    "FormFieldsTogglesDemo",
+    {
+      name: "FormFieldsTogglesDemo",
+      type: "registry:example",
+      registryDependencies: ["form-fields"],
+      files: ["registry/bases/newt/examples/FormFieldsTogglesDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/FormFieldsTogglesDemo.vue")
+      ),
+    },
+  ],
+  [
     "InlineCodeDemo",
     {
       name: "InlineCodeDemo",
@@ -1475,10 +2579,22 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "InviteDemo",
       type: "registry:example",
-      registryDependencies: ["invite"],
+      registryDependencies: ["invite", "button"],
       files: ["registry/bases/newt/examples/InviteDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/InviteDemo.vue")
+      ),
+    },
+  ],
+  [
+    "InviteRouterDemo",
+    {
+      name: "InviteRouterDemo",
+      type: "registry:example",
+      registryDependencies: ["invite", "button"],
+      files: ["registry/bases/newt/examples/InviteRouterDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/InviteRouterDemo.vue")
       ),
     },
   ],
@@ -1491,6 +2607,18 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       files: ["registry/bases/newt/examples/KbdTagDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/KbdTagDemo.vue")
+      ),
+    },
+  ],
+  [
+    "MarkdownDemo",
+    {
+      name: "MarkdownDemo",
+      type: "registry:example",
+      registryDependencies: ["markdown"],
+      files: ["registry/bases/newt/examples/MarkdownDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/MarkdownDemo.vue")
       ),
     },
   ],
@@ -1511,10 +2639,28 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "MemberListDemo",
       type: "registry:example",
-      registryDependencies: ["member-list"],
+      registryDependencies: [
+        "member-list",
+        "avatar",
+        "role-tag",
+        "status-indicator",
+      ],
       files: ["registry/bases/newt/examples/MemberListDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/MemberListDemo.vue")
+      ),
+    },
+  ],
+  [
+    "MemberListInteractiveDemo",
+    {
+      name: "MemberListInteractiveDemo",
+      type: "registry:example",
+      registryDependencies: ["member-list", "avatar", "status-indicator"],
+      files: ["registry/bases/newt/examples/MemberListInteractiveDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/MemberListInteractiveDemo.vue")
       ),
     },
   ],
@@ -1543,14 +2689,83 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "MessageComposerInputDemo",
+    {
+      name: "MessageComposerInputDemo",
+      type: "registry:example",
+      registryDependencies: ["message-composer", "slash-command"],
+      files: ["registry/bases/newt/examples/MessageComposerInputDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/MessageComposerInputDemo.vue")
+      ),
+    },
+  ],
+  [
+    "MessageComposerNarrowDemo",
+    {
+      name: "MessageComposerNarrowDemo",
+      type: "registry:example",
+      registryDependencies: ["message-composer"],
+      files: ["registry/bases/newt/examples/MessageComposerNarrowDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/MessageComposerNarrowDemo.vue")
+      ),
+    },
+  ],
+  [
     "MessageGroupDemo",
     {
       name: "MessageGroupDemo",
       type: "registry:example",
-      registryDependencies: ["message-group"],
+      registryDependencies: [
+        "message-group",
+        "avatar",
+        "reaction",
+        "reply-preview",
+        "status-indicator",
+      ],
       files: ["registry/bases/newt/examples/MessageGroupDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/MessageGroupDemo.vue")
+      ),
+    },
+  ],
+  [
+    "MessageGroupListDemo",
+    {
+      name: "MessageGroupListDemo",
+      type: "registry:example",
+      registryDependencies: ["message-group", "avatar"],
+      files: ["registry/bases/newt/examples/MessageGroupListDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/MessageGroupListDemo.vue")
+      ),
+    },
+  ],
+  [
+    "MessageGroupAppDemo",
+    {
+      name: "MessageGroupAppDemo",
+      type: "registry:example",
+      registryDependencies: ["message-group", "avatar"],
+      files: ["registry/bases/newt/examples/MessageGroupAppDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/MessageGroupAppDemo.vue")
+      ),
+    },
+  ],
+  [
+    "MessageGroupReplyDemo",
+    {
+      name: "MessageGroupReplyDemo",
+      type: "registry:example",
+      registryDependencies: ["message-group", "avatar", "reply-preview"],
+      files: ["registry/bases/newt/examples/MessageGroupReplyDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/MessageGroupReplyDemo.vue")
       ),
     },
   ],
@@ -1559,7 +2774,7 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "MessageListDemo",
       type: "registry:example",
-      registryDependencies: ["message-list"],
+      registryDependencies: ["message-list", "avatar", "message-group"],
       files: ["registry/bases/newt/examples/MessageListDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/MessageListDemo.vue")
@@ -1571,10 +2786,58 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "ModalDemo",
       type: "registry:example",
-      registryDependencies: ["modal"],
+      registryDependencies: ["modal", "button"],
       files: ["registry/bases/newt/examples/ModalDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/ModalDemo.vue")
+      ),
+    },
+  ],
+  [
+    "ModalSizesDemo",
+    {
+      name: "ModalSizesDemo",
+      type: "registry:example",
+      registryDependencies: ["modal", "button"],
+      files: ["registry/bases/newt/examples/ModalSizesDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/ModalSizesDemo.vue")
+      ),
+    },
+  ],
+  [
+    "ModalFormDemo",
+    {
+      name: "ModalFormDemo",
+      type: "registry:example",
+      registryDependencies: ["modal", "button", "form-fields"],
+      files: ["registry/bases/newt/examples/ModalFormDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/ModalFormDemo.vue")
+      ),
+    },
+  ],
+  [
+    "ModalCloseButtonDemo",
+    {
+      name: "ModalCloseButtonDemo",
+      type: "registry:example",
+      registryDependencies: ["modal", "button"],
+      files: ["registry/bases/newt/examples/ModalCloseButtonDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/ModalCloseButtonDemo.vue")
+      ),
+    },
+  ],
+  [
+    "ModalLongContentDemo",
+    {
+      name: "ModalLongContentDemo",
+      type: "registry:example",
+      registryDependencies: ["modal", "button"],
+      files: ["registry/bases/newt/examples/ModalLongContentDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/ModalLongContentDemo.vue")
       ),
     },
   ],
@@ -1583,10 +2846,79 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "NotifBadgeDemo",
       type: "registry:example",
-      registryDependencies: ["notif-badge"],
+      registryDependencies: ["notif-badge", "avatar"],
       files: ["registry/bases/newt/examples/NotifBadgeDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/NotifBadgeDemo.vue")
+      ),
+    },
+  ],
+  [
+    "NumberInputDemo",
+    {
+      name: "NumberInputDemo",
+      type: "registry:example",
+      registryDependencies: ["number-input", "form-fields"],
+      files: ["registry/bases/newt/examples/NumberInputDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/NumberInputDemo.vue")
+      ),
+    },
+  ],
+  [
+    "NumberInputDecimalDemo",
+    {
+      name: "NumberInputDecimalDemo",
+      type: "registry:example",
+      registryDependencies: ["number-input", "form-fields"],
+      files: ["registry/bases/newt/examples/NumberInputDecimalDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/NumberInputDecimalDemo.vue")
+      ),
+    },
+  ],
+  [
+    "NumberInputInvalidDemo",
+    {
+      name: "NumberInputInvalidDemo",
+      type: "registry:example",
+      registryDependencies: ["number-input", "form-fields"],
+      files: ["registry/bases/newt/examples/NumberInputInvalidDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/NumberInputInvalidDemo.vue")
+      ),
+    },
+  ],
+  [
+    "NumberInputDisabledDemo",
+    {
+      name: "NumberInputDisabledDemo",
+      type: "registry:example",
+      registryDependencies: ["number-input", "form-fields"],
+      files: ["registry/bases/newt/examples/NumberInputDisabledDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/NumberInputDisabledDemo.vue")
+      ),
+    },
+  ],
+  [
+    "OnboardingDemo",
+    {
+      name: "OnboardingDemo",
+      type: "registry:example",
+      registryDependencies: [
+        "onboarding",
+        "alert",
+        "checkbox-group",
+        "form-fields",
+        "radio",
+      ],
+      files: ["registry/bases/newt/examples/OnboardingDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/OnboardingDemo.vue")
       ),
     },
   ],
@@ -1595,10 +2927,49 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "PaginationDemo",
       type: "registry:example",
-      registryDependencies: ["pagination"],
+      registryDependencies: ["pagination", "button"],
       files: ["registry/bases/newt/examples/PaginationDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/PaginationDemo.vue")
+      ),
+    },
+  ],
+  [
+    "PaginationEllipsisDemo",
+    {
+      name: "PaginationEllipsisDemo",
+      type: "registry:example",
+      registryDependencies: ["pagination"],
+      files: ["registry/bases/newt/examples/PaginationEllipsisDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/PaginationEllipsisDemo.vue")
+      ),
+    },
+  ],
+  [
+    "PaginationPrevNextDemo",
+    {
+      name: "PaginationPrevNextDemo",
+      type: "registry:example",
+      registryDependencies: ["pagination"],
+      files: ["registry/bases/newt/examples/PaginationPrevNextDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/PaginationPrevNextDemo.vue")
+      ),
+    },
+  ],
+  [
+    "PaginationLoadMoreDemo",
+    {
+      name: "PaginationLoadMoreDemo",
+      type: "registry:example",
+      registryDependencies: ["pagination", "button"],
+      files: ["registry/bases/newt/examples/PaginationLoadMoreDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/PaginationLoadMoreDemo.vue")
       ),
     },
   ],
@@ -1615,6 +2986,55 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "PinInputDemo",
+    {
+      name: "PinInputDemo",
+      type: "registry:example",
+      registryDependencies: ["pin-input"],
+      files: ["registry/bases/newt/examples/PinInputDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/PinInputDemo.vue")
+      ),
+    },
+  ],
+  [
+    "PinInputMaskDemo",
+    {
+      name: "PinInputMaskDemo",
+      type: "registry:example",
+      registryDependencies: ["pin-input"],
+      files: ["registry/bases/newt/examples/PinInputMaskDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/PinInputMaskDemo.vue")
+      ),
+    },
+  ],
+  [
+    "PinInputAlphanumericDemo",
+    {
+      name: "PinInputAlphanumericDemo",
+      type: "registry:example",
+      registryDependencies: ["pin-input"],
+      files: ["registry/bases/newt/examples/PinInputAlphanumericDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/PinInputAlphanumericDemo.vue")
+      ),
+    },
+  ],
+  [
+    "PinInputInvalidDemo",
+    {
+      name: "PinInputInvalidDemo",
+      type: "registry:example",
+      registryDependencies: ["pin-input", "form-fields"],
+      files: ["registry/bases/newt/examples/PinInputInvalidDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/PinInputInvalidDemo.vue")
+      ),
+    },
+  ],
+  [
     "PollDemo",
     {
       name: "PollDemo",
@@ -1623,6 +3043,54 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       files: ["registry/bases/newt/examples/PollDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/PollDemo.vue")
+      ),
+    },
+  ],
+  [
+    "PollMultipleDemo",
+    {
+      name: "PollMultipleDemo",
+      type: "registry:example",
+      registryDependencies: ["poll"],
+      files: ["registry/bases/newt/examples/PollMultipleDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/PollMultipleDemo.vue")
+      ),
+    },
+  ],
+  [
+    "PollRevealDemo",
+    {
+      name: "PollRevealDemo",
+      type: "registry:example",
+      registryDependencies: ["poll"],
+      files: ["registry/bases/newt/examples/PollRevealDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/PollRevealDemo.vue")
+      ),
+    },
+  ],
+  [
+    "PollClosedDemo",
+    {
+      name: "PollClosedDemo",
+      type: "registry:example",
+      registryDependencies: ["poll"],
+      files: ["registry/bases/newt/examples/PollClosedDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/PollClosedDemo.vue")
+      ),
+    },
+  ],
+  [
+    "PopoverDemo",
+    {
+      name: "PopoverDemo",
+      type: "registry:example",
+      registryDependencies: ["popover", "button"],
+      files: ["registry/bases/newt/examples/PopoverDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/PopoverDemo.vue")
       ),
     },
   ],
@@ -1639,6 +3107,43 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "ProgressVariantsDemo",
+    {
+      name: "ProgressVariantsDemo",
+      type: "registry:example",
+      registryDependencies: ["progress"],
+      files: ["registry/bases/newt/examples/ProgressVariantsDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/ProgressVariantsDemo.vue")
+      ),
+    },
+  ],
+  [
+    "ProgressMaxDemo",
+    {
+      name: "ProgressMaxDemo",
+      type: "registry:example",
+      registryDependencies: ["progress"],
+      files: ["registry/bases/newt/examples/ProgressMaxDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/ProgressMaxDemo.vue")
+      ),
+    },
+  ],
+  [
+    "ProgressControlledDemo",
+    {
+      name: "ProgressControlledDemo",
+      type: "registry:example",
+      registryDependencies: ["progress", "button"],
+      files: ["registry/bases/newt/examples/ProgressControlledDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/ProgressControlledDemo.vue")
+      ),
+    },
+  ],
+  [
     "RadioDemo",
     {
       name: "RadioDemo",
@@ -1651,6 +3156,42 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "RadioControlledDemo",
+    {
+      name: "RadioControlledDemo",
+      type: "registry:example",
+      registryDependencies: ["radio"],
+      files: ["registry/bases/newt/examples/RadioControlledDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/RadioControlledDemo.vue")
+      ),
+    },
+  ],
+  [
+    "RadioInlineDemo",
+    {
+      name: "RadioInlineDemo",
+      type: "registry:example",
+      registryDependencies: ["radio"],
+      files: ["registry/bases/newt/examples/RadioInlineDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/RadioInlineDemo.vue")
+      ),
+    },
+  ],
+  [
+    "RadioDisabledDemo",
+    {
+      name: "RadioDisabledDemo",
+      type: "registry:example",
+      registryDependencies: ["radio"],
+      files: ["registry/bases/newt/examples/RadioDisabledDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/RadioDisabledDemo.vue")
+      ),
+    },
+  ],
+  [
     "ReactionDemo",
     {
       name: "ReactionDemo",
@@ -1659,6 +3200,56 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       files: ["registry/bases/newt/examples/ReactionDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/ReactionDemo.vue")
+      ),
+    },
+  ],
+  [
+    "ReactionControlledDemo",
+    {
+      name: "ReactionControlledDemo",
+      type: "registry:example",
+      registryDependencies: ["reaction"],
+      files: ["registry/bases/newt/examples/ReactionControlledDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/ReactionControlledDemo.vue")
+      ),
+    },
+  ],
+  [
+    "ReactionCustomEmojiDemo",
+    {
+      name: "ReactionCustomEmojiDemo",
+      type: "registry:example",
+      registryDependencies: ["reaction"],
+      files: ["registry/bases/newt/examples/ReactionCustomEmojiDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/ReactionCustomEmojiDemo.vue")
+      ),
+    },
+  ],
+  [
+    "ReactionIconDemo",
+    {
+      name: "ReactionIconDemo",
+      type: "registry:example",
+      registryDependencies: ["reaction"],
+      files: ["registry/bases/newt/examples/ReactionIconDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/ReactionIconDemo.vue")
+      ),
+    },
+  ],
+  [
+    "ReactionReadonlyDemo",
+    {
+      name: "ReactionReadonlyDemo",
+      type: "registry:example",
+      registryDependencies: ["reaction"],
+      files: ["registry/bases/newt/examples/ReactionReadonlyDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/ReactionReadonlyDemo.vue")
       ),
     },
   ],
@@ -1687,6 +3278,30 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "RoleTagPlainDemo",
+    {
+      name: "RoleTagPlainDemo",
+      type: "registry:example",
+      registryDependencies: ["role-tag"],
+      files: ["registry/bases/newt/examples/RoleTagPlainDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/RoleTagPlainDemo.vue")
+      ),
+    },
+  ],
+  [
+    "RoleTagListDemo",
+    {
+      name: "RoleTagListDemo",
+      type: "registry:example",
+      registryDependencies: ["role-tag"],
+      files: ["registry/bases/newt/examples/RoleTagListDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/RoleTagListDemo.vue")
+      ),
+    },
+  ],
+  [
     "ScrollbarDemo",
     {
       name: "ScrollbarDemo",
@@ -1695,6 +3310,31 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       files: ["registry/bases/newt/examples/ScrollbarDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/ScrollbarDemo.vue")
+      ),
+    },
+  ],
+  [
+    "ScrollbarOverlayDemo",
+    {
+      name: "ScrollbarOverlayDemo",
+      type: "registry:example",
+      registryDependencies: ["scrollbar"],
+      files: ["registry/bases/newt/examples/ScrollbarOverlayDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/ScrollbarOverlayDemo.vue")
+      ),
+    },
+  ],
+  [
+    "ScrollbarAutoHideDemo",
+    {
+      name: "ScrollbarAutoHideDemo",
+      type: "registry:example",
+      registryDependencies: ["scrollbar"],
+      files: ["registry/bases/newt/examples/ScrollbarAutoHideDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/ScrollbarAutoHideDemo.vue")
       ),
     },
   ],
@@ -1723,11 +3363,112 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "SelectMenuSizesDemo",
+    {
+      name: "SelectMenuSizesDemo",
+      type: "registry:example",
+      registryDependencies: ["select-menu"],
+      files: ["registry/bases/newt/examples/SelectMenuSizesDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/SelectMenuSizesDemo.vue")
+      ),
+    },
+  ],
+  [
+    "SelectMenuInvalidDemo",
+    {
+      name: "SelectMenuInvalidDemo",
+      type: "registry:example",
+      registryDependencies: ["select-menu", "form-fields"],
+      files: ["registry/bases/newt/examples/SelectMenuInvalidDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/SelectMenuInvalidDemo.vue")
+      ),
+    },
+  ],
+  [
+    "SelectMenuPlaceholderDemo",
+    {
+      name: "SelectMenuPlaceholderDemo",
+      type: "registry:example",
+      registryDependencies: ["select-menu"],
+      files: ["registry/bases/newt/examples/SelectMenuPlaceholderDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/SelectMenuPlaceholderDemo.vue")
+      ),
+    },
+  ],
+  [
+    "SelectMenuMessageDemo",
+    {
+      name: "SelectMenuMessageDemo",
+      type: "registry:example",
+      registryDependencies: ["select-menu"],
+      files: ["registry/bases/newt/examples/SelectMenuMessageDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/SelectMenuMessageDemo.vue")
+      ),
+    },
+  ],
+  [
+    "SelectMenuDisabledDemo",
+    {
+      name: "SelectMenuDisabledDemo",
+      type: "registry:example",
+      registryDependencies: ["select-menu"],
+      files: ["registry/bases/newt/examples/SelectMenuDisabledDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/SelectMenuDisabledDemo.vue")
+      ),
+    },
+  ],
+  [
+    "SelectMenuAboveDemo",
+    {
+      name: "SelectMenuAboveDemo",
+      type: "registry:example",
+      registryDependencies: ["select-menu"],
+      files: ["registry/bases/newt/examples/SelectMenuAboveDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/SelectMenuAboveDemo.vue")
+      ),
+    },
+  ],
+  [
+    "SelectMenuDescriptionDemo",
+    {
+      name: "SelectMenuDescriptionDemo",
+      type: "registry:example",
+      registryDependencies: ["select-menu"],
+      files: ["registry/bases/newt/examples/SelectMenuDescriptionDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/SelectMenuDescriptionDemo.vue")
+      ),
+    },
+  ],
+  [
+    "SelectMenuItemDemo",
+    {
+      name: "SelectMenuItemDemo",
+      type: "registry:example",
+      registryDependencies: ["select-menu"],
+      files: ["registry/bases/newt/examples/SelectMenuItemDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/SelectMenuItemDemo.vue")
+      ),
+    },
+  ],
+  [
     "ServerBannerDemo",
     {
       name: "ServerBannerDemo",
       type: "registry:example",
-      registryDependencies: ["server-banner"],
+      registryDependencies: ["server-banner", "button"],
       files: ["registry/bases/newt/examples/ServerBannerDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/ServerBannerDemo.vue")
@@ -1747,6 +3488,35 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "SettingsLayoutDemo",
+    {
+      name: "SettingsLayoutDemo",
+      type: "registry:example",
+      registryDependencies: [
+        "settings-layout",
+        "alert",
+        "button",
+        "form-fields",
+      ],
+      files: ["registry/bases/newt/examples/SettingsLayoutDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/SettingsLayoutDemo.vue")
+      ),
+    },
+  ],
+  [
+    "SideNavDemo",
+    {
+      name: "SideNavDemo",
+      type: "registry:example",
+      registryDependencies: ["side-nav"],
+      files: ["registry/bases/newt/examples/SideNavDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/SideNavDemo.vue")
+      ),
+    },
+  ],
+  [
     "SkeletonDemo",
     {
       name: "SkeletonDemo",
@@ -1755,6 +3525,42 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       files: ["registry/bases/newt/examples/SkeletonDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/SkeletonDemo.vue")
+      ),
+    },
+  ],
+  [
+    "SkeletonVariantsDemo",
+    {
+      name: "SkeletonVariantsDemo",
+      type: "registry:example",
+      registryDependencies: ["skeleton"],
+      files: ["registry/bases/newt/examples/SkeletonVariantsDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/SkeletonVariantsDemo.vue")
+      ),
+    },
+  ],
+  [
+    "SkeletonCardDemo",
+    {
+      name: "SkeletonCardDemo",
+      type: "registry:example",
+      registryDependencies: ["skeleton", "card"],
+      files: ["registry/bases/newt/examples/SkeletonCardDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/SkeletonCardDemo.vue")
+      ),
+    },
+  ],
+  [
+    "SkeletonLoadingDemo",
+    {
+      name: "SkeletonLoadingDemo",
+      type: "registry:example",
+      registryDependencies: ["skeleton", "avatar", "button"],
+      files: ["registry/bases/newt/examples/SkeletonLoadingDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/SkeletonLoadingDemo.vue")
       ),
     },
   ],
@@ -1775,11 +3581,86 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "SlashCommandSuggestionsDemo",
       type: "registry:example",
-      registryDependencies: ["slash-command-suggestions"],
+      registryDependencies: ["slash-command-suggestions", "slash-command"],
       files: ["registry/bases/newt/examples/SlashCommandSuggestionsDemo.vue"],
       component: defineAsyncComponent(
         () =>
           import("~~/registry/bases/newt/examples/SlashCommandSuggestionsDemo.vue")
+      ),
+    },
+  ],
+  [
+    "SlashCommandSuggestionsNarrowDemo",
+    {
+      name: "SlashCommandSuggestionsNarrowDemo",
+      type: "registry:example",
+      registryDependencies: ["slash-command-suggestions", "slash-command"],
+      files: [
+        "registry/bases/newt/examples/SlashCommandSuggestionsNarrowDemo.vue",
+      ],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/SlashCommandSuggestionsNarrowDemo.vue")
+      ),
+    },
+  ],
+  [
+    "SliderDemo",
+    {
+      name: "SliderDemo",
+      type: "registry:example",
+      registryDependencies: ["slider"],
+      files: ["registry/bases/newt/examples/SliderDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/SliderDemo.vue")
+      ),
+    },
+  ],
+  [
+    "SliderStepsDemo",
+    {
+      name: "SliderStepsDemo",
+      type: "registry:example",
+      registryDependencies: ["slider"],
+      files: ["registry/bases/newt/examples/SliderStepsDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/SliderStepsDemo.vue")
+      ),
+    },
+  ],
+  [
+    "SliderRangeDemo",
+    {
+      name: "SliderRangeDemo",
+      type: "registry:example",
+      registryDependencies: ["slider"],
+      files: ["registry/bases/newt/examples/SliderRangeDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/SliderRangeDemo.vue")
+      ),
+    },
+  ],
+  [
+    "SliderMinMaxDemo",
+    {
+      name: "SliderMinMaxDemo",
+      type: "registry:example",
+      registryDependencies: ["slider"],
+      files: ["registry/bases/newt/examples/SliderMinMaxDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/SliderMinMaxDemo.vue")
+      ),
+    },
+  ],
+  [
+    "SliderDisabledDemo",
+    {
+      name: "SliderDisabledDemo",
+      type: "registry:example",
+      registryDependencies: ["slider"],
+      files: ["registry/bases/newt/examples/SliderDisabledDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/SliderDisabledDemo.vue")
       ),
     },
   ],
@@ -1812,10 +3693,48 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "StatusIndicatorDemo",
       type: "registry:example",
-      registryDependencies: ["status-indicator"],
+      registryDependencies: ["status-indicator", "avatar"],
       files: ["registry/bases/newt/examples/StatusIndicatorDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/StatusIndicatorDemo.vue")
+      ),
+    },
+  ],
+  [
+    "StatusIndicatorStreamingDemo",
+    {
+      name: "StatusIndicatorStreamingDemo",
+      type: "registry:example",
+      registryDependencies: ["status-indicator", "avatar"],
+      files: ["registry/bases/newt/examples/StatusIndicatorStreamingDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/StatusIndicatorStreamingDemo.vue")
+      ),
+    },
+  ],
+  [
+    "StatusIndicatorMembersDemo",
+    {
+      name: "StatusIndicatorMembersDemo",
+      type: "registry:example",
+      registryDependencies: ["status-indicator", "avatar"],
+      files: ["registry/bases/newt/examples/StatusIndicatorMembersDemo.vue"],
+      component: defineAsyncComponent(
+        () =>
+          import("~~/registry/bases/newt/examples/StatusIndicatorMembersDemo.vue")
+      ),
+    },
+  ],
+  [
+    "StepperDemo",
+    {
+      name: "StepperDemo",
+      type: "registry:example",
+      registryDependencies: ["stepper", "button"],
+      files: ["registry/bases/newt/examples/StepperDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/StepperDemo.vue")
       ),
     },
   ],
@@ -1832,6 +3751,18 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "TableDemo",
+    {
+      name: "TableDemo",
+      type: "registry:example",
+      registryDependencies: ["table"],
+      files: ["registry/bases/newt/examples/TableDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/TableDemo.vue")
+      ),
+    },
+  ],
+  [
     "TabsDemo",
     {
       name: "TabsDemo",
@@ -1840,6 +3771,90 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       files: ["registry/bases/newt/examples/TabsDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/TabsDemo.vue")
+      ),
+    },
+  ],
+  [
+    "TabsPillDemo",
+    {
+      name: "TabsPillDemo",
+      type: "registry:example",
+      registryDependencies: ["tabs"],
+      files: ["registry/bases/newt/examples/TabsPillDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/TabsPillDemo.vue")
+      ),
+    },
+  ],
+  [
+    "TabsControlledDemo",
+    {
+      name: "TabsControlledDemo",
+      type: "registry:example",
+      registryDependencies: ["tabs"],
+      files: ["registry/bases/newt/examples/TabsControlledDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/TabsControlledDemo.vue")
+      ),
+    },
+  ],
+  [
+    "TabsPanelsDemo",
+    {
+      name: "TabsPanelsDemo",
+      type: "registry:example",
+      registryDependencies: ["tabs"],
+      files: ["registry/bases/newt/examples/TabsPanelsDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/TabsPanelsDemo.vue")
+      ),
+    },
+  ],
+  [
+    "TabsDisabledDemo",
+    {
+      name: "TabsDisabledDemo",
+      type: "registry:example",
+      registryDependencies: ["tabs"],
+      files: ["registry/bases/newt/examples/TabsDisabledDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/TabsDisabledDemo.vue")
+      ),
+    },
+  ],
+  [
+    "TabsOverflowDemo",
+    {
+      name: "TabsOverflowDemo",
+      type: "registry:example",
+      registryDependencies: ["tabs"],
+      files: ["registry/bases/newt/examples/TabsOverflowDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/TabsOverflowDemo.vue")
+      ),
+    },
+  ],
+  [
+    "TagInputDemo",
+    {
+      name: "TagInputDemo",
+      type: "registry:example",
+      registryDependencies: ["tag-input", "form-fields"],
+      files: ["registry/bases/newt/examples/TagInputDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/TagInputDemo.vue")
+      ),
+    },
+  ],
+  [
+    "TextDisplayDemo",
+    {
+      name: "TextDisplayDemo",
+      type: "registry:example",
+      registryDependencies: ["text-display", "divider", "v2-container"],
+      files: ["registry/bases/newt/examples/TextDisplayDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/TextDisplayDemo.vue")
       ),
     },
   ],
@@ -1884,10 +3899,58 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "ToastDemo",
       type: "registry:example",
-      registryDependencies: ["toast"],
+      registryDependencies: ["toast", "button"],
       files: ["registry/bases/newt/examples/ToastDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/ToastDemo.vue")
+      ),
+    },
+  ],
+  [
+    "ToastVariantsDemo",
+    {
+      name: "ToastVariantsDemo",
+      type: "registry:example",
+      registryDependencies: ["toast"],
+      files: ["registry/bases/newt/examples/ToastVariantsDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/ToastVariantsDemo.vue")
+      ),
+    },
+  ],
+  [
+    "ToastLongDemo",
+    {
+      name: "ToastLongDemo",
+      type: "registry:example",
+      registryDependencies: ["toast"],
+      files: ["registry/bases/newt/examples/ToastLongDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/ToastLongDemo.vue")
+      ),
+    },
+  ],
+  [
+    "ToastControlledDemo",
+    {
+      name: "ToastControlledDemo",
+      type: "registry:example",
+      registryDependencies: ["toast", "button"],
+      files: ["registry/bases/newt/examples/ToastControlledDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/ToastControlledDemo.vue")
+      ),
+    },
+  ],
+  [
+    "ToastActionDemo",
+    {
+      name: "ToastActionDemo",
+      type: "registry:example",
+      registryDependencies: ["toast", "button"],
+      files: ["registry/bases/newt/examples/ToastActionDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/ToastActionDemo.vue")
       ),
     },
   ],
@@ -1896,7 +3959,7 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "TokenFieldDemo",
       type: "registry:example",
-      registryDependencies: ["token-field"],
+      registryDependencies: ["token-field", "form-fields"],
       files: ["registry/bases/newt/examples/TokenFieldDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/TokenFieldDemo.vue")
@@ -1912,6 +3975,66 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
       files: ["registry/bases/newt/examples/TooltipDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/TooltipDemo.vue")
+      ),
+    },
+  ],
+  [
+    "TooltipToolbarDemo",
+    {
+      name: "TooltipToolbarDemo",
+      type: "registry:example",
+      registryDependencies: ["tooltip"],
+      files: ["registry/bases/newt/examples/TooltipToolbarDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/TooltipToolbarDemo.vue")
+      ),
+    },
+  ],
+  [
+    "TooltipShortcutDemo",
+    {
+      name: "TooltipShortcutDemo",
+      type: "registry:example",
+      registryDependencies: ["tooltip", "button", "kbd-tag"],
+      files: ["registry/bases/newt/examples/TooltipShortcutDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/TooltipShortcutDemo.vue")
+      ),
+    },
+  ],
+  [
+    "TooltipSidesDemo",
+    {
+      name: "TooltipSidesDemo",
+      type: "registry:example",
+      registryDependencies: ["tooltip", "button"],
+      files: ["registry/bases/newt/examples/TooltipSidesDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/TooltipSidesDemo.vue")
+      ),
+    },
+  ],
+  [
+    "TooltipLongDemo",
+    {
+      name: "TooltipLongDemo",
+      type: "registry:example",
+      registryDependencies: ["tooltip", "button"],
+      files: ["registry/bases/newt/examples/TooltipLongDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/TooltipLongDemo.vue")
+      ),
+    },
+  ],
+  [
+    "TreeDemo",
+    {
+      name: "TreeDemo",
+      type: "registry:example",
+      registryDependencies: ["tree"],
+      files: ["registry/bases/newt/examples/TreeDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/TreeDemo.vue")
       ),
     },
   ],
@@ -1940,11 +4063,29 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     },
   ],
   [
+    "UserPanelDemo",
+    {
+      name: "UserPanelDemo",
+      type: "registry:example",
+      registryDependencies: ["user-panel", "avatar", "status-indicator"],
+      files: ["registry/bases/newt/examples/UserPanelDemo.vue"],
+      component: defineAsyncComponent(
+        () => import("~~/registry/bases/newt/examples/UserPanelDemo.vue")
+      ),
+    },
+  ],
+  [
     "UserProfileDemo",
     {
       name: "UserProfileDemo",
       type: "registry:example",
-      registryDependencies: ["user-profile"],
+      registryDependencies: [
+        "user-profile",
+        "avatar",
+        "button",
+        "role-tag",
+        "status-indicator",
+      ],
       files: ["registry/bases/newt/examples/UserProfileDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/UserProfileDemo.vue")
@@ -1956,7 +4097,13 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "V2ContainerDemo",
       type: "registry:example",
-      registryDependencies: ["v2-container"],
+      registryDependencies: [
+        "v2-container",
+        "action-row",
+        "button",
+        "divider",
+        "text-display",
+      ],
       files: ["registry/bases/newt/examples/V2ContainerDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/V2ContainerDemo.vue")
@@ -1968,7 +4115,7 @@ const registryIndexEntries: Array<[string, RegistryIndexEntry]> = [
     {
       name: "VoiceChannelDemo",
       type: "registry:example",
-      registryDependencies: ["voice-channel"],
+      registryDependencies: ["voice-channel", "avatar"],
       files: ["registry/bases/newt/examples/VoiceChannelDemo.vue"],
       component: defineAsyncComponent(
         () => import("~~/registry/bases/newt/examples/VoiceChannelDemo.vue")

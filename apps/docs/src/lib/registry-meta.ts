@@ -33,8 +33,12 @@ const RawMeta = z.object({
   description: z.string(),
   /* npm packages; absent on the components that need none */
   dependencies: z.array(z.string()).default([]),
+  /* npm packages of the Vue port, when they differ from React's */
+  vueDependencies: z.array(z.string()).optional(),
   /* sibling registry items; absent on the components that stand alone */
   registryDependencies: z.array(z.string()).default([]),
+  /* what a block is for — the filter on `/blocks`; absent on components */
+  categories: z.array(z.string()).default([]),
   vueFiles: z.array(z.string()),
   reactFiles: z.array(z.string()).optional(),
   reactDemo: z.string(),
@@ -49,8 +53,13 @@ export interface ComponentMeta {
   readonly type: "registry:ui" | "registry:block"
   readonly title: string
   readonly description: string
+  /** npm packages the React port needs. */
   readonly dependencies: readonly string[]
+  /** npm packages the Vue port needs; React's list unless the meta says otherwise. */
+  readonly vueDependencies: readonly string[]
   readonly registryDependencies: readonly string[]
+  /** What a block is for, as `/blocks` filters it. Empty on components. */
+  readonly categories: readonly string[]
   readonly vueFiles: readonly string[]
   readonly reactFiles: readonly string[]
   readonly reactDemo: string
@@ -82,6 +91,7 @@ function buildComponents(): readonly ComponentMeta[] {
       if (raw === undefined) continue
       components.push({
         ...raw,
+        vueDependencies: raw.vueDependencies ?? raw.dependencies,
         reactFiles: raw.reactFiles ?? [`ui/${raw.name}.tsx`],
         category: category.label,
         categorySlug: category.slug,
@@ -115,6 +125,6 @@ export function targetPaths(
       : meta.vueFiles.map((file) => `components/${meta.name}/${file}`)
   }
   return framework === "react"
-    ? [`components/ui/${meta.name}.tsx`]
+    ? meta.reactFiles.map((file) => `components/ui/${file.split("/").at(-1)}`)
     : meta.vueFiles.map((file) => `components/ui/${meta.name}/${file}`)
 }
