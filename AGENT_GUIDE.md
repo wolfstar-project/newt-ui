@@ -334,6 +334,34 @@ When porting a component to React/Vue/etc.:
   general artifact conventions — but document required props clearly in a
   comment block at the top of the file.
 
+## 9b. Custom Elements (spike, `packages/elements`)
+
+`packages/elements` is a private spike for rebuilding newt/ui as Custom Elements
+(issue #140). Nothing consumes it and it is not released; the React, Vue and
+HTML forms stay the source of truth. If you touch it, the conventions so far
+(see `packages/elements/FINDINGS.md` for the reasoning and what is unproven):
+
+- One element per file in `src/`, one build entry per element, tag `newt-<name>`
+  (`newt-select-menu`), registered with `define()` so a double import is safe.
+- Extend `NewtElement`: the shadow root, constructable stylesheets and the
+  render-once hook live there. Adopt the registry's own
+  `packages/cli/registry/html/components/<name>.css` (imported with `?raw`),
+  and render the same `.newt-*` classes inside the shadow root. Do not fork the
+  CSS.
+- Attributes are the API (`variant`, `size`, `loading`, `open`), mirrored by
+  properties. Validate enums with `oneOf()`, never with an assertion.
+- Anything a consumer might restyle gets a `part` name. Tokens inherit through
+  the shadow root, so `--newt-*` needs no work.
+- ARIA ID references (`aria-labelledby`, `aria-controls`) only work inside one
+  shadow root. Keep the pair on the same side, or use `ariaLabelledByElements`
+  with a text fallback, as `newt-modal` does.
+- Never read a child element's class API while upgrading: the parent upgrades
+  first. Read attributes (see `optionValue` in `select-menu.ts`).
+- Form controls set `static formAssociated = true` and use `ElementInternals`
+  for value, validity, reset and restore.
+- Tests are jsdom (`pnpm --filter @newtui/elements test`) with stand-ins for
+  `<dialog>` and form association: they cover logic, not browser behaviour.
+
 ## 10. What not to do
 
 - Don't introduce a second color system "for this one component."

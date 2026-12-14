@@ -34,6 +34,9 @@
 - name: "packages:cli"
   color: "bfd4f2"
   description: Changes to the newtui CLI
+- name: "packages:elements"
+  color: "bfd4f2"
+  description: Changes to the @newtui/elements Custom Elements spike
 - name: "packages:mcp"
   color: "bfd4f2"
   description: Changes to the @newtui/mcp docs MCP server

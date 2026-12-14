@@ -18,6 +18,11 @@ packages:cli:
       - any-glob-to-any-file:
           - packages/cli/*
           - packages/cli/**/*
+packages:elements:
+  - changed-files:
+      - any-glob-to-any-file:
+          - packages/elements/*
+          - packages/elements/**/*
 packages:mcp:
   - changed-files:
       - any-glob-to-any-file:

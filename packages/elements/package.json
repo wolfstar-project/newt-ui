@@ -1,0 +1,35 @@
+{
+  "name": "@newtui/elements",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Spike for newt/ui as Custom Elements (wolfstar-project/newt-ui#140). Not published.",
+  "license": "Apache-2.0",
+  "author": "@wolfstar",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wolfstar-project/newt-ui.git",
+    "directory": "packages/elements"
+  },
+  "type": "module",
+  "exports": {
+    "./button": "./dist/button.js",
+    "./modal": "./dist/modal.js",
+    "./select-menu": "./dist/select-menu.js"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0",
+    "tsdown": "^0.23.7",
+    "typescript": "^5.7.2",
+    "vitest": "^5.1.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
