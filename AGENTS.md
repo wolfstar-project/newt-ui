@@ -329,7 +329,7 @@ system, accessibility requirements and the element conventions. Short version:
 2. The element goes in `packages/elements/src/<name>.ts`, exported from
    `src/index.ts`, with a test.
 3. Add `apps/docs/meta/<name>.json` (and its category in
-   `apps/docs/meta/categories.json`) and `apps/docs/demos/<name>.html`.
+   `apps/docs/categories.json`) and `apps/docs/demos/<name>.html`.
 4. Run `pnpm --filter @newtui/elements gen`, `pnpm --filter docs docs:gen`,
    `node scripts/gen-catalog.mjs`, then `pnpm typecheck && pnpm build`.
 5. `newtui migrate elements` maps the earlier copied components: a new
