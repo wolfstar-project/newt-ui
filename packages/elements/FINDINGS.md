@@ -96,6 +96,48 @@ Lit variant was built.
 | Form submission, `FormData`, autofill      | Only against stubs.                                                                                                                                                                                   |
 | Framework interop (React 19, Vue, Svelte)  | Not tried; no types package exists yet.                                                                                                                                                               |
 
+## Phase 2: static components (partial)
+
+Eleven of the 55 registry components that declare no `js` in `registry.json`
+(55 of its 80 entries) are ported through
+`defineStatic()` (`src/static.ts`): `avatar`, `badge`, `card`, `divider`,
+`inline-code`, `kbd-tag`, `notif-badge`, `progress`, `role-tag`, `skeleton` and
+`typing-indicator`. The remaining 44 are not.
+
+- **A single root with a slot is cheap.** Each element is about 10 lines plus the
+  registry's own `.css`, imported as text; 0.6 to 1.6 kB minified per element on
+  top of a shared 1.1 kB for the factory and 0.8 kB for the base.
+- **BEM children in light DOM cannot be styled by the registry's CSS.** A
+  selector such as `.newt-avatar img` does not reach a slotted `<img>` from
+  inside the shadow root. `avatar` needed an extra `::slotted(img)` rule. Every
+  compound component (`.newt-x__title`, `.newt-x__body`) needs either named slots
+  with the wrapper in the shadow tree (as in `card`) or `::slotted()` rewrites of
+  its stylesheet. That is a per-component design decision, which is why the
+  other 44 were not batch-ported.
+- **Empty named slots leave their wrapper's margin behind** (`card`'s title has
+  `margin: 0 0 4px`). `data-slot` wrappers are hidden on `slotchange` to avoid it.
+- **`alert` was left out** because its tone icon (four SVGs) is not in the HTML
+  registry's markup for every tone.
+- **Layout styles on a `display: contents` host do nothing.** Inline hosts use
+  `contents`, so `position`, `width` or `flex` set on `<newt-badge>` is ignored.
+  Elements that a consumer sizes or positions get a real box instead:
+  `card`, `divider`, `progress` and `skeleton` are `display: block`, and
+  `notif-badge` is `inline-flex`, the registry's own `display`. Everything else
+  is styled through `::part()`. Which `display` suits each remaining component
+  is a per-component call; none of this was checked in a browser.
+- **`base.ts` had a bug on the no-constructable-stylesheets path**, found while
+  writing Phase 2: the `<style>` fallback was appended before the render check,
+  so the root looked server-rendered and `render()` never ran. Fixed by
+  rendering first and adopting styles after it.
+- **No `custom-elements.json` yet.** `@custom-elements-manifest/analyzer` reads
+  class declarations and literal `customElements.define()` calls. The factory
+  and the `define()` helper hide both, so a manifest generated today would be
+  empty for these elements. Phase 4 (types) needs it: either the analyzer gets a
+  small plugin or the elements are written as explicit classes.
+- **Tests still run in jsdom.** They check that two sheets are adopted (the host
+  rule and the component's), not what they contain, and cover the class and
+  attribute logic only. Nothing verifies the visual result. A real browser runner is still outstanding.
+
 ## Suggested next steps
 
 1. Maintainers answer the Phase 0 questions on the issue.

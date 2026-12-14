@@ -57,9 +57,11 @@ export abstract class NewtElement extends HTMLElement {
     if (this.#rendered) return
     this.#rendered = true
     // A Declarative Shadow DOM root arrives with its markup and no adopted
-    // sheets: adopt them, but leave the markup alone.
-    adoptStyles(this.root, this.styles)
+    // sheets: adopt them, but leave the markup alone. Styles go in after
+    // `render()`, which replaces the root's content, so that the `<style>`
+    // fallback of `adoptStyles` survives it.
     if (this.root.childElementCount === 0) this.render()
+    adoptStyles(this.root, this.styles)
     this.hydrate()
   }
 

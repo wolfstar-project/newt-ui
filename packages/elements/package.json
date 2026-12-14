@@ -12,9 +12,20 @@
   },
   "type": "module",
   "exports": {
+    "./avatar": "./dist/avatar.js",
+    "./badge": "./dist/badge.js",
     "./button": "./dist/button.js",
+    "./card": "./dist/card.js",
+    "./divider": "./dist/divider.js",
+    "./inline-code": "./dist/inline-code.js",
+    "./kbd-tag": "./dist/kbd-tag.js",
     "./modal": "./dist/modal.js",
-    "./select-menu": "./dist/select-menu.js"
+    "./notif-badge": "./dist/notif-badge.js",
+    "./progress": "./dist/progress.js",
+    "./role-tag": "./dist/role-tag.js",
+    "./select-menu": "./dist/select-menu.js",
+    "./skeleton": "./dist/skeleton.js",
+    "./typing-indicator": "./dist/typing-indicator.js"
   },
   "scripts": {
     "build": "tsdown",
