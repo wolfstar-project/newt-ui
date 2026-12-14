@@ -490,7 +490,9 @@ export default function CreateApp() {
    * bound once and still calls the handlers of the latest render.
    */
   const latest = useRef(actions)
-  latest.current = actions
+  useEffect(() => {
+    latest.current = actions
+  })
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey) return
