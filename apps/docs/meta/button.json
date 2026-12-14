@@ -1,0 +1,5 @@
+{
+  "name": "button",
+  "title": "Button",
+  "description": "Displays a Discord-styled button with brand, secondary, success, danger, link and icon variants, five sizes, a loading state and a full-width option."
+}

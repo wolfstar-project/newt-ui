@@ -9,7 +9,6 @@
     ".agents/**",
     ".claude/**",
     ".skills/**",
-    "apps/*/public/legacy/**",
     "packages/cli/registry/html/**",
     "tooling/oxc/anti-slop/"
   ],

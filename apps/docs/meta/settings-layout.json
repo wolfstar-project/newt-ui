@@ -1,0 +1,7 @@
+{
+  "name": "settings-layout",
+  "type": "block",
+  "title": "Settings layout",
+  "description": "A settings screen: grouped sections down the side and the chosen section's breadcrumb, heading and content beside them.",
+  "categories": ["settings"]
+}

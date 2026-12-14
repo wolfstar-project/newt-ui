@@ -1,0 +1,5 @@
+{
+  "name": "channel-welcome",
+  "title": "Channel Welcome",
+  "description": "The header that opens a channel, shown above its very first message."
+}

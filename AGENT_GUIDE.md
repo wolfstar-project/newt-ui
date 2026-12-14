@@ -14,51 +14,28 @@ structurally consistent regardless of who — or what — builds the next piece.
 
 ## 0. Repository structure (monorepo)
 
-newt/ui is a pnpm + turborepo monorepo mirroring shadcn-ui (React) and
-shadcn-vue (Vue). Every component exists in three forms:
+newt/ui is a pnpm + turborepo monorepo. Every component exists in two forms:
 
-| Form                             | Location                                                                                   | Notes                                                              |
-| -------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
-| HTML/CSS (canonical visual spec) | `packages/cli/registry/html/components/<name>.{css,html,js}`                               | Original sources. `tokens.css` lives next to them.                 |
-| React                            | `apps/www/registry/bases/newt/ui/<name>.tsx` + `examples/<name>-demo.tsx`                  | `cva` + `cn` + Tailwind utilities mapped to `--newt-*` tokens.     |
-| Vue                              | `apps/vue/registry/bases/newt/ui/<name>/{Pascal.vue,index.ts}` + `examples/PascalDemo.vue` | SFC `<script setup lang="ts">`, variants exported from `index.ts`. |
-| Shared docs                      | `apps/docs/content/docs/components/<name>.mdx`                                             | One page renders the paired React and Vue demos.                   |
+| Form                             | Location                                                     | Notes                                            |
+| -------------------------------- | ------------------------------------------------------------ | ------------------------------------------------ |
+| HTML/CSS (canonical visual spec) | `packages/cli/registry/html/components/<name>.{css,html,js}` | `tokens.css` lives next to them.                 |
+| Custom element                   | `packages/elements/src/<name>.ts`                            | Imports the stylesheet above. See §9.            |
+| Documentation                    | `apps/docs/content/docs/components/<name>.mdx`               | With `demos/<name>.html` and `meta/<name>.json`. |
 
-Per-component metadata lives in `apps/www/registry/meta/<name>.json`
-(`title`, `description`, `dependencies`, `registryDependencies`, `vueFiles`).
-Run `node scripts/gen-registry.mjs` after adding or renaming a component: it
-regenerates `registry-ui.ts`, `registry-examples.ts`, `__registry__/` for both
-apps and each app's root `registry.json` (shadcn registry schema).
-
-Tailwind token classes (both apps, see `tailwind.config.ts` → `newtPreset`):
-`bg-newt-bg-base|surface|elevated|floating|input|hover|active`,
-`border-newt-border|border-subtle|border-strong`, `outline-newt-focus-ring`,
-`text-newt-text-primary|secondary|muted|link`,
-`bg-newt-brand|brand-hover|brand-active`, `bg-newt-online|idle|dnd|offline|danger|danger-hover`,
-`rounded-full`, `font-display`, `shadow-elevation-low|high`,
-`h-newt-control-xs|sm|md`, `min-h-newt-control-xs|sm|md`,
-`ease-newt|newt-in|newt-out|newt-overlay`, `duration-instant|fast|base|slow`.
-
-Radii and the sans and mono stacks are read from the tokens, never from the
-host's Tailwind scale: `rounded-[var(--newt-radius-sm|md|lg)]` and
-`font-[family-name:var(--newt-font-sans|mono)]`. `rounded-md` and `font-sans`
-follow the app that installs the component (Nuxt UI sets `rounded-md` to 12px),
-so `packages/cli/src/registry/newt-scale.test.ts` refuses them.
+`node scripts/gen-catalog.mjs` writes the CLI's component list from the docs
+metadata and the elements' manifest.
 
 ## 1. What newt/ui is
 
-newt/ui is a **copy-into-your-project** component library (shadcn-style, not an
-npm runtime dependency). Components are plain HTML/CSS with optional vanilla JS,
-plus framework wrappers (React first). Everything is built from a single token
-file (`tokens.css`) so any component automatically matches Discord's actual
-client surfaces, colors, and motion.
+newt/ui is a set of custom elements, published as `@newtui/elements`, plus the
+plain HTML/CSS reference they are built from. Everything is built from a single
+token file (`tokens.css`) so any component matches the surfaces, colors and
+motion of the client it is inspired by.
 
 Source of truth for tokens: `packages/cli/registry/html/tokens.css`, `:root`
-block (mirrored into `apps/www/styles/globals.css` and
-`apps/vue/app/assets/css/main.css`). Never hardcode a
-color, radius, font, or shadow — reference a `--newt-*` variable. If a value you
-need doesn't exist as a token, propose adding it to `:root` rather than inlining
-a raw hex code.
+block. Never hardcode a color, radius, font, or shadow — reference a `--newt-*`
+variable. If a value you need doesn't exist as a token, propose adding it to
+`:root` rather than inlining a raw hex code.
 
 ## 2. Naming conventions
 
@@ -136,20 +113,16 @@ Every component file/section includes, in order:
 
 Every component is written with CSS logical properties, so a right-to-left tree
 needs only a `dir` attribute. Physical spellings — `margin-left`, `left:`,
-`ml-2`, `text-left` — must not appear in a component.
+`text-align: left` — must not appear in a component.
 
-| Physical                   | Logical                         |
-| -------------------------- | ------------------------------- |
-| `margin-left` / `-right`   | `margin-inline-start` / `-end`  |
-| `padding-left` / `-right`  | `padding-inline-start` / `-end` |
-| `border-left` / `-right`   | `border-inline-start` / `-end`  |
-| `left:` / `right:`         | `inset-inline-start` / `-end`   |
-| `border-top-left-radius`   | `border-start-start-radius`     |
-| `text-align: left`         | `text-align: start`             |
-| `ml/mr/pl/pr-*`            | `ms/me/ps/pe-*`                 |
-| `left-*` / `right-*`       | `start-*` / `end-*`             |
-| `rounded-l                 | r                               | tl  | tr  | bl  | br-*` | `rounded-s | e   | ss  | se  | es  | ee-*` |
-| `text-left` / `text-right` | `text-start` / `text-end`       |
+| Physical                  | Logical                         |
+| ------------------------- | ------------------------------- |
+| `margin-left` / `-right`  | `margin-inline-start` / `-end`  |
+| `padding-left` / `-right` | `padding-inline-start` / `-end` |
+| `border-left` / `-right`  | `border-inline-start` / `-end`  |
+| `left:` / `right:`        | `inset-inline-start` / `-end`   |
+| `border-top-left-radius`  | `border-start-start-radius`     |
+| `text-align: left`        | `text-align: start`             |
 
 The sign of a sideways transform is the one thing CSS cannot express logically,
 so `tokens.css` carries `--newt-dir` (`1`, and `-1` under `[dir="rtl"]`):
@@ -158,15 +131,15 @@ so `tokens.css` carries `--newt-dir` (`1`, and `-1` under `[dir="rtl"]`):
 transform: translateX(calc(var(--newt-dir) * 16px));
 ```
 
-Directional glyphs mirror with `rtl:-scale-x-100`; a clock or a checkmark does
-not. `newtui migrate rtl` converts components installed before this change.
+Directional glyphs mirror under `[dir="rtl"]`; a clock or a checkmark does
+not.
 
 ## 6. Motion rules
 
 Components may use transitions and animations. Every duration comes from a
 `--newt-duration-*` token and every timing function from a `--newt-ease-*`
 token. Every transition and animation stops under
-`@media (prefers-reduced-motion: reduce)` (`motion-reduce:` in React and Vue).
+`@media (prefers-reduced-motion: reduce)`.
 
 - Use only the `--newt-duration-*` and `--newt-ease-*` tokens in `transition`,
   `animation`, and `@keyframes` timing. Turn each one off under
@@ -322,29 +295,14 @@ the component count shown in the page header manifest and sidebar footer.
 
 **Step 7 — Verify against the checklist in §5** before committing.
 
-## 9. Framework wrappers
+## 9. Custom elements (`packages/elements`)
 
-When porting a component to React/Vue/etc.:
-
-- Keep the same class names — don't translate to CSS-in-JS or Tailwind unless
-  explicitly asked. The point of newt/ui is that the CSS file is portable.
-- Props should map to modifier classes (e.g. `variant="danger"` →
-  `newt-btn--danger`), not introduce new visual logic.
-- Default exports should render sensible content with no required props, per
-  general artifact conventions — but document required props clearly in a
-  comment block at the top of the file.
-
-## 9b. Custom Elements (spike, `packages/elements`)
-
-`packages/elements` is a private spike for rebuilding newt/ui as Custom Elements
-(issue #140). Nothing consumes it and it is not released; the React, Vue and
-HTML forms stay the source of truth. If you touch it, the conventions so far
-(see `packages/elements/FINDINGS.md` for the reasoning and what is unproven):
+See `packages/elements/FINDINGS.md` for the reasoning behind these.
 
 - One element per file in `src/`, one build entry per element, tag `newt-<name>`
   (`newt-select-menu`), registered with `define()` so a double import is safe.
 - Extend `NewtElement` (a `LitElement`), or `NewtFormElement` for a form
-  control. Put the registry's own
+  control. Put the reference's own
   `packages/cli/registry/html/components/<name>.css` (imported with `?raw`) in
   `static styles` through `sheet()`, and render the same `.newt-*` classes. Do
   not fork the CSS.
@@ -379,8 +337,7 @@ HTML forms stay the source of truth. If you touch it, the conventions so far
   "Discord-styled" in all docs, READMEs, and marketing copy.
 - Don't ship example/placeholder content (avatars, server names, usernames)
   that impersonates real Discord servers, bots, or users.
-- Don't add a dependency to ship a component that can be done in plain
-  CSS/JS — keep the "copy-paste, zero install" promise shadcn-style libraries
-  are valued for.
+- Don't add a runtime dependency to `@newtui/elements` for something plain
+  CSS or a few lines of code can do: Lit is the only one.
 - Don't skip the docs preview — an undocumented component doesn't exist as far
   as newt/ui's users (or other agents) are concerned.

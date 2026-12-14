@@ -1,6 +1,6 @@
 /**
- * Writes `content/docs/components/<name>.mdx` for every registry item that has
- * a demo. A page is its meta description, the live demo, the install lines and
+ * Writes `content/docs/components/<name>.mdx` for every `meta/<name>.json`
+ * that has a demo. A page is its meta description, the live demo, the install lines and
  * the API read from the manifest; the accessibility notes live here. Existing
  * pages are left alone unless `--force` is passed.
  */
@@ -9,7 +9,7 @@ import { dirname, join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..")
-const metaDir = resolve(root, "../www/registry/meta")
+const metaDir = join(root, "meta")
 const outDir = join(root, "content/docs/components")
 const force = process.argv.includes("--force")
 
@@ -76,7 +76,7 @@ title: ${yaml(meta.title)}
 description: ${yaml(meta.description)}
 ---
 
-<ComponentPreview name="${meta.name}"${meta.type === "registry:block" ? ' size="full"' : ""} />
+<ComponentPreview name="${meta.name}"${meta.type === "block" ? ' size="full"' : ""} />
 
 ## Installation
 

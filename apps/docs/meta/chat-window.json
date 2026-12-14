@@ -1,0 +1,7 @@
+{
+  "name": "chat-window",
+  "type": "block",
+  "title": "Chat window",
+  "description": "A whole channel view: header, scrolling message list and composer, composed from the elements.",
+  "categories": ["chat"]
+}

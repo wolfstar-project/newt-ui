@@ -1,8 +1,7 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  // Matches the wolfstar-project convention: the registry ships intentionally
-  // unused public exports (every component is a copy-paste target), so export
-  // level reporting is off and only files/dependencies are enforced.
+  // Matches the wolfstar-project convention: published packages ship exports
+  // nothing in the repository imports, so export level reporting is off and only files/dependencies are enforced.
   "rules": {
     "exports": "off",
     "types": "off",
@@ -25,9 +24,6 @@
         "pages/**/*.astro",
         "scripts/*.mjs",
         "src/components/**/*.{ts,tsx,vue,astro}",
-        // Registry demos are copied in with their imports intact, so this file
-        // is reached from outside the workspace knip walks.
-        "src/lib/utils.ts",
       ],
       // `theme.css` is not listed: Blume splices it into the Tailwind entry it
       // generates, and it imports nothing knip could trace.
@@ -37,36 +33,6 @@
         "scripts/**/*.mjs",
         "*.ts",
       ],
-    },
-    "apps/www": {
-      "entry": [
-        "app/**/*.{ts,tsx}",
-        "registry/index.ts",
-        "registry/bases/newt/**/*.{ts,tsx}",
-        "scripts/build-registry.mts",
-      ],
-      "project": ["**/*.{ts,tsx}"],
-      "ignore": ["__registry__/**"],
-    },
-    "apps/vue": {
-      "entry": [
-        "app/app.vue",
-        "registry/index.ts",
-        "registry/bases/newt/**/*.{ts,vue}",
-        // Nuxt auto-imports this directory; nothing imports it explicitly.
-        "app/utils/**/*.ts",
-        // A registry source: `build-registry.mts` reads it by path to publish
-        // the `nuxt-ui-theme` item, so nothing in the app imports it.
-        "app/lib/nuxt-ui.ts",
-        "scripts/build-registry.mts",
-      ],
-      "project": [
-        "app/**/*.{ts,vue}",
-        "registry/**/*.{ts,vue}",
-        "nuxt.config.ts",
-      ],
-      "ignore": ["__registry__/**"],
-      "ignoreDependencies": ["vue-router"],
     },
     "packages/cli": {
       "entry": ["src/index.ts", "cli/index.js"],
@@ -95,25 +61,19 @@
       "project": ["src/**/*.ts"],
     },
     "packages/module": {
-      "entry": ["src/module.ts"],
+      // The runtime files are loaded by path, by the module or a consumer.
+      "entry": ["src/module.ts", "src/runtime/*.ts"],
       "project": ["src/**/*.ts"],
-      // `@nuxt/schema` only shows up in the generated `dist/module.d.mts`, which
-      // knip does not scan; `nuxt` is a dev-time peer of the module builder.
-      "ignoreDependencies": ["@nuxt/schema", "nuxt"],
     },
     "templates/next-template": {
-      "entry": ["app/**/*.{ts,tsx}", "lib/utils.ts"],
+      "entry": ["app/**/*.{ts,tsx}"],
       "project": ["**/*.{ts,tsx}"],
-      "ignoreDependencies": ["class-variance-authority", "lucide-react"],
     },
     "templates/nuxt-template": {
-      "entry": ["app/pages/**/*.vue", "app/lib/utils.ts", "app/app.vue"],
+      "entry": ["app/pages/**/*.vue"],
       "project": ["app/**/*.{ts,vue}", "nuxt.config.ts"],
-      "ignoreDependencies": [
-        "class-variance-authority",
-        "lucide-vue-next",
-        "vue",
-      ],
+      // Loaded by name through `modules` and the templates' tags.
+      "ignoreDependencies": ["@newtui/elements", "vue"],
     },
   },
 }

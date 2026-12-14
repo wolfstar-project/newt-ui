@@ -7,14 +7,11 @@ import mri from "mri"
 
 import { add } from "./commands/add.js"
 import { apply } from "./commands/apply.js"
-import { diff } from "./commands/diff.js"
 import { info } from "./commands/info.js"
 import { init } from "./commands/init.js"
 import { list } from "./commands/list.js"
 import { migrate } from "./commands/migrate.js"
 import { preset } from "./commands/preset.js"
-import { search } from "./commands/search.js"
-import { tokens } from "./commands/tokens.js"
 import { view } from "./commands/view.js"
 import { MCP_CLIENTS, mcpInit } from "./mcp/init.js"
 import { handleError, highlighter, logger } from "./utils/logger.js"
@@ -25,12 +22,12 @@ import {
   flagString,
   isBundlerName,
   isCommandName,
-  isFrameworkName,
   isPresetTemplateFlag,
+  isProjectFramework,
   STRING_FLAGS,
   type BundlerName,
   type Flags,
-  type FrameworkName,
+  type ProjectFramework,
 } from "./utils/options.js"
 
 process.on("SIGINT", () => process.exit(0))
@@ -88,83 +85,65 @@ function printHelp(): void {
   const { version } = getPackageInfo()
   console.log(`
   ${highlighter.bold("newtui")} ${highlighter.dim(`v${version}`)}
-  Add Discord-inspired newt/ui components to your React, Vue or Nuxt project.
+  Set up Discord-inspired newt/ui custom elements in any project.
 
   ${highlighter.bold("Usage")}
     $ newtui <command> [options]
 
   ${highlighter.bold("Commands")}
-    init                     initialize your project and install dependencies
-    add [components...]      add components to your project; @registry/item
-                             installs from a third-party registry
-    list                     list available components in the registry
-    search [query]           search the registry by name or description
-    view <components...>     print a component's source without installing it
-    diff <component>         check an installed component against the registry
-    tokens [components...]   add the theme names your stylesheet is missing
-    info                     print what this project is and what it has installed
-    mcp                      run the MCP server over stdio
-    mcp init                 write the MCP config for an editor (--client)
-    migrate rtl              rewrite installed components to logical properties
-    migrate elements         rewrite uses of ported components to <newt-*>
-                             (experimental; @newtui/elements is not published)
+    init                     install @newtui/elements and import the tokens
+    add [components...]      print the imports for components, installing the
+                             package if it is missing
+    list                     list the components
+    search [query]           search them by name or description
+    view <components...>     print a component's example markup and API
+    info                     print how this project is set up
+    migrate elements         rewrite uses of copied React or Vue components
+                             to <newt-*> elements
+    migrate rtl              rewrite copied components to logical properties
     apply                    apply a newt/create preset to this project
     preset decode <code>     read a preset code; also encode and css
+    mcp                      run the MCP server over stdio
+    mcp init                 write the MCP config for an editor (--client)
 
   ${highlighter.bold("Options")}
     -c, --cwd <dir>          working directory (default: current directory)
-    -r, --registry <url>     registry base url (overrides NEWT_REGISTRY_URL)
-    -y, --yes                skip confirmation prompts
-    -d, --defaults           use the default configuration (init)
-    -f, --framework <name>   the framework to use: react or vue (init, list)
+    -y, --yes                skip prompts (init)
+    -d, --defaults           the same as --yes
+    -f, --framework <name>   react, vue, svelte or html (init)
     -b, --bundler <name>     the Vue build tool: nuxt or vite (init)
         --template <name>    create the project first (init): next,
                              vite-react, vite-vue, nuxt
         --preset <code>      a newt/create code, nt1.… (init, apply)
-        --css <path>         path to your global css file (init)
-        --dark-selector <s>  where dark tokens go: class, data-theme, media
-                             or a selector (init; default class)
-        --skip-install       skip installing dependencies (init, add)
-    -o, --overwrite          overwrite existing files (add)
-    -a, --all                add every available component (add)
-    -p, --path <path>        the path to add the component to (add)
-    -t, --type <type>        filter by registry item type (list, search)
+        --css <path>         your global stylesheet (init, apply)
+        --skip-install       do not run the package manager (init, add)
+    -a, --all                every component (add)
+    -t, --type <type>        component, block or all (list, search)
         --json               output as JSON (list, search, view, info)
-        --dry-run            report what would change, write nothing
-                             (migrate, tokens)
+        --dry-run            write nothing (migrate, apply)
         --client <name>      the editor to configure (mcp init):
                              ${MCP_CLIENTS.join(", ")}
-        --legacy             use the legacy HTML/CSS CLI (same as newtui-html)
+        --legacy             copy plain HTML and CSS (same as newtui-html)
     -h, --help               display this message
     -v, --version            display the version number
 
   ${highlighter.bold("Examples")}
-    $ newtui init --defaults
+    $ newtui init --yes
     $ newtui add button avatar
-    $ newtui list --framework vue
-    $ newtui diff button
-    $ newtui tokens --dry-run
+    $ newtui view modal
     $ newtui search presence --json
-    $ newtui info --json
-    $ newtui mcp init --client claude
-    $ newtui migrate rtl --dry-run
     $ newtui migrate elements --dry-run
-    $ newtui init --template next --preset nt1.eyJ2IjoxLCJ0Ijoi…
-    $ newtui apply --preset nt1.eyJ2IjoxLCJ0Ijoi…
+    $ newtui mcp init --client claude
 `)
 }
 
 /** What `--framework` and `--bundler` resolved to for this run. */
 interface FrameworkFlags {
-  framework?: FrameworkName
+  framework?: ProjectFramework
   bundler?: BundlerName
 }
 
-/**
- * `--framework` used to name the Vue build tool (`nuxt`/`vite`). It now names
- * the UI framework, so those two values are forwarded to `--bundler` instead
- * of being rejected.
- */
+/** `--framework nuxt|vite` once named the Vue build tool; it still works. */
 function readFrameworkFlags(args: Flags): FrameworkFlags {
   const rawFramework = flagString(args.framework)
   const rawBundler = flagString(args.bundler)
@@ -174,11 +153,8 @@ function readFrameworkFlags(args: Flags): FrameworkFlags {
       `Unknown bundler "${rawBundler}". Expected "nuxt" or "vite".`
     )
   }
-
-  if (rawFramework === undefined) {
-    return { bundler: rawBundler }
-  }
-  if (isFrameworkName(rawFramework)) {
+  if (rawFramework === undefined) return { bundler: rawBundler }
+  if (isProjectFramework(rawFramework)) {
     return { framework: rawFramework, bundler: rawBundler }
   }
   if (isBundlerName(rawFramework)) {
@@ -188,7 +164,7 @@ function readFrameworkFlags(args: Flags): FrameworkFlags {
     return { framework: "vue", bundler: rawBundler ?? rawFramework }
   }
   throw new Error(
-    `Unknown framework "${rawFramework}". Expected "react" or "vue".`
+    `Unknown framework "${rawFramework}". Expected react, vue, svelte or html.`
   )
 }
 
@@ -222,9 +198,8 @@ async function main(): Promise<void> {
   }
 
   const cwd = flagString(args.cwd) ?? process.cwd()
-  const registry = flagString(args.registry)
-  const yes = flagBoolean(args.yes)
   const skipInstall = flagBoolean(args["skip-install"])
+  const json = flagBoolean(args.json)
 
   switch (command) {
     case "init": {
@@ -238,14 +213,13 @@ async function main(): Promise<void> {
       }
       await init({
         cwd,
-        yes,
+        yes: flagBoolean(args.yes),
         defaults: flagBoolean(args.defaults),
         skipInstall,
         css: flagString(args.css),
         darkSelector: flagString(args["dark-selector"]),
         framework,
         bundler,
-        registry,
         template,
         preset: flagString(args.preset),
       })
@@ -256,74 +230,32 @@ async function main(): Promise<void> {
         cwd,
         preset: flagString(args.preset),
         dryRun: flagBoolean(args["dry-run"]),
+        css: flagString(args.css),
+        darkSelector: flagString(args["dark-selector"]),
       })
       break
     case "preset":
-      await preset({
-        action: rest[0],
-        value: rest[1],
-        json: flagBoolean(args.json),
-      })
+      await preset({ action: rest[0], value: rest[1], json })
       break
     case "add":
       await add({
         components: rest,
         cwd,
-        registry,
-        yes,
-        overwrite: flagBoolean(args.overwrite),
         all: flagBoolean(args.all),
-        path: flagString(args.path),
         skipInstall,
       })
       break
-    case "list": {
-      const { framework } = readFrameworkFlags(args)
-      await list({
-        cwd,
-        registry,
-        framework,
-        type: flagString(args.type),
-        json: flagBoolean(args.json),
-      })
+    case "list":
+      await list({ type: flagString(args.type), json })
       break
-    }
-    case "search": {
-      const { framework } = readFrameworkFlags(args)
-      await search({
-        query: rest[0],
-        cwd,
-        registry,
-        framework,
-        type: flagString(args.type),
-        json: flagBoolean(args.json),
-      })
+    case "search":
+      await list({ query: rest[0], type: flagString(args.type), json })
       break
-    }
-    case "view": {
-      const { framework } = readFrameworkFlags(args)
-      await view({
-        components: rest,
-        cwd,
-        registry,
-        framework,
-        json: flagBoolean(args.json),
-      })
-      break
-    }
-    case "diff":
-      await diff({ component: rest[0], cwd, registry })
-      break
-    case "tokens":
-      await tokens({
-        components: rest,
-        cwd,
-        registry,
-        dryRun: flagBoolean(args["dry-run"]),
-      })
+    case "view":
+      await view({ components: rest, json })
       break
     case "info":
-      await info({ cwd, registry, json: flagBoolean(args.json) })
+      await info({ cwd, json })
       break
     case "migrate":
       await migrate({

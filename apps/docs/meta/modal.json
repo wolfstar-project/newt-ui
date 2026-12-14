@@ -1,0 +1,5 @@
+{
+  "name": "modal",
+  "title": "Modal",
+  "description": "A Discord-inspired centred dialog in three sizes, with a fixed header and footer around a body that scrolls, that closes on Escape, an overlay press or an explicit close control."
+}

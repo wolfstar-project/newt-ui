@@ -1,0 +1,5 @@
+{
+  "name": "drawer",
+  "title": "Drawer",
+  "description": "A modal panel that slides against an edge of the screen and closes on Escape, overlay click or an explicit close control."
+}

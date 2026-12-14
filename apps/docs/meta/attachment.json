@@ -1,0 +1,5 @@
+{
+  "name": "attachment",
+  "title": "Attachment Card",
+  "description": "File card showing a type icon, file name, size and a download action."
+}

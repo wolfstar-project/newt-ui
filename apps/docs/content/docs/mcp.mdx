@@ -1,15 +1,15 @@
 ---
 title: "MCP server"
-description: "Give your editor's agent the registry: what exists, what it looks like, and the command that installs it."
+description: "Give your editor's agent the catalog: what exists, what it looks like, and the command that sets it up."
 ---
 
 `newtui mcp` is a [Model Context Protocol](https://modelcontextprotocol.io)
-server over the same registry the CLI installs from. With it configured, an
-agent stops guessing component names and prop signatures: it lists what exists,
-reads the source, and asks for the install command.
+server over the same catalog the CLI answers from. With it configured, an
+agent stops guessing element names and attributes: it lists what exists, reads
+the API, and asks for the command.
 
 The tool names deliberately match shadcn's, so an agent that already knows how
-to shop in one registry needs no new vocabulary for this one.
+to shop in a registry needs no new vocabulary for this one.
 
 ## Quick start [#quick-start]
 
@@ -67,16 +67,16 @@ Then ask for something:
 
 ## What it exposes [#tools]
 
-| Tool                                | What it answers                                                                   |
-| ----------------------------------- | --------------------------------------------------------------------------------- |
-| `get_project_registries`            | This project: framework, aliases, Tailwind major, registry, installed components. |
-| `list_items_in_registries`          | Every item, with title and description.                                           |
-| `search_items_in_registries`        | Items matching a query, so a name is never guessed.                               |
-| `view_items_in_registries`          | The full source of an item, without installing it.                                |
-| `get_item_examples_from_registries` | A component's demos — the shortest correct usage.                                 |
-| `get_add_command_for_items`         | The install command, using the package manager this project already uses.         |
-| `get_audit_checklist`               | The rules a newt/ui change is reviewed against.                                   |
-| `get_design_tokens`                 | Every `--newt-*` token and its value, dark or light.                              |
+| Tool                                | What it answers                                                     |
+| ----------------------------------- | ------------------------------------------------------------------- |
+| `get_project_registries`            | This project: framework, the installed package, tokens, old copies. |
+| `list_items_in_registries`          | Every component and block, with title, description and tags.        |
+| `search_items_in_registries`        | Items matching a query, so a name is never guessed.                 |
+| `view_items_in_registries`          | Attributes, events, slots, CSS parts and example markup.            |
+| `get_item_examples_from_registries` | A component's example markup.                                       |
+| `get_add_command_for_items`         | The command, using the package manager this project already uses.   |
+| `get_audit_checklist`               | The rules a newt/ui change is reviewed against.                     |
+| `get_design_tokens`                 | Every `--newt-*` token and its value, dark or light.                |
 
 Two prompts come with it: `install-component`, which walks the search → view →
 install path, and `build-with-newt`, which composes an interface and then checks
@@ -110,16 +110,9 @@ command = "npx"
 args = ["newtui@latest", "mcp"]
 ```
 
-## Another registry [#registries]
-
-The server answers from the registry the project's
-[`components.json`](/docs/components-json) names, so pointing that at
-[a registry of your own](/docs/registry) points the agent at it too — the tools
-need no separate configuration.
-
 ## The docs server [#docs-server]
 
-`newtui mcp` knows the registry; `@newtui/mcp` knows the documentation —
+`newtui mcp` knows the catalog; `@newtui/mcp` knows the documentation —
 installation per framework, theming, the token reference, the accessibility
 notes on every component page. It reads what this site already publishes for
 agents (`llms.txt`, `llms-full.txt` and the `.md` twin of every page), so the
@@ -151,8 +144,5 @@ search is not available because the dev server does not serve `llms-full.txt`.
 config at startup. Then run `npx newtui@latest mcp` in a terminal — it should
 sit waiting on stdin rather than exiting.
 
-**Tools answer but the project looks empty.** `get_project_registries` needs a
-`components.json`. Run `newtui init` first.
-
-**The registry cannot be reached.** The tools fetch over HTTPS at call time. On
-a restricted network, set `NEWT_REGISTRY_URL` to a mirror you can reach.
+**The answers look out of date.** The catalog ships inside the CLI, so run
+`newtui@latest`.

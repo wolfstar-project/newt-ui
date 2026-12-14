@@ -25,18 +25,12 @@
 - name: "apps:docs"
   color: "c5def5"
   description: Changes to the documentation site
-- name: "apps:www"
-  color: "c5def5"
-  description: Changes to the React registry
-- name: "apps:vue"
-  color: "c5def5"
-  description: Changes to the Vue registry
 - name: "packages:cli"
   color: "bfd4f2"
   description: Changes to the newtui CLI
 - name: "packages:elements"
   color: "bfd4f2"
-  description: Changes to the @newtui/elements Custom Elements spike
+  description: Changes to the @newtui/elements package
 - name: "packages:react-types"
   color: "bfd4f2"
   description: Changes to the @newtui/react-types package

@@ -7,46 +7,44 @@ opening a pull request.
 
 ```
 apps
-├── docs           # Shared documentation site (Blume)
-├── www            # React registry builder (Next.js, shadcn-ui layout)
-└── vue            # Vue registry builder (Nuxt, shadcn-vue layout)
+└── docs           # Documentation site (Blume)
 packages
-├── cli            # `newtui` CLI (React + Vue) + HTML/CSS registry sources
-└── module         # Nuxt module
+├── elements       # `@newtui/elements`, the custom elements
+├── *-types        # Generated prop types (React, Vue, Svelte)
+├── cli            # `newtui` CLI + HTML/CSS reference
+├── module         # Nuxt module
+└── mcp            # MCP server for the documentation
 templates
 ├── next-template
 └── nuxt-template
 ```
 
-| Path                           | Description                                                    |
-| ------------------------------ | -------------------------------------------------------------- |
-| `apps/docs/content/docs`       | Shared React/Vue documentation (MDX)                           |
-| `apps/www/registry/bases/newt` | React components, blocks, and examples                         |
-| `apps/www/registry/meta`       | Metadata driving both generated framework registries           |
-| `apps/vue/registry/bases/newt` | Vue components, blocks, and examples                           |
-| `packages/cli/src`             | Published multi-framework CLI implementation                   |
-| `packages/cli/registry/html`   | Original HTML/CSS sources and `tokens.css`                     |
-| `packages/elements`            | Private spike: Custom Elements (#140), not published           |
-| `packages/*-types`             | Private: generated types for the elements (React, Vue, Svelte) |
+| Path                         | Description                                  |
+| ---------------------------- | -------------------------------------------- |
+| `packages/elements/src`      | The elements                                 |
+| `packages/cli/registry/html` | HTML/CSS visual reference and `tokens.css`   |
+| `packages/cli/src`           | The published CLI                            |
+| `apps/docs/content/docs`     | Documentation (MDX)                          |
+| `apps/docs/demos`            | One HTML example per component and block     |
+| `apps/docs/meta`             | Title, description and category of each page |
 
 ## Development
 
 ```bash
 pnpm install
-pnpm dev            # all apps
-pnpm --filter www dev
-pnpm --filter vue-www dev
+pnpm dev
+pnpm --filter docs dev
 ```
 
 ## Adding a component
 
-1. Add the React component to `apps/www/registry/bases/newt/ui/<name>.tsx` and
-   add its metadata in `apps/www/registry/meta/<name>.json`.
-2. Add an example to `apps/www/registry/bases/newt/examples/<name>-demo.tsx`.
-3. Repeat for Vue in `apps/vue/registry/bases/newt/ui/<name>/` and
-   `apps/vue/registry/bases/newt/examples/<Pascal>Demo.vue`.
-4. Add the shared docs page in `apps/docs/content/docs/components/<name>.mdx`.
-5. Run `node scripts/gen-registry.mjs && pnpm registry:build`.
+1. Write the visual reference in
+   `packages/cli/registry/html/components/<name>.{css,html}`.
+2. Add the element in `packages/elements/src/<name>.ts`, export it from
+   `src/index.ts`, and add a test.
+3. Run `pnpm --filter @newtui/elements gen` for the manifest and the types.
+4. Add `apps/docs/meta/<name>.json` and `apps/docs/demos/<name>.html`.
+5. Run `pnpm --filter docs docs:gen` and `node scripts/gen-catalog.mjs`.
 6. Add a changeset: `pnpm changeset`.
 
 Read `AGENT_GUIDE.md` for design-token and naming conventions.
@@ -54,7 +52,7 @@ Read `AGENT_GUIDE.md` for design-token and naming conventions.
 ## Commit convention
 
 We use [Conventional Commits](https://www.conventionalcommits.org/):
-`feat(www): add voice-channel component`, `fix(cli): resolve registry path`.
+`feat(elements): add voice-channel`, `fix(cli): keep the stylesheet`.
 
 ## AI-assisted contributions
 

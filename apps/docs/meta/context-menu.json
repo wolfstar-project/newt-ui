@@ -1,0 +1,6 @@
+{
+  "name": "context-menu",
+  "title": "Context Menu",
+  "description": "A menu that opens on a right click, with items, keyboard shortcuts, separators and a danger variant.",
+  "entries": ["context-menu", "menu-item"]
+}

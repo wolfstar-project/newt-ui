@@ -18,17 +18,9 @@ export const SITE = {
   github: "https://github.com/wolfstar-project/newt-ui",
   disclaimer:
     "https://github.com/wolfstar-project/newt-ui/blob/main/DISCLAIMER.md",
-  // One CLI for both frameworks; it detects React or Vue during `init`.
   cli: "npx newtui@latest",
   nuxtModule: "@newtui/nuxt",
   url: "https://newtui.dev",
-  registryUrl: "https://newtui.dev/r",
-  vueRegistryUrl: "https://newtui.dev/vue/r",
-  // The default `components.json` aliases; pages quote them when explaining
-  // what an installed file imports.
-  utilsAlias: "@/lib/utils",
-  uiAlias: "@/components/ui",
-  componentsAlias: "@/components",
   /*
    * Header links. A route lands here once it exists, so `main` never links to
    * a page a later phase still owes. The token reference sits in the sidebar's

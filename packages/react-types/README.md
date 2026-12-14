@@ -1,6 +1,11 @@
 # @newtui/react-types
 
-Private, unpublished: types for the newt/ui Custom Elements ([#140](https://github.com/wolfstar-project/newt-ui/issues/140)) in React JSX. No runtime code.
+Types for the `@newtui/elements` custom elements in React JSX. No runtime code.
+
+```bash
+npm install @newtui/elements
+npm install -D @newtui/react-types
+```
 
 ```ts
 import "@newtui/react-types"

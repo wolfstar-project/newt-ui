@@ -10,20 +10,18 @@ to check.
 
 ## What newt/ui is [#what]
 
-A copy-into-your-project library, not an npm runtime dependency. Components are
-plain HTML and CSS with optional vanilla JavaScript, plus thin framework
-wrappers. Everything is built from one token file, so any component matches the
+A set of custom elements, built from one token file, so any element matches the
 surfaces, colours and shapes of the client it is inspired by.
 
-Three forms, one source of truth:
+Two forms, one visual reference:
 
 | Form                       | Where it lives                                               |
 | -------------------------- | ------------------------------------------------------------ |
 | HTML/CSS — the visual spec | `packages/cli/registry/html/components/<name>.{css,html,js}` |
-| React                      | `apps/www/registry/bases/newt/ui/<name>.tsx`                 |
-| Vue                        | `apps/vue/registry/bases/newt/ui/<name>/`                    |
+| Custom elements            | `packages/elements/src/<name>.ts`                            |
 
-When the React or Vue version disagrees with the HTML, the HTML is right.
+The elements import the HTML flavour's stylesheets. When the two disagree, the
+HTML is right.
 
 ## Naming [#naming]
 
@@ -69,17 +67,16 @@ In order:
 2. **Styles** — scoped under the `.newt-<name>` root class, reading only
    `--newt-*` tokens.
 3. **Behaviour**, if any — vanilla JavaScript attached through `data-newt-*`
-   attributes, never inline handlers. The framework wrappers are a thin layer
-   over the same behaviour.
+   attributes, never inline handlers. The element carries the same behaviour.
 4. **States** — hover, `focus-visible`, active, disabled, and every semantic
    state the component has, all styled. A state with no resting appearance does
    not exist.
 
 ## Logical properties only [#logical]
 
-No component contains `margin-left`, `left:`, `ml-2` or `text-left`. Every
+No component contains `margin-left`, `left:` or `text-align: left`. Every
 inline direction is logical — `margin-inline-start`, `inset-inline-start`,
-`ms-2`, `text-start` — so a right-to-left tree needs a `dir` attribute and
+`text-align: start` — so a right-to-left tree needs a `dir` attribute and
 nothing else.
 
 The one thing CSS cannot express logically is the sign of a sideways transform,
@@ -90,16 +87,15 @@ so `tokens.css` carries `--newt-dir`, which is `1` normally and `-1` under
 transform: translateX(calc(var(--newt-dir) * 16px));
 ```
 
-Directional glyphs — a reply arrow, a chevron, a send icon — mirror with
-`rtl:-scale-x-100`. A clock or a checkmark does not. See [RTL](/docs/rtl).
+Directional glyphs — a reply arrow, a chevron, a send icon — mirror under
+`[dir="rtl"]`. A clock or a checkmark does not. See [RTL](/docs/rtl).
 
 ## Motion [#motion]
 
 Components may move, within two rules. Every duration comes from a
 `--newt-duration-*` token and every timing function from a `--newt-ease-*`
 token. Every transition and animation stops when the system asks for reduced
-motion: `@media (prefers-reduced-motion: reduce)` in CSS, `motion-reduce:` in
-React and Vue.
+motion: `@media (prefers-reduced-motion: reduce)`.
 
 - Motion never carries the state alone. Hover, active and focus are
   distinguishable by their resting appearance: a filled background, a border,
@@ -115,11 +111,11 @@ React and Vue.
 
 ## Composition [#composition]
 
-Compose the parts that exist rather than writing a new component in the library's
-style. A message row is `MessageGroup` with an `Avatar`, a `RoleTag` and a
-`Reaction`; a settings panel is `Card` with `Field`s. Something genuinely missing
-is worth an issue, not a local reimplementation that shares none of the
-structure.
+Compose the elements that exist rather than writing a new component in the
+library's style. A message row is `newt-message-group` with a role tag and
+reactions; a settings panel is `newt-card` with form controls. Something
+genuinely missing is worth an issue, not a local reimplementation that shares
+none of the structure.
 
 See [Accessibility](/docs/accessibility) for the checklist every component has to
 pass, and [Trademark](/docs/trademark) for what the copy and the assets may say.

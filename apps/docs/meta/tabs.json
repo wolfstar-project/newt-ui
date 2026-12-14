@@ -1,0 +1,5 @@
+{
+  "name": "tabs",
+  "title": "Tabs",
+  "description": "Discord-inspired tabs that switch between panels, with a line variant that underlines the active tab and a pill variant that fills it."
+}

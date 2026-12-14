@@ -1,0 +1,6240 @@
+{
+  "components": [
+    {
+      "name": "button",
+      "type": "component",
+      "title": "Button",
+      "description": "Displays a Discord-styled button with brand, secondary, success, danger, link and icon variants, five sizes, a loading state and a full-width option.",
+      "category": "actions",
+      "entries": [
+        "button"
+      ],
+      "elements": [
+        {
+          "tag": "newt-button",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "full",
+              "type": "boolean"
+            },
+            {
+              "name": "href",
+              "type": "string"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "loading",
+              "type": "boolean"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "rel",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "size",
+              "type": "\"xs\" | \"sm\" | \"md\" | \"message\" | \"lg\" | \"icon\""
+            },
+            {
+              "name": "target",
+              "type": "string"
+            },
+            {
+              "name": "type",
+              "type": "\"button\" | \"submit\" | \"reset\""
+            },
+            {
+              "name": "variant",
+              "type": "\"primary\" | \"secondary\" | \"success\" | \"danger\" | \"link\""
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "button"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px\">\n  <newt-button>Create channel</newt-button>\n  <newt-button variant=\"secondary\">Cancel</newt-button>\n  <newt-button variant=\"success\">Accept</newt-button>\n  <newt-button variant=\"danger\">Delete</newt-button>\n  <newt-button variant=\"link\">Learn more</newt-button>\n</div>\n<div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px\">\n  <newt-button size=\"xs\">Extra small</newt-button>\n  <newt-button size=\"sm\">Small</newt-button>\n  <newt-button>Medium</newt-button>\n  <newt-button size=\"lg\">Large</newt-button>\n  <newt-button loading>Saving</newt-button>\n  <newt-button disabled>Disabled</newt-button>\n  <newt-button size=\"message\" variant=\"secondary\">Message</newt-button>\n  <newt-button size=\"icon\" variant=\"secondary\" label=\"Settings\">⚙</newt-button>\n  <newt-button href=\"/docs\" variant=\"link\">As a link</newt-button>\n</div>"
+    },
+    {
+      "name": "dropdown",
+      "type": "component",
+      "title": "Dropdown Menu",
+      "description": "A menu that opens from a button, with icon, label and description items that highlight in brand color.",
+      "category": "actions",
+      "entries": [
+        "dropdown",
+        "menu-item"
+      ],
+      "elements": [
+        {
+          "tag": "newt-dropdown",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "open",
+              "type": "boolean"
+            }
+          ],
+          "events": [
+            "toggle",
+            "select"
+          ],
+          "slots": [
+            "",
+            "trigger"
+          ],
+          "parts": [
+            "menu"
+          ]
+        },
+        {
+          "tag": "newt-menu-item",
+          "attributes": [
+            {
+              "name": "danger",
+              "type": "boolean"
+            },
+            {
+              "name": "description",
+              "type": "string"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "shortcut",
+              "type": "string"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "icon"
+          ],
+          "parts": [
+            "item"
+          ]
+        },
+        {
+          "tag": "newt-menu-separator",
+          "attributes": [],
+          "events": [],
+          "slots": [],
+          "parts": []
+        }
+      ],
+      "example": "<newt-dropdown label=\"Channel actions\">\n  <newt-button slot=\"trigger\" variant=\"secondary\">Actions</newt-button>\n  <newt-menu-item value=\"edit\" shortcut=\"E\">Edit channel</newt-menu-item>\n  <newt-menu-item value=\"mute\" description=\"Until you turn it back on\"\n    >Mute</newt-menu-item\n  >\n  <newt-menu-separator></newt-menu-separator>\n  <newt-menu-item value=\"delete\" danger>Delete channel</newt-menu-item>\n</newt-dropdown>"
+    },
+    {
+      "name": "context-menu",
+      "type": "component",
+      "title": "Context Menu",
+      "description": "A menu that opens on a right click, with items, keyboard shortcuts, separators and a danger variant.",
+      "category": "actions",
+      "entries": [
+        "context-menu",
+        "menu-item"
+      ],
+      "elements": [
+        {
+          "tag": "newt-context-menu",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "open",
+              "type": "boolean"
+            }
+          ],
+          "events": [
+            "toggle",
+            "select"
+          ],
+          "slots": [
+            "",
+            "trigger"
+          ],
+          "parts": [
+            "menu"
+          ]
+        },
+        {
+          "tag": "newt-menu-item",
+          "attributes": [
+            {
+              "name": "danger",
+              "type": "boolean"
+            },
+            {
+              "name": "description",
+              "type": "string"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "shortcut",
+              "type": "string"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "icon"
+          ],
+          "parts": [
+            "item"
+          ]
+        },
+        {
+          "tag": "newt-menu-separator",
+          "attributes": [],
+          "events": [],
+          "slots": [],
+          "parts": []
+        }
+      ],
+      "example": "<newt-context-menu label=\"Message actions\">\n  <div\n    slot=\"trigger\"\n    tabindex=\"0\"\n    style=\"\n      padding: 32px 48px;\n      border: 1px dashed var(--newt-border-subtle);\n      border-radius: var(--newt-radius-md);\n    \"\n  >\n    Right-click here\n  </div>\n  <newt-menu-item value=\"reply\">Reply</newt-menu-item>\n  <newt-menu-item value=\"pin\">Pin message</newt-menu-item>\n  <newt-menu-separator></newt-menu-separator>\n  <newt-menu-item value=\"delete\" danger>Delete message</newt-menu-item>\n</newt-context-menu>"
+    },
+    {
+      "name": "popover",
+      "type": "component",
+      "title": "Popover",
+      "description": "A small panel anchored to the button that opens it, closed by Escape or a press outside.",
+      "category": "actions",
+      "entries": [
+        "popover"
+      ],
+      "elements": [
+        {
+          "tag": "newt-popover",
+          "attributes": [
+            {
+              "name": "align",
+              "type": "\"start\" | \"center\" | \"end\""
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "open",
+              "type": "boolean"
+            },
+            {
+              "name": "side",
+              "type": "\"bottom\" | \"top\""
+            }
+          ],
+          "events": [
+            "toggle"
+          ],
+          "slots": [
+            "",
+            "trigger"
+          ],
+          "parts": [
+            "content",
+            "root"
+          ]
+        }
+      ],
+      "example": "<newt-popover label=\"Notifications\">\n  <newt-button slot=\"trigger\" variant=\"secondary\">Notifications</newt-button>\n  <newt-checkbox name=\"mentions\" checked>Mentions only</newt-checkbox>\n</newt-popover>"
+    },
+    {
+      "name": "command-palette",
+      "type": "component",
+      "title": "Command Palette",
+      "description": "A searchable quick switcher of grouped destinations and actions, driven from the keyboard.",
+      "category": "actions",
+      "entries": [
+        "command-palette"
+      ],
+      "elements": [
+        {
+          "tag": "newt-command-palette",
+          "attributes": [
+            {
+              "name": "empty-text",
+              "type": "string"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "open",
+              "type": "boolean"
+            },
+            {
+              "name": "placeholder",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "close",
+            "select"
+          ],
+          "slots": [],
+          "parts": [
+            "dialog",
+            "footer"
+          ]
+        },
+        {
+          "tag": "newt-palette-group",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [],
+          "parts": []
+        },
+        {
+          "tag": "newt-palette-item",
+          "attributes": [
+            {
+              "name": "description",
+              "type": "string"
+            },
+            {
+              "name": "keywords",
+              "type": "string"
+            },
+            {
+              "name": "prefix-text",
+              "type": "string"
+            },
+            {
+              "name": "shortcut",
+              "type": "string"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [],
+          "parts": []
+        }
+      ],
+      "example": "<newt-button id=\"palette-open\">Open command palette</newt-button>\n<newt-command-palette\n  id=\"palette\"\n  label=\"Commands\"\n  placeholder=\"Where would you like to go?\"\n>\n  <newt-palette-group label=\"Channels\">\n    <newt-palette-item value=\"general\" prefix-text=\"#\"\n      >general</newt-palette-item\n    >\n    <newt-palette-item value=\"help\" prefix-text=\"#\" description=\"Ask anything\"\n      >help</newt-palette-item\n    >\n  </newt-palette-group>\n  <newt-palette-group label=\"Actions\">\n    <newt-palette-item value=\"settings\" shortcut=\"Ctrl ,\"\n      >Open settings</newt-palette-item\n    >\n  </newt-palette-group>\n</newt-command-palette>\n<script>\n  document.getElementById(\"palette-open\").addEventListener(\"click\", () => {\n    document.getElementById(\"palette\").open = true\n  })\n</script>"
+    },
+    {
+      "name": "kbd-tag",
+      "type": "component",
+      "title": "Keyboard Shortcut Tag",
+      "description": "A small monospace tag for displaying keyboard shortcuts.",
+      "category": "actions",
+      "entries": [
+        "kbd-tag"
+      ],
+      "elements": [
+        {
+          "tag": "newt-kbd",
+          "attributes": [],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "kbd"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px\">\n  <span\n    >Press <newt-kbd>Ctrl</newt-kbd> + <newt-kbd>K</newt-kbd> to search</span\n  >\n</div>"
+    },
+    {
+      "name": "tabs",
+      "type": "component",
+      "title": "Tabs",
+      "description": "Discord-inspired tabs that switch between panels, with a line variant that underlines the active tab and a pill variant that fills it.",
+      "category": "actions",
+      "entries": [
+        "tabs"
+      ],
+      "elements": [
+        {
+          "tag": "newt-tab",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "pill",
+              "type": "boolean"
+            },
+            {
+              "name": "selected",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "tab"
+          ]
+        },
+        {
+          "tag": "newt-tab-panel",
+          "attributes": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "panel"
+          ]
+        },
+        {
+          "tag": "newt-tabs",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "pill",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "change"
+          ],
+          "slots": [
+            "panel",
+            "tab"
+          ],
+          "parts": [
+            "list"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(420px, 100%)\">\n  <newt-tabs label=\"Server settings\" value=\"overview\">\n    <newt-tab value=\"overview\">Overview</newt-tab>\n    <newt-tab value=\"roles\">Roles</newt-tab>\n    <newt-tab value=\"insights\" disabled>Insights</newt-tab>\n    <newt-tab-panel value=\"overview\"\n      >Rename the server and pick its icon.</newt-tab-panel\n    >\n    <newt-tab-panel value=\"roles\"\n      >Group members and grant permissions.</newt-tab-panel\n    >\n  </newt-tabs>\n  <newt-tabs label=\"Members\" value=\"online\" pill>\n    <newt-tab value=\"online\">Online</newt-tab>\n    <newt-tab value=\"all\">All</newt-tab>\n  </newt-tabs>\n</div>"
+    },
+    {
+      "name": "side-nav",
+      "type": "component",
+      "title": "Side Nav",
+      "description": "A vertical list of grouped links for the sections of a settings screen.",
+      "category": "actions",
+      "entries": [
+        "side-nav"
+      ],
+      "elements": [
+        {
+          "tag": "newt-side-nav",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "nav"
+          ]
+        },
+        {
+          "tag": "newt-side-nav-group",
+          "attributes": [
+            {
+              "name": "heading",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "group"
+          ]
+        },
+        {
+          "tag": "newt-side-nav-item",
+          "attributes": [
+            {
+              "name": "badge",
+              "type": "string"
+            },
+            {
+              "name": "current",
+              "type": "boolean"
+            },
+            {
+              "name": "danger",
+              "type": "boolean"
+            },
+            {
+              "name": "href",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "item"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(240px, 100%)\">\n  <newt-side-nav label=\"Settings\">\n    <newt-side-nav-group heading=\"Server\">\n      <newt-side-nav-item href=\"#\" current>Overview</newt-side-nav-item>\n      <newt-side-nav-item href=\"#\" badge=\"12\">Audit log</newt-side-nav-item>\n    </newt-side-nav-group>\n    <newt-side-nav-group>\n      <newt-side-nav-item href=\"#\" danger>Delete server</newt-side-nav-item>\n    </newt-side-nav-group>\n  </newt-side-nav>\n</div>"
+    },
+    {
+      "name": "accordion",
+      "type": "component",
+      "title": "Accordion",
+      "description": "Sections that open and close under their headings, one at a time or independently.",
+      "category": "actions",
+      "entries": [
+        "accordion"
+      ],
+      "elements": [
+        {
+          "tag": "newt-accordion",
+          "attributes": [
+            {
+              "name": "exclusive",
+              "type": "boolean"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "accordion"
+          ]
+        },
+        {
+          "tag": "newt-accordion-item",
+          "attributes": [
+            {
+              "name": "heading",
+              "type": "string"
+            },
+            {
+              "name": "open",
+              "type": "boolean"
+            }
+          ],
+          "events": [
+            "toggle"
+          ],
+          "slots": [
+            "",
+            "heading"
+          ],
+          "parts": [
+            "content",
+            "item",
+            "trigger"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(420px, 100%)\">\n  <newt-accordion exclusive>\n    <newt-accordion-item heading=\"Who can see this channel?\" open\n      >Members with the Moderator role.</newt-accordion-item\n    >\n    <newt-accordion-item heading=\"Can I undo a ban?\"\n      >Yes, from Server Settings.</newt-accordion-item\n    >\n  </newt-accordion>\n</div>"
+    },
+    {
+      "name": "breadcrumb",
+      "type": "component",
+      "title": "Breadcrumb",
+      "description": "The path from the top of a section to the current page, as a row of links.",
+      "category": "actions",
+      "entries": [
+        "breadcrumb"
+      ],
+      "elements": [
+        {
+          "tag": "newt-breadcrumb",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "nav"
+          ]
+        },
+        {
+          "tag": "newt-breadcrumb-item",
+          "attributes": [
+            {
+              "name": "current",
+              "type": "boolean"
+            },
+            {
+              "name": "href",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "item"
+          ]
+        }
+      ],
+      "example": "<newt-breadcrumb label=\"Settings\">\n  <newt-breadcrumb-item href=\"#\">Server settings</newt-breadcrumb-item>\n  <newt-breadcrumb-item href=\"#\">Roles</newt-breadcrumb-item>\n  <newt-breadcrumb-item current>Moderator</newt-breadcrumb-item>\n</newt-breadcrumb>"
+    },
+    {
+      "name": "stepper",
+      "type": "component",
+      "title": "Stepper",
+      "description": "Progress through a fixed sequence of steps, horizontal or stacked.",
+      "category": "actions",
+      "entries": [
+        "stepper"
+      ],
+      "elements": [
+        {
+          "tag": "newt-step",
+          "attributes": [
+            {
+              "name": "heading",
+              "type": "string"
+            },
+            {
+              "name": "state",
+              "type": "\"upcoming\" | \"current\" | \"complete\""
+            },
+            {
+              "name": "vertical",
+              "type": "boolean"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "description",
+            "marker",
+            "step",
+            "title"
+          ]
+        },
+        {
+          "tag": "newt-stepper",
+          "attributes": [
+            {
+              "name": "vertical",
+              "type": "boolean"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "stepper"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(420px, 100%)\">\n  <newt-stepper>\n    <newt-step heading=\"Create the application\" state=\"complete\"\n      >Name it and accept the terms.</newt-step\n    >\n    <newt-step heading=\"Add a bot\" state=\"current\"\n      >Turn on the intents it needs.</newt-step\n    >\n    <newt-step heading=\"Invite it\">Pick the server.</newt-step>\n  </newt-stepper>\n</div>"
+    },
+    {
+      "name": "badge",
+      "type": "component",
+      "title": "Badge",
+      "description": "A small pill used to label status, counts or categories.",
+      "category": "feedback",
+      "entries": [
+        "badge"
+      ],
+      "elements": [
+        {
+          "tag": "newt-badge",
+          "attributes": [
+            {
+              "name": "dot",
+              "type": "boolean"
+            },
+            {
+              "name": "tone",
+              "type": "\"brand\" | \"success\" | \"warning\" | \"danger\""
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "badge"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px\">\n  <newt-badge>Default</newt-badge>\n  <newt-badge tone=\"brand\">Brand</newt-badge>\n  <newt-badge tone=\"success\" dot>Online</newt-badge>\n  <newt-badge tone=\"warning\">Beta</newt-badge>\n  <newt-badge tone=\"danger\">Offline</newt-badge>\n</div>"
+    },
+    {
+      "name": "alert",
+      "type": "component",
+      "title": "Alert",
+      "description": "An inline notice with an icon and a coloured edge, in info, success, warning and danger kinds.",
+      "category": "feedback",
+      "entries": [
+        "alert"
+      ],
+      "elements": [
+        {
+          "tag": "newt-alert",
+          "attributes": [
+            {
+              "name": "heading",
+              "type": "string"
+            },
+            {
+              "name": "tone",
+              "type": "\"info\" | \"success\" | \"warning\" | \"danger\""
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "actions"
+          ],
+          "parts": [
+            "actions",
+            "alert",
+            "description",
+            "title"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(420px, 100%)\">\n  <newt-alert heading=\"Heads up\">Invites expire after seven days.</newt-alert>\n  <newt-alert tone=\"success\" heading=\"Saved\">Your changes are live.</newt-alert>\n  <newt-alert tone=\"warning\" heading=\"Slowmode is on\"\n    >One message every 30 seconds.</newt-alert\n  >\n  <newt-alert tone=\"danger\" heading=\"Bot offline\">\n    The token was reset.\n    <newt-button slot=\"actions\" size=\"sm\" variant=\"secondary\"\n      >Reconnect</newt-button\n    >\n  </newt-alert>\n</div>"
+    },
+    {
+      "name": "toast",
+      "type": "component",
+      "title": "Toast",
+      "description": "A Discord-inspired transient notification in four variants, info, success, warning and danger, that slides in, wraps long text and dismisses itself after a timeout, on a swipe or when closed.",
+      "category": "feedback",
+      "entries": [
+        "toast"
+      ],
+      "elements": [
+        {
+          "tag": "newt-toast",
+          "attributes": [
+            {
+              "name": "description",
+              "type": "string"
+            },
+            {
+              "name": "duration",
+              "type": "number"
+            },
+            {
+              "name": "heading",
+              "type": "string"
+            },
+            {
+              "name": "variant",
+              "type": "\"info\" | \"success\" | \"warning\" | \"danger\""
+            }
+          ],
+          "events": [
+            "dismiss"
+          ],
+          "slots": [
+            "",
+            "action"
+          ],
+          "parts": [
+            "toast"
+          ]
+        },
+        {
+          "tag": "newt-toast-viewport",
+          "attributes": [
+            {
+              "name": "inline",
+              "type": "boolean"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "viewport"
+          ]
+        }
+      ],
+      "example": "<newt-button id=\"toast-add\">Show a toast</newt-button>\n<newt-toast-viewport id=\"toast-region\" inline>\n  <newt-toast\n    heading=\"Message deleted\"\n    description=\"It is gone for everyone.\"\n    duration=\"0\"\n  >\n    <newt-button slot=\"action\" variant=\"secondary\" size=\"sm\">Undo</newt-button>\n  </newt-toast>\n</newt-toast-viewport>\n<script>\n  document.getElementById(\"toast-add\").addEventListener(\"click\", () => {\n    const toast = document.createElement(\"newt-toast\")\n    toast.setAttribute(\"heading\", \"Saved\")\n    document.getElementById(\"toast-region\").append(toast)\n  })\n</script>"
+    },
+    {
+      "name": "modal",
+      "type": "component",
+      "title": "Modal",
+      "description": "A Discord-inspired centred dialog in three sizes, with a fixed header and footer around a body that scrolls, that closes on Escape, an overlay press or an explicit close control.",
+      "category": "feedback",
+      "entries": [
+        "modal"
+      ],
+      "elements": [
+        {
+          "tag": "newt-modal",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "open",
+              "type": "boolean"
+            },
+            {
+              "name": "size",
+              "type": "\"sm\" | \"md\" | \"lg\""
+            }
+          ],
+          "events": [
+            "close"
+          ],
+          "slots": [
+            "",
+            "description",
+            "footer",
+            "title"
+          ],
+          "parts": [
+            "body",
+            "description",
+            "dialog",
+            "footer",
+            "header",
+            "overlay",
+            "panel",
+            "title"
+          ]
+        }
+      ],
+      "example": "<newt-button id=\"modal-open\" variant=\"danger\">Delete channel</newt-button>\n<newt-modal id=\"modal\" size=\"sm\">\n  <span slot=\"title\">Delete #general</span>\n  <span slot=\"description\">This cannot be undone.</span>\n  The whole message history goes with it.\n  <newt-button slot=\"footer\" variant=\"link\" data-newt-close>Cancel</newt-button>\n  <newt-button slot=\"footer\" variant=\"danger\" data-newt-close\n    >Delete</newt-button\n  >\n</newt-modal>\n<script>\n  document.getElementById(\"modal-open\").addEventListener(\"click\", () => {\n    document.getElementById(\"modal\").open = true\n  })\n</script>"
+    },
+    {
+      "name": "drawer",
+      "type": "component",
+      "title": "Drawer",
+      "description": "A modal panel that slides against an edge of the screen and closes on Escape, overlay click or an explicit close control.",
+      "category": "feedback",
+      "entries": [
+        "drawer"
+      ],
+      "elements": [
+        {
+          "tag": "newt-drawer",
+          "attributes": [
+            {
+              "name": "heading",
+              "type": "string"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "open",
+              "type": "boolean"
+            },
+            {
+              "name": "side",
+              "type": "\"end\" | \"start\" | \"bottom\""
+            }
+          ],
+          "events": [
+            "close"
+          ],
+          "slots": [
+            "",
+            "footer",
+            "title"
+          ],
+          "parts": [
+            "body",
+            "dialog",
+            "footer",
+            "header"
+          ]
+        }
+      ],
+      "example": "<newt-button id=\"drawer-open\" variant=\"secondary\">Member details</newt-button>\n<newt-drawer id=\"drawer\" heading=\"ada\" side=\"end\">\n  Joined two months ago.\n  <newt-button slot=\"footer\" data-newt-close>Done</newt-button>\n</newt-drawer>\n<script>\n  document.getElementById(\"drawer-open\").addEventListener(\"click\", () => {\n    document.getElementById(\"drawer\").open = true\n  })\n</script>"
+    },
+    {
+      "name": "tooltip",
+      "type": "component",
+      "title": "Tooltip",
+      "description": "A Discord-inspired floating label with an arrow that points at its element, shown on hover or keyboard focus.",
+      "category": "feedback",
+      "entries": [
+        "tooltip"
+      ],
+      "elements": [
+        {
+          "tag": "newt-tooltip",
+          "attributes": [
+            {
+              "name": "side",
+              "type": "\"top\" | \"bottom\" | \"start\" | \"end\""
+            },
+            {
+              "name": "text",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "bubble"
+          ]
+        }
+      ],
+      "example": "<div\n  style=\"\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    gap: 24px;\n    padding: 40px 0;\n  \"\n>\n  <newt-tooltip text=\"Pin message\"\n    ><newt-button variant=\"secondary\">Pin</newt-button></newt-tooltip\n  >\n  <newt-tooltip text=\"Below\" side=\"bottom\"\n    ><newt-button variant=\"secondary\">Hover me</newt-button></newt-tooltip\n  >\n</div>"
+    },
+    {
+      "name": "progress",
+      "type": "component",
+      "title": "Progress Bar",
+      "description": "A gradient progress bar for boosts, uploads and other long-running tasks.",
+      "category": "feedback",
+      "entries": [
+        "progress"
+      ],
+      "elements": [
+        {
+          "tag": "newt-progress",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "tone",
+              "type": "\"success\" | \"danger\""
+            },
+            {
+              "name": "value",
+              "type": "number"
+            }
+          ],
+          "events": [],
+          "slots": [],
+          "parts": [
+            "fill",
+            "progress"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(420px, 100%)\">\n  <newt-progress label=\"Upload\" value=\"62\"></newt-progress>\n  <newt-progress\n    label=\"Verification\"\n    value=\"100\"\n    tone=\"success\"\n  ></newt-progress>\n  <newt-progress label=\"Loading\"></newt-progress>\n</div>"
+    },
+    {
+      "name": "cooldown-bar",
+      "type": "component",
+      "title": "Cooldown Bar",
+      "description": "A slim progress bar with a label and monospace countdown for command cooldowns.",
+      "category": "feedback",
+      "entries": [
+        "cooldown-bar"
+      ],
+      "elements": [
+        {
+          "tag": "newt-cooldown",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "ready",
+              "type": "boolean"
+            },
+            {
+              "name": "remaining",
+              "type": "string"
+            },
+            {
+              "name": "value",
+              "type": "number"
+            }
+          ],
+          "events": [],
+          "slots": [],
+          "parts": [
+            "cooldown",
+            "fill",
+            "label",
+            "track"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(320px, 100%)\">\n  <newt-cooldown label=\"Slowmode\" remaining=\"3.2s\" value=\"40\"></newt-cooldown>\n  <newt-cooldown label=\"Command cooldown\" ready></newt-cooldown>\n</div>"
+    },
+    {
+      "name": "skeleton",
+      "type": "component",
+      "title": "Skeleton Loader",
+      "description": "A shimmering placeholder shown while content is loading.",
+      "category": "feedback",
+      "entries": [
+        "skeleton"
+      ],
+      "elements": [
+        {
+          "tag": "newt-skeleton",
+          "attributes": [
+            {
+              "name": "variant",
+              "type": "\"text\" | \"avatar\" | \"title\""
+            }
+          ],
+          "events": [],
+          "slots": [],
+          "parts": [
+            "skeleton"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 8px; inline-size: min(320px, 100%)\">\n  <newt-skeleton variant=\"avatar\"></newt-skeleton>\n  <newt-skeleton variant=\"title\"></newt-skeleton>\n  <newt-skeleton variant=\"text\"></newt-skeleton>\n  <newt-skeleton variant=\"text\"></newt-skeleton>\n</div>"
+    },
+    {
+      "name": "empty-state",
+      "type": "component",
+      "title": "Empty State",
+      "description": "A centered placeholder with an icon, title, and hint shown when a list or view has no content.",
+      "category": "feedback",
+      "entries": [
+        "empty-state"
+      ],
+      "elements": [
+        {
+          "tag": "newt-empty-state",
+          "attributes": [
+            {
+              "name": "heading",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "icon"
+          ],
+          "parts": [
+            "description",
+            "empty-state",
+            "title"
+          ]
+        }
+      ],
+      "example": "<newt-empty-state heading=\"No pinned messages\">\n  <span slot=\"icon\" aria-hidden=\"true\">📌</span>\n  Pin a message and it shows up here.\n</newt-empty-state>"
+    },
+    {
+      "name": "pagination",
+      "type": "component",
+      "title": "Pagination",
+      "description": "Numbered page buttons with previous/next controls, plus a divider-style load-more row.",
+      "category": "feedback",
+      "entries": [
+        "pagination"
+      ],
+      "elements": [
+        {
+          "tag": "newt-load-more",
+          "attributes": [],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": []
+        },
+        {
+          "tag": "newt-pagination",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "page",
+              "type": "number"
+            },
+            {
+              "name": "total",
+              "type": "number"
+            }
+          ],
+          "events": [
+            "page"
+          ],
+          "slots": [],
+          "parts": [
+            "pagination"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(420px, 100%)\">\n  <newt-pagination\n    label=\"Audit log pages\"\n    page=\"6\"\n    total=\"12\"\n  ></newt-pagination>\n  <newt-load-more>Load older entries</newt-load-more>\n</div>"
+    },
+    {
+      "name": "avatar",
+      "type": "component",
+      "title": "Avatar",
+      "description": "A circular user avatar with image support and initials fallback in five sizes.",
+      "category": "identity",
+      "entries": [
+        "avatar"
+      ],
+      "elements": [
+        {
+          "tag": "newt-avatar",
+          "attributes": [
+            {
+              "name": "size",
+              "type": "\"xs\" | \"sm\" | \"md\" | \"lg\""
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "avatar"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px\">\n  <newt-avatar size=\"xs\">A</newt-avatar>\n  <newt-avatar size=\"sm\">A</newt-avatar>\n  <newt-avatar>A</newt-avatar>\n  <newt-avatar size=\"lg\">A</newt-avatar>\n</div>"
+    },
+    {
+      "name": "avatar-group",
+      "type": "component",
+      "title": "Avatar Group",
+      "description": "A row of overlapping avatars with a count for the members not shown.",
+      "category": "identity",
+      "entries": [
+        "avatar-group"
+      ],
+      "elements": [
+        {
+          "tag": "newt-avatar-group",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "overflow",
+              "type": "number"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "group"
+          ]
+        }
+      ],
+      "example": "<newt-avatar-group label=\"In this channel\" overflow=\"4\">\n  <newt-avatar size=\"sm\">A</newt-avatar>\n  <newt-avatar size=\"sm\">K</newt-avatar>\n  <newt-avatar size=\"sm\">M</newt-avatar>\n</newt-avatar-group>"
+    },
+    {
+      "name": "status-indicator",
+      "type": "component",
+      "title": "Status Indicator",
+      "description": "A presence dot anchored to an avatar, with online, idle, do-not-disturb, offline and streaming states.",
+      "category": "identity",
+      "entries": [
+        "status-indicator"
+      ],
+      "elements": [
+        {
+          "tag": "newt-status",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "status",
+              "type": "\"online\" | \"idle\" | \"dnd\" | \"offline\" | \"streaming\""
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "dot",
+            "status"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 20px\">\n  <newt-status status=\"online\" label=\"ada is online\"\n    ><newt-avatar>A</newt-avatar></newt-status\n  >\n  <newt-status status=\"idle\" label=\"kai is idle\"\n    ><newt-avatar>K</newt-avatar></newt-status\n  >\n  <newt-status status=\"dnd\" label=\"mo does not want to be disturbed\"\n    ><newt-avatar>M</newt-avatar></newt-status\n  >\n  <newt-status status=\"streaming\" label=\"sam is streaming\"\n    ><newt-avatar>S</newt-avatar></newt-status\n  >\n  <newt-status status=\"offline\" label=\"lee is offline\"\n    ><newt-avatar>L</newt-avatar></newt-status\n  >\n</div>"
+    },
+    {
+      "name": "member-list",
+      "type": "component",
+      "title": "Member List",
+      "description": "A server member sidebar: role sections, presence, coloured names and APP tags.",
+      "category": "identity",
+      "entries": [
+        "member-list"
+      ],
+      "elements": [
+        {
+          "tag": "newt-member",
+          "attributes": [
+            {
+              "name": "app",
+              "type": "boolean"
+            },
+            {
+              "name": "color",
+              "type": "string"
+            },
+            {
+              "name": "interactive",
+              "type": "boolean"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "note",
+              "type": "string"
+            },
+            {
+              "name": "offline",
+              "type": "boolean"
+            },
+            {
+              "name": "status",
+              "type": "\"online\" | \"idle\" | \"dnd\" | \"offline\" | \"streaming\""
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "avatar",
+            "tag"
+          ],
+          "parts": [
+            "member",
+            "name",
+            "note"
+          ]
+        },
+        {
+          "tag": "newt-member-list",
+          "attributes": [
+            {
+              "name": "heading",
+              "type": "string"
+            },
+            {
+              "name": "offline",
+              "type": "boolean"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "heading",
+            "section"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(260px, 100%)\">\n  <newt-member-list heading=\"Moderators — 1\">\n    <newt-member\n      name=\"ada\"\n      note=\"Server owner\"\n      status=\"online\"\n      color=\"#f0b232\"\n      interactive\n    >\n      <newt-avatar slot=\"avatar\" size=\"sm\">A</newt-avatar>\n    </newt-member>\n  </newt-member-list>\n  <newt-member-list heading=\"Offline — 1\" offline>\n    <newt-member name=\"kai\" status=\"offline\">\n      <newt-avatar slot=\"avatar\" size=\"sm\">K</newt-avatar>\n    </newt-member>\n  </newt-member-list>\n</div>"
+    },
+    {
+      "name": "role-tag",
+      "type": "component",
+      "title": "Role Tag",
+      "description": "A compact bordered tag with a coloured dot for displaying a member's role.",
+      "category": "identity",
+      "entries": [
+        "role-tag"
+      ],
+      "elements": [
+        {
+          "tag": "newt-role-tag",
+          "attributes": [],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "dot",
+            "role-tag"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px\">\n  <newt-role-tag style=\"color: #f0b232\">Moderator</newt-role-tag>\n  <newt-role-tag style=\"color: #3ba55d\">Contributor</newt-role-tag>\n  <newt-role-tag>Member</newt-role-tag>\n</div>"
+    },
+    {
+      "name": "voice-channel",
+      "type": "component",
+      "title": "Voice Channel Row",
+      "description": "A sidebar voice channel row with a collapsible header and the list of connected members.",
+      "category": "identity",
+      "entries": [
+        "voice-channel"
+      ],
+      "elements": [
+        {
+          "tag": "newt-voice-channel",
+          "attributes": [
+            {
+              "name": "name",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "icon"
+          ],
+          "parts": [
+            "channel",
+            "header",
+            "members"
+          ]
+        },
+        {
+          "tag": "newt-voice-member",
+          "attributes": [
+            {
+              "name": "muted",
+              "type": "boolean"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "avatar"
+          ],
+          "parts": [
+            "member"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(260px, 100%)\">\n  <newt-voice-channel name=\"Lounge\">\n    <newt-voice-member name=\"ada\"\n      ><newt-avatar slot=\"avatar\" size=\"xs\">A</newt-avatar></newt-voice-member\n    >\n    <newt-voice-member name=\"kai\" muted\n      ><newt-avatar slot=\"avatar\" size=\"xs\">K</newt-avatar></newt-voice-member\n    >\n  </newt-voice-channel>\n</div>"
+    },
+    {
+      "name": "user-panel",
+      "type": "component",
+      "title": "User Panel",
+      "description": "The strip at the foot of a sidebar: the signed-in user and their mute, deafen and settings controls.",
+      "category": "identity",
+      "entries": [
+        "user-panel"
+      ],
+      "elements": [
+        {
+          "tag": "newt-user-panel",
+          "attributes": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "status",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "avatar"
+          ],
+          "parts": [
+            "panel"
+          ]
+        },
+        {
+          "tag": "newt-user-panel-button",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "pressed",
+              "type": "boolean"
+            },
+            {
+              "name": "toggle",
+              "type": "boolean"
+            }
+          ],
+          "events": [
+            "toggle"
+          ],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "button"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(280px, 100%)\">\n  <newt-user-panel name=\"ada\" status=\"Online\">\n    <newt-avatar slot=\"avatar\" size=\"sm\">A</newt-avatar>\n    <newt-user-panel-button label=\"Mute\" toggle>🎙</newt-user-panel-button>\n    <newt-user-panel-button label=\"Settings\">⚙</newt-user-panel-button>\n  </newt-user-panel>\n</div>"
+    },
+    {
+      "name": "server-banner",
+      "type": "component",
+      "title": "Server Banner",
+      "description": "Invite-style card with a server icon, name, live member counts and a join button.",
+      "category": "identity",
+      "entries": [
+        "server-banner"
+      ],
+      "elements": [
+        {
+          "tag": "newt-server-banner",
+          "attributes": [
+            {
+              "name": "members",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "online",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "icon"
+          ],
+          "parts": [
+            "banner",
+            "meta",
+            "name"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(520px, 100%)\">\n  <newt-server-banner\n    name=\"newt builders\"\n    online=\"142 Online\"\n    members=\"1,024 Members\"\n  >\n    <newt-button variant=\"success\">Join</newt-button>\n  </newt-server-banner>\n</div>"
+    },
+    {
+      "name": "stage-banner",
+      "type": "component",
+      "title": "Stage Banner",
+      "description": "A full-width announcement strip with a status dot, optional action button and dismiss control.",
+      "category": "identity",
+      "entries": [
+        "stage-banner"
+      ],
+      "elements": [
+        {
+          "tag": "newt-stage-banner",
+          "attributes": [
+            {
+              "name": "action",
+              "type": "string"
+            },
+            {
+              "name": "dismissible",
+              "type": "boolean"
+            }
+          ],
+          "events": [
+            "action",
+            "dismiss"
+          ],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "banner",
+            "dot"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(420px, 100%)\">\n  <newt-stage-banner action=\"Listen in\" dismissible\n    >Community call is live</newt-stage-banner\n  >\n</div>"
+    },
+    {
+      "name": "typing-indicator",
+      "type": "component",
+      "title": "Typing Indicator",
+      "description": "Three bouncing dots with a label that signals someone is typing.",
+      "category": "identity",
+      "entries": [
+        "typing-indicator"
+      ],
+      "elements": [
+        {
+          "tag": "newt-typing",
+          "attributes": [],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "dots",
+            "typing"
+          ]
+        }
+      ],
+      "example": "<newt-typing>ada is typing…</newt-typing>"
+    },
+    {
+      "name": "chat",
+      "type": "component",
+      "title": "Chat",
+      "description": "The channel shell: a scrolling message log with the composer pinned below it.",
+      "category": "messaging",
+      "entries": [
+        "chat"
+      ],
+      "elements": [
+        {
+          "tag": "newt-chat",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "footer"
+          ],
+          "parts": [
+            "body",
+            "chat",
+            "footer"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(520px, 100%)\">\n  <newt-chat label=\"Support\">\n    <newt-message-group author=\"ada\" time=\"Today at 14:23\">\n      <newt-avatar slot=\"avatar\">A</newt-avatar>\n      How can we help?\n    </newt-message-group>\n    <newt-composer slot=\"footer\" placeholder=\"Message support\"></newt-composer>\n  </newt-chat>\n</div>"
+    },
+    {
+      "name": "message-list",
+      "type": "component",
+      "title": "Message List",
+      "description": "The polite live region that logs grouped messages in a channel.",
+      "category": "messaging",
+      "entries": [
+        "message-list"
+      ],
+      "elements": [
+        {
+          "tag": "newt-message-list",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "list"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(520px, 100%)\">\n  <newt-message-list label=\"Messages in general\">\n    <newt-message-group author=\"ada\" time=\"Today at 14:23\" color=\"#f0b232\">\n      <newt-avatar slot=\"avatar\">A</newt-avatar>\n      The release is out.\n    </newt-message-group>\n    <newt-message-group author=\"deploy\" time=\"Today at 14:24\" bot verified>\n      <newt-avatar slot=\"avatar\">D</newt-avatar>\n      <newt-reply slot=\"reply\" author=\"@ada\">The release is out.</newt-reply>\n      All checks passed.\n      <newt-reaction\n        slot=\"reactions\"\n        emoji=\"🚀\"\n        count=\"3\"\n        pressed\n      ></newt-reaction>\n    </newt-message-group>\n  </newt-message-list>\n</div>"
+    },
+    {
+      "name": "message-composer",
+      "type": "component",
+      "title": "Message Composer",
+      "description": "The channel input bar: attachment control, text field with combobox hooks, and send.",
+      "category": "messaging",
+      "entries": [
+        "message-composer"
+      ],
+      "elements": [
+        {
+          "tag": "newt-composer",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "narrow",
+              "type": "boolean"
+            },
+            {
+              "name": "placeholder",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "send"
+          ],
+          "slots": [
+            "field",
+            "leading",
+            "trailing"
+          ],
+          "parts": [
+            "composer",
+            "field"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(520px, 100%)\">\n  <newt-composer placeholder=\"Message #general\" name=\"message\">\n    <newt-button\n      slot=\"leading\"\n      variant=\"secondary\"\n      size=\"sm\"\n      label=\"Add attachment\"\n      >+</newt-button\n    >\n  </newt-composer>\n</div>"
+    },
+    {
+      "name": "embed",
+      "type": "component",
+      "title": "Embed",
+      "description": "A Discord-inspired rich message embed with an accent bar, author, title, description, fields, footer and timestamp.",
+      "category": "messaging",
+      "entries": [
+        "embed"
+      ],
+      "elements": [
+        {
+          "tag": "newt-embed",
+          "attributes": [
+            {
+              "name": "author",
+              "type": "string"
+            },
+            {
+              "name": "author-icon",
+              "type": "string"
+            },
+            {
+              "name": "color",
+              "type": "string"
+            },
+            {
+              "name": "eyebrow",
+              "type": "string"
+            },
+            {
+              "name": "footer",
+              "type": "string"
+            },
+            {
+              "name": "footer-icon",
+              "type": "string"
+            },
+            {
+              "name": "heading",
+              "type": "string"
+            },
+            {
+              "name": "href",
+              "type": "string"
+            },
+            {
+              "name": "timestamp",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "fields"
+          ],
+          "parts": [
+            "body",
+            "description",
+            "embed",
+            "fields"
+          ]
+        },
+        {
+          "tag": "newt-embed-field",
+          "attributes": [
+            {
+              "name": "name",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "name",
+            "value"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(440px, 100%)\">\n  <newt-embed\n    color=\"var(--newt-success)\"\n    author=\"CI\"\n    heading=\"Build passed\"\n    href=\"#\"\n    footer=\"main\"\n    timestamp=\"Today\"\n  >\n    All 84 tests are green.\n    <newt-embed-field slot=\"fields\" name=\"Duration\">2m 14s</newt-embed-field>\n    <newt-embed-field slot=\"fields\" name=\"Commit\">6dc97b1</newt-embed-field>\n  </newt-embed>\n</div>"
+    },
+    {
+      "name": "message-group",
+      "type": "component",
+      "title": "Message Group",
+      "description": "A grouped chat message with author, timestamp, reply preview, reactions and an ephemeral state.",
+      "category": "messaging",
+      "entries": [
+        "message-group"
+      ],
+      "elements": [
+        {
+          "tag": "newt-message-group",
+          "attributes": [
+            {
+              "name": "author",
+              "type": "string"
+            },
+            {
+              "name": "bot",
+              "type": "boolean"
+            },
+            {
+              "name": "color",
+              "type": "string"
+            },
+            {
+              "name": "datetime",
+              "type": "string"
+            },
+            {
+              "name": "ephemeral",
+              "type": "boolean"
+            },
+            {
+              "name": "time",
+              "type": "string"
+            },
+            {
+              "name": "verified",
+              "type": "boolean"
+            },
+            {
+              "name": "with-reply",
+              "type": "boolean"
+            }
+          ],
+          "events": [
+            "dismiss"
+          ],
+          "slots": [
+            "",
+            "avatar",
+            "reactions",
+            "reply"
+          ],
+          "parts": [
+            "author",
+            "content",
+            "group",
+            "header"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(520px, 100%)\">\n  <newt-message-group author=\"ada\" time=\"Today at 14:23\">\n    <newt-avatar slot=\"avatar\">A</newt-avatar>\n    Has anyone tried the new build?\n    <newt-reaction slot=\"reactions\" emoji=\"👀\" count=\"2\"></newt-reaction>\n  </newt-message-group>\n  <newt-message-group author=\"helper\" time=\"Today at 14:24\" bot ephemeral>\n    <newt-avatar slot=\"avatar\">H</newt-avatar>\n    Only you can see this.\n  </newt-message-group>\n</div>"
+    },
+    {
+      "name": "markdown",
+      "type": "component",
+      "title": "Markdown",
+      "description": "Renders a message written in chat markdown — formatting, mentions, timestamps, spoilers, code blocks — with the library's own parts.",
+      "category": "messaging",
+      "entries": [
+        "markdown"
+      ],
+      "elements": [
+        {
+          "tag": "newt-markdown",
+          "attributes": [
+            {
+              "name": "clickable-mentions",
+              "type": "boolean"
+            },
+            {
+              "name": "content",
+              "type": "string"
+            },
+            {
+              "name": "heading-offset",
+              "type": "number"
+            },
+            {
+              "name": "locale",
+              "type": "string"
+            },
+            {
+              "name": "no-link-warning",
+              "type": "boolean"
+            }
+          ],
+          "events": [
+            "mention"
+          ],
+          "slots": [],
+          "parts": [
+            "body"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(480px, 100%)\">\n  <newt-markdown\n    content=\"## Release notes\n**Bold**, *italic*, __underline__ and ~~strike~~.\n- ping <@ada> in <#general>\n||A spoiler||\n> A quote\"\n  ></newt-markdown>\n</div>"
+    },
+    {
+      "name": "invite",
+      "type": "component",
+      "title": "Invite",
+      "description": "The server invite card a link unfurls into inside a message.",
+      "category": "messaging",
+      "entries": [
+        "invite"
+      ],
+      "elements": [
+        {
+          "tag": "newt-invite",
+          "attributes": [
+            {
+              "name": "action",
+              "type": "string"
+            },
+            {
+              "name": "eyebrow",
+              "type": "string"
+            },
+            {
+              "name": "href",
+              "type": "string"
+            },
+            {
+              "name": "icon",
+              "type": "string"
+            },
+            {
+              "name": "members",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "online",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "eyebrow",
+            "invite",
+            "name"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(440px, 100%)\">\n  <newt-invite\n    eyebrow=\"You have been invited to join a server\"\n    name=\"newt builders\"\n    online=\"142 Online\"\n    members=\"1,024 Members\"\n    action=\"Join\"\n    href=\"#\"\n  ></newt-invite>\n</div>"
+    },
+    {
+      "name": "app-invite",
+      "type": "component",
+      "title": "App Invite",
+      "description": "The app directory card a link to an app unfurls into inside a message: cover banner, icon, name and a call to action.",
+      "category": "messaging",
+      "entries": [
+        "app-invite"
+      ],
+      "elements": [
+        {
+          "tag": "newt-app-invite",
+          "attributes": [
+            {
+              "name": "action",
+              "type": "string"
+            },
+            {
+              "name": "banner",
+              "type": "string"
+            },
+            {
+              "name": "href",
+              "type": "string"
+            },
+            {
+              "name": "icon",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "invite",
+            "name"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(440px, 100%)\">\n  <newt-app-invite name=\"Mod bot\" action=\"Add app\" href=\"#\"\n    >Moderation tools for busy servers.</newt-app-invite\n  >\n</div>"
+    },
+    {
+      "name": "reaction",
+      "type": "component",
+      "title": "Reaction Pill",
+      "description": "A toggleable emoji reaction pill, plus the group that rows them under a message.",
+      "category": "messaging",
+      "entries": [
+        "reaction"
+      ],
+      "elements": [
+        {
+          "tag": "newt-reaction",
+          "attributes": [
+            {
+              "name": "count",
+              "type": "number"
+            },
+            {
+              "name": "emoji",
+              "type": "string"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "pressed",
+              "type": "boolean"
+            }
+          ],
+          "events": [
+            "toggle"
+          ],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "reaction"
+          ]
+        },
+        {
+          "tag": "newt-reaction-group",
+          "attributes": [],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "group"
+          ]
+        }
+      ],
+      "example": "<newt-reaction-group>\n  <newt-reaction emoji=\"👍\" count=\"3\" label=\"thumbs up\" pressed></newt-reaction>\n  <newt-reaction emoji=\"🚀\" count=\"1\" label=\"rocket\"></newt-reaction>\n</newt-reaction-group>"
+    },
+    {
+      "name": "expressions-picker",
+      "type": "component",
+      "title": "Expressions Picker",
+      "description": "A Discord-inspired picker for Unicode emoji and caller-supplied stickers and GIFs.",
+      "category": "messaging",
+      "entries": [
+        "expressions-picker"
+      ],
+      "elements": [
+        {
+          "tag": "newt-expressions-picker",
+          "attributes": [
+            {
+              "name": "current",
+              "type": "string"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "select"
+          ],
+          "slots": [
+            "trigger"
+          ],
+          "parts": [
+            "dialog",
+            "root",
+            "trigger"
+          ]
+        }
+      ],
+      "example": "<newt-expressions-picker id=\"expressions\" label=\"Add an expression\">\n  <span slot=\"trigger\">Emoji</span>\n</newt-expressions-picker>\n<script>\n  customElements.whenDefined(\"newt-expressions-picker\").then(() => {\n    const picker = document.getElementById(\"expressions\")\n    picker.categories = [{ id: \"people\", kind: \"emoji\", label: \"People\" }]\n    picker.items = [\n      [\"wave\", \"👋\"],\n      [\"smile\", \"😄\"],\n      [\"party\", \"🥳\"],\n      [\"eyes\", \"👀\"],\n    ].map(([id, value]) => ({\n      id,\n      kind: \"emoji\",\n      category: \"people\",\n      label: id,\n      value,\n    }))\n  })\n</script>"
+    },
+    {
+      "name": "reply-preview",
+      "type": "component",
+      "title": "Reply Preview",
+      "description": "A compact \"replying to\" bar showing the author, a truncated excerpt, or the slash command that was used.",
+      "category": "messaging",
+      "entries": [
+        "reply-preview"
+      ],
+      "elements": [
+        {
+          "tag": "newt-reply",
+          "attributes": [
+            {
+              "name": "action",
+              "type": "string"
+            },
+            {
+              "name": "author",
+              "type": "string"
+            },
+            {
+              "name": "avatar",
+              "type": "string"
+            },
+            {
+              "name": "command",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "author",
+            "reply",
+            "text"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(420px, 100%)\">\n  <newt-reply author=\"@kai\" action=\"replied to\"\n    >Can we ship it on Friday?</newt-reply\n  >\n  <newt-reply author=\"ada\" command=\"/poll\">used a command</newt-reply>\n</div>"
+    },
+    {
+      "name": "poll",
+      "type": "component",
+      "title": "Poll",
+      "description": "A question, its answers, and the share of the vote behind each one.",
+      "category": "messaging",
+      "entries": [
+        "poll"
+      ],
+      "elements": [
+        {
+          "tag": "newt-poll",
+          "attributes": [
+            {
+              "name": "footer",
+              "type": "string"
+            },
+            {
+              "name": "question",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "footer",
+            "poll",
+            "question"
+          ]
+        },
+        {
+          "tag": "newt-poll-answer",
+          "attributes": [
+            {
+              "name": "chosen",
+              "type": "boolean"
+            },
+            {
+              "name": "emoji",
+              "type": "string"
+            },
+            {
+              "name": "share",
+              "type": "number"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "vote"
+          ],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "answer"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(440px, 100%)\">\n  <newt-poll question=\"Which day for the community call?\" footer=\"21 votes\">\n    <newt-poll-answer value=\"fri\" share=\"62\" emoji=\"🌙\" chosen\n      >Friday</newt-poll-answer\n    >\n    <newt-poll-answer value=\"sun\" share=\"38\" emoji=\"☀️\"\n      >Sunday</newt-poll-answer\n    >\n  </newt-poll>\n</div>"
+    },
+    {
+      "name": "system-message",
+      "type": "component",
+      "title": "System Message",
+      "description": "The lines a channel writes about itself — joins, boosts, pins — with no author and no avatar.",
+      "category": "messaging",
+      "entries": [
+        "system-message"
+      ],
+      "elements": [
+        {
+          "tag": "newt-system-message",
+          "attributes": [
+            {
+              "name": "actor",
+              "type": "string"
+            },
+            {
+              "name": "time",
+              "type": "string"
+            },
+            {
+              "name": "type",
+              "type": "\"join\" | \"leave\" | \"boost\" | \"pin\" | \"call\""
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "icon"
+          ],
+          "parts": [
+            "message"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(520px, 100%)\">\n  <newt-system-message type=\"join\" time=\"Today at 09:12\" actor=\"ada\"\n    >joined the server.</newt-system-message\n  >\n  <newt-system-message type=\"pin\" time=\"Today at 09:30\" actor=\"kai\"\n    >pinned a message.</newt-system-message\n  >\n</div>"
+    },
+    {
+      "name": "thread-preview",
+      "type": "component",
+      "title": "Thread Preview",
+      "description": "The thread hanging off a message: its name, its reply count and the last thing said.",
+      "category": "messaging",
+      "entries": [
+        "thread-preview"
+      ],
+      "elements": [
+        {
+          "tag": "newt-thread",
+          "attributes": [
+            {
+              "name": "count",
+              "type": "string"
+            },
+            {
+              "name": "href",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "last",
+            "name",
+            "thread"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(420px, 100%)\">\n  <newt-thread name=\"Release checklist\" count=\"12 Messages\" href=\"#\"\n    >ada: merged the last one</newt-thread\n  >\n</div>"
+    },
+    {
+      "name": "attachment",
+      "type": "component",
+      "title": "Attachment Card",
+      "description": "File card showing a type icon, file name, size and a download action.",
+      "category": "messaging",
+      "entries": [
+        "attachment"
+      ],
+      "elements": [
+        {
+          "tag": "newt-attachment",
+          "attributes": [
+            {
+              "name": "href",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "size",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "icon"
+          ],
+          "parts": [
+            "attachment",
+            "name",
+            "size"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(440px, 100%)\">\n  <newt-attachment\n    name=\"server-log.txt\"\n    size=\"1.2 MB\"\n    href=\"#\"\n  ></newt-attachment>\n</div>"
+    },
+    {
+      "name": "slash-command",
+      "type": "component",
+      "title": "Slash Command",
+      "description": "An inline /command with its subcommand path and typed options, including the focused one.",
+      "category": "messaging",
+      "entries": [
+        "slash-command"
+      ],
+      "elements": [
+        {
+          "tag": "newt-command",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "path",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "command"
+          ]
+        },
+        {
+          "tag": "newt-command-option",
+          "attributes": [
+            {
+              "name": "focused",
+              "type": "boolean"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "placeholder",
+              "type": "string"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [],
+          "parts": [
+            "option"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(480px, 100%)\">\n  <newt-command name=\"timeout\" path=\"member\">\n    <newt-command-option name=\"user\" value=\"@kai\"></newt-command-option>\n    <newt-command-option\n      name=\"duration\"\n      placeholder=\"10m\"\n      focused\n    ></newt-command-option>\n  </newt-command>\n</div>"
+    },
+    {
+      "name": "slash-command-suggestions",
+      "type": "component",
+      "title": "Slash Command Suggestions",
+      "description": "The command picker that opens above the composer, with an app rail, grouped options and a matched-command preview.",
+      "category": "messaging",
+      "entries": [
+        "command-suggestions"
+      ],
+      "elements": [
+        {
+          "tag": "newt-command-filter",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "pressed",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "filter"
+          ],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "button"
+          ]
+        },
+        {
+          "tag": "newt-command-suggestion",
+          "attributes": [
+            {
+              "name": "app",
+              "type": "string"
+            },
+            {
+              "name": "description",
+              "type": "string"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "icon"
+          ],
+          "parts": [
+            "option"
+          ]
+        },
+        {
+          "tag": "newt-command-suggestions",
+          "attributes": [
+            {
+              "name": "heading",
+              "type": "string"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "select"
+          ],
+          "slots": [
+            "",
+            "rail"
+          ],
+          "parts": [
+            "root"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(520px, 100%)\">\n  <newt-command-suggestions heading=\"Frequently used\">\n    <newt-command-filter slot=\"rail\" label=\"Recent\" pressed\n      >↺</newt-command-filter\n    >\n    <newt-command-suggestion\n      name=\"ban\"\n      description=\"Ban a member\"\n      app=\"Mod bot\"\n    ></newt-command-suggestion>\n    <newt-command-suggestion\n      name=\"timeout\"\n      description=\"Mute a member for a while\"\n      app=\"Mod bot\"\n    ></newt-command-suggestion>\n  </newt-command-suggestions>\n</div>"
+    },
+    {
+      "name": "divider",
+      "type": "component",
+      "title": "Divider",
+      "description": "A horizontal rule with an optional centered label, spacing steps and a line-less mode.",
+      "category": "messaging",
+      "entries": [
+        "divider"
+      ],
+      "elements": [
+        {
+          "tag": "newt-divider",
+          "attributes": [
+            {
+              "name": "no-line",
+              "type": "boolean"
+            },
+            {
+              "name": "size",
+              "type": "\"sm\" | \"lg\" | \"small\" | \"large\""
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "divider"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(420px, 100%)\">\n  <newt-divider>Today</newt-divider>\n  <newt-divider size=\"lg\"></newt-divider>\n  <newt-divider no-line></newt-divider>\n  <newt-divider></newt-divider>\n</div>"
+    },
+    {
+      "name": "channel-header",
+      "type": "component",
+      "title": "Channel Header",
+      "description": "The bar above the message list, with the channel name, topic and channel actions.",
+      "category": "messaging",
+      "entries": [
+        "channel-header"
+      ],
+      "elements": [
+        {
+          "tag": "newt-channel-action",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "pressed",
+              "type": "boolean"
+            },
+            {
+              "name": "search",
+              "type": "boolean"
+            },
+            {
+              "name": "toggle",
+              "type": "boolean"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "action"
+          ]
+        },
+        {
+          "tag": "newt-channel-header",
+          "attributes": [
+            {
+              "name": "back",
+              "type": "boolean"
+            },
+            {
+              "name": "menu",
+              "type": "boolean"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "online",
+              "type": "string"
+            },
+            {
+              "name": "topic",
+              "type": "string"
+            },
+            {
+              "name": "unread",
+              "type": "number"
+            }
+          ],
+          "events": [
+            "back",
+            "title"
+          ],
+          "slots": [
+            "actions",
+            "icon"
+          ],
+          "parts": [
+            "header",
+            "name",
+            "toolbar"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(640px, 100%)\">\n  <newt-channel-header name=\"general\" topic=\"Say hello\" online=\"128 Online\">\n    <newt-channel-action slot=\"actions\" label=\"Pinned messages\" toggle\n      >📌</newt-channel-action\n    >\n    <newt-channel-action slot=\"actions\" search></newt-channel-action>\n  </newt-channel-header>\n</div>"
+    },
+    {
+      "name": "channel-topic",
+      "type": "component",
+      "title": "Channel Topic Bar",
+      "description": "A header bar showing the channel name and a truncating topic description.",
+      "category": "messaging",
+      "entries": [
+        "channel-topic"
+      ],
+      "elements": [
+        {
+          "tag": "newt-channel-topic",
+          "attributes": [
+            {
+              "name": "name",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "icon"
+          ],
+          "parts": [
+            "description",
+            "name",
+            "topic"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(420px, 100%)\">\n  <newt-channel-topic name=\"general\"\n    >Questions, answers and the occasional cat.</newt-channel-topic\n  >\n</div>"
+    },
+    {
+      "name": "channel-welcome",
+      "type": "component",
+      "title": "Channel Welcome",
+      "description": "The header that opens a channel, shown above its very first message.",
+      "category": "messaging",
+      "entries": [
+        "channel-welcome"
+      ],
+      "elements": [
+        {
+          "tag": "newt-channel-welcome",
+          "attributes": [
+            {
+              "name": "action",
+              "type": "string"
+            },
+            {
+              "name": "date",
+              "type": "string"
+            },
+            {
+              "name": "datetime",
+              "type": "string"
+            },
+            {
+              "name": "heading",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "action"
+          ],
+          "slots": [
+            "",
+            "icon"
+          ],
+          "parts": [
+            "description",
+            "title",
+            "welcome"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(480px, 100%)\">\n  <newt-channel-welcome\n    heading=\"Welcome to #general\"\n    date=\"14 November 2026\"\n    action=\"Edit channel\"\n  >\n    This is the start of the channel.\n  </newt-channel-welcome>\n</div>"
+    },
+    {
+      "name": "channel-info",
+      "type": "component",
+      "title": "Channel Info",
+      "description": "The channel detail panel that covers a channel on narrow screens.",
+      "category": "messaging",
+      "entries": [
+        "channel-info"
+      ],
+      "elements": [
+        {
+          "tag": "newt-channel-info",
+          "attributes": [
+            {
+              "name": "heading",
+              "type": "string"
+            },
+            {
+              "name": "inline",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "modal",
+              "type": "boolean"
+            },
+            {
+              "name": "subheading",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "close"
+          ],
+          "slots": [
+            "",
+            "actions",
+            "icon"
+          ],
+          "parts": [
+            "panel"
+          ]
+        },
+        {
+          "tag": "newt-channel-info-action",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "button"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(320px, 100%)\">\n  <newt-channel-info inline heading=\"general\" subheading=\"Text channel\">\n    <newt-channel-info-action slot=\"actions\" label=\"Search\"\n      >⌕</newt-channel-info-action\n    >\n    <newt-channel-info-action slot=\"actions\" label=\"Mute\"\n      >🔔</newt-channel-info-action\n    >\n    The place for everything else.\n  </newt-channel-info>\n</div>"
+    },
+    {
+      "name": "notif-badge",
+      "type": "component",
+      "title": "Notification Badge",
+      "description": "A small count badge or unread dot for signalling new activity on avatars and channels.",
+      "category": "messaging",
+      "entries": [
+        "notif-badge"
+      ],
+      "elements": [
+        {
+          "tag": "newt-notif-badge",
+          "attributes": [
+            {
+              "name": "kind",
+              "type": "\"mention\" | \"unread\""
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "badge"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px\">\n  <newt-notif-badge kind=\"mention\">3</newt-notif-badge>\n  <newt-notif-badge kind=\"unread\"></newt-notif-badge>\n</div>"
+    },
+    {
+      "name": "user-profile",
+      "type": "component",
+      "title": "User Profile Popout",
+      "description": "Floating profile card with a banner, overlapping avatar, bio section and role tags.",
+      "category": "messaging",
+      "entries": [
+        "user-profile"
+      ],
+      "elements": [
+        {
+          "tag": "newt-user-profile",
+          "attributes": [
+            {
+              "name": "about-label",
+              "type": "string"
+            },
+            {
+              "name": "banner",
+              "type": "string"
+            },
+            {
+              "name": "handle",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "roles-label",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "actions",
+            "avatar",
+            "roles"
+          ],
+          "parts": [
+            "actions",
+            "banner",
+            "body",
+            "handle",
+            "name",
+            "profile"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(320px, 100%)\">\n  <newt-user-profile name=\"ada\" handle=\"ada#0001\" banner=\"var(--newt-brand)\">\n    <newt-status slot=\"avatar\" status=\"online\"\n      ><newt-avatar size=\"lg\">A</newt-avatar></newt-status\n    >\n    Builds bots at night.\n    <newt-role-tag slot=\"roles\" style=\"color: #f0b232\">Moderator</newt-role-tag>\n    <newt-button slot=\"actions\" size=\"sm\">Message</newt-button>\n  </newt-user-profile>\n</div>"
+    },
+    {
+      "name": "action-row",
+      "type": "component",
+      "title": "Action Row",
+      "description": "The row of buttons and selects attached under a message.",
+      "category": "message-components",
+      "entries": [
+        "action-row"
+      ],
+      "elements": [
+        {
+          "tag": "newt-action-row",
+          "attributes": [],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "row"
+          ]
+        }
+      ],
+      "example": "<newt-action-row>\n  <newt-button>Approve</newt-button>\n  <newt-button variant=\"secondary\">Edit</newt-button>\n  <newt-button variant=\"danger\">Reject</newt-button>\n</newt-action-row>"
+    },
+    {
+      "name": "v2-container",
+      "type": "component",
+      "title": "V2 Container",
+      "description": "The Components V2 block that groups text, separators and action rows behind one accent bar.",
+      "category": "message-components",
+      "entries": [
+        "v2-container"
+      ],
+      "elements": [
+        {
+          "tag": "newt-v2-container",
+          "attributes": [
+            {
+              "name": "accent",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "container"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(480px, 100%)\">\n  <newt-v2-container accent=\"var(--newt-brand)\">\n    <newt-text-display variant=\"heading-3\">Server rules</newt-text-display>\n    <newt-section>\n      Be kind, and keep each topic in its channel.\n      <newt-button slot=\"accessory\" variant=\"secondary\" size=\"sm\"\n        >Read all</newt-button\n      >\n    </newt-section>\n    <newt-divider></newt-divider>\n    <newt-action-row>\n      <newt-button variant=\"success\">Agree</newt-button>\n      <newt-button variant=\"secondary\">Leave</newt-button>\n    </newt-action-row>\n  </newt-v2-container>\n</div>"
+    },
+    {
+      "name": "text-display",
+      "type": "component",
+      "title": "Text Display",
+      "description": "A block of message text that keeps its line breaks, with the chat markdown heading and subtext sizes.",
+      "category": "message-components",
+      "entries": [
+        "text-display"
+      ],
+      "elements": [
+        {
+          "tag": "newt-text-display",
+          "attributes": [
+            {
+              "name": "variant",
+              "type": "\"heading-1\" | \"heading-2\" | \"heading-3\" | \"subtext\""
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "text"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 6px; inline-size: min(420px, 100%)\">\n  <newt-text-display variant=\"heading-1\">Heading one</newt-text-display>\n  <newt-text-display variant=\"heading-2\">Heading two</newt-text-display>\n  <newt-text-display variant=\"heading-3\">Heading three</newt-text-display>\n  <newt-text-display>Body text.</newt-text-display>\n  <newt-text-display variant=\"subtext\">Subtext.</newt-text-display>\n</div>"
+    },
+    {
+      "name": "section",
+      "type": "component",
+      "title": "Section",
+      "description": "A block of text with one accessory beside it — a thumbnail, or a button.",
+      "category": "message-components",
+      "entries": [
+        "section"
+      ],
+      "elements": [
+        {
+          "tag": "newt-section",
+          "attributes": [
+            {
+              "name": "heading",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "accessory"
+          ],
+          "parts": [
+            "content",
+            "heading",
+            "section"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(480px, 100%)\">\n  <newt-section heading=\"Two-factor requirement\">\n    Moderators need it turned on.\n    <newt-button slot=\"accessory\" size=\"sm\">Enable</newt-button>\n  </newt-section>\n</div>"
+    },
+    {
+      "name": "media-gallery",
+      "type": "component",
+      "title": "Media Gallery",
+      "description": "One to ten images in a mosaic, laid out by how many there are.",
+      "category": "message-components",
+      "entries": [
+        "media-gallery"
+      ],
+      "elements": [
+        {
+          "tag": "newt-gallery",
+          "attributes": [],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "gallery"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(480px, 100%)\">\n  <newt-gallery>\n    <svg viewBox=\"0 0 16 9\" role=\"img\" aria-label=\"First screenshot\">\n      <rect width=\"16\" height=\"9\" fill=\"var(--newt-brand)\"></rect>\n    </svg>\n    <svg viewBox=\"0 0 16 9\" role=\"img\" aria-label=\"Second screenshot\">\n      <rect width=\"16\" height=\"9\" fill=\"var(--newt-success)\"></rect>\n    </svg>\n  </newt-gallery>\n</div>"
+    },
+    {
+      "name": "entity-select",
+      "type": "component",
+      "title": "Entity Select",
+      "description": "The picker for a server's own members, roles and channels, with chips when more than one may be chosen.",
+      "category": "message-components",
+      "entries": [
+        "entity-select",
+        "select-menu"
+      ],
+      "elements": [
+        {
+          "tag": "newt-entity-select",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "max",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "placeholder",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "change"
+          ],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "root",
+            "trigger"
+          ]
+        },
+        {
+          "tag": "newt-option",
+          "attributes": [
+            {
+              "name": "color",
+              "type": "string"
+            },
+            {
+              "name": "count",
+              "type": "string"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [],
+          "parts": []
+        },
+        {
+          "tag": "newt-select-menu",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "placeholder",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "change"
+          ],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "listbox",
+            "panel",
+            "root",
+            "trigger",
+            "value"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(360px, 100%)\">\n  <newt-entity-select\n    label=\"Roles\"\n    name=\"roles\"\n    placeholder=\"Add a role\"\n    max=\"3\"\n    value=\"admin\"\n  >\n    <newt-option value=\"admin\" color=\"#e91e63\">Admin</newt-option>\n    <newt-option value=\"mod\" color=\"#3498db\">Moderator</newt-option>\n    <newt-option value=\"helper\" color=\"#2ecc71\">Helper</newt-option>\n  </newt-entity-select>\n</div>"
+    },
+    {
+      "name": "file-upload",
+      "type": "component",
+      "title": "File Upload",
+      "description": "A drop zone that also opens a file picker from the keyboard.",
+      "category": "message-components",
+      "entries": [
+        "file-upload"
+      ],
+      "elements": [
+        {
+          "tag": "newt-file-upload",
+          "attributes": [
+            {
+              "name": "accept",
+              "type": "string"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "hint",
+              "type": "string"
+            },
+            {
+              "name": "multiple",
+              "type": "boolean"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            }
+          ],
+          "events": [
+            "input",
+            "change"
+          ],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "zone"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(420px, 100%)\">\n  <newt-file-upload\n    name=\"icon\"\n    accept=\"image/*\"\n    hint=\"PNG or JPG, up to 8 MB\"\n  ></newt-file-upload>\n</div>"
+    },
+    {
+      "name": "checkbox-group",
+      "type": "component",
+      "title": "Checkbox Group",
+      "description": "A Discord-inspired list of checkboxes for several answers, each with a label, an optional description and a mixed state.",
+      "category": "message-components",
+      "entries": [
+        "checkbox-group",
+        "checkbox"
+      ],
+      "elements": [
+        {
+          "tag": "newt-checkbox-group",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "values"
+          ],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "group"
+          ]
+        },
+        {
+          "tag": "newt-checkbox",
+          "attributes": [
+            {
+              "name": "checked",
+              "type": "boolean"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "indeterminate",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "change"
+          ],
+          "slots": [
+            "",
+            "description"
+          ],
+          "parts": [
+            "checkbox",
+            "control"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(320px, 100%)\">\n  <newt-checkbox-group label=\"Notify me on\">\n    <newt-checkbox all>Every day</newt-checkbox>\n    <newt-checkbox name=\"day\" value=\"mon\" checked\n      >Monday<span slot=\"description\">Start of the week</span></newt-checkbox\n    >\n    <newt-checkbox name=\"day\" value=\"fri\">Friday</newt-checkbox>\n  </newt-checkbox-group>\n</div>"
+    },
+    {
+      "name": "form-fields",
+      "type": "component",
+      "title": "Form Fields",
+      "description": "Inputs, textareas, selects, labels, helper and error text, switches and checkboxes, with two sizes, leading and trailing accessories, and ids wired by the field.",
+      "category": "forms-data",
+      "entries": [
+        "input",
+        "textarea",
+        "select",
+        "switch",
+        "checkbox"
+      ],
+      "elements": [
+        {
+          "tag": "newt-input",
+          "attributes": [
+            {
+              "name": "autocomplete",
+              "type": "string"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "error",
+              "type": "string"
+            },
+            {
+              "name": "help",
+              "type": "string"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "maxlength",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "pattern",
+              "type": "string"
+            },
+            {
+              "name": "placeholder",
+              "type": "string"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "size",
+              "type": "\"sm\""
+            },
+            {
+              "name": "type",
+              "type": "\"text\" | \"email\" | \"password\" | \"search\" | \"tel\" | \"url\" | \"date\" | \"time\""
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "change"
+          ],
+          "slots": [
+            "leading",
+            "trailing"
+          ],
+          "parts": [
+            "control",
+            "field"
+          ]
+        },
+        {
+          "tag": "newt-textarea",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "error",
+              "type": "string"
+            },
+            {
+              "name": "help",
+              "type": "string"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "maxlength",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "placeholder",
+              "type": "string"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "rows",
+              "type": "number"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "change"
+          ],
+          "slots": [],
+          "parts": [
+            "control",
+            "field"
+          ]
+        },
+        {
+          "tag": "newt-select",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "error",
+              "type": "string"
+            },
+            {
+              "name": "help",
+              "type": "string"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "placeholder",
+              "type": "string"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "size",
+              "type": "\"sm\""
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "change"
+          ],
+          "slots": [],
+          "parts": [
+            "control",
+            "field"
+          ]
+        },
+        {
+          "tag": "newt-switch",
+          "attributes": [
+            {
+              "name": "checked",
+              "type": "boolean"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "change"
+          ],
+          "slots": [],
+          "parts": [
+            "control",
+            "switch"
+          ]
+        },
+        {
+          "tag": "newt-checkbox",
+          "attributes": [
+            {
+              "name": "checked",
+              "type": "boolean"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "indeterminate",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "change"
+          ],
+          "slots": [
+            "",
+            "description"
+          ],
+          "parts": [
+            "checkbox",
+            "control"
+          ]
+        }
+      ],
+      "example": "<form style=\"display: grid; gap: 16px; inline-size: min(360px, 100%)\">\n  <newt-input\n    label=\"Channel name\"\n    name=\"name\"\n    help=\"Lowercase, no spaces\"\n    required\n  ></newt-input>\n  <newt-textarea label=\"Topic\" name=\"topic\" maxlength=\"120\"></newt-textarea>\n  <newt-select label=\"Region\" name=\"region\">\n    <option value=\"eu\">Europe</option>\n    <option value=\"us\">United States</option>\n  </newt-select>\n  <div\n    style=\"\n      display: flex;\n      justify-content: space-between;\n      align-items: center;\n      gap: 12px;\n    \"\n  >\n    <span>Private channel</span>\n    <newt-switch label=\"Private channel\" name=\"private\"></newt-switch>\n  </div>\n  <newt-checkbox name=\"nsfw\">Age restricted</newt-checkbox>\n  <newt-button type=\"submit\">Create</newt-button>\n</form>"
+    },
+    {
+      "name": "radio",
+      "type": "component",
+      "title": "Radio",
+      "description": "One choice out of a short, visible list, with the ring and dot the client's settings panels use.",
+      "category": "forms-data",
+      "entries": [
+        "radio"
+      ],
+      "elements": [
+        {
+          "tag": "newt-radio",
+          "attributes": [
+            {
+              "name": "checked",
+              "type": "boolean"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "description"
+          ],
+          "parts": [
+            "radio"
+          ]
+        },
+        {
+          "tag": "newt-radio-group",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "change"
+          ],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "group"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(320px, 100%)\">\n  <newt-radio-group label=\"Input mode\" name=\"mode\" value=\"ptt\">\n    <newt-radio value=\"voice\">Voice activity</newt-radio>\n    <newt-radio value=\"ptt\"\n      >Push to talk<span slot=\"description\"\n        >Hold a key to speak.</span\n      ></newt-radio\n    >\n  </newt-radio-group>\n</div>"
+    },
+    {
+      "name": "token-field",
+      "type": "component",
+      "title": "Token Field",
+      "description": "A read-only, masked monospace input with reveal and copy-to-clipboard actions for secrets such as bot tokens.",
+      "category": "forms-data",
+      "entries": [
+        "token-field"
+      ],
+      "elements": [
+        {
+          "tag": "newt-token-field",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "error",
+              "type": "string"
+            },
+            {
+              "name": "help",
+              "type": "string"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "placeholder",
+              "type": "string"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "revealed",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "change",
+            "copy-token"
+          ],
+          "slots": [],
+          "parts": [
+            "control",
+            "field"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(420px, 100%)\">\n  <newt-token-field\n    label=\"Bot token\"\n    name=\"token\"\n    value=\"example-token-not-real\"\n    readonly\n  ></newt-token-field>\n</div>"
+    },
+    {
+      "name": "tag-input",
+      "type": "component",
+      "title": "Tag Input",
+      "description": "A text field that keeps what was typed as removable chips.",
+      "category": "forms-data",
+      "entries": [
+        "tag-input"
+      ],
+      "elements": [
+        {
+          "tag": "newt-tag-input",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "placeholder",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "change"
+          ],
+          "slots": [],
+          "parts": [
+            "field"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(360px, 100%)\">\n  <newt-tag-input\n    label=\"Tags\"\n    name=\"tags\"\n    value=\"moderation,music\"\n    placeholder=\"Add a tag\"\n  ></newt-tag-input>\n</div>"
+    },
+    {
+      "name": "number-input",
+      "type": "component",
+      "title": "Number Input",
+      "description": "A number field with decrement and increment buttons that respect min, max and step.",
+      "category": "forms-data",
+      "entries": [
+        "number-input"
+      ],
+      "elements": [
+        {
+          "tag": "newt-number-input",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "max",
+              "type": "number"
+            },
+            {
+              "name": "min",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "step",
+              "type": "number"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "change"
+          ],
+          "slots": [],
+          "parts": [
+            "control",
+            "number"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(240px, 100%)\">\n  <newt-number-input\n    label=\"Slowmode (seconds)\"\n    name=\"slowmode\"\n    value=\"15\"\n    min=\"0\"\n    max=\"120\"\n    step=\"5\"\n  ></newt-number-input>\n</div>"
+    },
+    {
+      "name": "pin-input",
+      "type": "component",
+      "title": "Pin Input",
+      "description": "A short code entered one character to a box, for two-factor and verification codes.",
+      "category": "forms-data",
+      "entries": [
+        "pin-input"
+      ],
+      "elements": [
+        {
+          "tag": "newt-pin-input",
+          "attributes": [
+            {
+              "name": "alphanumeric",
+              "type": "boolean"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "length",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "change",
+            "complete"
+          ],
+          "slots": [],
+          "parts": [
+            "cell",
+            "pin"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(320px, 100%)\">\n  <newt-pin-input\n    label=\"Verification code\"\n    name=\"code\"\n    length=\"6\"\n  ></newt-pin-input>\n</div>"
+    },
+    {
+      "name": "slider",
+      "type": "component",
+      "title": "Slider",
+      "description": "A range control with a filled track, a grabber and optional labelled marks, for volumes and thresholds.",
+      "category": "forms-data",
+      "entries": [
+        "slider"
+      ],
+      "elements": [
+        {
+          "tag": "newt-slider",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "marks",
+              "type": "string"
+            },
+            {
+              "name": "max",
+              "type": "number"
+            },
+            {
+              "name": "min",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "step",
+              "type": "number"
+            },
+            {
+              "name": "value",
+              "type": "number"
+            }
+          ],
+          "events": [
+            "input",
+            "change"
+          ],
+          "slots": [],
+          "parts": [
+            "slider",
+            "thumb",
+            "track"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(360px, 100%)\">\n  <newt-slider\n    label=\"Output volume\"\n    name=\"volume\"\n    value=\"70\"\n    max=\"200\"\n    marks=\"0%,100%,200%\"\n  ></newt-slider>\n</div>"
+    },
+    {
+      "name": "color-picker",
+      "type": "component",
+      "title": "Color Picker",
+      "description": "A palette of swatches with a custom colour tile, for role and accent colours.",
+      "category": "forms-data",
+      "entries": [
+        "color-picker"
+      ],
+      "elements": [
+        {
+          "tag": "newt-color-picker",
+          "attributes": [
+            {
+              "name": "colors",
+              "type": "string"
+            },
+            {
+              "name": "custom",
+              "type": "boolean"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "change"
+          ],
+          "slots": [],
+          "parts": [
+            "picker"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(360px, 100%)\">\n  <newt-color-picker\n    label=\"Role colour\"\n    name=\"colour\"\n    value=\"#3ba55d\"\n    custom\n  ></newt-color-picker>\n</div>"
+    },
+    {
+      "name": "select-menu",
+      "type": "component",
+      "title": "Select Menu",
+      "description": "A Discord-inspired string select: combobox trigger, keyboard-driven listbox and a portalled panel.",
+      "category": "forms-data",
+      "entries": [
+        "select-menu"
+      ],
+      "elements": [
+        {
+          "tag": "newt-option",
+          "attributes": [
+            {
+              "name": "color",
+              "type": "string"
+            },
+            {
+              "name": "count",
+              "type": "string"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [],
+          "parts": []
+        },
+        {
+          "tag": "newt-select-menu",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "placeholder",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "change"
+          ],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "listbox",
+            "panel",
+            "root",
+            "trigger",
+            "value"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(320px, 100%)\">\n  <newt-select-menu name=\"region\" placeholder=\"Pick a region\">\n    <newt-option value=\"eu\">Europe</newt-option>\n    <newt-option value=\"us\">United States</newt-option>\n    <newt-option value=\"ap\" disabled>Asia Pacific</newt-option>\n  </newt-select-menu>\n</div>"
+    },
+    {
+      "name": "card",
+      "type": "component",
+      "title": "Card",
+      "description": "A bordered, elevated panel for grouping related content.",
+      "category": "forms-data",
+      "entries": [
+        "card"
+      ],
+      "elements": [
+        {
+          "tag": "newt-card",
+          "attributes": [],
+          "events": [],
+          "slots": [
+            "",
+            "description",
+            "title"
+          ],
+          "parts": [
+            "card",
+            "description",
+            "title"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(360px, 100%)\">\n  <newt-card>\n    <span slot=\"title\">Moderation</span>\n    <span slot=\"description\">Keep the server tidy.</span>\n    <newt-button size=\"sm\">Configure</newt-button>\n  </newt-card>\n</div>"
+    },
+    {
+      "name": "table",
+      "type": "component",
+      "title": "Table",
+      "description": "A bordered data table with sortable headings, selectable rows and a caption.",
+      "category": "forms-data",
+      "entries": [
+        "table"
+      ],
+      "elements": [
+        {
+          "tag": "newt-table",
+          "attributes": [],
+          "events": [],
+          "slots": [],
+          "parts": []
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(480px, 100%)\">\n  <newt-table>\n    <table class=\"newt-table\">\n      <thead>\n        <tr>\n          <th>Member</th>\n          <th>Action</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr>\n          <td>ada</td>\n          <td>Timed out kai</td>\n        </tr>\n        <tr>\n          <td>mo</td>\n          <td>Deleted a message</td>\n        </tr>\n      </tbody>\n    </table>\n  </newt-table>\n</div>"
+    },
+    {
+      "name": "tree",
+      "type": "component",
+      "title": "Tree",
+      "description": "A collapsible, keyboard-driven list of nested rows, such as categories and their channels.",
+      "category": "forms-data",
+      "entries": [
+        "tree"
+      ],
+      "elements": [
+        {
+          "tag": "newt-tree",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "change"
+          ],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "tree"
+          ]
+        },
+        {
+          "tag": "newt-tree-item",
+          "attributes": [
+            {
+              "name": "badge",
+              "type": "string"
+            },
+            {
+              "name": "expanded",
+              "type": "boolean"
+            },
+            {
+              "name": "prefix-text",
+              "type": "string"
+            },
+            {
+              "name": "selected",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "items"
+          ],
+          "parts": [
+            "row"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(260px, 100%)\">\n  <newt-tree label=\"Channels\" value=\"general\">\n    <newt-tree-item value=\"text\" expanded\n      >Text channels\n      <newt-tree-item value=\"general\" prefix-text=\"#\">general</newt-tree-item>\n      <newt-tree-item value=\"help\" prefix-text=\"#\" badge=\"3\"\n        >help</newt-tree-item\n      >\n    </newt-tree-item>\n    <newt-tree-item value=\"voice\"\n      >Voice channels\n      <newt-tree-item value=\"lounge\">Lounge</newt-tree-item>\n    </newt-tree-item>\n  </newt-tree>\n</div>"
+    },
+    {
+      "name": "calendar",
+      "type": "component",
+      "title": "Calendar",
+      "description": "A month grid for picking one day, with keyboard navigation and optional first and last selectable dates.",
+      "category": "forms-data",
+      "entries": [
+        "calendar"
+      ],
+      "elements": [
+        {
+          "tag": "newt-calendar",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "locale",
+              "type": "string"
+            },
+            {
+              "name": "max",
+              "type": "string"
+            },
+            {
+              "name": "min",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            },
+            {
+              "name": "week-start",
+              "type": "number"
+            }
+          ],
+          "events": [
+            "change"
+          ],
+          "slots": [],
+          "parts": [
+            "calendar"
+          ]
+        }
+      ],
+      "example": "<newt-calendar\n  name=\"date\"\n  value=\"2026-11-14\"\n  week-start=\"1\"\n  locale=\"en-GB\"\n></newt-calendar>"
+    },
+    {
+      "name": "permission",
+      "type": "component",
+      "title": "Permission Row",
+      "description": "A settings row with a deny / inherit / allow tri-state toggle.",
+      "category": "forms-data",
+      "entries": [
+        "permission"
+      ],
+      "elements": [
+        {
+          "tag": "newt-permission",
+          "attributes": [
+            {
+              "name": "description",
+              "type": "string"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "\"deny\" | \"inherit\" | \"allow\""
+            }
+          ],
+          "events": [
+            "input",
+            "change"
+          ],
+          "slots": [],
+          "parts": [
+            "permission"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(480px, 100%)\">\n  <newt-permission\n    label=\"Kick members\"\n    name=\"kick\"\n    description=\"Remove someone from the server\"\n    value=\"allow\"\n  ></newt-permission>\n  <newt-permission\n    label=\"Ban members\"\n    name=\"ban\"\n    value=\"inherit\"\n  ></newt-permission>\n</div>"
+    },
+    {
+      "name": "timeline",
+      "type": "component",
+      "title": "Event Timeline",
+      "description": "A vertical event log with connected status dots, titles and metadata.",
+      "category": "forms-data",
+      "entries": [
+        "timeline"
+      ],
+      "elements": [
+        {
+          "tag": "newt-timeline",
+          "attributes": [],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "timeline"
+          ]
+        },
+        {
+          "tag": "newt-timeline-item",
+          "attributes": [
+            {
+              "name": "heading",
+              "type": "string"
+            },
+            {
+              "name": "meta",
+              "type": "string"
+            },
+            {
+              "name": "tone",
+              "type": "\"success\" | \"danger\" | \"brand\""
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "icon"
+          ],
+          "parts": [
+            "dot",
+            "item",
+            "meta",
+            "title"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(360px, 100%)\">\n  <newt-timeline>\n    <newt-timeline-item\n      heading=\"Joined the server\"\n      meta=\"2 months ago\"\n      tone=\"success\"\n    ></newt-timeline-item>\n    <newt-timeline-item\n      heading=\"Got the Moderator role\"\n      meta=\"last week\"\n      tone=\"brand\"\n    ></newt-timeline-item>\n    <newt-timeline-item heading=\"Was timed out\" meta=\"today\" tone=\"danger\"\n      >Ten minutes.</newt-timeline-item\n    >\n  </newt-timeline>\n</div>"
+    },
+    {
+      "name": "audit-log",
+      "type": "component",
+      "title": "Audit Log",
+      "description": "A list of who changed what and when, with entries that open to show each change.",
+      "category": "forms-data",
+      "entries": [
+        "audit-log"
+      ],
+      "elements": [
+        {
+          "tag": "newt-audit-entry",
+          "attributes": [
+            {
+              "name": "datetime",
+              "type": "string"
+            },
+            {
+              "name": "expandable",
+              "type": "boolean"
+            },
+            {
+              "name": "kind",
+              "type": "\"create\" | \"update\" | \"delete\""
+            },
+            {
+              "name": "open",
+              "type": "boolean"
+            },
+            {
+              "name": "time",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "avatar"
+          ],
+          "parts": [
+            "entry",
+            "text"
+          ]
+        },
+        {
+          "tag": "newt-audit-log",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "log"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(480px, 100%)\">\n  <newt-audit-log label=\"Recent changes\">\n    <newt-audit-entry kind=\"update\" time=\"14:23\" expandable open>\n      <newt-avatar slot=\"avatar\" size=\"sm\">A</newt-avatar>\n      <strong>ada</strong> updated <strong>Moderator</strong>\n      <div slot=\"changes\">Granted Manage Messages</div>\n    </newt-audit-entry>\n    <newt-audit-entry kind=\"delete\" time=\"13:02\">\n      <newt-avatar slot=\"avatar\" size=\"sm\">K</newt-avatar>\n      <strong>kai</strong> deleted <strong>#old-news</strong>\n    </newt-audit-entry>\n  </newt-audit-log>\n</div>"
+    },
+    {
+      "name": "bot-command-card",
+      "type": "component",
+      "title": "Bot Command Card",
+      "description": "A card documenting a slash command, its owning bot and its typed options.",
+      "category": "forms-data",
+      "entries": [
+        "bot-command-card"
+      ],
+      "elements": [
+        {
+          "tag": "newt-command-card",
+          "attributes": [
+            {
+              "name": "bot",
+              "type": "string"
+            },
+            {
+              "name": "description",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "card",
+            "description",
+            "name"
+          ]
+        },
+        {
+          "tag": "newt-command-card-option",
+          "attributes": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "type",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "option"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(440px, 100%)\">\n  <newt-command-card\n    name=\"ban\"\n    bot=\"Mod bot\"\n    description=\"Ban a member from the server\"\n  >\n    <newt-command-card-option name=\"user\" type=\"USER\" required\n      >Who to ban</newt-command-card-option\n    >\n    <newt-command-card-option name=\"reason\" type=\"STRING\"\n      >Shown in the audit log</newt-command-card-option\n    >\n  </newt-command-card>\n</div>"
+    },
+    {
+      "name": "typeset",
+      "type": "component",
+      "title": "Typeset",
+      "description": "Styles the HTML a markdown renderer emits — CommonMark and GFM — with three variables: size, leading and flow.",
+      "category": "formatting",
+      "entries": [
+        "typeset"
+      ],
+      "elements": [
+        {
+          "tag": "newt-typeset",
+          "attributes": [
+            {
+              "name": "measure",
+              "type": "boolean"
+            },
+            {
+              "name": "variant",
+              "type": "\"docs\" | \"chat\" | \"article\""
+            }
+          ],
+          "events": [],
+          "slots": [],
+          "parts": []
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(560px, 100%)\">\n  <newt-typeset variant=\"docs\" measure>\n    <article>\n      <h2>Community guidelines</h2>\n      <p>\n        Rendered Markdown stays in the page, and\n        <code>newt-typeset</code> styles it.\n      </p>\n      <ul>\n        <li>Be kind.</li>\n        <li>Stay on topic.</li>\n      </ul>\n    </article>\n  </newt-typeset>\n</div>"
+    },
+    {
+      "name": "mention",
+      "type": "component",
+      "title": "Mention Chip",
+      "description": "An inline chip for user, channel, role and app mentions, with an optional avatar.",
+      "category": "formatting",
+      "entries": [
+        "mention"
+      ],
+      "elements": [
+        {
+          "tag": "newt-mention",
+          "attributes": [
+            {
+              "name": "avatar",
+              "type": "string"
+            },
+            {
+              "name": "color",
+              "type": "string"
+            },
+            {
+              "name": "href",
+              "type": "string"
+            },
+            {
+              "name": "interactive",
+              "type": "boolean"
+            },
+            {
+              "name": "type",
+              "type": "\"user\" | \"channel\" | \"role\" | \"app\""
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "mention"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px\">\n  <newt-mention interactive>@ada</newt-mention>\n  <newt-mention type=\"channel\" href=\"#\">#general</newt-mention>\n  <newt-mention type=\"role\" color=\"#f0b232\">@Moderator</newt-mention>\n  <newt-mention type=\"app\">/ban</newt-mention>\n</div>"
+    },
+    {
+      "name": "custom-emoji",
+      "type": "component",
+      "title": "Custom Emoji",
+      "description": "An uploaded emoji that sits on the text baseline and reads as :name:.",
+      "category": "formatting",
+      "entries": [
+        "custom-emoji"
+      ],
+      "elements": [
+        {
+          "tag": "newt-emoji",
+          "attributes": [
+            {
+              "name": "jumbo",
+              "type": "boolean"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "src",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [],
+          "parts": [
+            "emoji"
+          ]
+        }
+      ],
+      "example": "<p>\n  Nice work\n  <newt-emoji\n    name=\"party\"\n    src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%23f0b232'/%3E%3C/svg%3E\"\n  ></newt-emoji>\n</p>"
+    },
+    {
+      "name": "timestamp",
+      "type": "component",
+      "title": "Timestamp",
+      "description": "One instant, written in the reader's own locale and time zone.",
+      "category": "formatting",
+      "entries": [
+        "timestamp"
+      ],
+      "elements": [
+        {
+          "tag": "newt-timestamp",
+          "attributes": [
+            {
+              "name": "datetime",
+              "type": "string"
+            },
+            {
+              "name": "format",
+              "type": "\"relative\" | \"short\" | \"long\" | \"shortTime\" | \"longTime\" | \"shortDate\" | \"longDate\" | \"shortDateTime\" | \"longDateTime\""
+            },
+            {
+              "name": "locale",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "time"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px\">\n  <newt-timestamp\n    datetime=\"2026-11-14T18:30:00Z\"\n    format=\"shortDateTime\"\n    locale=\"en-GB\"\n  ></newt-timestamp>\n  <newt-timestamp\n    datetime=\"2026-11-14T18:30:00Z\"\n    format=\"relative\"\n  ></newt-timestamp>\n</div>"
+    },
+    {
+      "name": "spoiler",
+      "type": "component",
+      "title": "Spoiler",
+      "description": "Inline text hidden behind a solid block until the reader clicks to reveal it.",
+      "category": "formatting",
+      "entries": [
+        "spoiler"
+      ],
+      "elements": [
+        {
+          "tag": "newt-spoiler",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "revealed",
+              "type": "boolean"
+            }
+          ],
+          "events": [
+            "change"
+          ],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "spoiler"
+          ]
+        }
+      ],
+      "example": "<p>\n  The ending:\n  <newt-spoiler label=\"Reveal the ending\"\n    >the bot was the moderator</newt-spoiler\n  >.\n</p>"
+    },
+    {
+      "name": "inline-code",
+      "type": "component",
+      "title": "Inline Code",
+      "description": "A monospace pill for code inside a line of message text.",
+      "category": "formatting",
+      "entries": [
+        "inline-code"
+      ],
+      "elements": [
+        {
+          "tag": "newt-inline-code",
+          "attributes": [],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "code"
+          ]
+        }
+      ],
+      "example": "<p>\n  Run <newt-inline-code>pnpm add @newtui/elements</newt-inline-code> to install.\n</p>"
+    },
+    {
+      "name": "code-block",
+      "type": "component",
+      "title": "Code Block",
+      "description": "A monospace preformatted block that colours its own source from a language name.",
+      "category": "formatting",
+      "entries": [
+        "code-block"
+      ],
+      "elements": [
+        {
+          "tag": "newt-code-block",
+          "attributes": [],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "pre"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(440px, 100%)\">\n  <newt-code-block>pnpm add @newtui/elements</newt-code-block>\n</div>"
+    },
+    {
+      "name": "scrollbar",
+      "type": "component",
+      "title": "Scrollbar Utility",
+      "description": "Discord-styled scrollbars for any scrollable container, with an overlay thumb, auto-hide and an optional keyboard-focusable viewport.",
+      "category": "utilities",
+      "entries": [
+        "scroll-area"
+      ],
+      "elements": [
+        {
+          "tag": "newt-scroll-area",
+          "attributes": [
+            {
+              "name": "auto-hide",
+              "type": "boolean"
+            },
+            {
+              "name": "focusable",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "overlay",
+              "type": "boolean"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "viewport"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(320px, 100%)\">\n  <newt-scroll-area overlay focusable label=\"Rules\" style=\"block-size: 120px\">\n    <p>1. Be kind.</p>\n    <p>2. Stay on topic.</p>\n    <p>3. No spam.</p>\n    <p>4. No spoilers without tags.</p>\n    <p>5. Ask before pinging everyone.</p>\n  </newt-scroll-area>\n</div>"
+    },
+    {
+      "name": "app-launcher",
+      "type": "component",
+      "title": "App Launcher",
+      "description": "The Apps launcher, as a desktop popout or a bottom sheet, with search, a recents strip and the apps installed in a server.",
+      "category": "utilities",
+      "entries": [
+        "app-launcher"
+      ],
+      "elements": [
+        {
+          "tag": "newt-app-item",
+          "attributes": [
+            {
+              "name": "description",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "promoted",
+              "type": "boolean"
+            },
+            {
+              "name": "round",
+              "type": "boolean"
+            },
+            {
+              "name": "tile",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "select"
+          ],
+          "slots": [
+            "icon",
+            "trailing"
+          ],
+          "parts": [
+            "item"
+          ]
+        },
+        {
+          "tag": "newt-app-launcher",
+          "attributes": [
+            {
+              "name": "expandable",
+              "type": "boolean"
+            },
+            {
+              "name": "expanded",
+              "type": "boolean"
+            },
+            {
+              "name": "inline",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "modal",
+              "type": "boolean"
+            },
+            {
+              "name": "placeholder",
+              "type": "string"
+            },
+            {
+              "name": "sheet",
+              "type": "boolean"
+            }
+          ],
+          "events": [
+            "close",
+            "search",
+            "toggle"
+          ],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "launcher"
+          ]
+        },
+        {
+          "tag": "newt-app-recent",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "button"
+          ]
+        },
+        {
+          "tag": "newt-app-section",
+          "attributes": [
+            {
+              "name": "heading",
+              "type": "string"
+            },
+            {
+              "name": "layout",
+              "type": "\"stack\" | \"grid\" | \"recents\""
+            },
+            {
+              "name": "more",
+              "type": "boolean"
+            }
+          ],
+          "events": [
+            "more"
+          ],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "section"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(420px, 100%)\">\n  <newt-app-launcher inline label=\"Apps\">\n    <newt-app-section heading=\"Installed\" more>\n      <newt-app-item\n        value=\"music\"\n        name=\"Music bot\"\n        description=\"Play songs together\"\n      ></newt-app-item>\n      <newt-app-item\n        value=\"mod\"\n        name=\"Mod bot\"\n        description=\"Keep order\"\n        promoted\n      ></newt-app-item>\n    </newt-app-section>\n  </newt-app-launcher>\n</div>"
+    },
+    {
+      "name": "chat-window",
+      "type": "block",
+      "title": "Chat window",
+      "description": "A whole channel view: header, scrolling message list and composer, composed from the elements.",
+      "category": "blocks",
+      "entries": [
+        "avatar",
+        "channel-header",
+        "channel-welcome",
+        "message-composer",
+        "message-group",
+        "message-list"
+      ],
+      "elements": [
+        {
+          "tag": "newt-avatar",
+          "attributes": [
+            {
+              "name": "size",
+              "type": "\"xs\" | \"sm\" | \"md\" | \"lg\""
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "avatar"
+          ]
+        },
+        {
+          "tag": "newt-channel-action",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "pressed",
+              "type": "boolean"
+            },
+            {
+              "name": "search",
+              "type": "boolean"
+            },
+            {
+              "name": "toggle",
+              "type": "boolean"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "action"
+          ]
+        },
+        {
+          "tag": "newt-channel-header",
+          "attributes": [
+            {
+              "name": "back",
+              "type": "boolean"
+            },
+            {
+              "name": "menu",
+              "type": "boolean"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "online",
+              "type": "string"
+            },
+            {
+              "name": "topic",
+              "type": "string"
+            },
+            {
+              "name": "unread",
+              "type": "number"
+            }
+          ],
+          "events": [
+            "back",
+            "title"
+          ],
+          "slots": [
+            "actions",
+            "icon"
+          ],
+          "parts": [
+            "header",
+            "name",
+            "toolbar"
+          ]
+        },
+        {
+          "tag": "newt-channel-welcome",
+          "attributes": [
+            {
+              "name": "action",
+              "type": "string"
+            },
+            {
+              "name": "date",
+              "type": "string"
+            },
+            {
+              "name": "datetime",
+              "type": "string"
+            },
+            {
+              "name": "heading",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "action"
+          ],
+          "slots": [
+            "",
+            "icon"
+          ],
+          "parts": [
+            "description",
+            "title",
+            "welcome"
+          ]
+        },
+        {
+          "tag": "newt-composer",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "narrow",
+              "type": "boolean"
+            },
+            {
+              "name": "placeholder",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "send"
+          ],
+          "slots": [
+            "field",
+            "leading",
+            "trailing"
+          ],
+          "parts": [
+            "composer",
+            "field"
+          ]
+        },
+        {
+          "tag": "newt-message-group",
+          "attributes": [
+            {
+              "name": "author",
+              "type": "string"
+            },
+            {
+              "name": "bot",
+              "type": "boolean"
+            },
+            {
+              "name": "color",
+              "type": "string"
+            },
+            {
+              "name": "datetime",
+              "type": "string"
+            },
+            {
+              "name": "ephemeral",
+              "type": "boolean"
+            },
+            {
+              "name": "time",
+              "type": "string"
+            },
+            {
+              "name": "verified",
+              "type": "boolean"
+            },
+            {
+              "name": "with-reply",
+              "type": "boolean"
+            }
+          ],
+          "events": [
+            "dismiss"
+          ],
+          "slots": [
+            "",
+            "avatar",
+            "reactions",
+            "reply"
+          ],
+          "parts": [
+            "author",
+            "content",
+            "group",
+            "header"
+          ]
+        },
+        {
+          "tag": "newt-message-list",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "list"
+          ]
+        }
+      ],
+      "example": "<section\n  aria-label=\"#general\"\n  style=\"\n    display: grid;\n    grid-template-rows: auto 1fr auto;\n    inline-size: 100%;\n    min-block-size: 480px;\n    background: var(--newt-bg-elevated);\n    border-radius: var(--newt-radius-md);\n  \"\n>\n  <newt-channel-header name=\"general\" topic=\"Say hello\" online=\"128 Online\">\n    <newt-channel-action slot=\"actions\" label=\"Pinned messages\"\n      >📌</newt-channel-action\n    >\n  </newt-channel-header>\n  <newt-message-list label=\"Messages in general\">\n    <newt-channel-welcome heading=\"Welcome to #general\"\n      >This is the start of the channel.</newt-channel-welcome\n    >\n    <newt-message-group author=\"ada\" time=\"Today at 14:23\">\n      <newt-avatar slot=\"avatar\">A</newt-avatar>\n      The release is out.\n    </newt-message-group>\n    <newt-message-group author=\"deploy\" time=\"Today at 14:24\" bot verified>\n      <newt-avatar slot=\"avatar\">D</newt-avatar>\n      All checks passed.\n    </newt-message-group>\n  </newt-message-list>\n  <div style=\"padding: 0 16px 16px\">\n    <newt-composer placeholder=\"Message #general\"></newt-composer>\n  </div>\n</section>"
+    },
+    {
+      "name": "ai-chat",
+      "type": "block",
+      "title": "AI chat",
+      "description": "A conversation with an assistant: starter prompts, markdown replies, a typing state and the composer, composed from the elements.",
+      "category": "blocks",
+      "entries": [
+        "avatar",
+        "chat",
+        "markdown",
+        "message-composer",
+        "message-group"
+      ],
+      "elements": [
+        {
+          "tag": "newt-avatar",
+          "attributes": [
+            {
+              "name": "size",
+              "type": "\"xs\" | \"sm\" | \"md\" | \"lg\""
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "avatar"
+          ]
+        },
+        {
+          "tag": "newt-chat",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "footer"
+          ],
+          "parts": [
+            "body",
+            "chat",
+            "footer"
+          ]
+        },
+        {
+          "tag": "newt-markdown",
+          "attributes": [
+            {
+              "name": "clickable-mentions",
+              "type": "boolean"
+            },
+            {
+              "name": "content",
+              "type": "string"
+            },
+            {
+              "name": "heading-offset",
+              "type": "number"
+            },
+            {
+              "name": "locale",
+              "type": "string"
+            },
+            {
+              "name": "no-link-warning",
+              "type": "boolean"
+            }
+          ],
+          "events": [
+            "mention"
+          ],
+          "slots": [],
+          "parts": [
+            "body"
+          ]
+        },
+        {
+          "tag": "newt-composer",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "narrow",
+              "type": "boolean"
+            },
+            {
+              "name": "placeholder",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "send"
+          ],
+          "slots": [
+            "field",
+            "leading",
+            "trailing"
+          ],
+          "parts": [
+            "composer",
+            "field"
+          ]
+        },
+        {
+          "tag": "newt-message-group",
+          "attributes": [
+            {
+              "name": "author",
+              "type": "string"
+            },
+            {
+              "name": "bot",
+              "type": "boolean"
+            },
+            {
+              "name": "color",
+              "type": "string"
+            },
+            {
+              "name": "datetime",
+              "type": "string"
+            },
+            {
+              "name": "ephemeral",
+              "type": "boolean"
+            },
+            {
+              "name": "time",
+              "type": "string"
+            },
+            {
+              "name": "verified",
+              "type": "boolean"
+            },
+            {
+              "name": "with-reply",
+              "type": "boolean"
+            }
+          ],
+          "events": [
+            "dismiss"
+          ],
+          "slots": [
+            "",
+            "avatar",
+            "reactions",
+            "reply"
+          ],
+          "parts": [
+            "author",
+            "content",
+            "group",
+            "header"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(560px, 100%)\">\n  <newt-chat label=\"Assistant\">\n    <newt-message-group author=\"you\" time=\"Today at 10:02\">\n      <newt-avatar slot=\"avatar\">Y</newt-avatar>\n      Draft a welcome message.\n    </newt-message-group>\n    <newt-message-group author=\"assistant\" time=\"Today at 10:02\" bot>\n      <newt-avatar slot=\"avatar\">✦</newt-avatar>\n      <newt-markdown\n        content=\"**Welcome!** Read the rules, then say hello in <#general>.\"\n      ></newt-markdown>\n    </newt-message-group>\n    <newt-composer slot=\"footer\" placeholder=\"Ask anything\"></newt-composer>\n  </newt-chat>\n</div>"
+    },
+    {
+      "name": "server-sidebar",
+      "type": "block",
+      "title": "Server sidebar",
+      "description": "The column beside a channel: the server banner, the voice channel and the grouped member list.",
+      "category": "blocks",
+      "entries": [
+        "avatar",
+        "button",
+        "divider",
+        "status-indicator",
+        "tooltip"
+      ],
+      "elements": [
+        {
+          "tag": "newt-avatar",
+          "attributes": [
+            {
+              "name": "size",
+              "type": "\"xs\" | \"sm\" | \"md\" | \"lg\""
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "avatar"
+          ]
+        },
+        {
+          "tag": "newt-button",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "full",
+              "type": "boolean"
+            },
+            {
+              "name": "href",
+              "type": "string"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "loading",
+              "type": "boolean"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "rel",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "size",
+              "type": "\"xs\" | \"sm\" | \"md\" | \"message\" | \"lg\" | \"icon\""
+            },
+            {
+              "name": "target",
+              "type": "string"
+            },
+            {
+              "name": "type",
+              "type": "\"button\" | \"submit\" | \"reset\""
+            },
+            {
+              "name": "variant",
+              "type": "\"primary\" | \"secondary\" | \"success\" | \"danger\" | \"link\""
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "button"
+          ]
+        },
+        {
+          "tag": "newt-divider",
+          "attributes": [
+            {
+              "name": "no-line",
+              "type": "boolean"
+            },
+            {
+              "name": "size",
+              "type": "\"sm\" | \"lg\" | \"small\" | \"large\""
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "divider"
+          ]
+        },
+        {
+          "tag": "newt-status",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "status",
+              "type": "\"online\" | \"idle\" | \"dnd\" | \"offline\" | \"streaming\""
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "dot",
+            "status"
+          ]
+        },
+        {
+          "tag": "newt-tooltip",
+          "attributes": [
+            {
+              "name": "side",
+              "type": "\"top\" | \"bottom\" | \"start\" | \"end\""
+            },
+            {
+              "name": "text",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "bubble"
+          ]
+        }
+      ],
+      "example": "<nav\n  aria-label=\"Servers\"\n  style=\"\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    gap: 8px;\n    inline-size: 72px;\n    padding-block: 12px;\n    background: var(--newt-bg-base);\n    border-radius: var(--newt-radius-md);\n  \"\n>\n  <newt-tooltip text=\"Home\" side=\"end\"\n    ><newt-avatar>⌂</newt-avatar></newt-tooltip\n  >\n  <newt-divider size=\"sm\"></newt-divider>\n  <newt-status status=\"online\" label=\"newt builders has unread messages\">\n    <newt-avatar>NB</newt-avatar>\n  </newt-status>\n  <newt-avatar>DX</newt-avatar>\n  <newt-tooltip text=\"Add a server\" side=\"end\"\n    ><newt-button variant=\"secondary\" size=\"icon\" label=\"Add a server\"\n      >+</newt-button\n    ></newt-tooltip\n  >\n</nav>"
+    },
+    {
+      "name": "channel-sidebar",
+      "type": "block",
+      "title": "Channel sidebar",
+      "description": "The column a server is navigated from: its name, its channels as a tree and the user panel at the foot.",
+      "category": "blocks",
+      "entries": [
+        "avatar",
+        "server-banner",
+        "tree",
+        "user-panel"
+      ],
+      "elements": [
+        {
+          "tag": "newt-avatar",
+          "attributes": [
+            {
+              "name": "size",
+              "type": "\"xs\" | \"sm\" | \"md\" | \"lg\""
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "avatar"
+          ]
+        },
+        {
+          "tag": "newt-server-banner",
+          "attributes": [
+            {
+              "name": "members",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "online",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "icon"
+          ],
+          "parts": [
+            "banner",
+            "meta",
+            "name"
+          ]
+        },
+        {
+          "tag": "newt-tree",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "change"
+          ],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "tree"
+          ]
+        },
+        {
+          "tag": "newt-tree-item",
+          "attributes": [
+            {
+              "name": "badge",
+              "type": "string"
+            },
+            {
+              "name": "expanded",
+              "type": "boolean"
+            },
+            {
+              "name": "prefix-text",
+              "type": "string"
+            },
+            {
+              "name": "selected",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "items"
+          ],
+          "parts": [
+            "row"
+          ]
+        },
+        {
+          "tag": "newt-user-panel",
+          "attributes": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "status",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "avatar"
+          ],
+          "parts": [
+            "panel"
+          ]
+        },
+        {
+          "tag": "newt-user-panel-button",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "pressed",
+              "type": "boolean"
+            },
+            {
+              "name": "toggle",
+              "type": "boolean"
+            }
+          ],
+          "events": [
+            "toggle"
+          ],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "button"
+          ]
+        }
+      ],
+      "example": "<div\n  style=\"\n    display: grid;\n    grid-template-rows: auto 1fr auto;\n    gap: 8px;\n    inline-size: min(260px, 100%);\n    min-block-size: 420px;\n    padding: 8px;\n    background: var(--newt-bg-surface);\n    border-radius: var(--newt-radius-md);\n  \"\n>\n  <newt-server-banner\n    name=\"newt builders\"\n    online=\"142 Online\"\n  ></newt-server-banner>\n  <newt-tree label=\"Channels\" value=\"general\">\n    <newt-tree-item value=\"text\" expanded\n      >Text channels\n      <newt-tree-item value=\"general\" prefix-text=\"#\">general</newt-tree-item>\n      <newt-tree-item value=\"help\" prefix-text=\"#\" badge=\"3\"\n        >help</newt-tree-item\n      >\n    </newt-tree-item>\n    <newt-tree-item value=\"voice\" expanded\n      >Voice channels\n      <newt-tree-item value=\"lounge\">Lounge</newt-tree-item>\n    </newt-tree-item>\n  </newt-tree>\n  <newt-user-panel name=\"ada\" status=\"Online\">\n    <newt-avatar slot=\"avatar\" size=\"sm\">A</newt-avatar>\n    <newt-user-panel-button label=\"Mute\" toggle>🎙</newt-user-panel-button>\n    <newt-user-panel-button label=\"Settings\">⚙</newt-user-panel-button>\n  </newt-user-panel>\n</div>"
+    },
+    {
+      "name": "command-panel",
+      "type": "block",
+      "title": "Command panel",
+      "description": "A command browser with a selectable suggestion list and a detailed option card.",
+      "category": "blocks",
+      "entries": [
+        "command-suggestions",
+        "message-composer",
+        "slash-command"
+      ],
+      "elements": [
+        {
+          "tag": "newt-command-filter",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "pressed",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "filter"
+          ],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "button"
+          ]
+        },
+        {
+          "tag": "newt-command-suggestion",
+          "attributes": [
+            {
+              "name": "app",
+              "type": "string"
+            },
+            {
+              "name": "description",
+              "type": "string"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "icon"
+          ],
+          "parts": [
+            "option"
+          ]
+        },
+        {
+          "tag": "newt-command-suggestions",
+          "attributes": [
+            {
+              "name": "heading",
+              "type": "string"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "select"
+          ],
+          "slots": [
+            "",
+            "rail"
+          ],
+          "parts": [
+            "root"
+          ]
+        },
+        {
+          "tag": "newt-composer",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "narrow",
+              "type": "boolean"
+            },
+            {
+              "name": "placeholder",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "send"
+          ],
+          "slots": [
+            "field",
+            "leading",
+            "trailing"
+          ],
+          "parts": [
+            "composer",
+            "field"
+          ]
+        },
+        {
+          "tag": "newt-command",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "path",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "command"
+          ]
+        },
+        {
+          "tag": "newt-command-option",
+          "attributes": [
+            {
+              "name": "focused",
+              "type": "boolean"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "placeholder",
+              "type": "string"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [],
+          "parts": [
+            "option"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(520px, 100%)\">\n  <newt-command-suggestions heading=\"Moderation\">\n    <newt-command-suggestion\n      name=\"ban\"\n      description=\"Ban a member\"\n      app=\"Mod bot\"\n    ></newt-command-suggestion>\n    <newt-command-suggestion\n      name=\"timeout\"\n      description=\"Mute a member for a while\"\n      app=\"Mod bot\"\n    ></newt-command-suggestion>\n  </newt-command-suggestions>\n  <newt-command name=\"timeout\">\n    <newt-command-option\n      name=\"user\"\n      placeholder=\"@member\"\n      focused\n    ></newt-command-option>\n    <newt-command-option\n      name=\"duration\"\n      placeholder=\"10m\"\n    ></newt-command-option>\n  </newt-command>\n  <newt-composer placeholder=\"Type / for commands\"></newt-composer>\n</div>"
+    },
+    {
+      "name": "settings-layout",
+      "type": "block",
+      "title": "Settings layout",
+      "description": "A settings screen: grouped sections down the side and the chosen section's breadcrumb, heading and content beside them.",
+      "category": "blocks",
+      "entries": [
+        "action-row",
+        "button",
+        "input",
+        "select",
+        "side-nav",
+        "switch",
+        "text-display"
+      ],
+      "elements": [
+        {
+          "tag": "newt-action-row",
+          "attributes": [],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "row"
+          ]
+        },
+        {
+          "tag": "newt-button",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "full",
+              "type": "boolean"
+            },
+            {
+              "name": "href",
+              "type": "string"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "loading",
+              "type": "boolean"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "rel",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "size",
+              "type": "\"xs\" | \"sm\" | \"md\" | \"message\" | \"lg\" | \"icon\""
+            },
+            {
+              "name": "target",
+              "type": "string"
+            },
+            {
+              "name": "type",
+              "type": "\"button\" | \"submit\" | \"reset\""
+            },
+            {
+              "name": "variant",
+              "type": "\"primary\" | \"secondary\" | \"success\" | \"danger\" | \"link\""
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "button"
+          ]
+        },
+        {
+          "tag": "newt-input",
+          "attributes": [
+            {
+              "name": "autocomplete",
+              "type": "string"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "error",
+              "type": "string"
+            },
+            {
+              "name": "help",
+              "type": "string"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "maxlength",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "pattern",
+              "type": "string"
+            },
+            {
+              "name": "placeholder",
+              "type": "string"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "size",
+              "type": "\"sm\""
+            },
+            {
+              "name": "type",
+              "type": "\"text\" | \"email\" | \"password\" | \"search\" | \"tel\" | \"url\" | \"date\" | \"time\""
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "change"
+          ],
+          "slots": [
+            "leading",
+            "trailing"
+          ],
+          "parts": [
+            "control",
+            "field"
+          ]
+        },
+        {
+          "tag": "newt-select",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "error",
+              "type": "string"
+            },
+            {
+              "name": "help",
+              "type": "string"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "placeholder",
+              "type": "string"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "size",
+              "type": "\"sm\""
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "change"
+          ],
+          "slots": [],
+          "parts": [
+            "control",
+            "field"
+          ]
+        },
+        {
+          "tag": "newt-side-nav",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "nav"
+          ]
+        },
+        {
+          "tag": "newt-side-nav-group",
+          "attributes": [
+            {
+              "name": "heading",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "group"
+          ]
+        },
+        {
+          "tag": "newt-side-nav-item",
+          "attributes": [
+            {
+              "name": "badge",
+              "type": "string"
+            },
+            {
+              "name": "current",
+              "type": "boolean"
+            },
+            {
+              "name": "danger",
+              "type": "boolean"
+            },
+            {
+              "name": "href",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "item"
+          ]
+        },
+        {
+          "tag": "newt-switch",
+          "attributes": [
+            {
+              "name": "checked",
+              "type": "boolean"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "change"
+          ],
+          "slots": [],
+          "parts": [
+            "control",
+            "switch"
+          ]
+        },
+        {
+          "tag": "newt-text-display",
+          "attributes": [
+            {
+              "name": "variant",
+              "type": "\"heading-1\" | \"heading-2\" | \"heading-3\" | \"subtext\""
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "text"
+          ]
+        }
+      ],
+      "example": "<div\n  style=\"\n    display: grid;\n    grid-template-columns: 200px 1fr;\n    gap: 24px;\n    inline-size: 100%;\n    padding: 16px;\n    background: var(--newt-bg-elevated);\n    border-radius: var(--newt-radius-md);\n  \"\n>\n  <newt-side-nav label=\"Server settings\">\n    <newt-side-nav-group heading=\"Server\">\n      <newt-side-nav-item href=\"#\" current>Overview</newt-side-nav-item>\n      <newt-side-nav-item href=\"#\">Roles</newt-side-nav-item>\n      <newt-side-nav-item href=\"#\" badge=\"12\">Audit log</newt-side-nav-item>\n    </newt-side-nav-group>\n  </newt-side-nav>\n  <form\n    style=\"\n      display: grid;\n      gap: 16px;\n      align-content: start;\n      max-inline-size: 420px;\n    \"\n  >\n    <newt-text-display variant=\"heading-2\">Overview</newt-text-display>\n    <newt-input\n      label=\"Server name\"\n      name=\"name\"\n      value=\"newt builders\"\n    ></newt-input>\n    <newt-select label=\"Default notifications\" name=\"notify\">\n      <option value=\"mentions\">Only mentions</option>\n      <option value=\"all\">All messages</option>\n    </newt-select>\n    <div\n      style=\"\n        display: flex;\n        justify-content: space-between;\n        align-items: center;\n        gap: 12px;\n      \"\n    >\n      <span>Show the welcome message</span>\n      <newt-switch\n        label=\"Show the welcome message\"\n        name=\"welcome\"\n        checked\n      ></newt-switch>\n    </div>\n    <newt-action-row>\n      <newt-button type=\"reset\" variant=\"link\">Reset</newt-button>\n      <newt-button type=\"submit\" variant=\"success\">Save changes</newt-button>\n    </newt-action-row>\n  </form>\n</div>"
+    },
+    {
+      "name": "onboarding",
+      "type": "block",
+      "title": "Onboarding",
+      "description": "A short setup flow: a stepper, the current step's content and the buttons that move through it.",
+      "category": "blocks",
+      "entries": [
+        "action-row",
+        "button",
+        "card",
+        "checkbox",
+        "checkbox-group",
+        "stepper"
+      ],
+      "elements": [
+        {
+          "tag": "newt-action-row",
+          "attributes": [],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "row"
+          ]
+        },
+        {
+          "tag": "newt-button",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "full",
+              "type": "boolean"
+            },
+            {
+              "name": "href",
+              "type": "string"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "loading",
+              "type": "boolean"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "rel",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "size",
+              "type": "\"xs\" | \"sm\" | \"md\" | \"message\" | \"lg\" | \"icon\""
+            },
+            {
+              "name": "target",
+              "type": "string"
+            },
+            {
+              "name": "type",
+              "type": "\"button\" | \"submit\" | \"reset\""
+            },
+            {
+              "name": "variant",
+              "type": "\"primary\" | \"secondary\" | \"success\" | \"danger\" | \"link\""
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "button"
+          ]
+        },
+        {
+          "tag": "newt-card",
+          "attributes": [],
+          "events": [],
+          "slots": [
+            "",
+            "description",
+            "title"
+          ],
+          "parts": [
+            "card",
+            "description",
+            "title"
+          ]
+        },
+        {
+          "tag": "newt-checkbox",
+          "attributes": [
+            {
+              "name": "checked",
+              "type": "boolean"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "indeterminate",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "change"
+          ],
+          "slots": [
+            "",
+            "description"
+          ],
+          "parts": [
+            "checkbox",
+            "control"
+          ]
+        },
+        {
+          "tag": "newt-checkbox-group",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "values"
+          ],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "group"
+          ]
+        },
+        {
+          "tag": "newt-step",
+          "attributes": [
+            {
+              "name": "heading",
+              "type": "string"
+            },
+            {
+              "name": "state",
+              "type": "\"upcoming\" | \"current\" | \"complete\""
+            },
+            {
+              "name": "vertical",
+              "type": "boolean"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "description",
+            "marker",
+            "step",
+            "title"
+          ]
+        },
+        {
+          "tag": "newt-stepper",
+          "attributes": [
+            {
+              "name": "vertical",
+              "type": "boolean"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ],
+          "parts": [
+            "stepper"
+          ]
+        }
+      ],
+      "example": "<div style=\"display: grid; gap: 12px; inline-size: min(440px, 100%)\">\n  <newt-card>\n    <span slot=\"title\">Set up your server</span>\n    <span slot=\"description\">Three steps and you are done.</span>\n    <newt-stepper>\n      <newt-step heading=\"Name it\" state=\"complete\">newt builders</newt-step>\n      <newt-step heading=\"Pick your interests\" state=\"current\">\n        <newt-checkbox-group label=\"Interests\">\n          <newt-checkbox name=\"interest\" value=\"bots\" checked\n            >Bots</newt-checkbox\n          >\n          <newt-checkbox name=\"interest\" value=\"design\">Design</newt-checkbox>\n        </newt-checkbox-group>\n      </newt-step>\n      <newt-step heading=\"Invite people\"></newt-step>\n    </newt-stepper>\n    <newt-action-row>\n      <newt-button variant=\"secondary\">Back</newt-button>\n      <newt-button>Continue</newt-button>\n    </newt-action-row>\n  </newt-card>\n</div>"
+    }
+  ]
+}

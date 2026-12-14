@@ -58,15 +58,24 @@ describe("the MCP server", () => {
     ])
   })
 
-  it("says what to do when the directory has no components.json", async () => {
+  it("answers from the catalog, without touching the network", async () => {
     const { client } = await connect()
-    const result = await client.callTool({
-      name: "get_project_registries",
-      arguments: {},
-    })
+    const call = async (
+      name: string,
+      args: Parameters<typeof client.callTool>[0]["arguments"]
+    ) =>
+      textResultSchema.parse(await client.callTool({ name, arguments: args }))
+        .content[0]?.text ?? ""
 
-    const answer = textResultSchema.parse(result).content[0]?.text ?? ""
-    expect(answer).toContain("newtui init")
+    expect(
+      await call("view_items_in_registries", { names: ["modal"] })
+    ).toContain("newt-modal")
+    expect(await call("get_design_tokens", { theme: "light" })).toContain(
+      "--newt-bg-base"
+    )
+    expect(await call("get_project_registries", {})).toContain(
+      '"tokens": "missing"'
+    )
   })
 
   it("returns the checklist without touching the network", async () => {

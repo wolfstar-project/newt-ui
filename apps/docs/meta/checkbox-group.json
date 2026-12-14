@@ -1,0 +1,6 @@
+{
+  "name": "checkbox-group",
+  "title": "Checkbox Group",
+  "description": "A Discord-inspired list of checkboxes for several answers, each with a label, an optional description and a mixed state.",
+  "entries": ["checkbox-group", "checkbox"]
+}

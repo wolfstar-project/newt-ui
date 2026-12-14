@@ -2,7 +2,7 @@
   "name": "next-template",
   "version": "0.1.0",
   "private": true,
-  "description": "Next.js 15 + React 19 starter preconfigured with newt/ui.",
+  "description": "Next.js + React 19 starter preconfigured with newt/ui.",
   "type": "module",
   "scripts": {
     "build": "next build",
@@ -11,22 +11,16 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
-    "lucide-react": "^1.75.0",
+    "@newtui/elements": "workspace:^",
     "next": "^16.4.6",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "tailwind-merge": "^2.6.2"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.5",
+    "@newtui/react-types": "workspace:^",
     "@types/node": "^22.10.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "postcss": "^8.5.33",
-    "tailwindcss": "^4.3.5",
-    "tailwindcss-animate": "^1.0.7",
     "typescript": "^5.7.2"
   }
 }

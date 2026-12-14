@@ -1,0 +1,150 @@
+[
+  {
+    "slug": "actions",
+    "label": "Actions",
+    "components": [
+      "button",
+      "dropdown",
+      "context-menu",
+      "popover",
+      "command-palette",
+      "kbd-tag",
+      "tabs",
+      "side-nav",
+      "accordion",
+      "breadcrumb",
+      "stepper"
+    ]
+  },
+  {
+    "slug": "feedback",
+    "label": "Feedback",
+    "components": [
+      "badge",
+      "alert",
+      "toast",
+      "modal",
+      "drawer",
+      "tooltip",
+      "progress",
+      "cooldown-bar",
+      "skeleton",
+      "empty-state",
+      "pagination"
+    ]
+  },
+  {
+    "slug": "identity",
+    "label": "Identity & presence",
+    "components": [
+      "avatar",
+      "avatar-group",
+      "status-indicator",
+      "member-list",
+      "role-tag",
+      "voice-channel",
+      "user-panel",
+      "server-banner",
+      "stage-banner",
+      "typing-indicator"
+    ]
+  },
+  {
+    "slug": "messaging",
+    "label": "Messaging",
+    "components": [
+      "chat",
+      "message-list",
+      "message-composer",
+      "embed",
+      "message-group",
+      "markdown",
+      "invite",
+      "app-invite",
+      "reaction",
+      "expressions-picker",
+      "reply-preview",
+      "poll",
+      "system-message",
+      "thread-preview",
+      "attachment",
+      "slash-command",
+      "slash-command-suggestions",
+      "divider",
+      "channel-header",
+      "channel-topic",
+      "channel-welcome",
+      "channel-info",
+      "notif-badge",
+      "user-profile"
+    ]
+  },
+  {
+    "slug": "message-components",
+    "label": "Message components",
+    "components": [
+      "action-row",
+      "v2-container",
+      "text-display",
+      "section",
+      "media-gallery",
+      "entity-select",
+      "file-upload",
+      "checkbox-group"
+    ]
+  },
+  {
+    "slug": "forms-data",
+    "label": "Forms & data",
+    "components": [
+      "form-fields",
+      "radio",
+      "token-field",
+      "tag-input",
+      "number-input",
+      "pin-input",
+      "slider",
+      "color-picker",
+      "select-menu",
+      "card",
+      "table",
+      "tree",
+      "calendar",
+      "permission",
+      "timeline",
+      "audit-log",
+      "bot-command-card"
+    ]
+  },
+  {
+    "slug": "formatting",
+    "label": "Formatting",
+    "components": [
+      "typeset",
+      "mention",
+      "custom-emoji",
+      "timestamp",
+      "spoiler",
+      "inline-code",
+      "code-block"
+    ]
+  },
+  {
+    "slug": "utilities",
+    "label": "Utilities",
+    "components": ["scrollbar", "app-launcher"]
+  },
+  {
+    "slug": "blocks",
+    "label": "Blocks",
+    "components": [
+      "chat-window",
+      "ai-chat",
+      "server-sidebar",
+      "channel-sidebar",
+      "command-panel",
+      "settings-layout",
+      "onboarding"
+    ]
+  }
+]

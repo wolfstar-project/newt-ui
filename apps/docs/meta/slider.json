@@ -1,0 +1,5 @@
+{
+  "name": "slider",
+  "title": "Slider",
+  "description": "A range control with a filled track, a grabber and optional labelled marks, for volumes and thresholds."
+}

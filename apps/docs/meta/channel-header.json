@@ -1,0 +1,5 @@
+{
+  "name": "channel-header",
+  "title": "Channel Header",
+  "description": "The bar above the message list, with the channel name, topic and channel actions."
+}

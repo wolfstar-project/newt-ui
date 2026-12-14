@@ -1,0 +1,5 @@
+{
+  "name": "tooltip",
+  "title": "Tooltip",
+  "description": "A Discord-inspired floating label with an arrow that points at its element, shown on hover or keyboard focus."
+}

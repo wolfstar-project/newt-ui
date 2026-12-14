@@ -1,0 +1,5 @@
+{
+  "name": "app-launcher",
+  "title": "App Launcher",
+  "description": "The Apps launcher, as a desktop popout or a bottom sheet, with search, a recents strip and the apps installed in a server."
+}

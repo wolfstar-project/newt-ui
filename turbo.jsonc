@@ -9,7 +9,7 @@
   ],
   "tasks": {
     "build": {
-      "dependsOn": ["^build", "registry:build"],
+      "dependsOn": ["^build"],
       "outputs": [
         "dist/**",
         ".next/**",
@@ -18,32 +18,16 @@
         ".output/**",
       ],
     },
-    "registry:build": {
-      "outputs": ["public/r/**", "public/registry/**"],
-    },
-    // The docs site bundles both registries into its own `dist/`, so it needs
-    // the two registry builds rather than a build of the apps that own them.
-    // It also reads `apps/vue/tsconfig.json`, which extends the generated
-    // `.nuxt/tsconfig.json`. `postinstall` writes that file, but an install
-    // restored from a cache skips lifecycle scripts, so the docs build asks
-    // for it explicitly. The component index, the home page wall and the
-    // token notes read the HTML reference in `packages/cli/registry/html/`,
-    // which no dependency task hashes, so it is listed as an input here.
+    // The component index, the home page wall and the token notes read the
+    // HTML reference in `packages/cli/registry/html/`, which no dependency
+    // task hashes, so it is listed as an input here.
     "docs#build": {
-      "dependsOn": [
-        "^build",
-        "www#registry:build",
-        "vue-www#registry:build",
-        "vue-www#nuxt:prepare",
-      ],
+      "dependsOn": ["^build"],
       "inputs": [
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/packages/cli/registry/html/**",
       ],
       "outputs": ["dist/**"],
-    },
-    "vue-www#nuxt:prepare": {
-      "outputs": [".nuxt/**"],
     },
     "dev": { "cache": false, "persistent": true },
 
@@ -100,6 +84,19 @@
     "@newtui/elements#test": {
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/packages/*-types/index.d.ts"],
+    },
+    // The CLI's tests check its catalog against the documentation and the
+    // elements manifest, and the element sources against `tokens.css`.
+    "newtui#test": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/scripts/gen-catalog.mjs",
+        "$TURBO_ROOT$/apps/docs/{meta,demos}/**",
+        "$TURBO_ROOT$/apps/docs/categories.json",
+        "$TURBO_ROOT$/packages/elements/{src/**,custom-elements.json}",
+        "$TURBO_ROOT$/packages/module/src/runtime/**",
+      ],
     },
   },
 }

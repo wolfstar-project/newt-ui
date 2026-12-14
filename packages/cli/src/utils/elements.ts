@@ -1,9 +1,14 @@
 /**
- * Rewrites uses of a React or Vue registry component into its Custom Element,
- * for the components `@newtui/elements` has ported. It reads the import to
- * learn what a file calls the component, so a `Button` from another library is
- * left alone, and it reports what it cannot translate instead of guessing.
+ * Rewrites uses of a React or Vue registry component into its Custom Element.
+ * It reads the import to learn what a file calls the component, so a `Button`
+ * from another library is left alone, and it reports what it cannot translate
+ * instead of guessing.
  */
+
+import { findItem } from "./catalog.js"
+import { COMPOUND, SINGLE } from "./elements-specs.js"
+
+const compoundNames = new Map<string, string>(Object.entries(COMPOUND))
 
 export interface ElementsRewrite {
   code: string
@@ -31,9 +36,14 @@ interface ElementSpec {
   flags: readonly string[]
   /** What a literal `prop="value"` loses, keyed `prop=value`. */
   notes: Readonly<Record<string, string>>
+  /**
+   * Set for the specs read from the catalog: one use the element cannot take
+   * leaves every use of the component as written.
+   */
+  strict?: { attributes: ReadonlySet<string>; children: boolean }
 }
 
-const SPECS: readonly ElementSpec[] = [
+const HANDWRITTEN: readonly ElementSpec[] = [
   {
     slug: "button",
     component: "Button",
@@ -70,6 +80,63 @@ const SPECS: readonly ElementSpec[] = [
     notes: {},
   },
 ]
+
+/** The spec of a single-tag component, read from the element's attributes. */
+function catalogSpec(slug: string, component: string): ElementSpec[] {
+  const tag = `newt-${slug}`
+  const element = findItem(slug)?.elements.find((item) => item.tag === tag)
+  if (!element) return []
+  return [
+    {
+      slug,
+      component,
+      tag,
+      rename: {},
+      unsupported: [],
+      defaults: {},
+      accepts: Object.fromEntries(
+        element.attributes.flatMap(({ name, type }) => {
+          const values = type.match(/(?<=")[^"|]*(?=")/g)
+          return values ? [[name, values]] : []
+        })
+      ),
+      flags: [],
+      notes: {},
+      strict: {
+        attributes: new Set(element.attributes.map(({ name }) => name)),
+        children: element.slots.includes(""),
+      },
+    },
+  ]
+}
+
+const SPECS: readonly ElementSpec[] = [
+  ...HANDWRITTEN,
+  ...Object.entries(SINGLE).flatMap(([slug, component]) =>
+    catalogSpec(slug, component)
+  ),
+]
+
+/** Attributes any element takes, so they carry over as written. */
+const GLOBAL =
+  /^(?:class|class-name|id|style|key|ref|slot|title|role|dir|lang|tabindex|tab-index|hidden|data-.+|aria-.+|v-if|v-else|v-else-if|v-for|v-show)$/
+
+/** Events the browser fires on any element. */
+const NATIVE_EVENTS = new Set([
+  "blur",
+  "click",
+  "contextmenu",
+  "dblclick",
+  "focus",
+  "keydown",
+  "keyup",
+  "mouseenter",
+  "mouseleave",
+  "pointerdown",
+  "pointerenter",
+  "pointerleave",
+  "pointerup",
+])
 
 /** A registry item's folder, optionally followed by its entry file. */
 const UI_PATH =
@@ -203,6 +270,82 @@ function attributes(tag: string): Attribute[] {
   return list
 }
 
+/** Why one opening tag cannot become a catalog element; empty when it can. */
+function blockers(tag: string, spec: ElementSpec, body: string): string[] {
+  const { strict } = spec
+  if (!strict) return []
+  const reasons: string[] = []
+  if (/\{\s*\.\.\.|\sv-bind=/.test(tag)) reasons.push("it spreads props")
+  if (body.trim() && !strict.children) {
+    reasons.push(`${spec.tag} takes no children`)
+  }
+  for (const attribute of attributes(tag)) {
+    const name = kebab(attribute.name)
+    const event = attribute.prefix === "@" ? name : /^on-(.+)$/.exec(name)?.[1]
+    if (event !== undefined) {
+      if (!NATIVE_EVENTS.has(event.replaceAll("-", ""))) {
+        reasons.push(`${attribute.name} is not an event of ${spec.tag}`)
+      }
+    } else if (!strict.attributes.has(name) && !GLOBAL.test(name)) {
+      reasons.push(`${spec.tag} has no ${name} attribute`)
+    } else if (
+      attribute.literal !== undefined &&
+      spec.accepts[name]?.includes(attribute.literal) === false
+    ) {
+      reasons.push(`${name}="${attribute.literal}" is not a value of it`)
+    }
+  }
+  return reasons
+}
+
+/** The components of a file whose every use an element can take. */
+function rewritable(
+  source: string,
+  found: readonly Found[],
+  review: string[]
+): Found[] {
+  return found.filter(({ spec, local }) => {
+    const reasons: string[] = []
+    for (const match of source.matchAll(
+      new RegExp(`<${escape(local)}(?=[\\s/>])`, "g")
+    )) {
+      const from = match.index + match[0].length
+      const end = tagEnd(source, from)
+      if (end === -1) continue
+      const close =
+        source[end - 1] === "/" ? -1 : source.indexOf(`</${local}`, end)
+      const body = close === -1 ? "" : source.slice(end + 1, close)
+      reasons.push(...blockers(source.slice(from, end), spec, body))
+    }
+    for (const reason of new Set(reasons)) {
+      review.push(`<${spec.component}> left as written: ${reason}`)
+    }
+    return reasons.length === 0
+  })
+}
+
+/** Names the components of a file that only a person can move to elements. */
+function reportCompound(source: string): string[] {
+  const notes: string[] = []
+  for (const match of source.matchAll(IMPORT)) {
+    const slug = UI_PATH.exec(match.groups?.source ?? "")?.[1] ?? ""
+    const names = compoundNames.get(slug)?.split(" ")
+    if (!names) continue
+    const imported = match.groups?.named
+      ? match.groups.named
+          .slice(1, -1)
+          .split(",")
+          .map((part) => part.trim().split(/\s+/)[0] ?? "")
+      : [match.groups?.default ?? ""]
+    for (const name of imported.filter((part) => names.includes(part))) {
+      notes.push(
+        `<${name}> is not rewritten: see https://newtui.dev/docs/components/${slug}`
+      )
+    }
+  }
+  return notes
+}
+
 /** Rewrites one opening tag's attributes; `tag` is everything after the name. */
 function rewriteTag(tag: string, spec: ElementSpec, review: string[]): string {
   let output = ""
@@ -244,6 +387,19 @@ function rewriteTag(tag: string, spec: ElementSpec, review: string[]): string {
     ) {
       review.push(
         `<${spec.component} ${attribute.name}> is bound; check that a false value turns it off`
+      )
+    }
+    if (spec.strict?.attributes.has(name) === true && attribute.name !== name) {
+      // `maxLength` is the attribute `max-length`.
+      output += tag.slice(cursor, attribute.nameStart) + name
+      cursor = attribute.end
+    }
+    if (
+      spec.strict &&
+      (name === "class" || name === "class-name" || name === "style")
+    ) {
+      review.push(
+        `<${spec.component} ${attribute.name}> now styles the host element; check the layout`
       )
     }
     const renamed = spec.rename[name]
@@ -328,14 +484,15 @@ function rewriteTags(
 
 /** The element a source file's registry components should become. */
 export function rewriteElements(source: string): ElementsRewrite {
-  const review: string[] = []
-  const found = findImports(source).filter(({ spec, local }) => {
+  const review = reportCompound(source)
+  const typed = findImports(source).filter(({ spec, local }) => {
     // `<Button<T>>` is a generic call, which the tag scanner does not follow.
     const generic = new RegExp(`<${escape(local)}<`).test(source)
     if (generic)
       review.push(`<${spec.component}<…>> has type arguments; left as written`)
     return !generic
   })
+  const found = rewritable(source, typed, review)
   if (found.length === 0) return { code: source, changes: [], review }
 
   const changes: string[] = []

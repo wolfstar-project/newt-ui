@@ -62,8 +62,8 @@ describe("titleOf", () => {
 
 describe("eyebrowOf", () => {
   const meta = new Map([
-    ["chat-window", { type: "registry:block" }],
-    ["button", { type: "registry:ui" }],
+    ["chat-window", { type: "block" }],
+    ["button", { type: "component" }],
   ])
 
   it.each([

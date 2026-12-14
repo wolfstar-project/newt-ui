@@ -1,246 +1,185 @@
 ---
 title: "Installation"
-description: "Three ways in: a preset from the builder, one CLI command, or the wiring for a project you already have."
+description: "Install @newtui/elements, import the tokens, write the tags — with notes for each framework."
 ---
 
-<PathTabs />
+## Quick start [#quick-start]
+
+<PmTabs cmd="newtui@latest init" />
+
+`init` detects your framework, installs `@newtui/elements` (and
+`@newtui/nuxt` on Nuxt), adds the types package on a TypeScript project, and
+puts one line at the top of your global stylesheet:
+
+```css
+@import "@newtui/elements/tokens.css";
+```
+
+The same by hand:
+
+<PmTabs install="@newtui/elements" />
+
+```ts
+import "@newtui/elements/tokens.css"
+import "@newtui/elements" // every element
+// or only what you use:
+import "@newtui/elements/button"
+import "@newtui/elements/modal"
+```
+
+Put `class="newt-root"` on the element that wraps your application: it sets the
+font, the base text colour and font smoothing.
+
+<Callout>
+  The elements need the DOM. In a framework that renders on the server, import
+  them from code that runs in the browser. The tokens stylesheet can be imported
+  anywhere.
+</Callout>
+
+## The tokens [#tokens]
+
+Every colour, radius, shadow, font and duration is a `--newt-*` custom property,
+declared in the `tokens.css` of the package. The elements read them from the
+page, so import that stylesheet once and override what you like after it. See
+[Theming](/docs/theming).
 
 ## Pick your framework [#frameworks]
 
 <FrameworkGrid />
 
-The first four can be created from nothing: `init --template <name>` writes the
-project and the tokens in one pass. The rest already have a creator of their
-own, so their guides start with that command and let `init` run inside the
-result. Manual and HTML & CSS skip the CLI entirely.
+`init --template <name>` creates a Next.js, Vite or Nuxt project and sets it up
+in one pass. The other frameworks have a creator of their own: run that first,
+then `init` inside the result.
 
-## What you need first [#requirements]
+## Next.js [#next]
 
-- Node 18 or newer, which is what both CLIs declare. The Nuxt module asks for
-  Node 20, and this repository itself is built on Node 22.
-- <span data-framework="react">React 19 and a Next or Vite project.</span>
-  <span data-framework="vue">Vue 3.5 and a Vite or Nuxt project.</span> The
-  components are copied into your source tree, so there is no runtime package to
-  depend on afterwards.
-- A Tailwind project. <span data-framework="react">The React registry is developed against Tailwind v3, where `init` prints a preset to paste into your `tailwind.config.ts`.</span> <span data-framework="vue">The Vue registry is developed against Tailwind v4, where the theme is read straight out of the `@theme` block `init` writes.</span> It detects the major of whatever project it runs in and writes the other form instead when it has to.
-- The npm packages `init` installs for you: `class-variance-authority`,
-  `tailwindcss-animate`, and the class merger that matches your Tailwind major —
-  `cn` on v4, `clsx` with `tailwind-merge` on v3.
+<PmTabs cmd="newtui@latest init --template next" />
 
-<Callout>
-  None of this applies to the plain HTML and CSS flavour. That one is two
-  stylesheets and a class name, with no build step, no framework and no package
-  manager — it has [a guide of its own](/docs/html-css).
-</Callout>
+Register the elements from a client component:
 
-## Run init once [#init]
+```tsx title="app/newt-elements.tsx"
+"use client"
 
-<PmTabs cmd="newtui@latest init" />
+import { useEffect } from "react"
 
-It asks a handful of questions and then writes three things. `components.json`
-at the root of your project, which is the same file shadcn reads, so a project
-using both CLIs keeps one config and not two. A `cn` helper at the path your
-utils alias names — a re-export of the `cn` package on Tailwind v4, and `clsx`
-passed through `tailwind-merge` on v3, whose tables still understand v3 class
-names. And the `--newt-*` token block, appended to the global stylesheet it
-found.
-
-<div data-framework="react">
-
-The config records your aliases, the stylesheet and the config path it detected,
-and two switches: `tsx`, and `rsc` for React Server Components. Both change what
-`add` writes later. The default aliases are `@/components`, `@/components/ui`,
-`@/lib`, `@/lib/utils` and `@/hooks`.
-
-</div>
-
-<div data-framework="vue">
-
-The config records your aliases, the stylesheet and the config path it detected,
-whether you are on TypeScript, and whether the project is Nuxt or Vite — it
-guesses that from a `nuxt.config` or a `vite.config`, and `--framework`
-overrides it. The default aliases are `@/components`, `@/components/ui`, `@/lib`,
-`@/lib/utils` and `@/composables`.
-
-</div>
-
-It does not edit your aliases. It reads them out of `tsconfig.json` or
-`jsconfig.json` and resolves them to real directories, falling back to `src`
-when that directory exists. A project whose alias is already declared needs
-nothing here.
-
-<Callout>
-  The token values come from the registry theme item, so they are defined once
-  and not restated by the CLI. If the registry cannot be reached, the copy of
-  the tokens bundled with the CLI is written instead, and it tells you what that
-  costs you. Running `init` twice does not write them twice: it looks for the
-  tokens already in your stylesheet and skips.
-</Callout>
-
-## Then add what you need [#add]
-
-<PmTabs cmd="newtui@latest add button" />
-
-Registry dependencies are resolved before anything is written, so you name what
-you want and get what it is built out of. The modal names the button, which
-means `add modal` on its own writes both. The npm packages the components import
-are collected across the whole tree and installed in one pass; pass
-`--skip-install` and the files still land and your package manager is left
-alone.
-
-A file already on disk is kept, not replaced: you are asked, and with `--yes` it
-is skipped and reported. `--overwrite` is how you take the registry version
-back. Run `add` with no names and it lists the registry and lets you pick.
-
-## What lands in your project [#written]
-
-Every path below the blank line is relative to whatever your aliases resolve to,
-so a project with a `src` directory gets them under `src`. The two paths above
-it are the ones `init` detected and recorded.
-
-<div data-framework="react">
-
-```text
-components.json                 init — the config file
-app/globals.css                 init — the --newt-* token block
-lib/utils.ts                    init — cn(), from the cn package
-
-components/ui/button.tsx        add button
-components/ui/modal.tsx         add modal badge
-components/ui/badge.tsx
+export function NewtElements() {
+  useEffect(() => {
+    void import("@newtui/elements")
+  }, [])
+  return null
+}
 ```
 
-One file per component, and the imports inside it are rewritten on the way in:
-`@/registry/bases/newt/ui/button` becomes your ui alias, and `@/lib/utils` becomes
-your utils alias. The variants are `class-variance-authority`, so a component
-you want to change is a file you edit.
+Render `<NewtElements />` once in `app/layout.tsx`. For the JSX types, add a
+declaration file:
 
-</div>
-
-<div data-framework="vue">
-
-```text
-components.json                     init — the config file
-src/assets/css/tailwind.css         init — the --newt-* token block
-lib/utils.ts                        init — cn(), from the cn package
-
-components/ui/button/Button.vue     add button
-components/ui/button/index.ts
-
-components/ui/modal/Modal.vue       add modal badge
-components/ui/modal/ModalTrigger.vue
-components/ui/modal/ModalContent.vue
-components/ui/modal/ModalHeader.vue
-components/ui/modal/ModalTitle.vue
-components/ui/modal/ModalDescription.vue
-components/ui/modal/ModalBody.vue
-components/ui/modal/ModalFooter.vue
-components/ui/modal/ModalClose.vue
-components/ui/modal/index.ts
-components/ui/badge/Badge.vue
-components/ui/badge/index.ts
+```ts title="newt-ui.d.ts"
+import "@newtui/react-types"
 ```
 
-A folder per component: the single-file components, and an `index.ts` barrel
-that re-exports them along with the `class-variance-authority` variants. The
-imports are rewritten on the way in, so `~~/registry/bases/newt/ui/button`
-becomes your ui alias and `@/lib/utils` becomes your utils alias.
+React 19 passes properties to custom elements. Listen to their events through a
+`ref` with `addEventListener`.
 
-</div>
+## Vite with React [#vite]
 
-<Callout>
-  Nothing here is a dependency on newt/ui. The files are yours from the moment
-  they are written, and deleting `components.json` costs you the next `add`, not
-  the components you already have.
-</Callout>
+<PmTabs cmd="newtui@latest init --template vite-react" />
 
-## The token layer [#tokens]
+Import the elements in your entry file, `src/main.tsx`, and add the same
+`newt-ui.d.ts` as for Next.js.
 
-Every colour, radius, shadow, font and duration in the library is a `--newt-*`
-custom property. The source of truth is one file in the repository,
-`packages/cli/registry/html/tokens.css`, and all three flavours read from it:
-the Tailwind theme maps its namespaces onto those variables, and the plain CSS
-components use `var(--newt-brand)` directly.
+## Vite with Vue [#vite-vue]
 
-The same file carries one class, `.newt-root`, which sets the font family, the
-base text colour and font smoothing. Put it on the element that wraps your
-application. Then make sure the stylesheet `init` wrote into is actually loaded:
+<PmTabs cmd="newtui@latest init --template vite-vue" />
 
-<div data-framework="react">
+Vue must be told that `newt-` tags are not components:
 
-```ts title="app/layout.tsx"
-// the stylesheet init wrote the tokens into
-import "./globals.css"
+```ts title="vite.config.ts"
+import vue from "@vitejs/plugin-vue"
+import { defineConfig } from "vite"
+
+export default defineConfig({
+  plugins: [
+    vue({
+      template: {
+        compilerOptions: {
+          isCustomElement: (tag) => tag.startsWith("newt-"),
+        },
+      },
+    }),
+  ],
+})
 ```
 
-</div>
+Import the elements in `src/main.ts`, and `@newtui/vue-types` in a `.d.ts` file
+for typed templates.
 
-<div data-framework="vue">
+## Nuxt [#nuxt]
+
+<PmTabs cmd="newtui@latest init --template nuxt" />
+
+The module does the whole setup: it registers the elements on the client, loads
+the tokens, marks `newt-` tags as custom elements and types them.
 
 ```ts title="nuxt.config.ts"
 export default defineNuxtConfig({
-  css: ["~/assets/css/tailwind.css"],
+  modules: ["@newtui/nuxt"],
+  newt: {
+    css: true, // load tokens.css
+    elements: true, // register every element
+    nuxtUi: false, // restyle Nuxt UI, see the Nuxt UI guide
+  },
 })
-
-// on Vite, from your entry instead — src/main.ts
-import "./assets/index.css"
 ```
 
-</div>
+## Astro [#astro]
 
-<Callout type="warning">
-  Overriding a token is a one-line change in your own stylesheet, and it reaches
-  every component at once. Hardcoding a hex that already exists as a token is
-  the one thing worth avoiding: it is the only way to end up with a component
-  that no longer follows the rest.
-</Callout>
+Import the tokens in your layout's frontmatter and the elements from a script,
+which Astro sends to the browser:
 
-## Per-framework guides [#guides]
+```astro title="src/layouts/Layout.astro"
+---
+import "@newtui/elements/tokens.css"
+---
 
-The rest of this page is the flow every project shares. The parts that differ —
-the Tailwind setup, the path aliases, where `.newt-root` goes and which
-components need a client boundary — are in the guide for
-
-<span id="next">[your framework](#frameworks)</span>, and the two flavours that
-never touch a bundler have guides of their own:
-<span id="nuxt">[Nuxt](/docs/installation/nuxt)</span> for the module that
-auto-imports the components, and
-<span id="html">[HTML & CSS](/docs/html-css)</span> for the copy-paste
-stylesheets.
-
-## Options [#options]
-
-```text
--c, --cwd <dir>        working directory
--r, --registry <url>   registry base url (or NEWT_REGISTRY_URL)
--y, --yes              skip confirmation prompts
--d, --defaults         use the default configuration (init)
--f, --framework <name> react or vue (init, list)
--b, --bundler <name>   the Vue build tool: nuxt or vite (init)
-    --css <path>       path to your global css file (init)
-    --dark-selector <s>  where dark tokens go: class, data-theme, media
-                       or a selector (init; default class)
-    --skip-install     skip installing dependencies (init, add)
--o, --overwrite        overwrite existing files (add)
--a, --all              add every available component (add)
--p, --path <path>      the path to add the component to (add)
--t, --type <type>      filter by registry item type (list)
-    --json             output as JSON (list)
-    --dry-run          report what would change, write nothing (tokens)
-    --legacy           use the HTML/CSS CLI (same as newtui-html)
--h, --help             display the help
--v, --version          display the version number
+<html lang="en">
+  <body class="newt-root">
+    <slot />
+    <script>
+      import "@newtui/elements"
+    </script>
+  </body>
+</html>
 ```
 
-`--registry` overrides where items are fetched from, and so does the
-`NEWT_REGISTRY_URL` environment variable. The defaults are
-`https://newtui.dev/r` for React and `https://newtui.dev/vue/r` for Vue. Beyond
-`init` and `add` there are three more commands: `list`, which prints the
-registry; `diff`, which compares a component you have against the one the
-registry currently ships; and `tokens`, which adds the theme names your
-stylesheet is missing.
+## TanStack Start [#tanstack-start]
 
-[The button page](/docs/components/button) is the shortest way to see what one
-of these files looks like once it is in your project. The registry, both CLIs
-and the Nuxt module all live in
-[the repository](https://github.com/wolfstar-project/newt-ui), under Apache-2.0.
+Import the tokens in the root route's stylesheet and register the elements in an
+effect, as in the Next.js example.
+
+## React Router [#react-router]
+
+Import `@newtui/elements/tokens.css` in `app/root.tsx` and register the elements
+in an effect there.
+
+## Laravel [#laravel]
+
+With Vite, import both from `resources/js/app.js`:
+
+```js
+import "@newtui/elements/tokens.css"
+import "@newtui/elements"
+```
+
+The tags work in Blade templates and in Inertia pages alike. In an Inertia Vue
+app, add the `isCustomElement` option shown for Vite.
+
+## Svelte [#svelte]
+
+Import the elements in your root layout inside `onMount`, and
+`@newtui/svelte-types` in a `.d.ts` file.
+
+## Manual [#manual]
+
+No CLI is needed: install the package and import what you use, as in the quick
+start. For pages with no bundler and no JavaScript at all, the
+[HTML & CSS flavour](/docs/html-css) copies plain stylesheets and markup.

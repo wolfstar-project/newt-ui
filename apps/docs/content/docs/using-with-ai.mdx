@@ -1,34 +1,29 @@
 ---
 title: "Using with AI"
-description: "A copy-paste registry suits an agent well: the component source is already in the repository it is editing, and every value it may reach for is a named token."
+description: "What to tell an agent so it uses the elements that exist and keeps to the tokens."
 ---
 
 ## Why this works [#why]
 
-An agent writing against a package it cannot see guesses at prop names and
-invents CSS. Neither is possible here. The component is a file in the
-repository, so the agent can read the props rather than recall them, and every
-colour, radius, shadow and duration resolves through a `--newt-*` custom
-property, so there is nothing to invent a value for.
-
-- The source is local. `npx newtui@latest add` writes it under your ui alias,
-  and the agent reads it from there.
-- The vocabulary is closed. 55 components and one token layer — anything
-  outside them is a mistake worth catching in review.
-- The same markup exists three times over, so a prompt written for React holds
-  for Vue and for the plain HTML build with only the import line changed.
+- The vocabulary is closed. A fixed set of `<newt-*>` elements and one token
+  layer — anything outside them is a mistake worth catching in review.
+- The API is data. `newtui view <name>` and the MCP server answer from the
+  elements' manifest, so an agent reads attributes and events instead of
+  recalling them.
+- The markup is the same in every framework.
 
 ## The house rules [#house-rules]
 
-Paste this into the system message. It is the whole contract: what to use, what
-never to hardcode, and what not to touch.
+Paste this into the system message.
 
 ```text
 You are building a Discord-inspired interface with newt/ui.
 
 Rules:
-- Use only the components already installed under @/components/ui.
-  If one is missing, stop and say which `npx newtui add <name>` to run.
+- Use only <newt-*> elements that `npx newtui list` prints. Read an element's
+  API with `npx newtui view <name>` before writing it.
+- Import "@newtui/elements/tokens.css" once, and the entry of each element
+  you use from "@newtui/elements/<name>".
 - Never hardcode a colour, radius, shadow or duration. Every value comes
   from a --newt-* custom property:
     surfaces  --newt-bg-base, --newt-bg-surface, --newt-bg-elevated,
@@ -45,20 +40,14 @@ Rules:
     size      --newt-control-xs|sm|md
     motion    --newt-duration-instant|fast|base|slow,
               --newt-ease, --newt-ease-in|out|overlay
-- Motion uses only the --newt-duration-* and --newt-ease-* tokens, and
-  every transition or animation stops under prefers-reduced-motion:
-  reduce. State is carried by colour, border and shape, never by motion
-  alone.
-- Do not restyle a component by editing its file. Pass className, or
-  override a token on a wrapper.
-- Every icon-only control takes an aria-label. Presence is announced in
-  text, not by colour alone.
+- Anything that moves stops under prefers-reduced-motion: reduce.
+- Do not copy an element's source to restyle it. Override a token, or use
+  ::part().
+- Every icon-only control takes a label. Presence is announced in text, not
+  by colour alone.
 ```
 
 ## Install the skill [#skill]
-
-If your agent supports skills, that is the shortest path of all — it carries
-everything on this page plus the review checklist:
 
 ```bash
 npx skills add wolfstar-project/newt-ui
@@ -66,117 +55,48 @@ npx skills add wolfstar-project/newt-ui
 
 See [Skills](/docs/skills).
 
-## Give it the registry over MCP [#mcp]
-
-The shortest path is not a prompt at all: run
-[the MCP server](/docs/mcp) and the agent can list, search and read the registry
-itself, and ask for the install command rather than inventing one.
+## Give it the catalog over MCP [#mcp]
 
 ```bash
 npx newtui@latest mcp init --client claude
 ```
 
-Everything below still applies — the house rules are what keep it inside the
-token system once it knows what exists.
+See [MCP server](/docs/mcp).
 
-## Let the agent drive the CLI [#cli]
-
-The registry is discoverable from the terminal, which is the one place an agent
-can check itself rather than guess.
+## Let the agent use the CLI [#cli]
 
 ```text
-Before writing any UI, list what is available and install what you need:
+Before writing any UI, list what is available and read what you need:
 
-  npx newtui@latest list --json      # every component, machine readable
-  npx newtui@latest add embed member-list status-indicator
+  npx newtui@latest list --json
+  npx newtui@latest view embed member-list
 
-`add` pulls a component's registry dependencies with it, so asking for
-`chat` also writes `message-list`, `message-group` and `scrollbar`.
-Never invent a component name: if `list` does not print it, it does not
-exist, and the closest real one should be used instead.
+Never invent a component name: if `list` does not print it, it does not exist.
 ```
 
-<Callout>
-  `list --json` is the cheapest grounding you can give a model: it is the
-  registry, in full, in a form it can parse — and it is generated from the same
-  metadata these pages read.
-</Callout>
+## Wire real data to an element [#wiring]
 
-## Copy a component without the CLI [#prompt]
+The elements carry no data model. An integration is a map from what your bot
+knows to the attributes an element takes.
 
-Every component page has a **Prompt** tab under Installation. Its **Copy
-prompt** button puts a self-contained prompt on the clipboard for the framework
-selected in the header: the npm packages to install, and the full source of
-the component and of every component it builds on, each under the path the CLI
-would write it to and with its imports already pointed at the default aliases.
-Paste it into an assistant working in a project the CLI cannot read, or one
-you would rather it did not touch.
-
-## Wire real data to a component [#wiring]
-
-The components carry no data model. An integration is a map from what your bot
-knows onto the props a component takes.
-
-<div data-framework="react">
-
-```tsx
-// The data your bot already has, mapped onto the component's props.
-// The component holds no colour, so the mapping is the whole integration.
+```js
+// The element holds no colour, so the mapping is the whole integration.
 const PRESENCE = {
   healthy: "online",
   degraded: "idle",
   unreachable: "dnd",
   unknown: "offline",
-} as const
-
-export function ShardRow({ shard }: { shard: Shard }) {
-  return (
-    <MemberListItem>
-      <StatusIndicator status={PRESENCE[shard.health]} />
-      <MemberListName>Shard {shard.id}</MemberListName>
-      <MemberListActivity>{shard.guilds} guilds</MemberListActivity>
-    </MemberListItem>
-  )
 }
+
+const dot = document.createElement("newt-status")
+dot.setAttribute("status", PRESENCE[shard.health])
+dot.setAttribute("label", `Shard ${shard.id}: ${shard.health}`)
 ```
 
-</div>
+## Generating plain HTML without elements [#html]
 
-<div data-framework="vue">
-
-```vue
-<script setup lang="ts">
-// The data your bot already has, mapped onto the component's props.
-// The component holds no colour, so the mapping is the whole integration.
-const PRESENCE = {
-  healthy: "online",
-  degraded: "idle",
-  unreachable: "dnd",
-  unknown: "offline",
-} as const
-
-const props = defineProps<{ shard: Shard }>()
-</script>
-
-<template>
-  <MemberListItem>
-    <StatusIndicator :status="PRESENCE[props.shard.health]" />
-    <MemberListName>Shard {{ props.shard.id }}</MemberListName>
-    <MemberListActivity>{{ props.shard.guilds }} guilds</MemberListActivity>
-  </MemberListItem>
-</template>
-```
-
-</div>
-
-Presence is the clearest case: four health values, four statuses, and the
-component decides what green means. An agent asked to "show the shard as
-offline" has one correct edit to make, and no colour to choose.
-
-## Generating plain HTML [#html]
-
-When the target has no bundler, the same rules hold against the class names
-instead of the components.
+For the [HTML flavour](/docs/html-css), the same rules hold against class
+names.
 
 ```text
 Generate plain HTML using only .newt-* class names from newt/ui.
@@ -195,11 +115,6 @@ Rules:
   <link rel="stylesheet" href="…/registry/html/components/button.css">
 ```
 
-Every component page prints its root class beside the preview, and
-[the installation guide](/docs/installation#html) lists the stylesheets to load.
-Those two together are enough context for a model to write correct markup
-without seeing the CSS.
-
 ## Review what it wrote [#review]
 
 ```text
@@ -208,10 +123,10 @@ Review this diff against the newt/ui house rules and report only breaches:
 1. A hex, rgb() or oklch() literal where a --newt-* token exists.
 2. A transition or animation with a literal duration or easing, or one
    that keeps playing under prefers-reduced-motion: reduce.
-3. A component file edited to restyle it rather than wrapped.
+3. An element reimplemented or copied to restyle it.
 4. An icon-only control with no accessible name.
 5. A status or presence conveyed by colour with no text equivalent.
-6. An import from a component that is not in the registry.
+6. A <newt-*> tag that does not exist.
 
 For each, quote the line and name the token or component that should
 have been used. Report nothing else.
@@ -226,8 +141,7 @@ belongs to the system.
   looks right and shares none of the structure. Compose the existing parts, or
   open an issue.
 - **A theme.** Overriding twenty tokens by hand yields a palette with no
-  relationships in it. Start from the `.newt-light` block and change what you
+  relationships in it. Start from the light block and change what you
   actually need.
 - **Discord's own assets.** No logo, wordmark or icon from the client ships
-  here, and none should be generated. Every glyph in the registry is drawn
-  for it.
+  here, and none should be generated.

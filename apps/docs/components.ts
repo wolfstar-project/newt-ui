@@ -29,7 +29,6 @@ export default defineComponents({
     ElementApi: "./src/components/mdx/ElementApi.astro",
     FrameworkGrid: "./src/components/mdx/FrameworkGrid.astro",
     Installation: "./src/components/mdx/Installation.astro",
-    PathTabs: "./src/components/mdx/PathTabs.astro",
     PmTabs: "./src/components/mdx/PmTabs.astro",
     TokenReference: "./src/components/mdx/TokenReference.astro",
     TokensNote: "./src/components/mdx/TokensNote.astro",

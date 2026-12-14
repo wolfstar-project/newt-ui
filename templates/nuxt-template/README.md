@@ -1,8 +1,7 @@
 # nuxt-template
 
 A minimal [Nuxt 4](https://nuxt.com) starter preconfigured with
-[newt/ui](https://newtui.dev) — Discord-native components you
-copy into your project.
+[newt/ui](https://newtui.dev): Discord-inspired custom elements.
 
 ## Getting started
 
@@ -11,68 +10,13 @@ pnpm install
 pnpm dev
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3000. When you copy this template out of the repository,
+replace `workspace:^` in `package.json` with the latest version.
 
-## What's already set up
+## What is set up
 
-- `app/assets/css/main.css` — the `--newt-*` design tokens inside `@layer base`.
-- `nuxt.config.ts` — `future: { compatibilityVersion: 4 }`, so Nuxt's own
-  source root is `app/`, and `@tailwindcss/vite`.
-  Its `components` option keeps the `index.ts` barrels out of Nuxt's component
-  scan. Without it, Nuxt warns about a duplicate name for each component folder.
-- `components.json` — the newt/ui CLI config (`ui` -> `@/components/ui`,
-  `utils` -> `@/lib/utils`, `framework` -> `nuxt`).
-- `app/lib/utils.ts` — the `cn()` helper.
-
-## Adding components
-
-```bash
-npx newtui add button
-npx newtui list
-npx newtui diff button
-```
-
-Each component is a directory in `app/components/ui/` and is yours to edit:
-
-```
-app/components/ui/button/
-├── Button.vue
-└── index.ts
-```
-
-```vue
-<script setup lang="ts">
-import { Button } from "@/components/ui/button"
-</script>
-
-<template>
-  <Button variant="primary">Send</Button>
-</template>
-```
-
-### Auto-imports
-
-Add the Nuxt module to drop the imports entirely:
-
-```bash
-pnpm add -D @newtui/nuxt
-```
-
-```ts
-export default defineNuxtConfig({
-  modules: ["@newtui/nuxt"],
-  newt: { css: false }, // tokens already live in app/assets/css/main.css
-})
-```
-
-## Scripts
-
-| Script           | Description                        |
-| ---------------- | ---------------------------------- |
-| `pnpm dev`       | Start the dev server               |
-| `pnpm build`     | Production build                   |
-| `pnpm generate`  | Static build                       |
-| `pnpm preview`   | Preview the production build       |
-| `pnpm typecheck` | `nuxt prepare && vue-tsc --noEmit` |
+`@newtui/nuxt` registers the elements on the client, loads the `--newt-*`
+tokens, tells Vue to leave `<newt-*>` tags to the browser and types them in
+templates.
 
 newt/ui is an independent project and is not affiliated with Discord Inc.

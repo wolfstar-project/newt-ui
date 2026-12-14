@@ -20,30 +20,26 @@ which works by overriding the same names.
 | Elevation | `--newt-shadow-elevation-low`, `--newt-shadow-elevation-high`                                                                                                                                                                                                                                               |
 | Motion    | `--newt-duration-instant`, `--newt-duration-fast`, `--newt-duration-base`, `--newt-duration-slow`, `--newt-ease`, `--newt-ease-in`, `--newt-ease-out`, `--newt-ease-overlay`                                                                                                                                |
 
-The Tailwind utilities are the same names: `bg-newt-brand`,
-`text-newt-text-muted`, `border-newt-border`, `shadow-elevation-high`,
-`duration-fast`, `ease-newt`, `h-newt-control-md`, `outline-newt-focus-ring`. Radii and the sans and mono stacks are read from
-the tokens with an arbitrary value: `rounded-[var(--newt-radius-md)]`,
-`font-[family-name:var(--newt-font-sans)]`. `rounded-md` and `font-sans`
-follow the host app's scale instead.
-
 ## Incorrect
 
-```tsx
-<div className="rounded-[8px] bg-[#313338] p-4 text-[#b5bac1]">
-  <span className="text-[#23a55a]">Online</span>
-</div>
+```css
+.panel {
+  border-radius: 8px;
+  background: #313338;
+  color: #b5bac1;
+}
 ```
 
-Three literals, one of which duplicates `--newt-online`. A project that switches
-to the light palette gets a dark card with unreadable text.
+Three literals. A project that switches to the light palette gets a dark card.
 
 ## Correct
 
-```tsx
-<div className="rounded-[var(--newt-radius-md)] bg-newt-bg-elevated p-4 text-newt-text-secondary">
-  <span className="text-newt-online">Online</span>
-</div>
+```css
+.panel {
+  border-radius: var(--newt-radius-md);
+  background: var(--newt-bg-elevated);
+  color: var(--newt-text-secondary);
+}
 ```
 
 ## Incorrect
@@ -82,27 +78,25 @@ inline the value.
 
 ## Incorrect
 
-```tsx
-<div className="ml-2 border-l-2 pl-4 text-left">
+```css
+.quote {
+  margin-left: 8px;
+  border-left: 2px solid var(--newt-border);
+  text-align: left;
+}
 ```
 
-Four physical utilities. The same interface under `dir="rtl"` puts the border on
-the wrong side and the text against the wrong margin.
+The same interface under `dir="rtl"` puts the border on the wrong side.
 
 ## Correct
 
-```tsx
-<div className="ms-2 border-s-2 ps-4 text-start">
+```css
+.quote {
+  margin-inline-start: 8px;
+  border-inline-start: 2px solid var(--newt-border);
+  text-align: start;
+}
 ```
-
-The mapping is `ml→ms`, `mr→me`, `pl→ps`, `pr→pe`, `left-→start-`,
-`right-→end-`, `border-l→border-s`, `rounded-l|tl|bl→rounded-s|ss|es`,
-`text-left→text-start`. Anything already installed can be converted with
-`npx newtui@latest migrate rtl`.
 
 A transform that moves something sideways multiplies by `var(--newt-dir)`,
-which is `1` normally and `-1` under `[dir="rtl"]`:
-
-```tsx
-<span className="translate-x-[calc(var(--newt-dir)*1rem)]" />
-```
+which is `1` normally and `-1` under `[dir="rtl"]`.

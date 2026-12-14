@@ -1,0 +1,7 @@
+{
+  "name": "command-panel",
+  "type": "block",
+  "title": "Command panel",
+  "description": "A command browser with a selectable suggestion list and a detailed option card.",
+  "categories": ["commands"]
+}

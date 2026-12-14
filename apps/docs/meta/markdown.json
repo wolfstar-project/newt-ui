@@ -1,0 +1,5 @@
+{
+  "name": "markdown",
+  "title": "Markdown",
+  "description": "Renders a message written in chat markdown — formatting, mentions, timestamps, spoilers, code blocks — with the library's own parts."
+}

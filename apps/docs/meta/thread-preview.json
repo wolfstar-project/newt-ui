@@ -1,0 +1,5 @@
+{
+  "name": "thread-preview",
+  "title": "Thread Preview",
+  "description": "The thread hanging off a message: its name, its reply count and the last thing said."
+}

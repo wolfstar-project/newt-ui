@@ -208,9 +208,11 @@ Simplified in this port, and worth a look before those registries are removed:
   rewrote all 97 pages: a preview, installation, the API read from the
   manifest and doc comments, tokens and accessibility notes. The hand-written
   React and Vue prose on the old pages was removed, not ported.
-- **Guides are only partly rewritten.** `rtl` and `theming` describe the
-  elements; installation, CLI, registry, forms and framework guides still
-  describe the React and Vue copies and belong to phase 5.
+- **The guides describe the elements.** The framework guides are sections of
+  `installation`, and the pages about the registry, `components.json`, shadcn
+  and the React and Vue form libraries are removed, with redirects. The Nuxt UI
+  before and after screenshots were removed too: they showed the copied theme
+  and need to be taken again.
 - **Open Graph images were not built locally**: the renderer fetches Google
   Fonts, which the build environment blocks. The rest of the build and its
   checks pass with them turned off.
@@ -230,44 +232,37 @@ comparison was not exhaustive:
 - `newt-table` only styles a native table: no sort or selection helpers.
 - Also see the phase 3 list above.
 
-## Phase 5 (first slice): `newtui migrate elements`
+## Phase 5: migration and removal
 
-Only the migration path is done. **Nothing is removed**: `apps/www/registry`,
-`apps/vue/registry`, their builders and the React and Vue CLI paths stay, and
-no major release is cut.
+The React and Vue registries (`apps/www`, `apps/vue`) and their generator are
+removed. `newtui` sets up the elements package instead of copying source, the
+Nuxt module registers elements, the templates use them, and the changesets
+declare major releases. Nothing is published.
 
-- **Why nothing is removed.** About 16 of roughly 90 components exist as
-  elements, the Phase 0 decisions (distribution, shadow vs light DOM, the old
-  line, wolfstar.rocks#658) are unanswered, and `@newtui/elements` is private
-  and unpublished. Deleting the registries now would leave the library with
-  fewer components than it has today.
-- **`newtui migrate elements [--dry-run]`** (`packages/cli/src/utils/elements.ts`)
-  reads each source file under the project (not `node_modules`, build output or
-  the installed `ui` folder), finds the `Button` and `Badge` it imported from a
-  `…/ui/button` or `…/ui/badge` path, and rewrites their tags, their import
-  (to `@newtui/elements/<name>`) and the props that were renamed:
-  `fullWidth`/`full-width` → `full`, and a badge's `variant` → `tone` (the
-  default value is dropped).
-- **It reports rather than guesses.** `as`, `asChild`, `href`, `target`, `rel`,
-  `emoji*`, `leading`, `trailing`, `launchIcon`, spread props, and a button
-  `size` of `icon` or `message` are left as written and listed as review notes.
-  A name used outside a tag (`styled(Button)`) keeps its import.
+- **`newtui migrate elements [--dry-run]`**
+  (`packages/cli/src/utils/elements.ts`) finds uses of the copied components
+  and rewrites them where that is mechanical: single-tag components, with their
+  attributes checked against the catalog. Compound components (`Card` and its
+  children, menus, dialogs), render props, spread props and unknown props are
+  left as written and reported.
 - **Limits.** It is text based, not a parser: it follows braces and quotes to
-  find a tag's end but does not understand JSX or a Vue template. A bound prop
-  (`:full-width="x"`) is renamed and flagged, not checked. Events, slots and
-  the compound components are not mapped. It was run on test strings only, not
-  on a real React or Vue project, and `@newtui/elements` cannot be installed
-  yet, so the output has not been compiled.
-- **Also flagged, not fixed:** Vue `<template #leading>` slots, a bound
-  `:dot`/`:full-width` (the element reads the attribute, so a bound `false`
-  may still count in Vue), `variant="link"` (the registry button draws a
-  launch icon the element does not), and `v-bind`. Not handled and not
-  verified: SSR (the rewritten import runs on the server in a Next server
-  component or Nuxt `<script setup>`), Vue's `compilerOptions.isCustomElement`
-  for `newt-*`, and whether `className` reaches `class` under React 18.
-- **Not done:** the other ported elements (`avatar`, `card`, `divider`,
-  `progress`, …), `init` installing `@newtui/elements`, the migration guide,
-  the removal, the docs updates and the `@next` prerelease.
+  find a tag's end but does not understand JSX or a Vue template. It was run on
+  test strings and small scratch files, not on a real application.
+- **The legacy HTML/CSS CLI** (`--legacy`, `newtui-html`) stays.
+- **The Nuxt UI theme** moved into `@newtui/nuxt` (`newt: { nuxtUi: true }`).
+
+### Before a release
+
+- The new packages (`@newtui/elements` and the three types packages) have to be
+  published once by hand before trusted publishing works for them
+  (`.changeset/README.md`). A push to `main` that touches `packages/` also
+  publishes an `@next` snapshot.
+- Whether the React and Vue registries stay installable from a final tag is
+  still undecided.
+- The documentation says `npm install @newtui/elements`, which works only once
+  that is done.
+- The items under "Not tested" and "Differences from the React and Vue
+  components" above still hold.
 
 ## Suggested next steps
 

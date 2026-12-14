@@ -4,106 +4,61 @@ import { z } from "zod"
 
 import { readProjectInfo, type ProjectInfo } from "../commands/info.js"
 import {
-  getRegistryIndex,
-  getRegistryItem,
-  getRegistryUrl,
-} from "../registry/api.js"
-import type { RegistryIndex, RegistryItem } from "../schema/index.js"
-import {
-  DEFAULT_FRAMEWORK,
-  frameworkSchema,
-  getRawConfig,
-  type Framework,
-} from "../utils/get-config.js"
+  requireItems,
+  searchItems,
+  type CatalogItem,
+} from "../utils/catalog.js"
+import { readDesignTokens } from "../utils/tokens.js"
 
 /*
- * An MCP server over the same registry the CLI installs from. The tool names
- * deliberately match shadcn's, so an agent that already knows how to shop in
- * one registry needs no new vocabulary for this one; `get_design_tokens` is
- * the addition, because a Discord-inspired system is a token system first.
+ * An MCP server over the same catalog the CLI answers from. The tool names
+ * match shadcn's, so an agent that already knows how to shop in one registry
+ * needs no new vocabulary; `get_design_tokens` is the addition, because a
+ * Discord-inspired system is a token system first.
  *
  * Everything here is read-only. Installing is `get_add_command_for_items`
  * followed by the human — or the agent's shell — running it, which keeps the
  * write out of a tool call nobody reviewed.
  */
 
-const DEFAULT_STYLE = "default"
-
-interface Resolved {
-  readonly framework: Framework
-  readonly registryUrl: string
-  readonly style: string
-}
-
-/**
- * The registry to answer from: the one the project's `components.json` names,
- * unless the caller asked for the other framework explicitly.
- */
-async function resolve(cwd: string, framework?: Framework): Promise<Resolved> {
-  const config = await getRawConfig(cwd).catch(() => null)
-  const chosen = framework ?? config?.framework ?? DEFAULT_FRAMEWORK
-  return {
-    framework: chosen,
-    registryUrl: getRegistryUrl(chosen, config?.registry),
-    style: config?.style ?? DEFAULT_STYLE,
-  }
-}
-
 /*
- * The two answer shapes. Their return type is inferred rather than declared:
- * the SDK's own result type is wider than what these produce, and restating a
+ * The answer shape. Its return type is inferred rather than declared: the
+ * SDK's own result type is wider than what this produces, and restating a
  * narrower one here makes every handler fail to assign.
  */
-
-/** A tool answering in prose — an explanation, or a checklist. */
 function text(message: string) {
   return { content: [{ type: "text" as const, text: message }] }
 }
 
-/*
- * Data answers go through `text` as pretty-printed JSON: agents parse the
- * body, and a single content type keeps every handler's shape identical. The
- * payloads are this file's own literals and registry items already parsed by
- * their schema, so the serialiser is named rather than generic.
- */
+/* Data goes through `text` as pretty-printed JSON, which agents parse. */
 type ToolPayload =
   | ProjectInfo
-  | RegistryItem
-  | RegistryItem[]
-  | RegistrySummary[]
-  | { registry: string; count: number; items: RegistrySummary[] }
-  | { registry: string; query: string; count: number; items: RegistrySummary[] }
+  | CatalogItem[]
+  | { count: number; items: ItemSummary[] }
+  | { query: string; count: number; items: ItemSummary[] }
   | { theme: string; tokens: { name: string; value: string }[] }
 
 function asJson(value: ToolPayload): string {
   return JSON.stringify(value, null, 2)
 }
 
-/** The index entry, trimmed to what an agent choosing a component needs. */
-interface RegistrySummary {
+/** A catalog entry trimmed to what an agent choosing a component needs. */
+interface ItemSummary {
   name: string
   type: string
-  title?: string
-  description?: string
-  registryDependencies: string[]
-  dependencies: string[]
+  title: string
+  description: string
+  tags: string[]
 }
 
-function summarise(item: RegistryIndex[number]): RegistrySummary {
+function summarise(item: CatalogItem): ItemSummary {
   return {
     name: item.name,
     type: item.type,
     title: item.title,
     description: item.description,
-    registryDependencies: item.registryDependencies ?? [],
-    dependencies: item.dependencies ?? [],
+    tags: item.elements.map((element) => element.tag),
   }
-}
-
-function matches(item: RegistryIndex[number], query: string): boolean {
-  const haystack =
-    `${item.name} ${item.title ?? ""} ${item.description ?? ""}`.toLowerCase()
-  return haystack.includes(query.toLowerCase())
 }
 
 const AUDIT_CHECKLIST = `newt/ui review checklist
@@ -114,8 +69,8 @@ const AUDIT_CHECKLIST = `newt/ui review checklist
 2. No motion. The library ships no transitions, animations or keyframes; state
    is carried by colour, border and shape. Anything added must sit behind
    prefers-reduced-motion.
-3. Components are wrapped, not edited. Restyling by editing an installed file
-   costs the next \`newtui diff\`. Pass a class, or override a token.
+3. Elements are styled from outside: override a token, or use ::part().
+   Do not copy an element's source into the project.
 4. .newt-root is on the element wrapping the application, so the font stack and
    base colour are set once.
 5. Every icon-only control has an aria-label. Every interactive element is
@@ -127,125 +82,85 @@ const AUDIT_CHECKLIST = `newt/ui review checklist
 8. No Discord logo, wordmark or asset, and copy says "Discord-inspired".`
 
 export function createServer(cwd: string): McpServer {
-  const server = new McpServer({ name: "newtui", version: "2.0.0" })
+  const server = new McpServer({ name: "newtui", version: "3.0.0" })
 
   server.registerTool(
     "get_project_registries",
     {
-      title: "Get the project's registries",
+      title: "Get the project's setup",
       description:
-        "Read this project's components.json: which framework it targets, which registry it installs from, where its aliases point, and which newt/ui components it already has.",
+        "How this project uses newt/ui: framework, whether @newtui/elements is installed, where the design tokens come from, and any component copies left from before the elements.",
       inputSchema: {},
     },
-    async () => {
-      const project = await readProjectInfo(cwd)
-      if (project === null) {
-        return text(
-          "This directory has no components.json. Run `newtui init` before installing components."
-        )
-      }
-      return text(asJson(project))
-    }
+    async () => text(asJson(await readProjectInfo(cwd)))
   )
 
   server.registerTool(
     "list_items_in_registries",
     {
-      title: "List registry items",
+      title: "List components",
       description:
-        "Every item in the registry, with its title and description. Use this before naming a component: if it is not here, it does not exist.",
+        "Every component and block, with its title, description and tags. Use this before naming one: if it is not here, it does not exist.",
       inputSchema: {
-        framework: frameworkSchema
-          .optional()
-          .describe("Override the project's framework."),
         type: z
-          .string()
+          .enum(["component", "block"])
           .optional()
-          .describe('Registry item type, e.g. "registry:ui". Defaults to all.'),
+          .describe("Defaults to both."),
       },
     },
-    async ({ framework, type }) => {
-      const { registryUrl } = await resolve(cwd, framework)
-      const index = await getRegistryIndex(registryUrl)
-      const items = index
-        .filter((item) => type === undefined || item.type === type)
-        .map(summarise)
-      return text(asJson({ registry: registryUrl, count: items.length, items }))
+    async ({ type }) => {
+      const items = searchItems("", type).map(summarise)
+      return text(asJson({ count: items.length, items }))
     }
   )
 
   server.registerTool(
     "search_items_in_registries",
     {
-      title: "Search registry items",
+      title: "Search components",
       description:
         "Find items whose name, title or description contains the query. Prefer this over guessing a component name.",
       inputSchema: {
         query: z
           .string()
           .describe("What to look for, e.g. 'presence' or 'chat'."),
-        framework: frameworkSchema.optional(),
       },
     },
-    async ({ query, framework }) => {
-      const { registryUrl } = await resolve(cwd, framework)
-      const index = await getRegistryIndex(registryUrl)
-      const items = index.filter((item) => matches(item, query)).map(summarise)
-      return text(
-        asJson({ registry: registryUrl, query, count: items.length, items })
-      )
+    async ({ query }) => {
+      const items = searchItems(query).map(summarise)
+      return text(asJson({ query, count: items.length, items }))
     }
   )
 
   server.registerTool(
     "view_items_in_registries",
     {
-      title: "View registry items",
+      title: "View components",
       description:
-        "The full source of one or more items, without installing anything. Read this rather than recalling an API.",
+        "The elements of one or more items, with their attributes, events, slots and CSS parts, and the example markup. Read this rather than recalling an API.",
       inputSchema: {
         names: z.array(z.string()).describe("Item names, e.g. ['button']."),
-        framework: frameworkSchema.optional(),
       },
     },
-    async ({ names, framework }) => {
-      const { registryUrl, style } = await resolve(cwd, framework)
-      const items: RegistryItem[] = []
-      for (const name of names) {
-        items.push(await getRegistryItem(registryUrl, style, name))
-      }
-      return text(asJson(items))
-    }
+    async ({ names }) => text(asJson(requireItems(names)))
   )
 
   server.registerTool(
     "get_item_examples_from_registries",
     {
-      title: "Get a component's examples",
+      title: "Get a component's example",
       description:
-        "The demo files for a component — the shortest correct usage of it, and what the documentation renders.",
+        "The example markup for a component, which is what the documentation renders.",
       inputSchema: {
         name: z.string().describe("The component, e.g. 'select-menu'."),
-        framework: frameworkSchema.optional(),
       },
     },
-    async ({ name, framework }) => {
-      const { registryUrl, style } = await resolve(cwd, framework)
-      const index = await getRegistryIndex(registryUrl)
-      const examples = index.filter(
-        (item) =>
-          item.type === "registry:example" &&
-          (item.name === `${name}-demo` || item.name.startsWith(`${name}-`))
+    async ({ name }) =>
+      text(
+        requireItems([name])
+          .map((item) => item.example)
+          .join("\n")
       )
-      if (examples.length === 0) {
-        return text(`No examples in the registry for "${name}".`)
-      }
-      const items: RegistryItem[] = []
-      for (const example of examples) {
-        items.push(await getRegistryItem(registryUrl, style, example.name))
-      }
-      return text(asJson(items))
-    }
   )
 
   server.registerTool(
@@ -253,12 +168,13 @@ export function createServer(cwd: string): McpServer {
     {
       title: "Get the install command",
       description:
-        "The exact command that installs these items into this project, using the package manager it already uses.",
+        "The command that installs the package if needed and prints the imports for these items, using the project's package manager.",
       inputSchema: {
-        names: z.array(z.string()).describe("Item names to install."),
+        names: z.array(z.string()).describe("Item names to use."),
       },
     },
     async ({ names }) => {
+      requireItems(names)
       const { detect } = await import("package-manager-detector/detect")
       const detected = await detect({ cwd })
       const runner =
@@ -300,15 +216,12 @@ export function createServer(cwd: string): McpServer {
       },
     },
     async ({ theme }) => {
-      const { registryUrl, style } = await resolve(cwd)
-      const item = await getRegistryItem(registryUrl, style, "theme-newt")
-      const vars = item.cssVars ?? {}
-      const values =
-        theme === "light" ? { ...vars.dark, ...vars.light } : vars.dark
+      const { dark, light } = await readDesignTokens()
+      const values = theme === "light" ? { ...dark, ...light } : dark
       return text(
         asJson({
           theme: theme ?? "dark",
-          tokens: Object.entries(values ?? {}).map(([name, value]) => ({
+          tokens: Object.entries(values).map(([name, value]) => ({
             name: `--${name}`,
             value,
           })),
@@ -322,7 +235,7 @@ export function createServer(cwd: string): McpServer {
     {
       title: "Install a newt/ui component",
       description:
-        "Check the registry for a component, read its source, and install it correctly.",
+        "Check the catalog for a component, read its API, and use it correctly.",
       argsSchema: { name: z.string() },
     },
     ({ name }) => ({
@@ -331,7 +244,7 @@ export function createServer(cwd: string): McpServer {
           role: "user" as const,
           content: {
             type: "text" as const,
-            text: `Install the newt/ui component "${name}" in this project. First call search_items_in_registries to confirm the name exists, then view_items_in_registries to read what it imports, then get_add_command_for_items and run that command. Do not write the component's source by hand.`,
+            text: `Install the newt/ui component "${name}" in this project. First call search_items_in_registries to confirm the name exists, then view_items_in_registries to read its API, then get_add_command_for_items and run that command. Import the element; do not write the component by hand.`,
           },
         },
       ],
@@ -343,7 +256,7 @@ export function createServer(cwd: string): McpServer {
     {
       title: "Build an interface with newt/ui",
       description:
-        "Compose an interface from the components in the registry, staying inside the token system.",
+        "Compose an interface from the newt/ui elements, staying inside the token system.",
       argsSchema: { description: z.string() },
     },
     ({ description }) => ({

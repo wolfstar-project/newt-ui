@@ -1,0 +1,5 @@
+{
+  "name": "timeline",
+  "title": "Event Timeline",
+  "description": "A vertical event log with connected status dots, titles and metadata."
+}

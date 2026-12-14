@@ -1,7 +1,7 @@
 {
   "name": "newt-ui-monorepo",
   "private": true,
-  "description": "Monorepo for newt/ui — Discord-native UI components (React, Vue, HTML/CSS) and CLI. Part of the WolfStar toolchain.",
+  "description": "Monorepo for newt/ui — Discord-native UI components (custom elements, HTML/CSS) and CLI. Part of the WolfStar toolchain.",
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {
@@ -19,7 +19,6 @@
     "publish:snapshot": "node scripts/publish-snapshot.mjs",
     "quality": "turbo run //#lint //#format:check",
     "quality:fix": "turbo run //#lint:fix //#format",
-    "registry:build": "turbo run registry:build",
     "skills:add": "skilld install --agent claude-code --agent codex --mode symlink",
     "skills:install": "skilld install",
     "skills:list": "skilld list",

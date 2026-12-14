@@ -1,0 +1,7 @@
+{
+  "name": "channel-sidebar",
+  "type": "block",
+  "title": "Channel sidebar",
+  "description": "The column a server is navigated from: its name, its channels as a tree and the user panel at the foot.",
+  "categories": ["navigation"]
+}

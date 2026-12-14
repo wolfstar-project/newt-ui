@@ -1,0 +1,5 @@
+{
+  "name": "reaction",
+  "title": "Reaction Pill",
+  "description": "A toggleable emoji reaction pill, plus the group that rows them under a message."
+}

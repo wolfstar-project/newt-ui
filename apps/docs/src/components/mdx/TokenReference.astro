@@ -1,34 +1,20 @@
 ---
-import { newtTokens, newtTokensLight } from "@/registry/registry-tokens"
+import { newtTokens, newtTokensLight } from "../../lib/tokens"
 
 /*
- * Every token, with the value it takes in each palette. The list is read from
- * the registry rather than restated here, so a token added to `tokens.css`
- * appears on this page as soon as the registry is regenerated.
+ * Every token, with the value it takes in each palette, read from
+ * `tokens.css` so a token added there appears on this page.
  */
 interface TokenRow {
   readonly name: string
   readonly dark: string
   readonly light: string
-  readonly utility?: string
 }
 
 const GROUPS = [
-  {
-    label: "Surfaces",
-    prefixes: ["newt-bg-", "newt-border"],
-    utility: (name: string) => `bg-${name}`,
-  },
-  {
-    label: "Text",
-    prefixes: ["newt-text-"],
-    utility: (name: string) => `text-${name}`,
-  },
-  {
-    label: "Brand",
-    prefixes: ["newt-brand"],
-    utility: (name: string) => `bg-${name}`,
-  },
+  { label: "Surfaces", prefixes: ["newt-bg-", "newt-border"] },
+  { label: "Text", prefixes: ["newt-text-"] },
+  { label: "Brand", prefixes: ["newt-brand"] },
   {
     label: "Status",
     prefixes: [
@@ -40,19 +26,10 @@ const GROUPS = [
       "newt-danger",
       "newt-mention-",
     ],
-    utility: (name: string) => `bg-${name}`,
   },
   {
     label: "Content",
     prefixes: ["newt-spoiler", "newt-code-", "newt-embed-bg", "newt-embed-border"],
-    /* The syntax colours are text, the embed outline is a border; the
-     * spoiler chip and the code and embed surfaces are backgrounds. */
-    utility: (name: string) =>
-      name.startsWith("newt-code-") && name !== "newt-code-bg"
-        ? `text-${name}`
-        : name === "newt-embed-border"
-          ? `border-${name}`
-          : `bg-${name}`,
   },
   { label: "Shape", prefixes: ["newt-radius-", "newt-embed-max-width"] },
   { label: "Type", prefixes: ["newt-font-"] },
@@ -65,7 +42,6 @@ function isColour(value: string): boolean {
   return value.startsWith("#") || value.startsWith("rgb")
 }
 
-const light: Record<string, string> = newtTokensLight
 const entries = Object.entries(newtTokens)
 
 const groups = GROUPS.map((group) => ({
@@ -78,8 +54,7 @@ const groups = GROUPS.map((group) => ({
       ([name, dark]): TokenRow => ({
         name,
         dark,
-        light: light[name] ?? dark,
-        utility: "utility" in group ? group.utility(name) : undefined,
+        light: newtTokensLight[name] ?? dark,
       })
     ),
 })).filter((group) => group.rows.length > 0)
@@ -105,7 +80,6 @@ const groups = GROUPS.map((group) => ({
                 <span class="token-name">--{row.name}</span>
                 <span class="token-value">{row.dark}</span>
                 <span class="token-value token-value-light">{row.light}</span>
-                <span class="token-utility">{row.utility ?? ""}</span>
               </button>
             </li>
           ))}

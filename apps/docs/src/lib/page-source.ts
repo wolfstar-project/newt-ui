@@ -2,7 +2,7 @@ import { existsSync } from "node:fs"
 import { resolve } from "node:path"
 
 import { htmlExample } from "./html-registry"
-import { findComponent, type ComponentMeta } from "./registry-meta"
+import { findComponent, type ComponentMeta } from "./meta"
 import { SITE } from "./site"
 
 /*

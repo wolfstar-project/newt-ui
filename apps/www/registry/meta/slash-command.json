@@ -1,8 +1,0 @@
-{
-  "name": "slash-command",
-  "title": "Slash Command",
-  "description": "An inline /command with its subcommand path and typed options, including the focused one.",
-  "vueFiles": ["SlashCommand.vue", "index.ts"],
-  "reactDemo": "slash-command-demo",
-  "vueDemo": "SlashCommandDemo"
-}

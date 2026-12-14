@@ -9,11 +9,11 @@
 **/.blume/**
 **/.blume-verify/**
 pnpm-lock.yaml
-apps/*/public/r/**
 # Written by the `gen` test of `@newtui/elements`, which compares byte for byte.
 packages/elements/custom-elements.json
+# Written by `scripts/gen-catalog.mjs`, which compares byte for byte.
+packages/cli/src/catalog.json
 packages/*-types/index.d.ts
-apps/www/public/legacy/**
 /index.html
 .agents/**
 .claude/**

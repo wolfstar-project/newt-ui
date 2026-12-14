@@ -1,69 +1,62 @@
 # Compose, do not invent
 
-The registry has 55 components. Anything outside them is a mistake worth
-catching in review — a model will happily produce a component that looks right
-and shares none of the structure, and it will drift from the rest of the system
-the first time a token changes.
+Anything outside the elements the package ships is a mistake worth catching in
+review — a model will happily produce a component that looks right and shares
+none of the structure, and it will drift from the rest of the system the first
+time a token changes.
 
 ## Incorrect
 
-```tsx
-// "a Discord-style message row"
-function MessageRow({ user, body }: Props) {
-  return (
-    <div className="flex gap-3 px-4 py-2 hover:bg-[#2e3035]">
-      <img src={user.avatar} className="h-10 w-10 rounded-full" />
-      <div>
-        <strong className="text-[#f2f3f5]">{user.name}</strong>
-        <p className="text-[#dbdee1]">{body}</p>
-      </div>
-    </div>
-  )
-}
-```
-
-That is `MessageGroup` reimplemented, with four literals and none of its
-reply layout, ephemeral state, verified tag or `<time>` element.
-
-## Correct
-
-```bash
-npx newtui@latest add message-group
-```
-
-```tsx
-import { MessageGroup } from "@/components/ui/message-group"
-
-;<MessageGroup author={user.name} avatar={user.avatar} timestamp={sentAt}>
-  {body}
-</MessageGroup>
-```
-
-## Incorrect
-
-```tsx
-// wrapping a component to restyle it
-<div className="[&_button]:bg-purple-600">
-  <Button>Send</Button>
+```html
+<!-- "a Discord-style message row" -->
+<div style="display: flex; gap: 12px; padding: 8px 16px">
+  <img src="ada.png" style="width: 40px; border-radius: 50%" alt="" />
+  <div>
+    <strong style="color: #f2f3f5">Ada</strong>
+    <p style="color: #dbdee1">Deploy finished.</p>
+  </div>
 </div>
 ```
 
+That is `newt-message-group` reimplemented with literals.
+
 ## Correct
 
-```tsx
-// a variant if one fits the intent
-<Button variant="primary">Send</Button>
+Read the element's markup first:
+
+```bash
+npx newtui@latest view message-group
 ```
 
+```html
+<newt-message-group author="Ada">Deploy finished.</newt-message-group>
+```
+
+## Incorrect
+
 ```css
-/* or a scoped token override, if the intent is genuinely a different brand */
-.invite-panel {
-  --newt-brand: #7a5af8;
+/* reaching inside the element */
+newt-button button {
+  background: rebeccapurple;
 }
 ```
 
-## When something really is missing
+A selector does not cross a shadow root, so this does nothing.
 
-Say which component you looked for, what `newtui search` returned, and what you
-would compose it from. Do not write a new library component; that is an issue,
-not an edit.
+## Correct
+
+```css
+.danger-zone {
+  --newt-brand: var(--newt-danger);
+}
+
+newt-button::part(button) {
+  text-transform: uppercase;
+}
+```
+
+## When something is missing
+
+Say what you looked for, what `newtui search` returned, and what you would
+compose it from. Do not write a new library component; that is an issue, not an
+edit.

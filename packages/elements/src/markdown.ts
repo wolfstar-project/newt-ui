@@ -55,7 +55,7 @@ const styles = litCss`
     min-width: 0;
     overflow-wrap: anywhere;
     font-family: var(--newt-font-sans);
-    color: var(--newt-text-normal);
+    color: var(--newt-text-message);
   }
   :host([hidden]) { display: none; }
   /* Only the message text keeps its spacing, not the template's. */

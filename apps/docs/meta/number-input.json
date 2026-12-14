@@ -1,0 +1,5 @@
+{
+  "name": "number-input",
+  "title": "Number Input",
+  "description": "A number field with decrement and increment buttons that respect min, max and step."
+}

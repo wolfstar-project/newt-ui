@@ -1,11 +1,11 @@
 ---
 title: "HTML & CSS"
-description: "The canonical flavour: BEM class names and one token file, with no framework, no bundler and no build step."
+description: "BEM class names and one token file, with no framework, no bundler and no build step."
 ---
 
-Every component exists three times over, and the plain HTML and CSS version is
-the one the other two are written against. When React and Vue disagree with it,
-it is right.
+The plain HTML and CSS version of each component is the visual reference the
+[elements](/docs/installation) are built from. Use it where you want markup and
+stylesheets of your own instead of custom elements.
 
 That makes this the flavour to reach for in a server-rendered template, an email
 preview, a Rails or Django view, or anywhere a bundler would be the only reason
@@ -36,9 +36,8 @@ afterwards goes.
 `add` copies a `.css` and an `.html` file per component, plus a `.js` file for
 each one that needs behaviour, such as tabs, toast, modal and spoiler. Load
 that script after the markup: without it the component renders but does not
-respond, and a spoiler stays hidden. It follows the same
-dependency links the framework registries do, so asking for one component brings
-what it is built on.
+respond, and a spoiler stays hidden. It follows each
+component's dependencies, so asking for one brings what it is built on.
 
 ## Use it [#use]
 
