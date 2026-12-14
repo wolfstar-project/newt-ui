@@ -131,14 +131,13 @@ type ConfigNode =
       readonly children: Readonly<Record<string, ConfigNode>>
     }
 
-const configNodeSchema: z.ZodType<ConfigNode, z.ZodTypeDef, unknown> = z.lazy(
-  () =>
-    z.union([
-      z.string().transform((value) => ({ _tag: "Leaf" as const, value })),
-      z
-        .record(z.string(), configNodeSchema)
-        .transform((children) => ({ _tag: "Branch" as const, children })),
-    ])
+const configNodeSchema: z.ZodType<ConfigNode> = z.lazy(() =>
+  z.union([
+    z.string().transform((value) => ({ _tag: "Leaf" as const, value })),
+    z
+      .record(z.string(), configNodeSchema)
+      .transform((children) => ({ _tag: "Branch" as const, children })),
+  ])
 )
 
 /** `theme.extend`; a shape this file cannot read counts as no v3 forms. */
