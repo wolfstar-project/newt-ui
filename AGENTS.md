@@ -27,13 +27,16 @@ packages/
   cli/       `newtui` CLI (React + Vue) + registry/html (original HTML/CSS + tokens.css)
   module/    `@newtui/nuxt` Nuxt module
   mcp/       `@newtui/mcp` MCP server over the documentation site
+  elements/  `@newtui/elements`, private spike: newt/ui as Custom Elements
+             (#140). Not published, not consumed by anything.
 templates/
   next-template/, nuxt-template/   Starter apps preconfigured with newt/ui
 tooling/oxc/   Shared oxlint + oxfmt configuration
 scripts/       Cross-workspace scripts (registry generation, release)
 ```
 
-Only `packages/*` are published to npm; every app and template is private.
+Only `packages/*` are published to npm, except the private `packages/elements`
+spike; every app and template is private.
 See `CONTRIBUTING.md` for the full breakdown and `README.md` for the
 quick-start and design-token overview.
 

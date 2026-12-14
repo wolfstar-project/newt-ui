@@ -13,7 +13,14 @@
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": ["docs", "www", "vue-www", "next-template", "nuxt-template"],
+  "ignore": [
+    "@newtui/elements",
+    "docs",
+    "www",
+    "vue-www",
+    "next-template",
+    "nuxt-template"
+  ],
   "snapshot": {
     "useCalculatedVersion": true,
     "prereleaseTemplate": "{tag}-{datetime}"

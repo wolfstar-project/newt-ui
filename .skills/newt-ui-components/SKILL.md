@@ -67,6 +67,14 @@ entry in the shared `apps/www/registry/registry-categories.ts` taxonomy.
   and its token list. Add paired React/Vue variant demos when another state
   teaches something the default preview cannot.
 
+## Custom Elements spike
+
+`packages/elements` (private, unreleased, issue #140) is an experiment in
+shipping these components as `newt-*` Custom Elements. It is not a fourth form
+you have to keep in parity: do not port a component there unless the task says
+so. When it does, follow `AGENT_GUIDE.md` §9b and read
+`packages/elements/FINDINGS.md` for what is and is not established.
+
 ## Workflow
 
 1. Read the HTML/CSS source and its demo markup before writing anything.
