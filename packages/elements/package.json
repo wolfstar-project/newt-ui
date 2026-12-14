@@ -22,9 +22,11 @@
     "./modal": "./dist/modal.js",
     "./notif-badge": "./dist/notif-badge.js",
     "./progress": "./dist/progress.js",
+    "./radio": "./dist/radio.js",
     "./role-tag": "./dist/role-tag.js",
     "./select-menu": "./dist/select-menu.js",
     "./skeleton": "./dist/skeleton.js",
+    "./spoiler": "./dist/spoiler.js",
     "./typing-indicator": "./dist/typing-indicator.js"
   },
   "scripts": {

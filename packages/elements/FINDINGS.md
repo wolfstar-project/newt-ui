@@ -146,3 +146,23 @@ Eleven of the 55 registry components that declare no `js` in `registry.json`
    numbers above, before choosing.
 4. Test the three elements with a screen reader on at least one platform.
 5. Only then decide go/no-go for Phase 2.
+
+## Phase 3 (first slice): `spoiler`, `radio-group`
+
+- `<newt-spoiler>` reuses `spoiler.css` and the chip logic of `spoiler.js`
+  (`inert` content, `role="button"` while hidden, Enter and Space). It reflects
+  a `revealed` attribute and fires `change`.
+- `<newt-radio-group>` is form-associated and owns the state: `value`, a roving
+  tabindex, arrows, Home and End, RTL-aware, with reset and restore. The
+  `newt-radio` children render the registry's `.newt-radio` button and a
+  `description` slot. `role="radiogroup"` sits in the group's shadow root and
+  the `role="radio"` buttons in each child's, which relies on the browser
+  flattening the accessibility tree across slots. **That was not checked with a
+  screen reader.**
+- The group talks to its radios through attributes (`checked`, `data-tab-stop`),
+  never through their properties, for the same upgrade-order reason as
+  `select-menu` above.
+- Still not ported from Phase 3: `checkbox`, `switch`, `slider`, `number-input`,
+  `pin-input`, `tag-input`, `color-picker`, `token-field`, `entity-select`,
+  the overlays other than `modal`, `tabs`, `tree`, `calendar`,
+  `command-palette`, `toast`, `scrollbar`, `expressions-picker` and `markdown`.
