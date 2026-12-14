@@ -9,15 +9,13 @@ const OPTIONS = [
 
 /*
  * A select under a message sits close to the composer, so it opens upwards.
- * The trigger takes the 40px height through its class hook, and each option
- * carries an emoji in place of an icon.
+ * Each option carries an emoji in place of an icon.
  */
 export default function SelectMenuAboveDemo() {
   return (
     <SelectMenu
       variant="message"
       side="top"
-      triggerClassName="min-h-10"
       options={OPTIONS}
       label="Notification role"
       placeholder="Choose what to hear about"

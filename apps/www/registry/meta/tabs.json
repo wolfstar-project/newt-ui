@@ -1,9 +1,9 @@
 {
   "name": "tabs",
   "title": "Tabs",
-  "description": "A pill-style tab list that switches the active tab on click.",
-  "dependencies": ["radix-ui"],
-  "vueDependencies": ["reka-ui"],
+  "description": "Discord-inspired tabs that switch between panels, with a line variant that underlines the active tab and a pill variant that fills it.",
+  "dependencies": ["radix-ui", "class-variance-authority"],
+  "vueDependencies": ["reka-ui", "class-variance-authority"],
   "vueFiles": [
     "Tabs.vue",
     "TabsList.vue",
@@ -13,5 +13,5 @@
   ],
   "reactDemo": "tabs-demo",
   "vueDemo": "TabsDemo",
-  "examples": ["controlled", "panels", "disabled", "overflow"]
+  "examples": ["pill", "controlled", "panels", "disabled", "overflow"]
 }

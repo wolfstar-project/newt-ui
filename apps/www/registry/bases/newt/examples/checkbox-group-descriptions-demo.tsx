@@ -6,7 +6,7 @@ import {
 export default function CheckboxGroupDescriptionsDemo() {
   return (
     <CheckboxGroup
-      className="w-full max-w-[360px] gap-4"
+      className="w-full max-w-[360px]"
       label="Notify me about"
       defaultValue={["mentions", "events"]}
     >

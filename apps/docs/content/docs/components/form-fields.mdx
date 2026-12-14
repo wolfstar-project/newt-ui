@@ -5,6 +5,10 @@ description: "Inputs, textareas, selects, labels, helper text, switches and chec
 
 Form fields are the inputs, textareas, selects, labels, helper text, switches and checkboxes of a form, styled for the newt/ui dark theme. Compose a form from the exported parts.
 
+A `Field` wires the parts inside it. The `Label` points at the control, and the control lists its help line in `aria-describedby`, and its error line while it is invalid. You write no ids.
+
+`Input` and `Select` are 40px tall, the height of a medium button; `size="sm"` makes them 32px. Every text control takes a stronger edge on hover, a 2px `--newt-focus-ring` ring inside its edge on focus, the `--newt-text-danger` edge while invalid, and half opacity while disabled.
+
 Three parts are built on Radix primitives in React and Reka UI primitives in Vue. `Label` is on Label ([Radix](https://www.radix-ui.com/primitives/docs/components/label), [Reka UI](https://reka-ui.com/docs/components/label)). `Switch` is on Switch ([Radix](https://www.radix-ui.com/primitives/docs/components/switch), [Reka UI](https://reka-ui.com/docs/components/switch)). `Checkbox` is on Checkbox ([Radix](https://www.radix-ui.com/primitives/docs/components/checkbox), [Reka UI](https://reka-ui.com/docs/components/checkbox)). `Field`, `Input`, `Textarea`, `Select` and `FieldHelp` are native elements.
 
 <ComponentPreview name="form-fields" />
@@ -21,9 +25,27 @@ Three parts are built on Radix primitives in React and Reka UI primitives in Vue
 
 ### Validation error
 
-Set `invalid` on the `Field` and every control inside it takes the danger border; swap the help line to `variant="error"` so the message is announced as well as coloured. Type a valid channel name to see both clear.
+Set `invalid` on the `Field` and every control inside it takes the danger edge and `aria-invalid`. Swap the help line to `variant="error"`: the control lists it in `aria-describedby`, and the line is announced as well as coloured. A control also takes `invalid` of its own, which wins over the field. Type a valid channel name to see both clear.
 
 <ComponentPreview name="form-fields" variant="error" />
+
+### Sizes
+
+`size` is `md` (40px) by default, or `sm` (32px) for a dense row. It applies to `Input` and `Select`; the native `size` attribute of those elements is not available.
+
+<ComponentPreview name="form-fields" variant="sizes" />
+
+### Leading and trailing
+
+`leading` and `trailing` put an icon, a unit or a short label in a square slot inside the box, before or after the text. In React they are props that take a node; in Vue they are slots with the same names. The slots are decoration: keep the name of the control on its `Label`, and say a unit in the help line too.
+
+<ComponentPreview name="form-fields" variant="accessories" />
+
+### Disabled
+
+`disabled` dims the control to half opacity and stops hover and input.
+
+<ComponentPreview name="form-fields" variant="disabled" />
 
 ### Textarea
 
@@ -33,7 +55,7 @@ Set `invalid` on the `Field` and every control inside it takes the danger border
 
 ### Native select
 
-`Select` is the browser's own `<select>` in the field's clothes: use it for a short list in a dense form, and reach for [Select Menu](/docs/components/select-menu) when options need icons or descriptions.
+`Select` is the browser's own `<select>` in the field's clothes, its arrow replaced by a 20px chevron: use it for a short list in a dense form, and reach for [Select Menu](/docs/components/select-menu) when options need icons or descriptions.
 
 <ComponentPreview name="form-fields" variant="select" />
 
@@ -52,7 +74,67 @@ A `Switch` is for a setting that applies the moment it is flipped, a `Checkbox` 
       name: "invalid",
       type: "boolean | undefined",
       description:
-        "Marks the whole field as failing validation. The controls inside it read `data-invalid` from this wrapper, so one prop restyles the group rather than each control being told separately.",
+        "Marks the whole field as failing validation. The controls inside it read it, set `aria-invalid` and take the danger edge, so one prop restyles the group rather than each control being told separately.",
+    },
+  ]}
+/>
+
+<PropsTable
+  of="Input"
+  rows={[
+    {
+      name: "size",
+      type: '"sm" | "md"',
+      description: "The height: `md` is 40px, `sm` is 32px.",
+      default: '"md"',
+    },
+    {
+      name: "invalid",
+      type: "boolean | undefined",
+      description:
+        "Marks the input as failing validation: sets `aria-invalid` and the danger edge. Inside a `Field`, the field's `invalid` applies when this is left undefined.",
+    },
+    {
+      name: "leading",
+      type: "ReactNode / slot",
+      description:
+        "Content before the text, such as an icon, in a square slot. A prop in React, a slot in Vue.",
+    },
+    {
+      name: "trailing",
+      type: "ReactNode / slot",
+      description:
+        "Content after the text, such as an icon or a unit, in a square slot. A prop in React, a slot in Vue.",
+    },
+  ]}
+/>
+
+<PropsTable
+  of="Select"
+  rows={[
+    {
+      name: "size",
+      type: '"sm" | "md"',
+      description: "The height: `md` is 40px, `sm` is 32px.",
+      default: '"md"',
+    },
+    {
+      name: "invalid",
+      type: "boolean | undefined",
+      description:
+        "Marks the select as failing validation. Inside a `Field`, the field's `invalid` applies when this is left undefined.",
+    },
+  ]}
+/>
+
+<PropsTable
+  of="Textarea"
+  rows={[
+    {
+      name: "invalid",
+      type: "boolean | undefined",
+      description:
+        "Marks the textarea as failing validation. Inside a `Field`, the field's `invalid` applies when this is left undefined.",
     },
   ]}
 />
@@ -64,7 +146,7 @@ A `Switch` is for a setting that applies the moment it is flipped, a `Checkbox` 
       name: "variant",
       type: '"help" | "error" | undefined',
       description:
-        "`error` colours the text and announces it: a validation message that appears after a submit is useless to a reader who never sees it.",
+        "`help` is the field's description. `error` colours the text and announces it: a validation message that appears after a submit is useless to a reader who never sees it. Inside a `Field`, the control lists the description in its `aria-describedby`, and the error while it is invalid.",
     },
   ]}
 />
@@ -165,13 +247,17 @@ A `Switch` is for a setting that applies the moment it is flipped, a `Checkbox` 
   ]}
 />
 
-The registry exports `Field`, `Label`, `Input`, `Textarea`, `Select`, `FieldHelp`, `Switch`, `Checkbox`. `Label`, `Switch` and `Checkbox` accept the other props of the primitive they wrap. The other parts accept the native attributes of the element they render. React uses `className`. Vue uses `class` and fallthrough attributes.
+The registry exports `Field`, `Label`, `Input`, `Textarea`, `Select`, `FieldHelp`, `Switch`, `Checkbox` and `controlVariants`. `Label`, `Switch` and `Checkbox` accept the other props of the primitive they wrap. The other parts accept the native attributes of the element they render. React uses `className`. Vue uses `class` and fallthrough attributes. `Input` and `Select` render a box around the native element: `className` (`class` in Vue) styles the box, and every other attribute reaches the native `<input>` or `<select>`. In React, `ref` reaches the native element too; in Vue, a template `ref` gives the component instance. An `Input` with `type="hidden"` renders the bare native input with no box, and `hidden` hides the box.
+
+The HTML classes are `.newt-field`, `.newt-label`, `.newt-input`, `.newt-input--sm`, `.newt-input-group` with `__leading` and `__trailing`, `.newt-textarea`, `.newt-select-group` with `.newt-select` and `__chevron`, `.newt-help` with `.newt-field__help--error`, `.newt-switch` with `__input` and `__thumb`, and `.newt-checkbox` with `__input` and `__box`. The HTML switch and checkbox are native checkboxes, so they need no script.
 
 ## Accessibility
 
-Associate every control with a visible label. `Label` renders a native `<label>`: point `htmlFor` (`for` in Vue) at the `id` of the control. Connect help or error text with `aria-describedby`, and pair invalid styling with `aria-invalid` so the state does not depend on colour alone.
+Associate every control with a visible label. `Label` renders a native `<label>`. Inside a `Field`, it points at the field's control by itself; outside one, or when you give the control an `id`, set `htmlFor` (`for` in Vue) to that `id`. Inside a `Field`, the control's `aria-describedby` names the help line and, while invalid, the error line, after any id you pass yourself. `invalid` sets `aria-invalid`, so the state does not depend on colour alone.
 
-`Switch` is a button with `role="switch"`, and `Checkbox` is a button with `role="checkbox"`. Both carry `aria-checked`, and <kbd>Space</kbd> toggles them. Give each one a name with a `Label`, `aria-labelledby` or `aria-label`. A focused `Switch` shows the browser focus ring, and a focused `Checkbox` takes the `--newt-brand` border.
+Focus draws a 2px `--newt-focus-ring` ring inside the edge of a text control; an invalid control draws it in `--newt-text-danger`. Error text uses the same token, which keeps 4.5:1 on every surface. The `leading` and `trailing` slots are not part of the control's name.
+
+`Switch` is a button with `role="switch"`, and `Checkbox` is a button with `role="checkbox"`. Both carry `aria-checked`, and <kbd>Space</kbd> toggles them. Give each one a name with a `Label`, `aria-labelledby` or `aria-label`. A focused `Switch` or `Checkbox` draws a 2px `--newt-focus-ring` ring 2px outside its edge. The switch thumb slides with `--newt-duration-base` and follows the writing direction. The checkbox tick, or the dash of the mixed state, draws itself along its length with `--newt-duration-fast`. With reduced motion, both change at once.
 
 ## Tokens
 

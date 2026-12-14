@@ -1,7 +1,7 @@
 {
   "name": "tooltip",
   "title": "Tooltip",
-  "description": "A small floating label that appears above an element on hover or focus.",
+  "description": "A Discord-inspired floating label with an arrow that points at its element, shown on hover or keyboard focus.",
   "dependencies": ["radix-ui"],
   "vueDependencies": ["reka-ui"],
   "vueFiles": [
@@ -13,5 +13,5 @@
   ],
   "reactDemo": "tooltip-demo",
   "vueDemo": "TooltipDemo",
-  "examples": ["toolbar", "shortcut", "below"]
+  "examples": ["toolbar", "shortcut", "sides", "long"]
 }

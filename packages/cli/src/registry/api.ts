@@ -42,7 +42,7 @@ export function getRegistryUrl(
 /** Fetch `url` as JSON and parse it against `schema`, the I/O boundary for all registry reads. */
 async function fetchJson<T>(
   url: string,
-  schema: z.ZodType<T, z.ZodTypeDef, unknown>,
+  schema: z.ZodType<T>,
   headers?: Readonly<Record<string, string>>
 ): Promise<T> {
   const response = await fetch(url, headers ? { headers } : undefined)

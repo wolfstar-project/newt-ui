@@ -1,11 +1,12 @@
 {
   "name": "checkbox-group",
   "title": "Checkbox Group",
-  "description": "Several answers out of a visible list, each with an optional description.",
+  "description": "A Discord-inspired list of checkboxes for several answers, each with a label, an optional description and a mixed state.",
   "dependencies": ["radix-ui"],
   "vueDependencies": ["reka-ui"],
+  "registryDependencies": ["form-fields"],
   "vueFiles": ["CheckboxGroup.vue", "CheckboxOption.vue", "index.ts"],
   "reactDemo": "checkbox-group-demo",
   "vueDemo": "CheckboxGroupDemo",
-  "examples": ["descriptions", "controlled", "inline"]
+  "examples": ["descriptions", "indeterminate", "controlled", "inline"]
 }

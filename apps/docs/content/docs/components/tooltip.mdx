@@ -1,9 +1,11 @@
 ---
 title: "Tooltip"
-description: "A small floating label that appears above an element on hover or focus."
+description: "A Discord-inspired floating label with an arrow that points at its element, shown on hover or keyboard focus."
 ---
 
 A hover bubble built on [Radix Tooltip](https://www.radix-ui.com/primitives/docs/components/tooltip) in React and [Reka UI Tooltip](https://reka-ui.com/docs/components/tooltip) in Vue. It is a hint, never the only place information lives — a control whose meaning is only in its tooltip is a control with no accessible name.
+
+The bubble is a floating surface with a thin edge and the high elevation shadow, the same as a select menu or a modal. An arrow on the edge that faces the trigger points at it. A short label stays on one line; a longer one wraps at 200px. It fades in and grows from 95% out of the side that faces the trigger, and opens as soon as the pointer reaches the trigger.
 
 <ComponentPreview name="tooltip" />
 
@@ -25,15 +27,21 @@ The usual place for a tooltip: a button that shows only an icon. Give the button
 
 ### With a shortcut
 
-`TooltipContent` is a slot. Add `Kbd` after the label to teach the keys that do the same thing.
+`TooltipContent` is a slot. Add `Kbd` after the label to teach the keys that do the same thing. It takes no `asChild` (`as-child` in Vue): it holds both your label and the arrow, so there is no single child to merge onto.
 
 <ComponentPreview name="tooltip" variant="shortcut" />
 
-### Below the trigger
+### Sides
 
-The label opens above its trigger. Pass `side="bottom"` to `TooltipContent` to open it underneath, for a trigger at the top edge of the window. It flips by itself when there is no room.
+The label opens above its trigger. Pass `side` to `TooltipContent` to open it on another edge, for example `side="bottom"` for a trigger at the top edge of the window. It flips by itself when there is no room, and the arrow moves to the side it lands on.
 
-<ComponentPreview name="tooltip" variant="below" />
+<ComponentPreview name="tooltip" variant="sides" />
+
+### Long labels
+
+A label wider than 200px wraps onto more lines and stays centred. Keep it to a sentence or two: a tooltip is a hint.
+
+<ComponentPreview name="tooltip" variant="long" />
 
 ## API reference
 
@@ -41,11 +49,11 @@ The label opens above its trigger. Pass `side="bottom"` to `TooltipContent` to o
   of="Tooltip"
   rows={[
     {
-      name: "delayDuration",
+      name: "delay",
       type: "number",
       description:
-        "Milliseconds the pointer rests on the trigger before it opens.",
-      default: "150",
+        "Milliseconds the pointer rests on the trigger before it opens. Keyboard focus opens it at once. Without it, the tooltip takes the provider's delay.",
+      default: "0",
     },
     {
       name: "open / defaultOpen / onOpenChange",
@@ -73,8 +81,9 @@ The label opens above its trigger. Pass `side="bottom"` to `TooltipContent` to o
     {
       name: "sideOffset",
       type: "number",
-      description: "Gap in pixels between the trigger and the label.",
-      default: "8",
+      description:
+        "Extra gap in pixels between the trigger and the arrow tip. At 0 the bubble sits 8px, the arrow's height, from the trigger.",
+      default: "0",
     },
     {
       name: "container",
@@ -86,13 +95,37 @@ The label opens above its trigger. Pass `side="bottom"` to `TooltipContent` to o
   ]}
 />
 
-A tooltip needs no setup. To give a group of tooltips one set of delays, wrap the group in `TooltipProvider`. After one tooltip closes, the next one opens with no wait. Set `delayDuration` and `skipDelayDuration` on the provider.
+A tooltip needs no setup. To give a group of tooltips one set of delays, wrap the group in `TooltipProvider`. After one tooltip closes, the next one opens with no wait.
+
+<PropsTable
+  of="TooltipProvider"
+  rows={[
+    {
+      name: "delay",
+      type: "number",
+      description:
+        "Milliseconds the pointer rests on a trigger before its tooltip opens, for every tooltip inside. This is where the default lives; a `Tooltip` without a provider brings one with the same default.",
+      default: "0",
+    },
+    {
+      name: "skipDelayDuration",
+      type: "number",
+      description:
+        "Milliseconds after one tooltip closes during which the next one opens with no delay.",
+      default: "300",
+    },
+  ]}
+/>
 
 Every part also accepts the native attributes of the element it renders, and a `className` that is merged rather than replaced.
 
 ## Accessibility
 
-The bubble is linked to its trigger with `aria-describedby` while it is open, so it is read as a description rather than as the name. It opens on focus as well as hover, and `Escape` dismisses it. Do not put a control inside a tooltip: it cannot be reached by keyboard.
+The bubble is linked to its trigger with `aria-describedby` while it is open, so it is read as a description rather than as the name. It opens on hover and, at once, on keyboard focus. `Escape` dismisses it. Do not put a control inside a tooltip: it cannot be reached by keyboard.
+
+The arrow is decorative and hidden from assistive technology. With reduced motion, the bubble appears and disappears with no fade and no growth.
+
+In the HTML version, wrap the trigger and its `.newt-tooltip__bubble` in `.newt-tooltip`, give the bubble `role="tooltip"` and an `id`, and point the trigger's `aria-describedby` at it. The bubble shows on hover and while anything in the wrapper has keyboard focus (`:focus-visible`), so a click on the trigger does not keep it open. Load `tooltip.js` once on the page so `Escape` hides an open bubble; it stays hidden until the pointer leaves the wrapper or focus moves out of it. When keyboard focus opened the bubble, that `Escape` stops there, so a dialog behind it, a native `<dialog>` included, closes on the next press. Without the script the bubble is CSS only and `Escape` does not hide it. Add `.newt-tooltip--bottom`, `--start` or `--end` to the wrapper for another side; `--start` and `--end` follow the reading direction. It does not flip when there is no room. Set `--newt-tooltip-delay` on the wrapper for a hover delay.
 
 ## Tokens
 

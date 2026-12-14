@@ -7,3 +7,8 @@ This product includes software originally created by newt-max
 NOTE: The design tokens, the component set, and the original HTML/CSS
 specification (packages/cli/registry/html/) originate from newt-max's
 work. See README.md for details.
+
+The visual language of the components (sizes, density, states and motion)
+takes discord-mana (https://github.com/mufarodev/discord-mana, Apache-2.0)
+as its reference. All CSS is written from scratch on the --newt-* tokens;
+no stylesheet, icon or font from that project is included.

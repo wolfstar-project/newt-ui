@@ -7,6 +7,10 @@
  *
  * `data-side="top"` on the root opens the panel above the trigger. Either
  * side gives way to the other when it has no room.
+ *
+ * The panel carries `data-state="open"` or `"closed"`. Closing plays its
+ * animation first and hides the panel when it ends; with no animation (reduced
+ * motion, or a stylesheet without one) it hides at once.
  */
 document.querySelectorAll("[data-newt-select]").forEach((root) => {
   const trigger = root.querySelector(".newt-select-menu__trigger")
@@ -16,6 +20,8 @@ document.querySelectorAll("[data-newt-select]").forEach((root) => {
   if (!trigger || !panel || options.length === 0) return
 
   let active = -1
+  let isOpen = !panel.hidden
+  panel.dataset.state = isOpen ? "open" : "closed"
 
   const selectable = (index) =>
     options[index] && options[index].getAttribute("aria-disabled") !== "true"
@@ -66,7 +72,9 @@ document.querySelectorAll("[data-newt-select]").forEach((root) => {
   }
 
   const open = () => {
-    if (trigger.disabled || panel.hidden === false) return
+    if (trigger.disabled || isOpen) return
+    isOpen = true
+    panel.dataset.state = "open"
     panel.hidden = false
     trigger.setAttribute("aria-expanded", "true")
     place()
@@ -79,10 +87,31 @@ document.querySelectorAll("[data-newt-select]").forEach((root) => {
   }
 
   const close = () => {
-    if (panel.hidden) return
-    panel.hidden = true
+    if (!isOpen) return
+    isOpen = false
+    panel.dataset.state = "closed"
     trigger.setAttribute("aria-expanded", "false")
     setActive(-1)
+    const animation = getComputedStyle(panel).animationName
+    if (!animation || animation === "none") {
+      panel.hidden = true
+      return
+    }
+    /*
+     * Only the panel's own closing animation counts: one that bubbles up
+     * from a row is not the close, and neither is the opening animation the
+     * close cancels when it comes quickly. A cancelled closing animation ends
+     * the close too, or the panel would stay on screen without taking clicks.
+     */
+    const settle = (event) => {
+      if (event.target !== panel || event.animationName !== animation) return
+      panel.removeEventListener("animationend", settle)
+      panel.removeEventListener("animationcancel", settle)
+      /* Reopened while it was closing: the panel stays. */
+      if (!isOpen) panel.hidden = true
+    }
+    panel.addEventListener("animationend", settle)
+    panel.addEventListener("animationcancel", settle)
   }
 
   const select = (index) => {
@@ -128,7 +157,7 @@ document.querySelectorAll("[data-newt-select]").forEach((root) => {
   }
 
   trigger.addEventListener("click", () => {
-    panel.hidden ? open() : close()
+    isOpen ? close() : open()
   })
 
   trigger.addEventListener("keydown", (event) => {
@@ -136,7 +165,7 @@ document.querySelectorAll("[data-newt-select]").forEach((root) => {
       case "ArrowDown":
       case "ArrowUp": {
         event.preventDefault()
-        if (panel.hidden) {
+        if (!isOpen) {
           open()
           return
         }
@@ -144,23 +173,23 @@ document.querySelectorAll("[data-newt-select]").forEach((root) => {
         return
       }
       case "Home":
-        if (panel.hidden) return
+        if (!isOpen) return
         event.preventDefault()
         setActive(firstSelectable())
         return
       case "End":
-        if (panel.hidden) return
+        if (!isOpen) return
         event.preventDefault()
         setActive(lastSelectable())
         return
       case "Enter":
       case " ": {
         event.preventDefault()
-        panel.hidden ? open() : select(active)
+        isOpen ? select(active) : open()
         return
       }
       case "Escape":
-        if (panel.hidden) return
+        if (!isOpen) return
         event.preventDefault()
         close()
     }
@@ -180,6 +209,6 @@ document.querySelectorAll("[data-newt-select]").forEach((root) => {
   })
 
   window.addEventListener("resize", () => {
-    if (!panel.hidden) place()
+    if (isOpen) place()
   })
 })

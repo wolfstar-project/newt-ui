@@ -1,10 +1,10 @@
 {
   "name": "modal",
   "title": "Modal",
-  "description": "A centered dialog over a dimmed overlay that closes on Escape, overlay click or an explicit close control.",
+  "description": "A Discord-inspired centred dialog in three sizes, with a fixed header and footer around a body that scrolls, that closes on Escape, an overlay press or an explicit close control.",
   "registryDependencies": ["button"],
-  "dependencies": ["radix-ui"],
-  "vueDependencies": ["reka-ui"],
+  "dependencies": ["radix-ui", "class-variance-authority"],
+  "vueDependencies": ["reka-ui", "class-variance-authority"],
   "vueFiles": [
     "Modal.vue",
     "ModalTrigger.vue",
@@ -19,5 +19,5 @@
   ],
   "reactDemo": "modal-demo",
   "vueDemo": "ModalDemo",
-  "examples": ["form", "close-button", "long-content"]
+  "examples": ["sizes", "form", "close-button", "long-content"]
 }

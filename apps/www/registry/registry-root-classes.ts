@@ -8,6 +8,7 @@ const rootClassEntries = [
   ["embed", "newt-embed"],
   ["card", "newt-card"],
   ["form-fields", "newt-field"],
+  ["checkbox-group", "newt-checkgroup"],
   ["slash-command", "newt-command"],
   ["tabs", "newt-tabs"],
   ["tooltip", "newt-tooltip"],

@@ -1,3 +1,4 @@
+import type { AstroIntegration } from "astro"
 import { defineConfig } from "blume"
 import type { ComponentMarkdown } from "blume"
 import { z } from "zod"
@@ -213,6 +214,24 @@ const componentIndex: ComponentMarkdown = () =>
     .filter(Boolean)
     .join("\n\n")
 
+/* ------------------------------------------------------------------ *
+ * One copy of each primitive library
+ *
+ * The demo frames and the registry's `DirectionProvider` set the direction
+ * of the Radix and Reka primitives through their providers. A provider
+ * reaches a primitive only through the same module copy, so Vite resolves
+ * one copy of each, whichever workspace the import comes from. Blume passes
+ * no Vite options of its own; an Astro integration is its hook for them.
+ * ------------------------------------------------------------------ */
+const onePrimitiveCopy: AstroIntegration = {
+  name: "newt-ui:one-primitive-copy",
+  hooks: {
+    "astro:config:setup": ({ updateConfig }) => {
+      updateConfig({ vite: { resolve: { dedupe: ["radix-ui", "reka-ui"] } } })
+    },
+  },
+}
+
 export default defineConfig({
   title: SITE.name,
   description: SITE.tagline,
@@ -279,13 +298,16 @@ export default defineConfig({
   seo: {
     og: {
       logo: "/logo.svg",
-      /* The `--newt-*` dark palette, spelled out: the card has no cascade. */
+      /*
+       * The `--newt-*` dark palette, spelled out: the card has no cascade.
+       * The border token is translucent, so this is it laid over bg-base.
+       */
       palette: {
         accent: "#5865f2",
-        background: "#1e1f22",
-        foreground: "#f2f3f5",
-        muted: "#949ba4",
-        border: "#3f4147",
+        background: "#2c2d32",
+        foreground: "#ffffff",
+        muted: "#abacb2",
+        border: "#414248",
       },
       titles: {
         "/blocks": "Blocks",
@@ -313,6 +335,8 @@ export default defineConfig({
       to: "/changelog/2026-08-npm-oidc",
     },
   ],
+
+  integrations: [onePrimitiveCopy],
 
   deployment: { site: SITE.url },
 })

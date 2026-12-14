@@ -9,7 +9,14 @@ const props = defineProps<{
 </script>
 
 <template>
-  <div :class="cn('px-4 pt-4', props.class)">
+  <div
+    :class="
+      cn(
+        'flex shrink-0 flex-col gap-[var(--newt-space-2)] break-words px-[var(--newt-space-6)] pb-[var(--newt-space-2)] pt-[var(--newt-space-6)]',
+        props.class
+      )
+    "
+  >
     <slot />
   </div>
 </template>

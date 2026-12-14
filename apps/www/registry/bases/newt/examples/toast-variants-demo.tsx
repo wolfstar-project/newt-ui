@@ -9,14 +9,23 @@ import {
 } from "@/registry/bases/newt/ui/toast"
 
 /*
- * `variant` only changes the icon: its colour and its glyph. `duration={0}`
- * keeps both on screen, and without a `ToastClose` only a swipe or Escape
+ * `variant` picks the icon's glyph and colour, and how a screen reader hears
+ * the toast: `danger` interrupts, the others wait. The title says what
+ * happened, so the colour is never the only cue. `duration={0}` keeps all
+ * four on screen, and without a `ToastClose` only a swipe or Escape
  * dismisses them.
  */
 export default function ToastVariantsDemo() {
   return (
     <ToastProvider>
       <ToastViewport className="static items-start" />
+      <Toast variant="info" duration={0}>
+        <ToastIcon />
+        <ToastContent>
+          <ToastTitle>New version available</ToastTitle>
+          <ToastDescription>Reload to get the latest update.</ToastDescription>
+        </ToastContent>
+      </Toast>
       <Toast variant="success" duration={0}>
         <ToastIcon />
         <ToastContent>
@@ -26,7 +35,14 @@ export default function ToastVariantsDemo() {
           </ToastDescription>
         </ToastContent>
       </Toast>
-      <Toast variant="error" duration={0}>
+      <Toast variant="warning" duration={0}>
+        <ToastIcon />
+        <ToastContent>
+          <ToastTitle>Almost out of space</ToastTitle>
+          <ToastDescription>Uploads stop at 10 MB.</ToastDescription>
+        </ToastContent>
+      </Toast>
+      <Toast variant="danger" duration={0}>
         <ToastIcon />
         <ToastContent>
           <ToastTitle>Message not sent</ToastTitle>

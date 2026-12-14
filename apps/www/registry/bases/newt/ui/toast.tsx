@@ -5,19 +5,31 @@ import { Toast as ToastPrimitive } from "radix-ui"
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import { Button } from "@/registry/bases/newt/ui/button"
 
+/*
+ * A floating surface at most 280px wide; long text wraps inside it. The
+ * enter animation fades in and slides from `--newt-toast-slide`, which the
+ * viewport sets, in `--newt-duration-slow`; the exit plays it backwards in
+ * `--newt-duration-fast`, and the primitive keeps the toast mounted until it
+ * ends. Both animate `translate`, so a swipe owns `transform` and works
+ * during the enter animation too. Reduced motion turns both off.
+ */
 const toastVariants = cva(
   [
-    "flex max-w-[360px] items-start gap-3 rounded-[var(--newt-radius-md)] border border-newt-border bg-newt-bg-elevated px-3.5 py-3 text-newt-text-primary shadow-elevation-high",
-    "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-newt-text-link",
+    "box-border flex w-fit max-w-[min(280px,100%)] items-start gap-[var(--newt-space-2)] rounded-[var(--newt-radius-lg)] bg-newt-bg-floating p-[var(--newt-space-3)] font-[family-name:var(--newt-font-sans)] text-[length:var(--newt-font-size-sm)] leading-[18px] text-newt-text-primary [overflow-wrap:anywhere] shadow-[inset_0_0_0_1px_var(--newt-border-subtle),var(--newt-shadow-elevation-high)]",
+    "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-newt-focus-ring",
+    "data-[state=open]:animate-[newt-toast-in_var(--newt-duration-slow)_var(--newt-ease-overlay)] data-[state=closed]:animate-[newt-toast-out_var(--newt-duration-fast)_var(--newt-ease-in)_forwards] motion-reduce:data-[state=open]:animate-none motion-reduce:data-[state=closed]:animate-none",
     /* The toast follows the pointer while it is swiped away. */
-    "data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=cancel]:translate-x-0 data-[swipe=cancel]:transition-transform data-[swipe=cancel]:duration-fast data-[swipe=cancel]:ease-newt",
+    "data-[swipe=move]:[transform:translate(var(--radix-toast-swipe-move-x,0),var(--radix-toast-swipe-move-y,0))] data-[swipe=cancel]:[transform:none] data-[swipe=cancel]:transition-[transform] data-[swipe=cancel]:duration-fast data-[swipe=cancel]:ease-newt motion-reduce:data-[swipe=cancel]:transition-none data-[swipe=end]:[transform:translate(var(--radix-toast-swipe-end-x,0),var(--radix-toast-swipe-end-y,0))]",
   ],
   {
     variants: {
       variant: {
+        info: "",
         success: "",
-        error: "",
+        warning: "",
+        danger: "",
       },
     },
     defaultVariants: {
@@ -26,25 +38,60 @@ const toastVariants = cva(
   }
 )
 
-const toastIconVariants = cva(
-  "flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs text-newt-on-accent",
-  {
-    variants: {
-      variant: {
-        success: "bg-newt-online",
-        error: "bg-newt-dnd",
-      },
+/*
+ * The icon colour of each variant reaches 3:1 on the floating surface. Danger
+ * takes the danger text colour: the danger fill is too dark on that surface.
+ */
+const toastIconVariants = cva("flex size-[18px] shrink-0 [&>svg]:size-full", {
+  variants: {
+    variant: {
+      info: "text-newt-text-link",
+      success: "text-newt-online",
+      warning: "text-newt-idle",
+      danger: "text-newt-text-danger",
     },
-    defaultVariants: {
-      variant: "success",
-    },
-  }
-)
+  },
+  defaultVariants: {
+    variant: "success",
+  },
+})
 
 type ToastVariant = NonNullable<VariantProps<typeof toastVariants>["variant"]>
 
 /* The variant of the enclosing toast, which picks the icon's colour and glyph. */
 const ToastVariantContext = React.createContext<ToastVariant>("success")
+
+/* Each glyph on a 24px grid: the outline first, then the marks inside. */
+const RING = "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18Z"
+const glyphs = {
+  info: [RING, "M12 11v5", "M12 8h.01"],
+  success: [RING, "M8.5 12.5l2.5 2.5l4.5-5"],
+  warning: ["M12 4L21 19.5H3Z", "M12 10v4", "M12 16.8h.01"],
+  danger: [RING, "M9.5 9.5l5 5", "M14.5 9.5l-5 5"],
+} satisfies Record<ToastVariant, readonly string[]>
+const CROSS = ["M7 7l10 10", "M17 7L7 17"]
+
+const Glyph = ({ paths }: { paths: readonly string[] }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    focusable="false"
+  >
+    {paths.map((d) => (
+      <path key={d} d={d} />
+    ))}
+  </svg>
+)
+
+/* `translate` leaves `transform` to a swipe. */
+const keyframes = `
+@keyframes newt-toast-in { from { opacity: 0; translate: var(--newt-toast-slide); } }
+@keyframes newt-toast-out { to { opacity: 0; translate: var(--newt-toast-slide); } }`
 
 /*
  * Radix owns the behaviour: the dismiss timer and its pause on hover, focus
@@ -56,21 +103,27 @@ const ToastProvider = ToastPrimitive.Provider
 
 /*
  * The list every toast of the provider is rendered into, wherever the toast
- * itself is written. It floats at the bottom inline-end corner. Pass
+ * itself is written. It floats at the bottom inline-end corner, so a toast
+ * slides in from the inline-end edge, mirrored in a right-to-left page. Pass
  * `className="static items-start"` to lay it out in the page flow instead.
+ * A viewport placed elsewhere sets `--newt-toast-slide` to the offset a toast
+ * enters from, such as `[--newt-toast-slide:0_-100%]` at the top.
  */
 const ToastViewport = React.forwardRef<
   React.ComponentRef<typeof ToastPrimitive.Viewport>,
   React.ComponentPropsWithoutRef<typeof ToastPrimitive.Viewport>
 >(({ className, ...props }, ref) => (
-  <ToastPrimitive.Viewport
-    ref={ref}
-    className={cn(
-      "fixed bottom-4 end-4 z-[130] m-0 flex max-w-[calc(100vw-2rem)] list-none flex-col items-end gap-3 p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-newt-text-link",
-      className
-    )}
-    {...props}
-  />
+  <>
+    <style>{keyframes}</style>
+    <ToastPrimitive.Viewport
+      ref={ref}
+      className={cn(
+        "fixed bottom-[var(--newt-space-4)] end-[var(--newt-space-4)] z-[130] m-0 flex max-w-[calc(100vw-2*var(--newt-space-4))] list-none flex-col items-end gap-[var(--newt-space-2)] p-0 [--newt-toast-slide:calc(var(--newt-dir,1)*100%)_0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-newt-focus-ring",
+        className
+      )}
+      {...props}
+    />
+  </>
 ))
 ToastViewport.displayName = "ToastViewport"
 
@@ -85,17 +138,24 @@ export interface ToastProps
   duration?: number
 }
 
+/*
+ * How the variant is announced. Radix reads a `foreground` toast through an
+ * assertive live region, which interrupts the screen reader, and a
+ * `background` one politely. Only a danger toast is urgent.
+ */
+const announcement = (variant: ToastVariant) =>
+  variant === "danger" ? "foreground" : "background"
+
 const Toast = React.forwardRef<
   React.ComponentRef<typeof ToastPrimitive.Root>,
   ToastProps
->(({ className, variant, duration, type = "background", ...props }, ref) => {
+>(({ className, variant, duration, type, ...props }, ref) => {
   const resolved = variant ?? "success"
   return (
     <ToastVariantContext.Provider value={resolved}>
       <ToastPrimitive.Root
         ref={ref}
-        /* `background` announces politely; `foreground` interrupts. */
-        type={type}
+        type={type ?? announcement(resolved)}
         /* Radix reads 0 as "not set" and falls back to the provider's value. */
         duration={duration === 0 ? Infinity : duration}
         data-variant={resolved}
@@ -107,6 +167,7 @@ const Toast = React.forwardRef<
 })
 Toast.displayName = "Toast"
 
+/* The variant's glyph, hidden from assistive technology; the text names it. */
 const ToastIcon = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
@@ -119,7 +180,7 @@ const ToastIcon = React.forwardRef<
       className={cn(toastIconVariants({ variant }), className)}
       {...props}
     >
-      {children ?? (variant === "success" ? "✓" : "!")}
+      {children ?? <Glyph paths={glyphs[variant]} />}
     </div>
   )
 })
@@ -129,7 +190,14 @@ const ToastContent = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
 >(({ className, ...props }, ref) => (
-  <div ref={ref} className={cn("min-w-0 flex-1", className)} {...props} />
+  <div
+    ref={ref}
+    className={cn(
+      "flex min-w-0 flex-1 flex-col items-start gap-[var(--newt-space-1)]",
+      className
+    )}
+    {...props}
+  />
 ))
 ToastContent.displayName = "ToastContent"
 
@@ -139,7 +207,7 @@ const ToastTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <ToastPrimitive.Title
     ref={ref}
-    className={cn("text-sm font-semibold", className)}
+    className={cn("font-[number:var(--newt-font-weight-medium)]", className)}
     {...props}
   />
 ))
@@ -151,10 +219,7 @@ const ToastDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <ToastPrimitive.Description
     ref={ref}
-    className={cn(
-      "mt-0.5 text-[13px] text-[var(--newt-text-secondary)]",
-      className
-    )}
+    className={cn("text-newt-text-secondary", className)}
     {...props}
   />
 ))
@@ -168,22 +233,41 @@ ToastDescription.displayName = "ToastDescription"
  */
 const ToastAction = ToastPrimitive.Action
 
+/*
+ * The secondary icon Button, pulled 4px into the toast's padding so a
+ * one-line toast keeps its height. Its accessible name is "Dismiss". With
+ * `asChild`, the close behaviour and the "Dismiss" name go on your own element
+ * instead; an `aria-label` on that element or on ToastClose wins.
+ */
 const ToastClose = React.forwardRef<
   React.ComponentRef<typeof ToastPrimitive.Close>,
   React.ComponentPropsWithoutRef<typeof ToastPrimitive.Close>
->(({ className, children, ...props }, ref) => (
-  <ToastPrimitive.Close
-    ref={ref}
-    aria-label="Dismiss"
-    className={cn(
-      "shrink-0 cursor-pointer border-0 bg-transparent p-0 text-base leading-none text-newt-text-muted transition-colors duration-fast ease-newt hover:text-newt-text-primary",
-      className
-    )}
-    {...props}
-  >
-    {children ?? "×"}
-  </ToastPrimitive.Close>
-))
+>(({ className, children, asChild = false, ...props }, ref) =>
+  asChild ? (
+    <ToastPrimitive.Close
+      ref={ref}
+      aria-label="Dismiss"
+      asChild
+      className={className}
+      {...props}
+    >
+      {children}
+    </ToastPrimitive.Close>
+  ) : (
+    <ToastPrimitive.Close ref={ref} aria-label="Dismiss" asChild {...props}>
+      <Button
+        variant="secondary"
+        size="icon"
+        className={cn(
+          "-my-[var(--newt-space-1)] -me-[var(--newt-space-1)] shrink-0 [&_svg]:size-[var(--newt-space-4)]",
+          className
+        )}
+      >
+        {children ?? <Glyph paths={CROSS} />}
+      </Button>
+    </ToastPrimitive.Close>
+  )
+)
 ToastClose.displayName = "ToastClose"
 
 export {

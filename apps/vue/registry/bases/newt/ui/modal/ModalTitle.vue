@@ -18,7 +18,12 @@ const delegated = computed(() => {
 <template>
   <DialogTitle
     v-bind="delegated"
-    :class="cn('m-0 text-xl font-semibold', props.class)"
+    :class="
+      cn(
+        'm-0 text-[length:var(--newt-font-size-lg)] font-[number:var(--newt-font-weight-semibold)] leading-[var(--newt-line-height-tight)] text-newt-text-primary',
+        props.class
+      )
+    "
   >
     <slot />
   </DialogTitle>

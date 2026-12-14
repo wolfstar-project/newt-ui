@@ -14,9 +14,8 @@ export default function FormFieldsSelectDemo() {
 
   return (
     <Field className="w-full max-w-sm">
-      <Label htmlFor="newt-select-example">Hide after inactivity</Label>
+      <Label>Hide after inactivity</Label>
       <Select
-        id="newt-select-example"
         value={duration}
         onChange={(event) => setDuration(event.target.value)}
       >

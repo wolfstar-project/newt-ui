@@ -18,9 +18,8 @@ export default function FormFieldsTextareaDemo() {
 
   return (
     <Field className="w-full max-w-sm">
-      <Label htmlFor="newt-textarea-example">Channel topic</Label>
+      <Label>Channel topic</Label>
       <Textarea
-        id="newt-textarea-example"
         rows={3}
         maxLength={LIMIT}
         placeholder="Let everyone know what this channel is for"

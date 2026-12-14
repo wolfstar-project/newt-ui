@@ -2,7 +2,10 @@
   "name": "direction",
   "title": "Direction",
   "description": "Sets the writing direction for a subtree and exposes it to the components that need to know which way is forward.",
+  "dependencies": ["radix-ui"],
+  "vueDependencies": ["reka-ui"],
   "vueFiles": ["DirectionProvider.vue", "useDirection.ts", "index.ts"],
   "reactDemo": "direction-demo",
-  "vueDemo": "DirectionDemo"
+  "vueDemo": "DirectionDemo",
+  "examples": ["tabs"]
 }

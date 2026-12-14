@@ -7,6 +7,7 @@
  * transform, so `tokens.css` carries a multiplier for it:
  *
  *   [dir="rtl"] { --newt-dir: -1; }
+ *   [dir="ltr"] { --newt-dir: 1; }
  *   transform: translateX(calc(var(--newt-dir) * 16px));
  *
  * A component of your own that moves something sideways should do the same.

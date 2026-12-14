@@ -30,7 +30,12 @@ const open = ref(true)
           <ToastTitle>Message deleted</ToastTitle>
           <ToastDescription>It is gone for everyone.</ToastDescription>
           <ToastAction alt-text="Restore the message from its menu" as-child>
-            <Button variant="secondary" size="sm" class="mt-2">Undo</Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              class="mt-[var(--newt-space-1)]"
+              >Undo</Button
+            >
           </ToastAction>
         </ToastContent>
         <ToastClose />

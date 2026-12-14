@@ -9,7 +9,8 @@ import {
 
 /*
  * `invalid` is said once, on the field: the input inside reads it for its
- * border, and the help line swaps to the variant that is announced.
+ * edge and `aria-invalid`, and lists the error line in `aria-describedby`.
+ * The error line is announced when it appears.
  */
 const name = ref("Game Night!")
 const invalid = computed(() => !/^[a-z0-9-]+$/.test(name.value))
@@ -17,22 +18,11 @@ const invalid = computed(() => !/^[a-z0-9-]+$/.test(name.value))
 
 <template>
   <Field :invalid="invalid" class="w-full max-w-sm">
-    <Label for="newt-field-error-example">Channel name</Label>
-    <Input
-      id="newt-field-error-example"
-      v-model="name"
-      :aria-invalid="invalid"
-      aria-describedby="newt-field-error-example-help"
-    />
-    <FieldHelp
-      v-if="invalid"
-      id="newt-field-error-example-help"
-      variant="error"
-    >
+    <Label>Channel name</Label>
+    <Input v-model="name" />
+    <FieldHelp v-if="invalid" variant="error">
       Use lowercase letters, numbers and hyphens only.
     </FieldHelp>
-    <FieldHelp v-else id="newt-field-error-example-help">
-      Members will see #{{ name }}.
-    </FieldHelp>
+    <FieldHelp v-else>Members will see #{{ name }}.</FieldHelp>
   </Field>
 </template>

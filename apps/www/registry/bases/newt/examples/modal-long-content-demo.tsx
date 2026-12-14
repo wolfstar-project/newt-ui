@@ -22,8 +22,9 @@ const RULES = [
 ]
 
 /*
- * Cap the body and let it scroll: the title and the actions stay where they
- * are however long the text gets.
+ * The body scrolls on its own: the title and the actions stay where they are
+ * however long the text gets. The panel stops 24px short of the viewport, and
+ * `max-h-48` caps the body earlier, so it scrolls on a tall screen too.
  */
 export default function ModalLongContentDemo() {
   return (
@@ -35,7 +36,7 @@ export default function ModalLongContentDemo() {
         <ModalHeader>
           <ModalTitle>Server rules</ModalTitle>
         </ModalHeader>
-        <ModalBody className="max-h-48 overflow-y-auto">
+        <ModalBody className="max-h-48">
           <ol className="flex list-decimal flex-col gap-3 ps-5">
             {RULES.map((rule) => (
               <li key={rule}>{rule}</li>

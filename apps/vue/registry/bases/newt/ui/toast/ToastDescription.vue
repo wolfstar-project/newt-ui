@@ -22,9 +22,7 @@ const forwarded = useForwardProps(delegated)
 <template>
   <ToastDescription
     v-bind="forwarded"
-    :class="
-      cn('mt-0.5 text-[13px] text-[var(--newt-text-secondary)]', props.class)
-    "
+    :class="cn('text-newt-text-secondary', props.class)"
   >
     <slot />
   </ToastDescription>

@@ -3,22 +3,24 @@
 /*
  * Several answers out of a visible list, where a radio group takes one. Each
  * row keeps a real `<input>` so the space bar and the label association come
- * for free; only the box is redrawn.
+ * for free; only the box is redrawn. The box is the form-fields checkbox,
+ * value for value: 20px, a 1px edge, the small radius, the input fill, the
+ * brand fill while checked or mixed, a tick or a dash drawn along its length.
  */
 .newt-checkgroup {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--newt-space-3);
 }
+
 .newt-checkgroup__row {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  font-size: 15px;
-  line-height: 20px;
-  color: var(--newt-text-secondary);
+  gap: var(--newt-space-3);
+  min-inline-size: 0;
   cursor: pointer;
 }
+
 .newt-checkgroup__input {
   position: absolute;
   inline-size: 1px;
@@ -30,55 +32,128 @@
   white-space: nowrap;
   border: 0;
 }
+
 .newt-checkgroup__box {
-  inline-size: 20px;
-  block-size: 20px;
+  display: inline-flex;
   flex-shrink: 0;
-  margin-block-start: 1px;
-  display: flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid var(--newt-text-muted);
+  box-sizing: border-box;
+  inline-size: var(--newt-space-5, 20px);
+  block-size: var(--newt-space-5, 20px);
+  border: 1px solid var(--newt-border-strong, var(--newt-border));
   border-radius: var(--newt-radius-sm);
-  transition:
-    border-color var(--newt-duration-fast) var(--newt-ease),
-    background var(--newt-duration-fast) var(--newt-ease);
+  background: var(--newt-bg-input);
+  color: var(--newt-on-accent);
+  transition-property: background-color, border-color;
+  transition-duration: var(--newt-duration-instant, 50ms);
+  transition-timing-function: var(--newt-ease-in, ease-in);
 }
+
+.newt-checkgroup__row:hover .newt-checkgroup__box {
+  border-color: var(--newt-text-muted);
+  transition-duration: var(--newt-duration-base);
+  transition-timing-function: var(--newt-ease-out, ease-out);
+}
+
 .newt-checkgroup__check {
   inline-size: 14px;
   block-size: 14px;
-  color: var(--newt-on-accent);
-  transform: scale(0);
-  transition: transform var(--newt-duration-fast) var(--newt-ease);
+  overflow: visible;
 }
-.newt-checkgroup__input:checked + .newt-checkgroup__box {
+
+/*
+ * The tick and the dash are drawn along their length. Each path carries
+ * `pathLength="1"`: a dash of 1 then covers it, and an offset of 1.25 parks
+ * it in the gap of 2 with a margin, so a round cap leaves no dot behind. The
+ * mark draws in over `--newt-duration-fast` and leaves over
+ * `--newt-duration-instant`.
+ */
+.newt-checkgroup__tick,
+.newt-checkgroup__dash {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.25;
+  transition-property: stroke-dashoffset;
+  transition-duration: var(--newt-duration-instant, 50ms);
+  transition-timing-function: var(--newt-ease-in, ease-in);
+}
+
+.newt-checkgroup__input:checked + .newt-checkgroup__box,
+.newt-checkgroup__input:indeterminate + .newt-checkgroup__box {
   background: var(--newt-brand);
-  border-color: var(--newt-brand);
+  border-color: var(--newt-border-subtle, var(--newt-border));
 }
-.newt-checkgroup__input:checked
+.newt-checkgroup__row:hover
+  .newt-checkgroup__input:checked
+  + .newt-checkgroup__box,
+.newt-checkgroup__row:hover
+  .newt-checkgroup__input:indeterminate
+  + .newt-checkgroup__box {
+  background: var(--newt-brand-hover);
+  border-color: var(--newt-border-subtle, var(--newt-border));
+}
+.newt-checkgroup__input:checked:not(:indeterminate)
   + .newt-checkgroup__box
-  .newt-checkgroup__check {
-  transform: scale(1);
+  .newt-checkgroup__tick,
+.newt-checkgroup__input:indeterminate
+  + .newt-checkgroup__box
+  .newt-checkgroup__dash {
+  stroke-dashoffset: 0;
+  transition-duration: var(--newt-duration-fast);
+  transition-timing-function: var(--newt-ease-out, ease-out);
 }
+
 .newt-checkgroup__input:focus-visible + .newt-checkgroup__box {
-  outline: 2px solid var(--newt-text-link);
+  outline: 2px solid var(--newt-focus-ring, var(--newt-text-link));
   outline-offset: 2px;
 }
-.newt-checkgroup__row:hover .newt-checkgroup__box {
-  border-color: var(--newt-text-secondary);
-}
+
+/*
+ * The label line is as tall as the box, so the box sits level with the
+ * first line however far the label wraps.
+ */
 .newt-checkgroup__text {
   display: flex;
   flex-direction: column;
   gap: 2px;
   min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.newt-checkgroup__label {
+  color: var(--newt-text-primary);
+  font-size: var(--newt-font-size-sm);
+  font-weight: var(--newt-font-weight-medium, 500);
+  line-height: 20px;
 }
 .newt-checkgroup__description {
-  font-size: 13px;
-  line-height: 17px;
   color: var(--newt-text-muted);
+  font-size: var(--newt-font-size-xs);
+  font-weight: var(--newt-font-weight-normal, 400);
+  line-height: 16px;
 }
-.newt-checkgroup__row--disabled {
+
+.newt-checkgroup__row--disabled,
+.newt-checkgroup__row:has(:disabled) {
   opacity: 0.5;
   cursor: not-allowed;
+}
+.newt-checkgroup__row--disabled:hover .newt-checkgroup__box,
+.newt-checkgroup__row:has(:disabled):hover .newt-checkgroup__box {
+  border-color: var(--newt-border-strong, var(--newt-border));
+}
+.newt-checkgroup__row:has(:disabled):hover
+  .newt-checkgroup__input:checked
+  + .newt-checkgroup__box,
+.newt-checkgroup__row:has(:disabled):hover
+  .newt-checkgroup__input:indeterminate
+  + .newt-checkgroup__box {
+  background: var(--newt-brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .newt-checkgroup__box,
+  .newt-checkgroup__tick,
+  .newt-checkgroup__dash {
+    transition-property: none;
+  }
 }

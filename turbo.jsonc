@@ -26,12 +26,18 @@
     // It also reads `apps/vue/tsconfig.json`, which extends the generated
     // `.nuxt/tsconfig.json`. `postinstall` writes that file, but an install
     // restored from a cache skips lifecycle scripts, so the docs build asks
-    // for it explicitly.
+    // for it explicitly. The component index, the home page wall and the
+    // token notes read the HTML reference in `packages/cli/registry/html/`,
+    // which no dependency task hashes, so it is listed as an input here.
     "docs#build": {
       "dependsOn": [
         "www#registry:build",
         "vue-www#registry:build",
         "vue-www#nuxt:prepare",
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/packages/cli/registry/html/**",
       ],
       "outputs": ["dist/**"],
     },
