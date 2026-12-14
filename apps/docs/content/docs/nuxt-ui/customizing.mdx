@@ -3,13 +3,12 @@ title: "Customising the Nuxt UI theme"
 description: "Change a token, replace one component's overrides, or use the theme in a Vue project without Nuxt."
 ---
 
-The theme is a file in your project, so there is no configuration surface
-between you and it. These are the three changes people make.
+These are the three changes people make to the theme.
 
 ## Change a token [#token]
 
 This is the first thing to reach for, because it changes newt/ui and Nuxt UI
-together and it survives the next `add`:
+together and it survives an upgrade:
 
 ```css title="app/assets/css/main.css"
 :root {
@@ -19,7 +18,7 @@ together and it survives the next `add`:
 }
 ```
 
-`UButton`, a newt/ui `Button`, focus rings and the highlighted row of every
+`UButton`, a `newt-button`, focus rings and the highlighted row of every
 menu all move. See [Theming](/docs/theming) for the full list of tokens.
 
 ## Change one component [#component]
@@ -28,7 +27,7 @@ menu all move. See [Theming](/docs/theming) for the full list of tokens.
 Spread it and replace the key you want:
 
 ```ts title="app/app.config.ts"
-import { newtNuxtUi } from "~/lib/nuxt-ui"
+import { newtNuxtUi } from "@newtui/nuxt/nuxt-ui"
 
 export default defineAppConfig({
   ui: {
@@ -41,43 +40,41 @@ export default defineAppConfig({
 })
 ```
 
-To change the theme for good, edit `app/lib/nuxt-ui.ts` itself. The classes in
-it are Tailwind utilities that read tokens through Tailwind 4's
-`bg-(--newt-bg-floating)` form; Nuxt UI's
+The classes in the object are Tailwind utilities that read tokens through
+Tailwind 4's `bg-(--newt-bg-floating)` form; Nuxt UI's
 [theme reference](https://ui.nuxt.com/docs/getting-started/theme/components)
 lists each component's slots and variants.
 
-<Callout type="warning">
-  A later `newtui add nuxt-ui-theme --overwrite` replaces the file. Keep changes
-  you want to survive it in `app.config.ts`, as above.
-</Callout>
-
 ## Use it without Nuxt [#vue]
 
-Nuxt UI also runs in a plain Vite and Vue project, and so does the theme. The
-object goes to the Vite plugin instead of `app.config.ts`:
+Nuxt UI also runs in a plain Vite and Vue project, and so does the object. It
+goes to the Vite plugin instead of `app.config.ts`:
 
 ```ts title="vite.config.ts"
+import { newtNuxtUi } from "@newtui/nuxt/nuxt-ui"
 import ui from "@nuxt/ui/vite"
 import vue from "@vitejs/plugin-vue"
 import { defineConfig } from "vite"
-
-import { newtNuxtUi } from "./src/lib/nuxt-ui"
 
 export default defineConfig({
   plugins: [vue(), ui({ ui: newtNuxtUi })],
 })
 ```
 
+The variables are the module's stylesheet, which you import yourself here,
+after Nuxt UI's: copy `dist/runtime/nuxt-ui.css` from the package. Tailwind
+also has to read the classes:
+`@source "../node_modules/@newtui/nuxt/dist/runtime/nuxt-ui.js";`.
+
 Without the colour mode module there is nothing to set `data-newt-theme`, so
 set it yourself beside the class: `<html class="light" data-newt-theme="light">`.
 
 ## What it does not do [#limits]
 
-- It themes Nuxt UI; it does not replace it. A `UButton` and a newt/ui
-  `Button` end up looking alike, but they are still two components with two
+- It themes Nuxt UI; it does not replace it. A `UButton` and a
+  `newt-button` end up looking alike, but they are still two components with two
   APIs. Use Nuxt UI for what newt/ui does not have, not for both.
-- Components the file does not name are recoloured by the variables and keep
+- Components the object does not name are recoloured by the variables and keep
   Nuxt UI's own shapes and spacing. The dashboard, page, chat and editor
   families are in that group.
 - Nuxt UI's colour utilities with opacity, such as a subtle badge's tinted

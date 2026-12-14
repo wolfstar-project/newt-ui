@@ -11,7 +11,7 @@ import SiteLayout from "../../_site/SiteLayout.astro"
  * gallery's. `/view/<name>` is the same block enlarged to fill a tab.
  */
 export function getStaticPaths() {
-  return COMPONENTS.filter((item) => item.type === "registry:block").map(
+  return COMPONENTS.filter((item) => item.type === "block").map(
     (block) => ({ params: { name: block.name }, props: { block } })
   )
 }

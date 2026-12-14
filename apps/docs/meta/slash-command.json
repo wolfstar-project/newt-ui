@@ -1,0 +1,5 @@
+{
+  "name": "slash-command",
+  "title": "Slash Command",
+  "description": "An inline /command with its subcommand path and typed options, including the focused one."
+}

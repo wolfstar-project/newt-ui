@@ -1,6 +1,11 @@
 # @newtui/vue-types
 
-Private, unpublished: types for the newt/ui Custom Elements ([#140](https://github.com/wolfstar-project/newt-ui/issues/140)) in Vue templates. No runtime code.
+Types for the `@newtui/elements` custom elements in Vue templates. No runtime code.
+
+```bash
+npm install @newtui/elements
+npm install -D @newtui/vue-types
+```
 
 ```ts
 import "@newtui/vue-types"

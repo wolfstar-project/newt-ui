@@ -40,9 +40,8 @@ zero — any class you add wins without `!important`.
 
 <Installation name="typeset" />
 
-The stylesheet lands next to your global CSS and is imported after Tailwind, so
-the `:where()` rules sit at the end of the cascade where they can be overridden
-by anything.
+`<newt-typeset>` styles the HTML you put inside it. The content stays in your
+document, so your own classes and stylesheets still reach it.
 
 ## The three controls [#controls]
 
@@ -87,10 +86,10 @@ A project with its own rhythm names it once and puts that name beside
 }
 ```
 
-```tsx
-<Typeset preset="chat" className="typeset-brief">
-  {rendered}
-</Typeset>
+```html
+<newt-typeset variant="chat" class="typeset-brief">
+  <!-- rendered markdown -->
+</newt-typeset>
 ```
 
 The preset still supplies the base; the class after it overrides the parts you
@@ -100,7 +99,7 @@ named. That is the whole extension mechanism.
 
 Line length belongs to the column, not to the type, so it is a separate class:
 `typeset-measure` caps the block at `68ch`. It is off by default: pass the
-`measure` prop to the React or Vue wrapper, or add the class yourself.
+`measure` attribute of `<newt-typeset>`, or add the class yourself.
 
 A block inside a fixed-width column — a sidebar, an embed — usually wants it
 off, because the column already decided.

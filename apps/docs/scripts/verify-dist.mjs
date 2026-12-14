@@ -3,12 +3,9 @@ import { dirname, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 
 /*
- * The site and the registry are one deployment: `/r/**` is what every
- * `components.json` in the wild points `newtui add` at. A build that renders
- * beautifully and drops those files still breaks every consumer, and a build
- * that drops the markdown twins silently breaks the agent-facing half of the
- * documentation. Neither failure is visible by looking at the site, so it is
- * asserted here instead.
+ * A build that drops the markdown twins silently breaks the agent-facing half
+ * of the documentation, and nothing about the site shows it, so the files are
+ * asserted here.
  */
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
 const dist = resolve(root, "dist")
@@ -20,14 +17,6 @@ const REQUIRED = [
   "llms-full.txt",
   "sitemap.xml",
   "robots.txt",
-  "r/index.json",
-  "r/styles/default/button.json",
-  "vue/r/index.json",
-  "vue/r/styles/default/button.json",
-  "r/registry.json",
-  "r/button.json",
-  "vue/r/registry.json",
-  "vue/r/button.json",
   "docs/index.html",
   "docs/installation/index.html",
   "docs/using-with-ai/index.html",
@@ -38,10 +27,7 @@ const REQUIRED = [
   "docs/theming/index.html",
   "docs/dark-mode/index.html",
   "docs/cli/index.html",
-  "docs/components-json/index.html",
-  "docs/registry/index.html",
-  "docs/registry/registry-item-json/index.html",
-  "docs/installation/nuxt/index.html",
+  "docs/migration/index.html",
   "docs/colors/index.html",
   "changelog/index.html",
   "docs/design/index.html",
@@ -52,20 +38,13 @@ const REQUIRED = [
   "create/index.html",
   "docs/create/index.html",
   "docs/forms/index.html",
-  "docs/forms/react-hook-form/index.html",
   "docs/rtl/index.html",
   "docs/mcp/index.html",
   "docs/skills/index.html",
-  "r/styles/default/chat-window.json",
-  "vue/r/styles/default/chat-window.json",
-  "r/styles/default/command-panel.json",
-  "vue/r/styles/default/command-panel.json",
   "docs/components/command-panel/index.html",
   "typeset/index.html",
   "docs/typeset/index.html",
   "docs/components/typeset/index.html",
-  "r/styles/default/typeset.json",
-  "vue/r/styles/default/typeset.json",
   /* One card per page, rendered at build time. */
   "og/index.png",
   "og/docs/components/button.png",

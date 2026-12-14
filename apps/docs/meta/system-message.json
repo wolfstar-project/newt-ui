@@ -1,0 +1,5 @@
+{
+  "name": "system-message",
+  "title": "System Message",
+  "description": "The lines a channel writes about itself — joins, boosts, pins — with no author and no avatar."
+}

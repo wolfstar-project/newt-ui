@@ -1,0 +1,5 @@
+{
+  "name": "toast",
+  "title": "Toast",
+  "description": "A Discord-inspired transient notification in four variants, info, success, warning and danger, that slides in, wraps long text and dismisses itself after a timeout, on a swipe or when closed."
+}

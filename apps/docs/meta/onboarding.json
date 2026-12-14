@@ -1,0 +1,7 @@
+{
+  "name": "onboarding",
+  "type": "block",
+  "title": "Onboarding",
+  "description": "A short setup flow: a stepper, the current step's content and the buttons that move through it.",
+  "categories": ["onboarding"]
+}

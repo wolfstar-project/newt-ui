@@ -1,47 +1,19 @@
 ---
 title: "Dark mode"
-description: "newt/ui is dark by default and ships an opt-in light surface set. Wiring a toggle is three lines of CSS and one attribute."
+description: "newt/ui is dark by default and ships an opt-in light surface set, switched by one attribute."
 ---
 
-The library's default palette is dark, which is the whole point of a
-Discord-inspired system. The light palette is an override on the same token
-names, selected by `data-newt-theme="light"` or the `.newt-light` class, so no
-component has to know which one is active.
-
-## Projects set up with init [#init]
-
-`newtui init` writes the tokens the way an existing app expects a theme: one
-complete `:root` with the light values, and the dark values under the selector
-your app already switches on. Pick it with `--dark-selector`, or at the
-prompt:
-
-| Value                 | Dark values go under                              |
-| --------------------- | ------------------------------------------------- |
-| `class` (the default) | `.dark`                                           |
-| `data-theme`          | `[data-theme="dark"]`                             |
-| `media`               | `@media (prefers-color-scheme: dark)`             |
-| any other text        | that selector, such as `[data-newt-theme="dark"]` |
-
-```bash
-npx newtui@latest init --dark-selector data-theme
-```
-
-The choice is saved in `components.json` as `tailwind.darkSelector`, so `add`
-writes any later light and dark variables to the same place. On Tailwind v3 the
-printed preset sets `darkMode` to match, so `dark:` utilities follow the same
-switch.
-
-The rest of this page covers the plain HTML/CSS distribution, whose
-`tokens.css` stays dark by default with an opt-in light set.
+The default palette of `tokens.css` is dark. The light palette overrides the
+same token names under `data-newt-theme="light"`, so no element has to know
+which one is active.
 
 ## The attribute [#attribute]
 
 ```html
 <!-- dark: the default, nothing to set -->
-<html>
-  <!-- light -->
-  <html data-newt-theme="light"></html>
-</html>
+<html></html>
+<!-- light -->
+<html data-newt-theme="light"></html>
 ```
 
 Set `color-scheme` alongside it so form controls, scrollbars and the caret
@@ -68,10 +40,6 @@ it in a blocking inline script in `<head>`, before the first paint:
   } catch {}
 </script>
 ```
-
-This site does exactly that. Its own copy is the inline `head` script in
-`apps/docs/astro.config.ts`, which resolves the stored value before the first
-paint and writes it to `data-newt-theme`.
 
 ## Next.js [#next]
 
@@ -101,18 +69,15 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
 import { useTheme } from "next-themes"
 
-import { Button } from "@/components/ui/button"
-
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme()
   return (
-    <Button
+    <newt-button
       variant="secondary"
-      aria-label={theme === "dark" ? "Switch to light" : "Switch to dark"}
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
     >
       {theme === "dark" ? "Light" : "Dark"}
-    </Button>
+    </newt-button>
   )
 }
 ```
@@ -160,7 +125,7 @@ export default defineNuxtConfig({
 writes a class and the palette never matches.
 
 <Callout>
-  Whichever route you take, the tokens are the contract. If a component looks
+  Whichever route you take, the tokens are the contract. If something looks
   wrong in light mode, a value was hardcoded somewhere rather than read from a
   token — see [Theming](/docs/theming).
 </Callout>

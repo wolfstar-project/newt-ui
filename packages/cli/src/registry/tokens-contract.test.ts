@@ -22,17 +22,8 @@ const REPO = fileURLToPath(new URL("../../../..", import.meta.url))
 const HTML_COMPONENTS = fileURLToPath(
   new URL("../../registry/html/components", import.meta.url)
 )
-const SOURCE_ROOTS = [
-  "apps/www/registry/bases/newt/ui",
-  "apps/www/registry/bases/newt/blocks",
-  "apps/vue/registry/bases/newt/ui",
-  "apps/vue/registry/bases/newt/blocks",
-]
-const REGISTRY_ROOTS = [
-  "packages/cli/registry/html",
-  "apps/www/registry/bases",
-  "apps/vue/registry/bases",
-]
+const SOURCE_ROOTS = ["packages/elements/src"]
+const REGISTRY_ROOTS = ["packages/cli/registry/html", "packages/elements/src"]
 
 /*
  * The visual reference project's class and attribute prefix. Assembled from
@@ -179,48 +170,20 @@ const stylesheets = files(HTML_COMPONENTS, /\.css$/).map((file) => ({
 const componentSources = [
   ...stylesheets,
   ...SOURCE_ROOTS.flatMap((root) =>
-    files(path.join(REPO, root), /\.(tsx?|vue)$/)
+    files(path.join(REPO, root), /(?<!\.test)\.ts$/)
   ).map((file) => ({
     name: relative(file),
     source: readFileSync(file, "utf8"),
   })),
 ]
 const registryFiles = REGISTRY_ROOTS.flatMap((root) =>
-  files(path.join(REPO, root), /\.(css|html|js|tsx?|vue|json)$/)
+  files(path.join(REPO, root), /\.(css|html|js|ts|json)$/)
 ).map((file) => ({ name: relative(file), source: readFileSync(file, "utf8") }))
 
-/*
- * The starter apps ship their own copy of the dark token set, so a component
- * added to a fresh starter reads every token it needs.
- */
-const STARTER_STYLESHEETS = [
-  "templates/next-template/app/globals.css",
-  "templates/nuxt-template/app/assets/css/main.css",
-]
-
-const squash = (value: string) => value.replace(/\s+/g, " ").trim()
-
-function starterTokens(file: string): Map<string, string> {
-  const source = readFileSync(path.join(REPO, file), "utf8")
-  return new Map(
-    [...source.matchAll(/(?<![\w-])--(newt-[a-z0-9-]+):\s*([^;]+);/g)].map(
-      ([, name = "", value = ""]) => [name, squash(value)]
-    )
-  )
-}
-
 describe("tokens.css contract", () => {
-  it.each(STARTER_STYLESHEETS)("mirrors every dark token in %s", (file) => {
-    const declared = starterTokens(file)
-    const drift = Object.entries(dark)
-      .filter(([name, value]) => declared.get(name) !== squash(value))
-      .map(([name, value]) => `${name}: ${declared.get(name)} != ${value}`)
-    expect(drift).toEqual([])
-  })
-
   it("has sources to check", () => {
     expect(stylesheets.length).toBeGreaterThan(40)
-    expect(componentSources.length).toBeGreaterThan(200)
+    expect(componentSources.length).toBeGreaterThan(150)
   })
 
   it("declares every token the restyles use", () => {

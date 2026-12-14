@@ -1,0 +1,5 @@
+{
+  "name": "notif-badge",
+  "title": "Notification Badge",
+  "description": "A small count badge or unread dot for signalling new activity on avatars and channels."
+}

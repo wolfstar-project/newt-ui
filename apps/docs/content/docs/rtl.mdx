@@ -35,7 +35,7 @@ Two mechanisms, and only two.
 library. The mapping, if you are converting code of your own:
 
 | Physical                       | Logical                         |
-| ------------------------------ | ------------------------------- | --------- | ----- | --- | ------ | ---------- | --- | --- | --- | --- | ------ |
+| ------------------------------ | ------------------------------- |
 | `margin-left` / `-right`       | `margin-inline-start` / `-end`  |
 | `padding-left` / `-right`      | `padding-inline-start` / `-end` |
 | `border-left` / `-right`       | `border-inline-start` / `-end`  |
@@ -44,8 +44,8 @@ library. The mapping, if you are converting code of your own:
 | `text-align: left` / `right`   | `text-align: start` / `end`     |
 | `ml-*`, `mr-*`, `pl-*`, `pr-*` | `ms-*`, `me-*`, `ps-*`, `pe-*`  |
 | `left-*`, `right-*`            | `start-*`, `end-*`              |
-| `rounded-l                     | r                               | tl        | tr    | bl  | br-\*` | `rounded-s | e   | ss  | se  | es  | ee-\*` |
-| `border-l                      | r-\*`                           | `border-s | e-\*` |
+| `rounded-l`, `rounded-r`       | `rounded-s`, `rounded-e`        |
+| `border-l-*`, `border-r-*`     | `border-s-*`, `border-e-*`      |
 | `text-left` / `text-right`     | `text-start` / `text-end`       |
 
 **A direction multiplier**, for the one thing CSS cannot express logically: the

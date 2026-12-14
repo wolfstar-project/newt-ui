@@ -112,11 +112,20 @@ export class NewtStaticElement extends NewtElement {
   }
 }
 
+/**
+ * What `defineStatic` returns. Named, so the published declarations do not
+ * have to spell out an anonymous class.
+ */
+export interface StaticElementClass<P> {
+  new (): Host<P>
+  readonly events: readonly string[]
+}
+
 /** Defines a presentational element from its attributes and its template. */
 export function defineStatic<
   // oxlint-disable-next-line typescript/no-generated-empty-object-type -- no attributes
   const P extends Record<string, Prop> = Record<never, never>,
->(spec: StaticSpec<P>) {
+>(spec: StaticSpec<P>): StaticElementClass<P> {
   const entries: [string, Prop][] = Object.entries(spec.properties ?? {})
 
   class NewtStatic extends NewtStaticElement {
@@ -150,7 +159,9 @@ export function defineStatic<
   }
 
   define(spec.tag, NewtStatic)
-  return NewtStatic
+  // SAFETY: the reactive properties of `P` are declared on the class above.
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- built from `P`
+  return NewtStatic as StaticElementClass<P>
 }
 
 /** What an element's event can carry in `detail`. */

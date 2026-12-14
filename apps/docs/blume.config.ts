@@ -5,11 +5,11 @@ import { defineConfig } from "blume"
 import type { ComponentMarkdown } from "blume"
 import { z } from "zod"
 
-import { newtTokens, newtTokensLight } from "../www/registry/registry-tokens"
 import { INSTALL_TARGETS } from "./src/lib/install-targets"
+import { categories, COMPONENTS, findComponent } from "./src/lib/meta"
 import { NAV, type NavGroup, type NavItem } from "./src/lib/nav"
-import { categories, COMPONENTS, findComponent } from "./src/lib/registry-meta"
 import { SITE } from "./src/lib/site"
+import { newtTokens, newtTokensLight } from "./src/lib/tokens"
 
 /*
  * The docs site, on Blume.
@@ -18,11 +18,11 @@ import { SITE } from "./src/lib/site"
  * is why every route starts with `/docs`, and `content/changelog/**` holds the
  * release notes Blume collects into `/changelog`. The pages that are not
  * documents — the home page, the block gallery, the two builders — are Astro
- * routes under `pages/`, and the registry-driven MDX tags the content writes
+ * routes under `pages/`, and the component MDX tags the content writes
  * without importing are registered in `components.ts`.
  *
  * This file is loaded twice per run, once by the CLI and once by the generated
- * Astro config, so everything in it is a pure read of the registry.
+ * Astro config, so everything in it is a pure read of the files.
  */
 
 /* ------------------------------------------------------------------ *
@@ -49,9 +49,9 @@ function sidebarGroup(group: NavGroup) {
 /* ------------------------------------------------------------------ *
  * Markdown for agents
  *
- * The registry-driven tags are expanded here into the facts they render, so a
- * page's `.md` twin, `llms-full.txt` and the copy-page action state the
- * install command and the files rather than leaving a tag nobody can resolve.
+ * The component tags are expanded here into what they render, so a page's
+ * `.md` twin, `llms-full.txt` and the copy-page action state the install
+ * command and the markup rather than leaving a tag nobody can resolve.
  *
  * Blume hands a serialiser the tag's attributes as literal data, so each one
  * parses what it needs at that boundary and leaves the tag alone (`null`)
@@ -62,7 +62,7 @@ const NamedProps = z.object({ name: z.string() })
 /** The attributes Blume recovers from a tag, as literal data. */
 type TagProps = Parameters<ComponentMarkdown>[0]["props"]
 
-/** The registry item a `name="…"` attribute points at, if it points at one. */
+/** The component a `name="…"` attribute points at, if it points at one. */
 function namedComponent(props: TagProps) {
   const parsed = NamedProps.safeParse(props)
   return parsed.success ? findComponent(parsed.data.name) : undefined
@@ -109,13 +109,6 @@ const pmTabs: ComponentMarkdown = ({ props }) => {
       : `npm install ${parsed.data.install}`
   return `\`\`\`bash\n${line}\n\`\`\``
 }
-
-const pathTabs: ComponentMarkdown = ({ children }) =>
-  [
-    `Create the project with \`${SITE.cli} init\` — \`--template <name>\` scaffolds Next.js, Vite and Nuxt from nothing, and \`--preset <code>\` applies a preset from ${SITE.url}/create — or wire it into a project you already have:`,
-    "",
-    children,
-  ].join("\n")
 
 const frameworkGrid: ComponentMarkdown = () =>
   INSTALL_TARGETS.map(
@@ -196,8 +189,8 @@ export default defineConfig({
   agents: {
     /*
      * The llms.txt "details" block: what an agent should know before the page
-     * list — how to install, where the registries are, and the trademark
-     * framing every description of this project carries.
+     * list — what the package is and the trademark framing every description
+     * of this project carries.
      */
     llmsTxt: {
       details: [
@@ -211,7 +204,6 @@ export default defineConfig({
       ElementApi: elementApi,
       FrameworkGrid: frameworkGrid,
       Installation: installation,
-      PathTabs: pathTabs,
       PmTabs: pmTabs,
       TokenReference: tokenReference,
       TokensNote: tokensNote,
@@ -248,7 +240,22 @@ export default defineConfig({
   redirects: [
     { from: "/colors", to: "/docs/colors" },
     { from: "/docs/changelog", to: "/changelog" },
-    { from: "/docs/directory", to: "/docs/cli#add-third-party" },
+    /* Pages of the copy-paste releases, folded into the ones that replace them. */
+    { from: "/docs/directory", to: "/docs/migration" },
+    { from: "/docs/components-json", to: "/docs/migration" },
+    { from: "/docs/shadcn", to: "/docs/migration" },
+    { from: "/docs/javascript", to: "/docs/installation" },
+    { from: "/docs/registry", to: "/docs/migration" },
+    ...INSTALL_TARGETS.filter((target) => target.id !== "html").map(
+      (target) => ({
+        from: `/docs/installation/${target.id === "vite-react" ? "vite" : target.id}`,
+        to: target.href,
+      })
+    ),
+    ...["react-hook-form", "tanstack-form", "vee-validate"].map((page) => ({
+      from: `/docs/forms/${page}`,
+      to: "/docs/forms",
+    })),
     {
       from: "/docs/changelog/2026-08-components-rework",
       to: "/changelog/2026-08-components-rework",

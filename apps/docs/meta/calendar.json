@@ -1,0 +1,5 @@
+{
+  "name": "calendar",
+  "title": "Calendar",
+  "description": "A month grid for picking one day, with keyboard navigation and optional first and last selectable dates."
+}

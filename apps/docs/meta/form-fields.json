@@ -1,0 +1,6 @@
+{
+  "name": "form-fields",
+  "title": "Form Fields",
+  "description": "Inputs, textareas, selects, labels, helper and error text, switches and checkboxes, with two sizes, leading and trailing accessories, and ids wired by the field.",
+  "entries": ["input", "textarea", "select", "switch", "checkbox"]
+}

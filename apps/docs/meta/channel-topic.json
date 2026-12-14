@@ -1,0 +1,5 @@
+{
+  "name": "channel-topic",
+  "title": "Channel Topic Bar",
+  "description": "A header bar showing the channel name and a truncating topic description."
+}

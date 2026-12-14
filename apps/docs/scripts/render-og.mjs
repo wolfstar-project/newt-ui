@@ -69,12 +69,10 @@ const SITE_NAME = "newt/ui"
 const SITE_HOST = "newtui.dev"
 
 const meta = new Map(
-  readdirSync(resolve(root, "../www/registry/meta"))
+  readdirSync(resolve(root, "meta"))
     .filter((file) => file.endsWith(".json"))
     .map((file) => {
-      const item = JSON.parse(
-        readFileSync(resolve(root, "../www/registry/meta", file), "utf8")
-      )
+      const item = JSON.parse(readFileSync(resolve(root, "meta", file), "utf8"))
       return [item.name, item]
     })
 )

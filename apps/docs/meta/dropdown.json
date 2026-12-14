@@ -1,0 +1,6 @@
+{
+  "name": "dropdown",
+  "title": "Dropdown Menu",
+  "description": "A menu that opens from a button, with icon, label and description items that highlight in brand color.",
+  "entries": ["dropdown", "menu-item"]
+}

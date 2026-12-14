@@ -1,0 +1,5 @@
+{
+  "name": "permission",
+  "title": "Permission Row",
+  "description": "A settings row with a deny / inherit / allow tri-state toggle."
+}

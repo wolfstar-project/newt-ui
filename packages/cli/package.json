@@ -1,17 +1,15 @@
 {
   "name": "newtui",
   "version": "2.10.0",
-  "description": "CLI for newt/ui — Discord-native UI components for React, Vue and Nuxt (shadcn-style registry). Part of the WolfStar toolchain.",
+  "description": "CLI for newt/ui: sets up the Discord-inspired custom elements in a project and migrates the earlier copied components. Part of the WolfStar toolchain.",
   "keywords": [
     "component-library",
+    "custom-elements",
     "design-system",
     "discord",
     "discord-bot",
-    "nuxt",
-    "react",
-    "shadcn",
     "ui",
-    "vue",
+    "web-components",
     "wolfstar"
   ],
   "homepage": "https://newtui.dev",

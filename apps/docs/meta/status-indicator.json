@@ -1,0 +1,5 @@
+{
+  "name": "status-indicator",
+  "title": "Status Indicator",
+  "description": "A presence dot anchored to an avatar, with online, idle, do-not-disturb, offline and streaming states."
+}

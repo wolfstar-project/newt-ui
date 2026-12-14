@@ -40,29 +40,23 @@ something else after a new axis is added.
 `--template` creates the project first, by running the creator that framework
 maintains, and then `init` continues inside the result. It accepts `next`,
 `vite-react`, `vite-vue` and `nuxt`. Every other target is created with its own
-tool — `laravel new`, `create-react-router`, `npm create astro` — and `init`
-runs afterwards:
+tool, and `init` runs afterwards:
 
 <PmTabs cmd="newtui@latest init --preset nt1.…" />
-
-The preset that names one of those frameworks still records the choice. It just
-does not imply a template, and the CLI says so rather than inventing one.
 
 ## Or afterwards [#apply]
 
 <PmTabs cmd="newtui@latest apply --preset nt1.…" />
 
-`apply` is the second half of `init --preset` on its own: it writes the block
-into the stylesheet `components.json` points at, and nothing else. A stylesheet
-that already carries a preset has that one replaced, not a second one appended
-— two blocks would both apply and the winner would be whichever came last
-rather than whichever was chosen.
+`apply` writes the preset block into your global stylesheet, and nothing else.
+`--css <path>` names the stylesheet when it is not found. A stylesheet that
+already carries a preset has that one replaced, not a second one appended.
 
 `--dry-run` prints the block and writes nothing.
 
 ## What it writes [#written]
 
-After the token block, fenced by two comments so it can be found again and
+After the tokens, fenced by two comments so it can be found again and
 deleted in one selection:
 
 ```css title="app/globals.css"
@@ -83,9 +77,8 @@ deleted in one selection:
 /* end newt/ui preset */
 ```
 
-A base colour other than `slate` restates the seven surface tokens the way
-`init` lays them out: the light set in `:root` and the dark set under your dark
-selector (`.dark` unless you chose another), so the choice holds in both modes.
+A base colour other than `slate` restates the seven surface tokens in both
+palettes, so the choice holds in dark and light.
 A shadow choice other than `soft` does the same for the two
 `--newt-shadow-elevation-*` tokens, with a lighter shadow for the light set, and
 a heading font sets `--newt-font-display` apart from `--newt-font-sans`.

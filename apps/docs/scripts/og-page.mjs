@@ -43,9 +43,7 @@ export function titleOf(ogTitle, siteName) {
 export function eyebrowOf(route, meta, siteName) {
   const component = route.match(/^\/docs\/components\/([^/]+)$/)
   if (component !== null) {
-    return meta.get(component[1])?.type === "registry:block"
-      ? "Block"
-      : "Component"
+    return meta.get(component[1])?.type === "block" ? "Block" : "Component"
   }
   if (route === "/") return "React · Vue · HTML & CSS"
   if (route.startsWith("/docs")) return "Documentation"

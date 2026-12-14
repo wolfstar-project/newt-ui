@@ -1,0 +1,5 @@
+{
+  "name": "embed",
+  "title": "Embed",
+  "description": "A Discord-inspired rich message embed with an accent bar, author, title, description, fields, footer and timestamp."
+}

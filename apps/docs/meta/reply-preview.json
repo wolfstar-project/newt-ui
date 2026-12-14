@@ -1,0 +1,5 @@
+{
+  "name": "reply-preview",
+  "title": "Reply Preview",
+  "description": "A compact \"replying to\" bar showing the author, a truncated excerpt, or the slash command that was used."
+}

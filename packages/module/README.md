@@ -1,13 +1,13 @@
 # @newtui/nuxt
 
-Nuxt module for [newt/ui](https://newtui.dev) — auto-imports the
-Discord-native components you copied into your project with
-[`newtui`](../newtui) and injects the `--newt-*` design tokens.
+Nuxt module for [newt/ui](https://newtui.dev): registers the Discord-inspired
+`<newt-*>` custom elements, loads their `--newt-*` design tokens and types them
+in templates.
 
 ## Installation
 
 ```bash
-pnpm add -D @newtui/nuxt
+pnpm add @newtui/nuxt @newtui/elements
 ```
 
 ```ts
@@ -17,19 +17,11 @@ export default defineNuxtConfig({
 })
 ```
 
-Then add components as usual:
-
-```bash
-npx newtui add button
-```
-
 ```vue
 <template>
-  <Button variant="primary">Send</Button>
+  <newt-button>Send</newt-button>
 </template>
 ```
-
-No import needed — everything under `components/ui/**` is registered.
 
 ## Options
 
@@ -37,28 +29,25 @@ No import needed — everything under `components/ui/**` is registered.
 export default defineNuxtConfig({
   modules: ["@newtui/nuxt"],
   newt: {
-    prefix: "Newt", // <NewtButton /> instead of <Button />. Default: "".
-    componentDir: "components", // relative to srcDir. `<componentDir>/ui/**` is registered.
-    css: true, // inject the --newt-* tokens stylesheet. Default: true.
+    css: true,
+    elements: true,
+    nuxtUi: false,
   },
 })
 ```
 
-| Option         | Type      | Default        | Description                                                              |
-| -------------- | --------- | -------------- | ------------------------------------------------------------------------ |
-| `prefix`       | `string`  | `""`           | Prefix applied to every auto-imported component name.                    |
-| `componentDir` | `string`  | `"components"` | Component directory relative to `srcDir`; `ui/**` inside it is used.     |
-| `css`          | `boolean` | `true`         | Adds `runtime/tokens.css` (the `--newt-*` tokens) to `nuxt.options.css`. |
+| Option     | Default | Description                                             |
+| ---------- | ------- | ------------------------------------------------------- |
+| `css`      | `true`  | Load `@newtui/elements/tokens.css`.                     |
+| `elements` | `true`  | Register every element on the client, after hydration.  |
+| `nuxtUi`   | `false` | Restyle Nuxt UI from the tokens, with the object below. |
 
-Set `css: false` if your global stylesheet already contains the tokens (for
-example when `newtui init` appended them to `assets/css/tailwind.css`).
+```ts
+// app.config.ts, with nuxtUi: true
+import { newtNuxtUi } from "@newtui/nuxt/nuxt-ui"
 
-## Tailwind
-
-The module only ships the tokens. Utilities such as `bg-newt-bg-surface` come
-from the newt/ui Tailwind preset — see the
-[`nuxt-template`](../../templates/nuxt-template) for a ready-made
-`tailwind.config.ts`.
+export default defineAppConfig({ ui: newtNuxtUi })
+```
 
 ## Development
 

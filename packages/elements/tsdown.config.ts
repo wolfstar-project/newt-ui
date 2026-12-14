@@ -24,7 +24,7 @@ export default defineConfig({
   entry: ["src/*.ts", "!src/*.test.ts", "!src/*.d.ts", "!src/test-*.ts"],
   format: "esm",
   platform: "browser",
-  dts: false,
+  dts: true,
   clean: true,
   minify: true,
   target: "es2022",

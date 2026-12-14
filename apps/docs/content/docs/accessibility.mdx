@@ -3,7 +3,7 @@ title: "Accessibility"
 description: "The checklist every newt/ui component passes, and what you still have to do in the markup you write around it."
 ---
 
-Every component in the registry is written against the list below. It is worth
+Every component is written against the list below. It is worth
 reading even if you never add one, because half of these are decisions you make
 again in your own markup.
 
@@ -44,8 +44,8 @@ Accessibility heading.
 
 - **Landmarks and headings.** The components are parts, not pages. A page still
   needs one `<h1>`, a `<main>`, and a heading order that does not skip levels.
-- **Labels for fields.** `Field` renders a `<label>` and wires it to the control
-  it wraps, but only if you give it text. A placeholder is not a label.
+- **Labels for fields.** A form control takes a `label` attribute. A
+  placeholder is not a label.
 - **Live regions for your data.** A message list that grows while the reader is
   looking at it needs an `aria-live` region you own; the component does not know
   which of its updates matter.

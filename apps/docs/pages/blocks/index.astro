@@ -9,7 +9,7 @@ import SiteLayout from "../_site/SiteLayout.astro"
  * keeping a list of its own. The filter is the `categories` each block's
  * meta file declares, in the order they first appear.
  */
-const blocks = COMPONENTS.filter((item) => item.type === "registry:block")
+const blocks = COMPONENTS.filter((item) => item.type === "block")
 const categories = [...new Set(blocks.flatMap((block) => block.categories))]
 
 function label(category: string): string {

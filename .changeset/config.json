@@ -13,17 +13,7 @@
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": [
-    "@newtui/elements",
-    "@newtui/react-types",
-    "@newtui/svelte-types",
-    "@newtui/vue-types",
-    "docs",
-    "www",
-    "vue-www",
-    "next-template",
-    "nuxt-template"
-  ],
+  "ignore": ["docs", "next-template", "nuxt-template"],
   "snapshot": {
     "useCalculatedVersion": true,
     "prereleaseTemplate": "{tag}-{datetime}"

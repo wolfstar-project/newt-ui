@@ -1,0 +1,5 @@
+{
+  "name": "timestamp",
+  "title": "Timestamp",
+  "description": "One instant, written in the reader's own locale and time zone."
+}

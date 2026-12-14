@@ -1,70 +1,57 @@
 # Accessibility
 
-The components carry their own semantics. What breaks is almost always the
-markup written around them.
+The elements carry their own semantics. What breaks is almost always the markup
+written around them.
 
 ## Incorrect
 
-```tsx
-<Button variant="icon" onClick={mute}>
-  <MicOffIcon />
-</Button>
+```html
+<newt-button variant="icon">🔇</newt-button>
 ```
 
-An icon-only control with no accessible name. A screen reader announces
-"button".
+An icon-only control with no accessible name. A screen reader announces the
+glyph, or nothing.
 
 ## Correct
 
-```tsx
-<Button variant="icon" aria-label="Mute channel" onClick={mute}>
-  <MicOffIcon />
-</Button>
+```html
+<newt-button variant="icon" label="Mute channel">🔇</newt-button>
 ```
 
 ## Incorrect
 
-```tsx
-<span className="text-newt-online">●</span>
+```html
+<span style="color: var(--newt-online)">●</span>
 ```
 
 State carried by colour alone.
 
 ## Correct
 
-```tsx
-<StatusIndicator>
-  <Avatar size="md">A</Avatar>
-  <StatusDot status="online" label="Online" />
-</StatusIndicator>
+```html
+<newt-status status="online" label="Online">
+  <newt-avatar alt="Ada"></newt-avatar>
+</newt-status>
 ```
-
-The dot encodes its state in shape as well as colour — idle is a crescent,
-do-not-disturb is a bar — and names it in visually hidden text. It has no
-role: a member list would otherwise become a list of live regions.
 
 ## Incorrect
 
-```tsx
-<Input placeholder="Channel name" />
+```html
+<newt-input placeholder="Channel name"></newt-input>
 ```
 
-A placeholder is not a label: it disappears on focus and is not announced.
+A placeholder is not a label: it disappears on typing.
 
 ## Correct
 
-```tsx
-<Field>
-  <Label>Channel name</Label>
-  <Input />
-</Field>
+```html
+<newt-input label="Channel name" name="name"></newt-input>
 ```
 
 ## Still yours
 
 - One `<h1>` per page, a `<main>`, and a heading order that does not skip.
 - An `aria-live` region for data that changes while somebody is reading it —
-  the components do not know which of your updates matter.
+  the elements do not know which of your updates matter.
 - `lang` and `dir` on `<html>`.
-- Never remove a `:focus-visible` ring. It is a 2px `--newt-text-link` outline
-  at 2px offset, and it is the only thing a keyboard user has.
+- Never remove a focus ring: it is the only thing a keyboard user has.

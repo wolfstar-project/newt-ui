@@ -1,8 +1,20 @@
 {
   "name": "@newtui/elements",
   "version": "0.0.0",
-  "private": true,
-  "description": "Spike for newt/ui as Custom Elements (wolfstar-project/newt-ui#140). Not published.",
+  "description": "newt/ui as custom elements: Discord-inspired components for any framework.",
+  "keywords": [
+    "custom-elements",
+    "design-system",
+    "discord",
+    "lit",
+    "ui",
+    "web-components",
+    "wolfstar"
+  ],
+  "homepage": "https://newtui.dev",
+  "bugs": {
+    "url": "https://github.com/wolfstar-project/newt-ui/issues"
+  },
   "license": "Apache-2.0",
   "author": "@wolfstar",
   "repository": {
@@ -10,6 +22,11 @@
     "url": "git+https://github.com/wolfstar-project/newt-ui.git",
     "directory": "packages/elements"
   },
+  "files": [
+    "dist",
+    "custom-elements.json",
+    "README.md"
+  ],
   "type": "module",
   "sideEffects": true,
   "exports": {
@@ -112,13 +129,18 @@
     "./tokens.css": "./dist/tokens.css",
     "./custom-elements.json": "./custom-elements.json"
   },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "scripts": {
     "build": "tsdown",
     "dev": "tsdown --watch",
     "test": "vitest run",
     "test:watch": "vitest",
     "gen": "vitest run -u src/gen",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepack": "pnpm run build"
   },
   "dependencies": {
     "lit": "^3.3.3"

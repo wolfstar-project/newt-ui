@@ -1,0 +1,5 @@
+{
+  "name": "message-group",
+  "title": "Message Group",
+  "description": "A grouped chat message with author, timestamp, reply preview, reactions and an ephemeral state."
+}

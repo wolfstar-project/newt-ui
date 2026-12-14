@@ -1,6 +1,7 @@
 ---
 import CodeBlock from "blume/components/content/CodeBlock.astro"
 
+import { pageEntries } from "../../lib/elements"
 import {
   demoSource,
   findComponent,
@@ -28,7 +29,7 @@ const { block } = Astro.props
 
 const code = demoSource(block.name)
 
-const parts = block.registryDependencies.flatMap((name) => {
+const parts = pageEntries(block.name, code).flatMap((name) => {
   const part = findComponent(name)
   return part === undefined ? [] : [part]
 })

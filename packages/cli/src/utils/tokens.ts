@@ -2,7 +2,6 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 
 import { pathExists, readTextFile } from "./fileSystem.js"
-import { renderItemCss } from "./tailwind.js"
 
 /**
  * Locate `registry/html/tokens.css` shipped with this package.
@@ -53,33 +52,7 @@ export function parseTokensCss(raw: string): TokenSets {
   }
 }
 
-/**
- * The token block written when the registry is unreachable, built from the
- * `tokens.css` shipped with this package: its `:root` holds the dark set and
- * its `.newt-light` block the light overrides. Rendered through the same
- * function as the registry theme, so the offline output has the same shape:
- * one complete light `:root`, and the dark values under `darkSelector`.
- */
-export async function getTokensCssBlock(
-  darkSelector?: string
-): Promise<string> {
-  const { dark, light } = parseTokensCss(await readTextFile(getTokensPath()))
-  const rendered = renderItemCss(
-    { cssVars: Object.keys(light).length > 0 ? { dark, light } : { dark } },
-    3,
-    darkSelector
-  )
-  return [
-    "",
-    "/* newt/ui design tokens — source of truth: newt-ui/registry/html/tokens.css */",
-    rendered,
-    ".newt-root {",
-    "  font-family: var(--newt-font-sans);",
-    "  color: var(--newt-text-primary);",
-    "  -webkit-font-smoothing: antialiased;",
-    "}",
-    "",
-  ].join("\n")
+/** The token values shipped with this package. */
+export async function readDesignTokens(): Promise<TokenSets> {
+  return parseTokensCss(await readTextFile(getTokensPath()))
 }
-
-export const TOKENS_MARKER = "--newt-bg-base"

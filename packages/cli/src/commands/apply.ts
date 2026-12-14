@@ -1,14 +1,12 @@
+import path from "node:path"
+
 import { intro, outro } from "@clack/prompts"
 
-import {
-  readFileIfExists,
-  relativePath,
-  resolveCwd,
-} from "../utils/fileSystem.js"
-import { getConfig } from "../utils/get-config.js"
+import { readFileIfExists, resolveCwd } from "../utils/fileSystem.js"
+import { getRawConfig } from "../utils/get-config.js"
 import { highlighter, logger } from "../utils/logger.js"
 import { decodePreset, presetToCss } from "../utils/preset.js"
-import { resolveDarkSelector } from "../utils/tailwind.js"
+import { detectCss, tokensState } from "../utils/project.js"
 import {
   presetWriteKind,
   updatePresetCss,
@@ -19,6 +17,8 @@ export interface ApplyOptions {
   /** A `nt1.…` code from newt/create. */
   preset?: string
   dryRun: boolean
+  css?: string
+  darkSelector?: string
 }
 
 /**
@@ -35,37 +35,39 @@ export async function apply(options: ApplyOptions): Promise<void> {
 
   const preset = decodePreset(options.preset)
   const cwd = resolveCwd(options.cwd)
+  /* a components.json from an earlier release still names the stylesheet */
+  const config = await getRawConfig(cwd).catch(() => null)
+  const css = options.css ?? config?.tailwind.css ?? detectCss(cwd)
+  const file = css === undefined ? undefined : path.resolve(cwd, css)
+  const existing = (file && (await readFileIfExists(file))) || ""
+  const state = tokensState(existing)
+  /* copied token blocks are light in `:root`; `tokens.css` is dark there */
+  const layout = state === "copied" ? "installed" : "tokens"
 
   if (options.dryRun) {
-    console.log(presetToCss(preset, { layout: "installed" }))
+    console.log(presetToCss(preset, { layout }))
     return
   }
-
-  const config = await getConfig(cwd)
-  if (!config) {
+  if (file === undefined || css === undefined) {
     throw new Error(
-      `Configuration is missing. Please run ${highlighter.info("npx newtui init")} first.`
+      `No global stylesheet found. Pass ${highlighter.info("--css <path>")}.`
     )
   }
 
   intro(highlighter.bold("newt/ui — apply"))
-
-  const cssPath = config.resolvedPaths.tailwindCss
-  const existing = (await readFileIfExists(cssPath)) ?? ""
-  if (!existing.includes("--newt-")) {
+  if (state === "missing") {
     logger.warn(
-      `${relativePath(cwd, cssPath)} does not carry the newt tokens yet — the preset overrides them, so run \`init\` first.`
+      `${css} does not import the newt tokens; the preset overrides them, so run \`newtui init\` first.`
     )
   }
-
   const kind = presetWriteKind(existing)
   await updatePresetCss(
-    cssPath,
+    file,
     preset,
-    resolveDarkSelector(config.tailwind.darkSelector)
+    options.darkSelector ?? config?.tailwind.darkSelector,
+    layout
   )
-
   outro(
-    `${kind === "replaced" ? "Replaced" : "Added"} the preset block in ${highlighter.info(relativePath(cwd, cssPath))}.`
+    `${kind === "replaced" ? "Replaced" : "Added"} the preset block in ${highlighter.info(css)}.`
   )
 }

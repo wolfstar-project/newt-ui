@@ -1,17 +1,17 @@
 import { pageEntries } from "./elements"
-import type { ComponentMeta } from "./registry-meta"
+import type { ComponentMeta } from "./meta"
 import { SITE } from "./site"
 
 /*
  * The demos the component pages render and show. Each is a plain HTML file in
  * `demos/`, named after the registry item, and it is both the live example and
- * the source in the Code tab. The component list itself is `registry-meta.ts`,
+ * the source in the Code tab. The component list itself is `meta.ts`,
  * which `blume.config.ts` reads too; this module is Vite-only, because `?raw`
  * globs are.
  */
 
-export type { ComponentMeta } from "./registry-meta"
-export { categories, COMPONENTS, findComponent } from "./registry-meta"
+export type { ComponentMeta } from "./meta"
+export { categories, COMPONENTS, findComponent } from "./meta"
 
 const demos = import.meta.glob<string>("../../demos/*.html", {
   query: "?raw",

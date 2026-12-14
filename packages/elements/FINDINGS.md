@@ -208,9 +208,11 @@ Simplified in this port, and worth a look before those registries are removed:
   rewrote all 97 pages: a preview, installation, the API read from the
   manifest and doc comments, tokens and accessibility notes. The hand-written
   React and Vue prose on the old pages was removed, not ported.
-- **Guides are only partly rewritten.** `rtl` and `theming` describe the
-  elements; installation, CLI, registry, forms and framework guides still
-  describe the React and Vue copies and belong to phase 5.
+- **The guides describe the elements.** The framework guides are sections of
+  `installation`, and the pages about the registry, `components.json`, shadcn
+  and the React and Vue form libraries are removed, with redirects. The Nuxt UI
+  before and after screenshots were removed too: they showed the copied theme
+  and need to be taken again.
 - **Open Graph images were not built locally**: the renderer fetches Google
   Fonts, which the build environment blocks. The rest of the build and its
   checks pass with them turned off.
@@ -229,6 +231,38 @@ comparison was not exhaustive:
 - `newt-gallery` has no spoiler or "+N" count, and `newt-section` no spoiler.
 - `newt-table` only styles a native table: no sort or selection helpers.
 - Also see the phase 3 list above.
+
+## Phase 5: migration and removal
+
+The React and Vue registries (`apps/www`, `apps/vue`) and their generator are
+removed. `newtui` sets up the elements package instead of copying source, the
+Nuxt module registers elements, the templates use them, and the changesets
+declare major releases. Nothing is published.
+
+- **`newtui migrate elements [--dry-run]`**
+  (`packages/cli/src/utils/elements.ts`) finds uses of the copied components
+  and rewrites them where that is mechanical: single-tag components, with their
+  attributes checked against the catalog. Compound components (`Card` and its
+  children, menus, dialogs), render props, spread props and unknown props are
+  left as written and reported.
+- **Limits.** It is text based, not a parser: it follows braces and quotes to
+  find a tag's end but does not understand JSX or a Vue template. It was run on
+  test strings and small scratch files, not on a real application.
+- **The legacy HTML/CSS CLI** (`--legacy`, `newtui-html`) stays.
+- **The Nuxt UI theme** moved into `@newtui/nuxt` (`newt: { nuxtUi: true }`).
+
+### Before a release
+
+- The new packages (`@newtui/elements` and the three types packages) have to be
+  published once by hand before trusted publishing works for them
+  (`.changeset/README.md`). A push to `main` that touches `packages/` also
+  publishes an `@next` snapshot.
+- Whether the React and Vue registries stay installable from a final tag is
+  still undecided.
+- The documentation says `npm install @newtui/elements`, which works only once
+  that is done.
+- The items under "Not tested" and "Differences from the React and Vue
+  components" above still hold.
 
 ## Suggested next steps
 

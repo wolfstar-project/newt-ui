@@ -1,6 +1,6 @@
 ---
 title: "Skills"
-description: "Install the newt/ui skill and your coding agent knows the registry, the token system and the review checklist without being told."
+description: "Install the newt/ui skill and your coding agent knows the elements, the token system and the review checklist without being told."
 ---
 
 A skill is a folder of instructions an agent loads when it recognises the task.
@@ -28,11 +28,9 @@ That installs it for whichever agents it finds. `-a claude-code` (or
 ## What is included [#included]
 
 **Project context.** The skill runs `newtui info --json` before anything else,
-so the agent starts from your framework, your Tailwind major, your aliases and
-the components you already have — not from a guess at your file tree.
+so the agent starts from your framework, your stylesheet and what is installed.
 
-**The CLI.** Every command and flag, and which of them are destructive enough to
-ask about first.
+**The CLI.** Every command and flag.
 
 **Theming.** Override a token rather than editing a component; the light palette
 works by overriding the same names, which is why a literal breaks it.

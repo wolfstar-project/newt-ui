@@ -41,8 +41,6 @@ jobs:
             chore
             revert
           scopes: |
-            www
-            vue
             newt-ui
             cli
             mcp

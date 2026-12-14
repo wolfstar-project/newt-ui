@@ -1,33 +1,29 @@
 ---
 title: "Introduction"
-description: "A component library, a design token system and an agent guide for building Discord-inspired interfaces in React, Vue and plain HTML."
+description: "Discord-inspired custom elements, a design token system and an agent guide, for any framework or none."
 ---
 
-newt/ui is a component library for building Discord-inspired interfaces — bots,
-dashboards and docs that look like they belong next to the client. Every
-component ships three times over: as plain HTML and CSS, as a React file, and as
-a Vue single file component, all reading one set of `--newt-*` design tokens.
+newt/ui is a set of custom elements for building Discord-inspired interfaces —
+bots, dashboards and docs that look like they belong next to the client. You
+write `<newt-button>` in React, Vue, Svelte, Astro, a server-rendered template
+or a plain HTML file, and it is the same element everywhere, reading one set of
+`--newt-*` design tokens.
 
-There is no package to install and no runtime to depend on. The CLI copies
-component source into your project, the same way shadcn/ui does, and stops
-there.
+The elements come from one npm package, `@newtui/elements`, built on
+[Lit](https://lit.dev). Nothing is copied into your project.
 
 <ComponentPreview name="message-group" />
 
 ## What it is [#principles]
 
-Four decisions the whole registry is built on. They are why a component here is
-short enough to read before you paste it.
-
 <CardGroup cols={2}>
-  <Card icon="swatch-book" title="One token system, three targets">
-    The tokens are declared once and every surface reads them: the plain HTML
-    and CSS build, the React wrappers, and the Vue single file components.
-    Change a token and all three move together.
+  <Card icon="swatch-book" title="One token system">
+    The tokens are declared once and every element reads them. Change a token
+    and the whole library moves with it.
   </Card>
-  <Card icon="code-xml" title="You own the code">
-    The CLI writes component source into your project and stops there. A
-    component you need to bend is a file you already have, under Apache-2.0.
+  <Card icon="code-xml" title="Standard elements">
+    Attributes, properties, DOM events and slots. There is no wrapper to learn
+    for each framework, only optional types.
   </Card>
   <Card icon="pause" title="Motion that can stop">
     Hover, focus, online, do-not-disturb and loading are carried by colour,
@@ -36,29 +32,35 @@ short enough to read before you paste it.
   </Card>
   <Card icon="accessibility" title="Accessible by construction">
     Body text meets WCAG AA contrast, every control is reachable by{" "}
-    <kbd>Tab</kbd>
-    with a visible focus ring, and presence is announced rather than left to
-    colour alone.
+    <kbd>Tab</kbd> with a visible focus ring, and presence is announced rather
+    than left to colour alone.
   </Card>
 </CardGroup>
 
 ## Install [#install]
 
-One CLI for both frameworks. It reads your project during `init`, then writes
-component source into it.
-
 <PmTabs cmd="newtui@latest init" />
 
-Then add what you need:
+`init` installs `@newtui/elements` and imports the tokens into your stylesheet.
+Or do it by hand:
 
-<PmTabs cmd="newtui@latest add button embed member-list" />
+<PmTabs install="@newtui/elements" />
+
+```ts
+import "@newtui/elements/tokens.css"
+import "@newtui/elements" // or one entry: "@newtui/elements/button"
+```
+
+```html
+<newt-button>Save</newt-button>
+```
 
 ## Where to go next [#next]
 
-Start with the [installation guide](/docs/installation), which covers both CLIs
-and the Nuxt module; browse [the components](/docs/components), each with a live
-example, the files it writes and the dependencies it needs; or read how to drive
-the registry from an agent in [Using with AI](/docs/using-with-ai).
+Start with the [installation guide](/docs/installation), browse
+[the components](/docs/components), or read how to work from an agent in
+[Using with AI](/docs/using-with-ai). A project that copied the React or Vue
+components from an earlier release follows the [migration guide](/docs/migration).
 
 newt/ui is an independent project. It is visually inspired by Discord's client
 design but is not affiliated with, endorsed by, or sponsored by Discord Inc.

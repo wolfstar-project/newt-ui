@@ -1,8 +1,11 @@
 {
   "name": "@newtui/vue-types",
   "version": "0.0.0",
-  "private": true,
-  "description": "Types for the newt/ui Custom Elements in Vue templates. Types only, no runtime code. Not published.",
+  "description": "Types for the newt/ui custom elements in Vue templates. Types only, no runtime code.",
+  "homepage": "https://newtui.dev",
+  "bugs": {
+    "url": "https://github.com/wolfstar-project/newt-ui/issues"
+  },
   "license": "Apache-2.0",
   "author": "@wolfstar",
   "repository": {
@@ -15,6 +18,10 @@
     "README.md"
   ],
   "types": "./index.d.ts",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "scripts": {
     "typecheck": "tsc --noEmit"
   },

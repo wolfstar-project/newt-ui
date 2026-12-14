@@ -1,4 +1,5 @@
 import manifest from "../../../../packages/elements/custom-elements.json"
+import { findComponent } from "./meta"
 
 /*
  * What the component pages say about `@newtui/elements`: which entry points a
@@ -44,19 +45,6 @@ const modules = new Map<string, readonly ElementDeclaration[]>(
   ])
 )
 
-/** Pages whose entry points are not just the one named after them. */
-const PAGE_ENTRIES = new Map<string, readonly string[]>(
-  Object.entries({
-    "checkbox-group": ["checkbox-group", "checkbox"],
-    "context-menu": ["context-menu", "menu-item"],
-    dropdown: ["dropdown", "menu-item"],
-    "entity-select": ["entity-select", "select-menu"],
-    "form-fields": ["input", "textarea", "select", "switch", "checkbox"],
-    scrollbar: ["scroll-area"],
-    "slash-command-suggestions": ["command-suggestions"],
-  })
-)
-
 /** The entry point each tag is defined in. */
 const entryOfTag = new Map(
   [...modules].flatMap(([entry, declarations]) =>
@@ -69,7 +57,8 @@ const entryOfTag = new Map(
  * which has no element of its own, needs whatever its demo writes.
  */
 export function pageEntries(name: string, demo: string): readonly string[] {
-  const own = PAGE_ENTRIES.get(name) ?? (modules.has(name) ? [name] : undefined)
+  const own =
+    findComponent(name)?.entries ?? (modules.has(name) ? [name] : undefined)
   if (own !== undefined) return own
   const used = [...demo.matchAll(/<(newt-[a-z0-9-]+)/g)].flatMap(
     (match) => entryOfTag.get(match[1] ?? "") ?? []

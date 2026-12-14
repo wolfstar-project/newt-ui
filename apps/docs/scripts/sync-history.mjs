@@ -4,8 +4,8 @@
  * `src/data/component-history.json`.
  *
  * A component page ends with what changed in that component and when — the
- * commits that touched its React source, its Vue source, its HTML and CSS
- * reference or its meta file. The site reads this committed copy rather than
+ * commits that touched its element, its demo, its HTML and CSS reference or
+ * its meta file. The site reads this committed copy rather than
  * asking git during the build, because the hosts that build it clone one
  * commit deep and would print an empty list. Run it before a release, or
  * whenever a component page should show a change that has just landed:
@@ -22,7 +22,7 @@ import { fileURLToPath } from "node:url"
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
 const repo = resolve(root, "../..")
-const metaDir = resolve(root, "../www/registry/meta")
+const metaDir = resolve(root, "meta")
 
 /* Enough to show a component's recent life without becoming its whole log. */
 const LIMIT = 8
@@ -44,17 +44,14 @@ if (git(["rev-parse", "--is-shallow-repository"]).trim() === "true") {
 
 /** Every path whose history is this component's history. */
 function pathsOf(meta) {
-  const kind = meta.type === "registry:block" ? "blocks" : "ui"
-  const react = (meta.reactFiles ?? [`ui/${meta.name}.tsx`]).map(
-    (file) => `apps/www/registry/bases/newt/${file}`
-  )
+  const html = `packages/cli/registry/html/components/${meta.name}`
   return [
-    ...react,
-    `apps/vue/registry/bases/newt/${kind}/${meta.name}`,
-    `packages/cli/registry/html/components/${meta.name}.css`,
-    `packages/cli/registry/html/components/${meta.name}.html`,
-    `packages/cli/registry/html/components/${meta.name}.js`,
-    `apps/www/registry/meta/${meta.name}.json`,
+    `packages/elements/src/${meta.name}.ts`,
+    `apps/docs/demos/${meta.name}.html`,
+    `${html}.css`,
+    `${html}.html`,
+    `${html}.js`,
+    `apps/docs/meta/${meta.name}.json`,
   ]
 }
 

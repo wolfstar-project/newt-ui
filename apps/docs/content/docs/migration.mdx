@@ -1,0 +1,82 @@
+---
+title: "Migrating to the elements"
+description: "Move a project off the copied React or Vue components and onto @newtui/elements."
+---
+
+Earlier releases copied React or Vue source files into your project. This major
+release replaces them with custom elements from `@newtui/elements`. The copies
+you already have keep working: nothing removes them, and you can move one screen
+at a time.
+
+## What changes [#changes]
+
+| Before                                   | Now                                                 |
+| ---------------------------------------- | --------------------------------------------------- |
+| `newtui add button` wrote source files   | `add` installs the package and prints the import    |
+| `<Button>`, `<CardTitle>`                | `<newt-button>`, `<span slot="title">`              |
+| Tailwind classes inside your copy        | Tokens, and `::part()` for what a token cannot say  |
+| `components.json`, `cn`, `cva`           | Not needed                                          |
+| `diff`, `tokens`, third-party registries | Removed                                             |
+| `components/ui/**` auto-imported in Nuxt | The module registers the elements                   |
+| The `nuxt-ui-theme` item                 | `newt: { nuxtUi: true }` and `@newtui/nuxt/nuxt-ui` |
+
+## Steps [#steps]
+
+<Steps>
+
+<Step title="Set up the package">
+
+<PmTabs cmd="newtui@latest init" />
+
+A stylesheet that already holds its own `--newt-*` block is left alone. Delete
+that block and run `init` again to follow the package's tokens instead.
+
+</Step>
+
+<Step title="See what would change">
+
+<PmTabs cmd="newtui@latest migrate elements --dry-run" />
+
+</Step>
+
+<Step title="Apply it, then work through the notes">
+
+<PmTabs cmd="newtui@latest migrate elements" />
+
+</Step>
+
+<Step title="Delete the copies">
+
+When nothing imports from your `ui` directory any more, delete it, together with
+`components.json` and the packages only it used.
+
+</Step>
+
+</Steps>
+
+## What is rewritten [#rewritten]
+
+The command reads each file's imports, so a `Button` from another library is
+left alone.
+
+- **Button and Badge** are rewritten, including renamed props (`fullWidth` is
+  `full`, a badge's `variant` is `tone`). Props with no equivalent are reported.
+- **Other single-tag components**, such as `Slider` or `NumberInput`, are
+  rewritten when every prop they are given is an attribute of the element. One
+  that is not leaves every use of that component as written, with the reason.
+- **Components made of parts**, such as `Card`, `Modal` or `Tabs`, are never
+  rewritten. The element takes slots and child elements instead, so each one is
+  reported with a link to its page.
+
+## Things to check [#check]
+
+- Callbacks become DOM events. `onValueChange` is an event listener for the
+  element's event, listed on its page.
+- There is no controlled mode: set a property and listen for the event.
+- A class on a host element may have no box to style, since many elements use
+  `display: contents`. Wrap it, or use `::part()`.
+- Some React and Vue props have no counterpart. For example, the media gallery
+  and section have no spoiler cover, and the table has no built-in sorting or
+  selection.
+- Few texts inside the elements can be translated. See
+  [Translating labels](/docs/translating-labels).
