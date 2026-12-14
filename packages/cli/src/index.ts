@@ -106,6 +106,8 @@ function printHelp(): void {
     mcp                      run the MCP server over stdio
     mcp init                 write the MCP config for an editor (--client)
     migrate rtl              rewrite installed components to logical properties
+    migrate elements         rewrite uses of ported components to <newt-*>
+                             (experimental; @newtui/elements is not published)
     apply                    apply a newt/create preset to this project
     preset decode <code>     read a preset code; also encode and css
 
@@ -146,6 +148,7 @@ function printHelp(): void {
     $ newtui info --json
     $ newtui mcp init --client claude
     $ newtui migrate rtl --dry-run
+    $ newtui migrate elements --dry-run
     $ newtui init --template next --preset nt1.eyJ2IjoxLCJ0Ijoi…
     $ newtui apply --preset nt1.eyJ2IjoxLCJ0Ijoi…
 `)
