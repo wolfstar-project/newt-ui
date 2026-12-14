@@ -312,9 +312,10 @@ means in practice:
 for every `--newt-*` CSS variable. Both docs apps mirror it into their own
 global stylesheet and map every token to a Tailwind utility (`bg-newt-brand`,
 `text-newt-text-muted`, `rounded-md`, `shadow-elevation-high`, …) — `apps/www`
-through the `newtPreset` in `tailwind.config.ts` (Tailwind v3), `apps/vue`
-through an `@theme` block in `app/assets/css/main.css` (Tailwind v4). Never
-hardcode a hex value that already exists as a token. See the
+through the `newtPreset` in `tailwind.config.ts` (Tailwind v4), `apps/vue`
+through an `@theme` block in `app/assets/css/main.css` (Tailwind v4). The CLI
+still emits the v3 preset form for v3 consumer projects. Never hardcode a hex
+value that already exists as a token. See the
 `newt-ui-registry` skill for how one registry serves both majors.
 
 ## The Nuxt UI theme

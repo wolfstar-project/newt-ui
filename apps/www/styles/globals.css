@@ -1,5 +1,5 @@
-@config "../tailwind.config.ts";
 @import "tailwindcss";
+@config "../tailwind.config.ts";
 
 /* newt/ui design tokens — source of truth: packages/cli/registry/html/tokens.css */
 @layer base {
