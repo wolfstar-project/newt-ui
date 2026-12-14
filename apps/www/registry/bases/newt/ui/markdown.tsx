@@ -403,7 +403,7 @@ const Markdown = React.forwardRef<HTMLDivElement, MarkdownProps>(
      * The warning opens from a link, not from a `ModalTrigger`, so focus
      * goes back to whatever held it when the link was activated.
      */
-    const opener = React.useRef<HTMLElement | null>(null)
+    const [opener, setOpener] = React.useState<HTMLElement | null>(null)
 
     const context: RenderContext = {
       props,
@@ -411,7 +411,7 @@ const Markdown = React.forwardRef<HTMLDivElement, MarkdownProps>(
       jumbo: isEmojiOnly(blocks),
       openWarning: (url) => {
         const active = document.activeElement
-        opener.current = active instanceof HTMLElement ? active : null
+        setOpener(active instanceof HTMLElement ? active : null)
         setPendingUrl(url)
       },
     }
@@ -436,7 +436,7 @@ const Markdown = React.forwardRef<HTMLDivElement, MarkdownProps>(
             aria-describedby={undefined}
             onCloseAutoFocus={(event) => {
               event.preventDefault()
-              if (opener.current?.isConnected) opener.current.focus()
+              if (opener?.isConnected) opener.focus()
             }}
           >
             <ModalHeader>

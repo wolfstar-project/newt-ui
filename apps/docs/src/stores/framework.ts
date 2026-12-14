@@ -21,6 +21,9 @@ export function isFramework(value: string | null): value is Framework {
 export const $framework = atom<Framework>("react")
 
 onMount($framework, () => {
+  // `useStore` mounts the store while prerendering too, where there is no storage.
+  if (import.meta.env.SSR) return
+
   const stored = localStorage.getItem(FRAMEWORK_STORAGE_KEY)
   if (isFramework(stored)) $framework.set(stored)
 
