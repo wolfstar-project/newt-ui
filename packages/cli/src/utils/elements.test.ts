@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest"
 
+import { findItem } from "./catalog.js"
+import { SINGLE } from "./elements-specs.js"
 import { rewriteElements } from "./elements.js"
 
 describe("rewriteElements", () => {
@@ -186,5 +188,58 @@ describe("rewriteElements", () => {
       `import { Button, buttonVariants } from "@/components/ui/button"\r\n<Button>Go</Button>\r\n`
     )
     expect(code).not.toMatch(/(?<!\r)\n/)
+  })
+})
+
+describe("rewriteElements beyond button and badge", () => {
+  it("rewrites a single-tag component whose props are all attributes", () => {
+    const { code, review } = rewriteElements(
+      [
+        `import { Slider } from "@/components/ui/slider"`,
+        `<Slider min={0} max={100} label="Volume" />`,
+      ].join("\n")
+    )
+    expect(review).toEqual([])
+    expect(code).toBe(
+      [
+        `import "@newtui/elements/slider"`,
+        `<newt-slider min={0} max={100} label="Volume" />`,
+      ].join("\n")
+    )
+  })
+
+  it("leaves every use as written when one of them cannot be taken", () => {
+    const source = [
+      `import { Slider } from "@/components/ui/slider"`,
+      `<Slider max={10} />`,
+      `<Slider onValueChange={save} />`,
+    ].join("\n")
+    const result = rewriteElements(source)
+    expect(result.code).toBe(source)
+    expect(result.changes).toEqual([])
+    expect(result.review).toEqual([
+      "<Slider> left as written: onValueChange is not an event of newt-slider",
+    ])
+  })
+
+  it("reports a component made of parts instead of rewriting it", () => {
+    const source = [
+      `import { Card, CardTitle } from "@/components/ui/card"`,
+      `<Card><CardTitle>Hi</CardTitle></Card>`,
+    ].join("\n")
+    const result = rewriteElements(source)
+    expect(result.code).toBe(source)
+    expect(result.review).toEqual([
+      "<Card> is not rewritten: see https://newtui.dev/docs/components/card",
+      "<CardTitle> is not rewritten: see https://newtui.dev/docs/components/card",
+    ])
+  })
+
+  it("maps every single-tag component to an element that exists", () => {
+    for (const slug of Object.keys(SINGLE)) {
+      expect(findItem(slug)?.elements.map((item) => item.tag)).toContain(
+        `newt-${slug}`
+      )
+    }
   })
 })

@@ -236,3 +236,33 @@ comparison was not exhaustive:
 2. Test the overlays and form controls with a screen reader on at least one
    platform.
 3. Verify server rendering with `@lit-labs/ssr` and its hydration support.
+
+## Phase 5, part 1: `newtui migrate elements`
+
+Only the migration path. Nothing is removed: `apps/www/registry`,
+`apps/vue/registry`, their builders and the React and Vue CLI paths stay.
+
+- **`newtui migrate elements [--dry-run]`** (`packages/cli/src/utils/elements.ts`)
+  reads each source file under the project (not `node_modules`, build output or
+  the installed `ui` folder), finds the components it imported from a
+  `…/ui/<name>` path, and rewrites the single-tag ones: the tag, the import
+  (to `@newtui/elements/<name>`) and the props the element spells differently.
+- **What is checked.** `elements-specs.ts` lists the 28 single-tag slugs and the
+  component names of the compound ones. A prop is checked against the
+  attributes and slots in `catalog.json`, which `scripts/gen-catalog.mjs` reads
+  from `custom-elements.json`; a prop or a literal value the element does not
+  take is left as written and reported. `Button` and `Badge` keep their own
+  specs for the renames the catalog cannot know.
+- **Compound components** (`Card`, `Dropdown`, `Modal`, …) are never rewritten:
+  each use is reported with the link to its page, because their parts map to
+  slots by hand.
+- **It reports rather than guesses.** Spread props, `as`/`asChild`, bound
+  values it cannot read, and `class`/`style` on an element whose styles now
+  live in a shadow root become review notes.
+- **Limits.** It is text based, not a parser: it follows braces and quotes to
+  find a tag's end but does not understand JSX or a Vue template. It was run on
+  test strings and a small scratch project, not on a real application, and
+  `@newtui/elements` is not published, so the output has not been installed
+  and compiled anywhere.
+- **Not done here:** `init` installing `@newtui/elements`, the migration guide,
+  and the removal of the registries (see the next PR in the stack).

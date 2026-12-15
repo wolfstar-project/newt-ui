@@ -1,0 +1,3457 @@
+{
+  "components": [
+    {
+      "name": "accordion",
+      "elements": [
+        {
+          "tag": "newt-accordion",
+          "attributes": [
+            {
+              "name": "exclusive",
+              "type": "boolean"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        },
+        {
+          "tag": "newt-accordion-item",
+          "attributes": [
+            {
+              "name": "heading",
+              "type": "string"
+            },
+            {
+              "name": "open",
+              "type": "boolean"
+            }
+          ],
+          "events": [
+            "toggle"
+          ],
+          "slots": [
+            "",
+            "heading"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "action-row",
+      "elements": [
+        {
+          "tag": "newt-action-row",
+          "attributes": [],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "elements": [
+        {
+          "tag": "newt-alert",
+          "attributes": [
+            {
+              "name": "heading",
+              "type": "string"
+            },
+            {
+              "name": "tone",
+              "type": "\"info\" | \"success\" | \"warning\" | \"danger\""
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "actions"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "app-invite",
+      "elements": [
+        {
+          "tag": "newt-app-invite",
+          "attributes": [
+            {
+              "name": "action",
+              "type": "string"
+            },
+            {
+              "name": "banner",
+              "type": "string"
+            },
+            {
+              "name": "href",
+              "type": "string"
+            },
+            {
+              "name": "icon",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "app-launcher",
+      "elements": [
+        {
+          "tag": "newt-app-item",
+          "attributes": [
+            {
+              "name": "description",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "promoted",
+              "type": "boolean"
+            },
+            {
+              "name": "round",
+              "type": "boolean"
+            },
+            {
+              "name": "tile",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "select"
+          ],
+          "slots": [
+            "icon",
+            "trailing"
+          ]
+        },
+        {
+          "tag": "newt-app-launcher",
+          "attributes": [
+            {
+              "name": "expandable",
+              "type": "boolean"
+            },
+            {
+              "name": "expanded",
+              "type": "boolean"
+            },
+            {
+              "name": "inline",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "modal",
+              "type": "boolean"
+            },
+            {
+              "name": "placeholder",
+              "type": "string"
+            },
+            {
+              "name": "sheet",
+              "type": "boolean"
+            }
+          ],
+          "events": [
+            "close",
+            "search",
+            "toggle"
+          ],
+          "slots": [
+            ""
+          ]
+        },
+        {
+          "tag": "newt-app-recent",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        },
+        {
+          "tag": "newt-app-section",
+          "attributes": [
+            {
+              "name": "heading",
+              "type": "string"
+            },
+            {
+              "name": "layout",
+              "type": "\"stack\" | \"grid\" | \"recents\""
+            },
+            {
+              "name": "more",
+              "type": "boolean"
+            }
+          ],
+          "events": [
+            "more"
+          ],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "attachment",
+      "elements": [
+        {
+          "tag": "newt-attachment",
+          "attributes": [
+            {
+              "name": "href",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "size",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "icon"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "audit-log",
+      "elements": [
+        {
+          "tag": "newt-audit-entry",
+          "attributes": [
+            {
+              "name": "datetime",
+              "type": "string"
+            },
+            {
+              "name": "expandable",
+              "type": "boolean"
+            },
+            {
+              "name": "kind",
+              "type": "\"create\" | \"update\" | \"delete\""
+            },
+            {
+              "name": "open",
+              "type": "boolean"
+            },
+            {
+              "name": "time",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "avatar"
+          ]
+        },
+        {
+          "tag": "newt-audit-log",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "elements": [
+        {
+          "tag": "newt-avatar",
+          "attributes": [
+            {
+              "name": "size",
+              "type": "\"xs\" | \"sm\" | \"md\" | \"lg\""
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "avatar-group",
+      "elements": [
+        {
+          "tag": "newt-avatar-group",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "overflow",
+              "type": "number"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "elements": [
+        {
+          "tag": "newt-badge",
+          "attributes": [
+            {
+              "name": "dot",
+              "type": "boolean"
+            },
+            {
+              "name": "tone",
+              "type": "\"brand\" | \"success\" | \"warning\" | \"danger\""
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bot-command-card",
+      "elements": [
+        {
+          "tag": "newt-command-card",
+          "attributes": [
+            {
+              "name": "bot",
+              "type": "string"
+            },
+            {
+              "name": "description",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        },
+        {
+          "tag": "newt-command-card-option",
+          "attributes": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "type",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "elements": [
+        {
+          "tag": "newt-breadcrumb",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        },
+        {
+          "tag": "newt-breadcrumb-item",
+          "attributes": [
+            {
+              "name": "current",
+              "type": "boolean"
+            },
+            {
+              "name": "href",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "elements": [
+        {
+          "tag": "newt-button",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "full",
+              "type": "boolean"
+            },
+            {
+              "name": "href",
+              "type": "string"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "loading",
+              "type": "boolean"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "rel",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "size",
+              "type": "\"xs\" | \"sm\" | \"md\" | \"message\" | \"lg\" | \"icon\""
+            },
+            {
+              "name": "target",
+              "type": "string"
+            },
+            {
+              "name": "type",
+              "type": "\"button\" | \"submit\" | \"reset\""
+            },
+            {
+              "name": "variant",
+              "type": "\"primary\" | \"secondary\" | \"success\" | \"danger\" | \"link\""
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "elements": [
+        {
+          "tag": "newt-calendar",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "locale",
+              "type": "string"
+            },
+            {
+              "name": "max",
+              "type": "string"
+            },
+            {
+              "name": "min",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            },
+            {
+              "name": "week-start",
+              "type": "number"
+            }
+          ],
+          "events": [
+            "change"
+          ],
+          "slots": []
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "elements": [
+        {
+          "tag": "newt-card",
+          "attributes": [],
+          "events": [],
+          "slots": [
+            "",
+            "description",
+            "title"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "channel-header",
+      "elements": [
+        {
+          "tag": "newt-channel-action",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "pressed",
+              "type": "boolean"
+            },
+            {
+              "name": "search",
+              "type": "boolean"
+            },
+            {
+              "name": "toggle",
+              "type": "boolean"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        },
+        {
+          "tag": "newt-channel-header",
+          "attributes": [
+            {
+              "name": "back",
+              "type": "boolean"
+            },
+            {
+              "name": "menu",
+              "type": "boolean"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "online",
+              "type": "string"
+            },
+            {
+              "name": "topic",
+              "type": "string"
+            },
+            {
+              "name": "unread",
+              "type": "number"
+            }
+          ],
+          "events": [
+            "back",
+            "title"
+          ],
+          "slots": [
+            "actions",
+            "icon"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "channel-info",
+      "elements": [
+        {
+          "tag": "newt-channel-info",
+          "attributes": [
+            {
+              "name": "heading",
+              "type": "string"
+            },
+            {
+              "name": "inline",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "modal",
+              "type": "boolean"
+            },
+            {
+              "name": "subheading",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "close"
+          ],
+          "slots": [
+            "",
+            "actions",
+            "icon"
+          ]
+        },
+        {
+          "tag": "newt-channel-info-action",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "channel-topic",
+      "elements": [
+        {
+          "tag": "newt-channel-topic",
+          "attributes": [
+            {
+              "name": "name",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "icon"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "channel-welcome",
+      "elements": [
+        {
+          "tag": "newt-channel-welcome",
+          "attributes": [
+            {
+              "name": "action",
+              "type": "string"
+            },
+            {
+              "name": "date",
+              "type": "string"
+            },
+            {
+              "name": "datetime",
+              "type": "string"
+            },
+            {
+              "name": "heading",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "action"
+          ],
+          "slots": [
+            "",
+            "icon"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "chat",
+      "elements": [
+        {
+          "tag": "newt-chat",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "footer"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "elements": [
+        {
+          "tag": "newt-checkbox",
+          "attributes": [
+            {
+              "name": "checked",
+              "type": "boolean"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "indeterminate",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "change"
+          ],
+          "slots": [
+            "",
+            "description"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "checkbox-group",
+      "elements": [
+        {
+          "tag": "newt-checkbox-group",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "values"
+          ],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "elements": [
+        {
+          "tag": "newt-code-block",
+          "attributes": [],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "color-picker",
+      "elements": [
+        {
+          "tag": "newt-color-picker",
+          "attributes": [
+            {
+              "name": "colors",
+              "type": "string"
+            },
+            {
+              "name": "custom",
+              "type": "boolean"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "change"
+          ],
+          "slots": []
+        }
+      ]
+    },
+    {
+      "name": "command-palette",
+      "elements": [
+        {
+          "tag": "newt-command-palette",
+          "attributes": [
+            {
+              "name": "empty-text",
+              "type": "string"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "open",
+              "type": "boolean"
+            },
+            {
+              "name": "placeholder",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "close",
+            "select"
+          ],
+          "slots": []
+        },
+        {
+          "tag": "newt-palette-group",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
+          "tag": "newt-palette-item",
+          "attributes": [
+            {
+              "name": "description",
+              "type": "string"
+            },
+            {
+              "name": "keywords",
+              "type": "string"
+            },
+            {
+              "name": "prefix-text",
+              "type": "string"
+            },
+            {
+              "name": "shortcut",
+              "type": "string"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": []
+        }
+      ]
+    },
+    {
+      "name": "command-suggestions",
+      "elements": [
+        {
+          "tag": "newt-command-filter",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "pressed",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "filter"
+          ],
+          "slots": [
+            ""
+          ]
+        },
+        {
+          "tag": "newt-command-suggestion",
+          "attributes": [
+            {
+              "name": "app",
+              "type": "string"
+            },
+            {
+              "name": "description",
+              "type": "string"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "icon"
+          ]
+        },
+        {
+          "tag": "newt-command-suggestions",
+          "attributes": [
+            {
+              "name": "heading",
+              "type": "string"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "select"
+          ],
+          "slots": [
+            "",
+            "rail"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "elements": [
+        {
+          "tag": "newt-context-menu",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "open",
+              "type": "boolean"
+            }
+          ],
+          "events": [
+            "toggle",
+            "select"
+          ],
+          "slots": [
+            "",
+            "trigger"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cooldown-bar",
+      "elements": [
+        {
+          "tag": "newt-cooldown",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "ready",
+              "type": "boolean"
+            },
+            {
+              "name": "remaining",
+              "type": "string"
+            },
+            {
+              "name": "value",
+              "type": "number"
+            }
+          ],
+          "events": [],
+          "slots": []
+        }
+      ]
+    },
+    {
+      "name": "custom-emoji",
+      "elements": [
+        {
+          "tag": "newt-emoji",
+          "attributes": [
+            {
+              "name": "jumbo",
+              "type": "boolean"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "src",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": []
+        }
+      ]
+    },
+    {
+      "name": "divider",
+      "elements": [
+        {
+          "tag": "newt-divider",
+          "attributes": [
+            {
+              "name": "no-line",
+              "type": "boolean"
+            },
+            {
+              "name": "size",
+              "type": "\"sm\" | \"lg\" | \"small\" | \"large\""
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "elements": [
+        {
+          "tag": "newt-drawer",
+          "attributes": [
+            {
+              "name": "heading",
+              "type": "string"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "open",
+              "type": "boolean"
+            },
+            {
+              "name": "side",
+              "type": "\"end\" | \"start\" | \"bottom\""
+            }
+          ],
+          "events": [
+            "close"
+          ],
+          "slots": [
+            "",
+            "footer",
+            "title"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dropdown",
+      "elements": [
+        {
+          "tag": "newt-dropdown",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "open",
+              "type": "boolean"
+            }
+          ],
+          "events": [
+            "toggle",
+            "select"
+          ],
+          "slots": [
+            "",
+            "trigger"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "embed",
+      "elements": [
+        {
+          "tag": "newt-embed",
+          "attributes": [
+            {
+              "name": "author",
+              "type": "string"
+            },
+            {
+              "name": "author-icon",
+              "type": "string"
+            },
+            {
+              "name": "color",
+              "type": "string"
+            },
+            {
+              "name": "eyebrow",
+              "type": "string"
+            },
+            {
+              "name": "footer",
+              "type": "string"
+            },
+            {
+              "name": "footer-icon",
+              "type": "string"
+            },
+            {
+              "name": "heading",
+              "type": "string"
+            },
+            {
+              "name": "href",
+              "type": "string"
+            },
+            {
+              "name": "timestamp",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "fields"
+          ]
+        },
+        {
+          "tag": "newt-embed-field",
+          "attributes": [
+            {
+              "name": "name",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "elements": [
+        {
+          "tag": "newt-empty-state",
+          "attributes": [
+            {
+              "name": "heading",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "icon"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "entity-select",
+      "elements": [
+        {
+          "tag": "newt-entity-select",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "max",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "placeholder",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "change"
+          ],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "expressions-picker",
+      "elements": [
+        {
+          "tag": "newt-expressions-picker",
+          "attributes": [
+            {
+              "name": "current",
+              "type": "string"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "select"
+          ],
+          "slots": [
+            "trigger"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "file-upload",
+      "elements": [
+        {
+          "tag": "newt-file-upload",
+          "attributes": [
+            {
+              "name": "accept",
+              "type": "string"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "hint",
+              "type": "string"
+            },
+            {
+              "name": "multiple",
+              "type": "boolean"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            }
+          ],
+          "events": [
+            "input",
+            "change"
+          ],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "inline-code",
+      "elements": [
+        {
+          "tag": "newt-inline-code",
+          "attributes": [],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "elements": [
+        {
+          "tag": "newt-input",
+          "attributes": [
+            {
+              "name": "autocomplete",
+              "type": "string"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "error",
+              "type": "string"
+            },
+            {
+              "name": "help",
+              "type": "string"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "maxlength",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "pattern",
+              "type": "string"
+            },
+            {
+              "name": "placeholder",
+              "type": "string"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "size",
+              "type": "\"sm\""
+            },
+            {
+              "name": "type",
+              "type": "\"text\" | \"email\" | \"password\" | \"search\" | \"tel\" | \"url\" | \"date\" | \"time\""
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "change"
+          ],
+          "slots": [
+            "leading",
+            "trailing"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "invite",
+      "elements": [
+        {
+          "tag": "newt-invite",
+          "attributes": [
+            {
+              "name": "action",
+              "type": "string"
+            },
+            {
+              "name": "eyebrow",
+              "type": "string"
+            },
+            {
+              "name": "href",
+              "type": "string"
+            },
+            {
+              "name": "icon",
+              "type": "string"
+            },
+            {
+              "name": "members",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "online",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "kbd-tag",
+      "elements": [
+        {
+          "tag": "newt-kbd",
+          "attributes": [],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "markdown",
+      "elements": [
+        {
+          "tag": "newt-markdown",
+          "attributes": [
+            {
+              "name": "clickable-mentions",
+              "type": "boolean"
+            },
+            {
+              "name": "content",
+              "type": "string"
+            },
+            {
+              "name": "heading-offset",
+              "type": "number"
+            },
+            {
+              "name": "locale",
+              "type": "string"
+            },
+            {
+              "name": "no-link-warning",
+              "type": "boolean"
+            }
+          ],
+          "events": [
+            "mention"
+          ],
+          "slots": []
+        }
+      ]
+    },
+    {
+      "name": "media-gallery",
+      "elements": [
+        {
+          "tag": "newt-gallery",
+          "attributes": [],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "member-list",
+      "elements": [
+        {
+          "tag": "newt-member",
+          "attributes": [
+            {
+              "name": "app",
+              "type": "boolean"
+            },
+            {
+              "name": "color",
+              "type": "string"
+            },
+            {
+              "name": "interactive",
+              "type": "boolean"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "note",
+              "type": "string"
+            },
+            {
+              "name": "offline",
+              "type": "boolean"
+            },
+            {
+              "name": "status",
+              "type": "\"online\" | \"idle\" | \"dnd\" | \"offline\" | \"streaming\""
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "avatar",
+            "tag"
+          ]
+        },
+        {
+          "tag": "newt-member-list",
+          "attributes": [
+            {
+              "name": "heading",
+              "type": "string"
+            },
+            {
+              "name": "offline",
+              "type": "boolean"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mention",
+      "elements": [
+        {
+          "tag": "newt-mention",
+          "attributes": [
+            {
+              "name": "avatar",
+              "type": "string"
+            },
+            {
+              "name": "color",
+              "type": "string"
+            },
+            {
+              "name": "href",
+              "type": "string"
+            },
+            {
+              "name": "interactive",
+              "type": "boolean"
+            },
+            {
+              "name": "type",
+              "type": "\"user\" | \"channel\" | \"role\" | \"app\""
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "menu-item",
+      "elements": [
+        {
+          "tag": "newt-menu-item",
+          "attributes": [
+            {
+              "name": "danger",
+              "type": "boolean"
+            },
+            {
+              "name": "description",
+              "type": "string"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "shortcut",
+              "type": "string"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "icon"
+          ]
+        },
+        {
+          "tag": "newt-menu-separator",
+          "attributes": [],
+          "events": [],
+          "slots": []
+        }
+      ]
+    },
+    {
+      "name": "message-composer",
+      "elements": [
+        {
+          "tag": "newt-composer",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "narrow",
+              "type": "boolean"
+            },
+            {
+              "name": "placeholder",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "send"
+          ],
+          "slots": [
+            "field",
+            "leading",
+            "trailing"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "message-group",
+      "elements": [
+        {
+          "tag": "newt-message-group",
+          "attributes": [
+            {
+              "name": "author",
+              "type": "string"
+            },
+            {
+              "name": "bot",
+              "type": "boolean"
+            },
+            {
+              "name": "color",
+              "type": "string"
+            },
+            {
+              "name": "datetime",
+              "type": "string"
+            },
+            {
+              "name": "ephemeral",
+              "type": "boolean"
+            },
+            {
+              "name": "time",
+              "type": "string"
+            },
+            {
+              "name": "verified",
+              "type": "boolean"
+            },
+            {
+              "name": "with-reply",
+              "type": "boolean"
+            }
+          ],
+          "events": [
+            "dismiss"
+          ],
+          "slots": [
+            "",
+            "avatar",
+            "reactions",
+            "reply"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "message-list",
+      "elements": [
+        {
+          "tag": "newt-message-list",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "modal",
+      "elements": [
+        {
+          "tag": "newt-modal",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "open",
+              "type": "boolean"
+            },
+            {
+              "name": "size",
+              "type": "\"sm\" | \"md\" | \"lg\""
+            }
+          ],
+          "events": [
+            "close"
+          ],
+          "slots": [
+            "",
+            "description",
+            "footer",
+            "title"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "notif-badge",
+      "elements": [
+        {
+          "tag": "newt-notif-badge",
+          "attributes": [
+            {
+              "name": "kind",
+              "type": "\"mention\" | \"unread\""
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "number-input",
+      "elements": [
+        {
+          "tag": "newt-number-input",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "max",
+              "type": "number"
+            },
+            {
+              "name": "min",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "step",
+              "type": "number"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "change"
+          ],
+          "slots": []
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "elements": [
+        {
+          "tag": "newt-load-more",
+          "attributes": [],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        },
+        {
+          "tag": "newt-pagination",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "page",
+              "type": "number"
+            },
+            {
+              "name": "total",
+              "type": "number"
+            }
+          ],
+          "events": [
+            "page"
+          ],
+          "slots": []
+        }
+      ]
+    },
+    {
+      "name": "permission",
+      "elements": [
+        {
+          "tag": "newt-permission",
+          "attributes": [
+            {
+              "name": "description",
+              "type": "string"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "\"deny\" | \"inherit\" | \"allow\""
+            }
+          ],
+          "events": [
+            "input",
+            "change"
+          ],
+          "slots": []
+        }
+      ]
+    },
+    {
+      "name": "pin-input",
+      "elements": [
+        {
+          "tag": "newt-pin-input",
+          "attributes": [
+            {
+              "name": "alphanumeric",
+              "type": "boolean"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "length",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "change",
+            "complete"
+          ],
+          "slots": []
+        }
+      ]
+    },
+    {
+      "name": "poll",
+      "elements": [
+        {
+          "tag": "newt-poll",
+          "attributes": [
+            {
+              "name": "footer",
+              "type": "string"
+            },
+            {
+              "name": "question",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        },
+        {
+          "tag": "newt-poll-answer",
+          "attributes": [
+            {
+              "name": "chosen",
+              "type": "boolean"
+            },
+            {
+              "name": "emoji",
+              "type": "string"
+            },
+            {
+              "name": "share",
+              "type": "number"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "vote"
+          ],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "elements": [
+        {
+          "tag": "newt-popover",
+          "attributes": [
+            {
+              "name": "align",
+              "type": "\"start\" | \"center\" | \"end\""
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "open",
+              "type": "boolean"
+            },
+            {
+              "name": "side",
+              "type": "\"bottom\" | \"top\""
+            }
+          ],
+          "events": [
+            "toggle"
+          ],
+          "slots": [
+            "",
+            "trigger"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "elements": [
+        {
+          "tag": "newt-progress",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "tone",
+              "type": "\"success\" | \"danger\""
+            },
+            {
+              "name": "value",
+              "type": "number"
+            }
+          ],
+          "events": [],
+          "slots": []
+        }
+      ]
+    },
+    {
+      "name": "radio",
+      "elements": [
+        {
+          "tag": "newt-radio",
+          "attributes": [
+            {
+              "name": "checked",
+              "type": "boolean"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "description"
+          ]
+        },
+        {
+          "tag": "newt-radio-group",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "change"
+          ],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "reaction",
+      "elements": [
+        {
+          "tag": "newt-reaction",
+          "attributes": [
+            {
+              "name": "count",
+              "type": "number"
+            },
+            {
+              "name": "emoji",
+              "type": "string"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "pressed",
+              "type": "boolean"
+            }
+          ],
+          "events": [
+            "toggle"
+          ],
+          "slots": [
+            ""
+          ]
+        },
+        {
+          "tag": "newt-reaction-group",
+          "attributes": [],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "reply-preview",
+      "elements": [
+        {
+          "tag": "newt-reply",
+          "attributes": [
+            {
+              "name": "action",
+              "type": "string"
+            },
+            {
+              "name": "author",
+              "type": "string"
+            },
+            {
+              "name": "avatar",
+              "type": "string"
+            },
+            {
+              "name": "command",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "role-tag",
+      "elements": [
+        {
+          "tag": "newt-role-tag",
+          "attributes": [],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "elements": [
+        {
+          "tag": "newt-scroll-area",
+          "attributes": [
+            {
+              "name": "auto-hide",
+              "type": "boolean"
+            },
+            {
+              "name": "focusable",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "overlay",
+              "type": "boolean"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "section",
+      "elements": [
+        {
+          "tag": "newt-section",
+          "attributes": [
+            {
+              "name": "heading",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "accessory"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "elements": [
+        {
+          "tag": "newt-select",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "error",
+              "type": "string"
+            },
+            {
+              "name": "help",
+              "type": "string"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "placeholder",
+              "type": "string"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "size",
+              "type": "\"sm\""
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "change"
+          ],
+          "slots": []
+        }
+      ]
+    },
+    {
+      "name": "select-menu",
+      "elements": [
+        {
+          "tag": "newt-option",
+          "attributes": [
+            {
+              "name": "color",
+              "type": "string"
+            },
+            {
+              "name": "count",
+              "type": "string"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
+          "tag": "newt-select-menu",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "placeholder",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "change"
+          ],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "server-banner",
+      "elements": [
+        {
+          "tag": "newt-server-banner",
+          "attributes": [
+            {
+              "name": "members",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "online",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "icon"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "side-nav",
+      "elements": [
+        {
+          "tag": "newt-side-nav",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        },
+        {
+          "tag": "newt-side-nav-group",
+          "attributes": [
+            {
+              "name": "heading",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        },
+        {
+          "tag": "newt-side-nav-item",
+          "attributes": [
+            {
+              "name": "badge",
+              "type": "string"
+            },
+            {
+              "name": "current",
+              "type": "boolean"
+            },
+            {
+              "name": "danger",
+              "type": "boolean"
+            },
+            {
+              "name": "href",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "elements": [
+        {
+          "tag": "newt-skeleton",
+          "attributes": [
+            {
+              "name": "variant",
+              "type": "\"text\" | \"avatar\" | \"title\""
+            }
+          ],
+          "events": [],
+          "slots": []
+        }
+      ]
+    },
+    {
+      "name": "slash-command",
+      "elements": [
+        {
+          "tag": "newt-command",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "path",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        },
+        {
+          "tag": "newt-command-option",
+          "attributes": [
+            {
+              "name": "focused",
+              "type": "boolean"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "placeholder",
+              "type": "string"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": []
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "elements": [
+        {
+          "tag": "newt-slider",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "marks",
+              "type": "string"
+            },
+            {
+              "name": "max",
+              "type": "number"
+            },
+            {
+              "name": "min",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "step",
+              "type": "number"
+            },
+            {
+              "name": "value",
+              "type": "number"
+            }
+          ],
+          "events": [
+            "input",
+            "change"
+          ],
+          "slots": []
+        }
+      ]
+    },
+    {
+      "name": "spoiler",
+      "elements": [
+        {
+          "tag": "newt-spoiler",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "revealed",
+              "type": "boolean"
+            }
+          ],
+          "events": [
+            "change"
+          ],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "stage-banner",
+      "elements": [
+        {
+          "tag": "newt-stage-banner",
+          "attributes": [
+            {
+              "name": "action",
+              "type": "string"
+            },
+            {
+              "name": "dismissible",
+              "type": "boolean"
+            }
+          ],
+          "events": [
+            "action",
+            "dismiss"
+          ],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "status-indicator",
+      "elements": [
+        {
+          "tag": "newt-status",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "status",
+              "type": "\"online\" | \"idle\" | \"dnd\" | \"offline\" | \"streaming\""
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "stepper",
+      "elements": [
+        {
+          "tag": "newt-step",
+          "attributes": [
+            {
+              "name": "heading",
+              "type": "string"
+            },
+            {
+              "name": "state",
+              "type": "\"upcoming\" | \"current\" | \"complete\""
+            },
+            {
+              "name": "vertical",
+              "type": "boolean"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        },
+        {
+          "tag": "newt-stepper",
+          "attributes": [
+            {
+              "name": "vertical",
+              "type": "boolean"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "elements": [
+        {
+          "tag": "newt-switch",
+          "attributes": [
+            {
+              "name": "checked",
+              "type": "boolean"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "change"
+          ],
+          "slots": []
+        }
+      ]
+    },
+    {
+      "name": "system-message",
+      "elements": [
+        {
+          "tag": "newt-system-message",
+          "attributes": [
+            {
+              "name": "actor",
+              "type": "string"
+            },
+            {
+              "name": "time",
+              "type": "string"
+            },
+            {
+              "name": "type",
+              "type": "\"join\" | \"leave\" | \"boost\" | \"pin\" | \"call\""
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "icon"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "elements": [
+        {
+          "tag": "newt-table",
+          "attributes": [],
+          "events": [],
+          "slots": []
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "elements": [
+        {
+          "tag": "newt-tab",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "pill",
+              "type": "boolean"
+            },
+            {
+              "name": "selected",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        },
+        {
+          "tag": "newt-tab-panel",
+          "attributes": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        },
+        {
+          "tag": "newt-tabs",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "pill",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "change"
+          ],
+          "slots": [
+            "panel",
+            "tab"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tag-input",
+      "elements": [
+        {
+          "tag": "newt-tag-input",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "placeholder",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "change"
+          ],
+          "slots": []
+        }
+      ]
+    },
+    {
+      "name": "text-display",
+      "elements": [
+        {
+          "tag": "newt-text-display",
+          "attributes": [
+            {
+              "name": "variant",
+              "type": "\"heading-1\" | \"heading-2\" | \"heading-3\" | \"subtext\""
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "elements": [
+        {
+          "tag": "newt-textarea",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "error",
+              "type": "string"
+            },
+            {
+              "name": "help",
+              "type": "string"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "maxlength",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "placeholder",
+              "type": "string"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "rows",
+              "type": "number"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "change"
+          ],
+          "slots": []
+        }
+      ]
+    },
+    {
+      "name": "thread-preview",
+      "elements": [
+        {
+          "tag": "newt-thread",
+          "attributes": [
+            {
+              "name": "count",
+              "type": "string"
+            },
+            {
+              "name": "href",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "timeline",
+      "elements": [
+        {
+          "tag": "newt-timeline",
+          "attributes": [],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        },
+        {
+          "tag": "newt-timeline-item",
+          "attributes": [
+            {
+              "name": "heading",
+              "type": "string"
+            },
+            {
+              "name": "meta",
+              "type": "string"
+            },
+            {
+              "name": "tone",
+              "type": "\"success\" | \"danger\" | \"brand\""
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "icon"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "timestamp",
+      "elements": [
+        {
+          "tag": "newt-timestamp",
+          "attributes": [
+            {
+              "name": "datetime",
+              "type": "string"
+            },
+            {
+              "name": "format",
+              "type": "\"relative\" | \"short\" | \"long\" | \"shortTime\" | \"longTime\" | \"shortDate\" | \"longDate\" | \"shortDateTime\" | \"longDateTime\""
+            },
+            {
+              "name": "locale",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "elements": [
+        {
+          "tag": "newt-toast",
+          "attributes": [
+            {
+              "name": "description",
+              "type": "string"
+            },
+            {
+              "name": "duration",
+              "type": "number"
+            },
+            {
+              "name": "heading",
+              "type": "string"
+            },
+            {
+              "name": "variant",
+              "type": "\"info\" | \"success\" | \"warning\" | \"danger\""
+            }
+          ],
+          "events": [
+            "dismiss"
+          ],
+          "slots": [
+            "",
+            "action"
+          ]
+        },
+        {
+          "tag": "newt-toast-viewport",
+          "attributes": [
+            {
+              "name": "inline",
+              "type": "boolean"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "token-field",
+      "elements": [
+        {
+          "tag": "newt-token-field",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "error",
+              "type": "string"
+            },
+            {
+              "name": "help",
+              "type": "string"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "placeholder",
+              "type": "string"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "revealed",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "input",
+            "change",
+            "copy-token"
+          ],
+          "slots": []
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "elements": [
+        {
+          "tag": "newt-tooltip",
+          "attributes": [
+            {
+              "name": "side",
+              "type": "\"top\" | \"bottom\" | \"start\" | \"end\""
+            },
+            {
+              "name": "text",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tree",
+      "elements": [
+        {
+          "tag": "newt-tree",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            "change"
+          ],
+          "slots": [
+            ""
+          ]
+        },
+        {
+          "tag": "newt-tree-item",
+          "attributes": [
+            {
+              "name": "badge",
+              "type": "string"
+            },
+            {
+              "name": "expanded",
+              "type": "boolean"
+            },
+            {
+              "name": "prefix-text",
+              "type": "string"
+            },
+            {
+              "name": "selected",
+              "type": "boolean"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "items"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "typeset",
+      "elements": [
+        {
+          "tag": "newt-typeset",
+          "attributes": [
+            {
+              "name": "measure",
+              "type": "boolean"
+            },
+            {
+              "name": "variant",
+              "type": "\"docs\" | \"chat\" | \"article\""
+            }
+          ],
+          "events": [],
+          "slots": []
+        }
+      ]
+    },
+    {
+      "name": "typing-indicator",
+      "elements": [
+        {
+          "tag": "newt-typing",
+          "attributes": [],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "user-panel",
+      "elements": [
+        {
+          "tag": "newt-user-panel",
+          "attributes": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "status",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "avatar"
+          ]
+        },
+        {
+          "tag": "newt-user-panel-button",
+          "attributes": [
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "pressed",
+              "type": "boolean"
+            },
+            {
+              "name": "toggle",
+              "type": "boolean"
+            }
+          ],
+          "events": [
+            "toggle"
+          ],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "user-profile",
+      "elements": [
+        {
+          "tag": "newt-user-profile",
+          "attributes": [
+            {
+              "name": "about-label",
+              "type": "string"
+            },
+            {
+              "name": "banner",
+              "type": "string"
+            },
+            {
+              "name": "handle",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "roles-label",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "actions",
+            "avatar",
+            "roles"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "v2-container",
+      "elements": [
+        {
+          "tag": "newt-v2-container",
+          "attributes": [
+            {
+              "name": "accent",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "voice-channel",
+      "elements": [
+        {
+          "tag": "newt-voice-channel",
+          "attributes": [
+            {
+              "name": "name",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "icon"
+          ]
+        },
+        {
+          "tag": "newt-voice-member",
+          "attributes": [
+            {
+              "name": "muted",
+              "type": "boolean"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            }
+          ],
+          "events": [],
+          "slots": [
+            "",
+            "avatar"
+          ]
+        }
+      ]
+    }
+  ]
+}

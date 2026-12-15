@@ -95,6 +95,15 @@
     "//#format": { "cache": false },
     "typecheck": { "dependsOn": ["^build"] },
     "test": { "dependsOn": ["^build"] },
+    // The CLI's tests check its catalog against the elements manifest.
+    "newtui#test": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/scripts/gen-catalog.mjs",
+        "$TURBO_ROOT$/packages/elements/custom-elements.json",
+      ],
+    },
     // The `gen` test compares the generated files of the three types packages,
     // which sit outside this package's default inputs.
     "@newtui/elements#test": {

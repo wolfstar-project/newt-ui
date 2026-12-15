@@ -108,9 +108,10 @@ export async function migrate(options: MigrateOptions): Promise<void> {
 }
 
 /**
- * Rewrites a project's own files, not the installed components: every use of a
- * registry component that `@newtui/elements` has ported becomes its element.
- * The installed component files are the thing being replaced, so they stay.
+ * Rewrites a project's own files, not the installed components: a use of a
+ * registry component becomes its element where that is mechanical, and is
+ * reported where it is not. The installed component files are the thing being
+ * replaced, so they stay.
  */
 async function migrateElements(
   cwd: string,
@@ -128,25 +129,28 @@ async function migrateElements(
   for (const file of await collect(cwd, uiDir)) {
     const source = await readFile(file, "utf8")
     const { code, changes, review } = rewriteElements(source)
-    if (changes.length === 0) continue
+    if (changes.length === 0 && review.length === 0) continue
 
-    touched += 1
     logger.info(highlighter.info(path.relative(cwd, file)))
     for (const change of new Set(changes)) logger.info(`  ${change}`)
     for (const note of new Set(review)) {
       toReview += 1
       logger.warn(`  review: ${note}`)
     }
+    if (changes.length === 0) continue
+    touched += 1
     if (!dryRun) await writeFile(file, code, "utf8")
   }
 
-  outro(
+  const rewritten =
     touched === 0
-      ? "Nothing to change: no file uses a component that has an element yet."
-      : `${touched} file${touched === 1 ? "" : "s"} ${dryRun ? "would change. Run without --dry-run to apply" : "rewritten"}. ${
-          toReview === 0
-            ? "Nothing needs review."
-            : `${toReview} ${toReview === 1 ? "note needs" : "notes need"} a look.`
-        }`
+      ? "No file was changed."
+      : `${touched} file${touched === 1 ? "" : "s"} ${dryRun ? "would change. Run without --dry-run to apply" : "rewritten"}.`
+  outro(
+    toReview === 0
+      ? touched === 0
+        ? "Nothing to change: no file uses a newt/ui component."
+        : `${rewritten} Nothing needs review.`
+      : `${rewritten} ${toReview} ${toReview === 1 ? "note needs" : "notes need"} a look.`
   )
 }
