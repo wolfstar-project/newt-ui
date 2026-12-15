@@ -242,4 +242,19 @@ describe("rewriteElements beyond button and badge", () => {
       )
     }
   })
+
+  it("leaves a Vue component alone when it is also written in kebab case", () => {
+    const input = [
+      `<script setup lang="ts">`,
+      `import ActionRow from "@/components/ui/action-row/ActionRow.vue"`,
+      `</script>`,
+      `<template>`,
+      `  <ActionRow />`,
+      `  <action-row />`,
+      `</template>`,
+    ].join("\n")
+    const { code, review } = rewriteElements(input)
+    expect(code).toBe(input)
+    expect(review.join("\n")).toContain("<action-row>")
+  })
 })

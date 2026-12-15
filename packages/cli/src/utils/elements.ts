@@ -317,6 +317,15 @@ function rewritable(
       const body = close === -1 ? "" : source.slice(end + 1, close)
       reasons.push(...blockers(source.slice(from, end), spec, body))
     }
+    // Vue also accepts `<action-row>` for an imported `ActionRow`. The tag
+    // rewrite only knows the name as written, so a kebab-case use would be
+    // left behind with its import gone.
+    const dashed = kebab(local)
+    if (dashed.includes("-") && source.includes(`<${dashed}`)) {
+      reasons.push(
+        `it is also written as <${dashed}>, which only a person can move`
+      )
+    }
     for (const reason of new Set(reasons)) {
       review.push(`<${spec.component}> left as written: ${reason}`)
     }

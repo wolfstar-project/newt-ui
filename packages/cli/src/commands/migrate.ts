@@ -70,7 +70,12 @@ export async function migrate(options: MigrateOptions): Promise<void> {
 
   const uiDir = config.resolvedPaths.ui
   if (options.migration === "elements") {
-    await migrateElements(cwd, uiDir, options.dryRun)
+    await migrateElements(
+      cwd,
+      uiDir,
+      config.aliases.ui ?? `${config.aliases.components}/ui`,
+      options.dryRun
+    )
     return
   }
   if (!existsSync(uiDir)) {
@@ -116,6 +121,7 @@ export async function migrate(options: MigrateOptions): Promise<void> {
 async function migrateElements(
   cwd: string,
   uiDir: string,
+  uiAlias: string,
   dryRun: boolean
 ): Promise<void> {
   intro(
@@ -126,6 +132,14 @@ async function migrateElements(
 
   let touched = 0
   let toReview = 0
+  // Imports are recognised by a `/ui/<name>` path. An alias that does not end
+  // in `ui` would make every file look clean, so say so instead.
+  if (!/(?:^|\/)ui$/.test(uiAlias)) {
+    toReview += 1
+    logger.warn(
+      `review: aliases.ui is "${uiAlias}", but only imports ending in /ui/<name> are recognised. Components imported through it are skipped.`
+    )
+  }
   for (const file of await collect(cwd, uiDir)) {
     const source = await readFile(file, "utf8")
     const { code, changes, review } = rewriteElements(source)

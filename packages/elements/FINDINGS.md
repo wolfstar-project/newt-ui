@@ -247,7 +247,7 @@ Only the migration path. Nothing is removed: `apps/www/registry`,
   the installed `ui` folder), finds the components it imported from a
   `…/ui/<name>` path, and rewrites the single-tag ones: the tag, the import
   (to `@newtui/elements/<name>`) and the props the element spells differently.
-- **What is checked.** `elements-specs.ts` lists the 28 single-tag slugs and the
+- **What is checked.** `elements-specs.ts` lists the 28 single-tag slugs (`Button` and `Badge` have their own specs, 30 in all) and the
   component names of the compound ones. A prop is checked against the
   attributes and slots in `catalog.json`, which `scripts/gen-catalog.mjs` reads
   from `custom-elements.json`; a prop or a literal value the element does not
