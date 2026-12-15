@@ -3,68 +3,19 @@ title: "Media Gallery"
 description: "One to ten images in a mosaic, laid out by how many there are."
 ---
 
-One to ten images in a mosaic, laid out by how many there are. Compose it from the exported registry parts so local content and behaviour stay in the application while the visual contract stays token-driven.
-
 <ComponentPreview name="media-gallery" />
 
 ## Installation
 
 <Installation name="media-gallery" />
 
-## Usage
-
-<Usage name="media-gallery" />
-
 ## API reference
 
-<PropsTable
-  of="MediaGallery"
-  rows={[
-    {
-      name: "children / default slot",
-      type: "React.ReactNode / Vue slot",
-      description: "Content rendered inside the component.",
-    },
-    {
-      name: "className / class",
-      type: "string",
-      description: "Additional classes merged with the component defaults.",
-    },
-  ]}
-/>
-
-<PropsTable
-  of="MediaGalleryItem"
-  rows={[
-    {
-      name: "as",
-      type: "React.ElementType (React) / string | Component (Vue)",
-      default: '"img"',
-      description:
-        "The image element or component to render, such as `NuxtImg`. It gets `src`, `alt`, the classes and the spoiler attributes and handlers, so the spoiler still works.",
-    },
-    {
-      name: "spoiler",
-      type: "boolean",
-      default: "false",
-      description:
-        "Blurs the image until it is clicked or activated with `Enter` or `Space`.",
-    },
-    {
-      name: "spoilerLabel",
-      type: "string",
-      default: '"Spoiler, click to reveal"',
-      description:
-        "Accessible name of a hidden spoiler, read in place of the image.",
-    },
-  ]}
-/>
+<ElementApi name="media-gallery" />
 
 ## Accessibility
 
-Preserve the native semantics of the rendered elements and pass through ARIA attributes when the surrounding context needs a label or description. Any interactive child needs a visible focus indicator, and meaning must not rely on colour alone.
-
-A spoilered item takes its name from `spoilerLabel`. [Translating labels](/docs/translating-labels) lists every English default.
+The element adds no behaviour of its own. Keep interactive content focusable and named, and do not let colour alone carry meaning.
 
 ## Tokens
 

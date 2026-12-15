@@ -3,10 +3,9 @@ title: "RTL"
 description: "Every component is written with logical properties, so a right-to-left interface is one attribute rather than a second stylesheet."
 ---
 
-newt/ui has no left-to-right assumptions to undo. Every component in all three
-flavours uses CSS logical properties — `margin-inline-start` rather than
-`margin-left`, `inset-inline-start` rather than `left`, `ms-2` rather than
-`ml-2` — so a right-to-left tree restyles itself.
+newt/ui has no left-to-right assumptions to undo. Every component uses
+CSS logical properties — `margin-inline-start` rather than `margin-left`,
+`inset-inline-start` rather than `left` — so a right-to-left tree restyles itself.
 
 ## Get started [#start]
 
@@ -16,62 +15,24 @@ Set the direction on the document:
 <html lang="ar" dir="rtl"></html>
 ```
 
-That mirrors the layout of a page that is entirely right-to-left. The arrow
-keys of the Radix and Reka primitives do not read it, so a fully right-to-left
-app also wraps its root in `DirectionProvider`. Then the keyboard handling
-follows the direction too. The same component sets the direction of a subtree,
-such as a preview, a quoted message or a settings panel in another language.
-Add the `direction` component:
+`dir` also works on any element, for a preview, a quoted message or a settings
+panel in another language. The elements inherit it through their shadow roots,
+and their arrow keys follow it, so nothing else has to be installed or wrapped.
 
-<PmTabs cmd="newtui@latest add direction" />
-
-<div data-framework="react">
-
-```tsx
-import { DirectionProvider } from "@/components/ui/direction"
-
-;<DirectionProvider dir="rtl">
-  <MessageGroup author="ليلى">كل شيء يعمل من اليمين إلى اليسار.</MessageGroup>
-</DirectionProvider>
-```
-
+```html
+<div dir="rtl" lang="ar">
+  <newt-message-group author="ليلى"
+    >كل شيء يعمل من اليمين إلى اليسار.</newt-message-group
+  >
 </div>
-
-<div data-framework="vue">
-
-```vue
-<script setup lang="ts">
-import { DirectionProvider } from "@/components/ui/direction"
-</script>
-
-<template>
-  <DirectionProvider dir="rtl">
-    <MessageGroup author="ليلى">كل شيء يعمل من اليمين إلى اليسار.</MessageGroup>
-  </DirectionProvider>
-</template>
 ```
-
-</div>
-
-The provider sets `dir` on its wrapper and exposes the direction through
-context, for the few components that have to make a decision the CSS cannot —
-which side a panel flips to, which arrow key advances a list. It also sets the
-direction provider of the primitives the components are built on: Radix
-`Direction.Provider` in React, Reka `ConfigProvider` in Vue. The primitives
-read their direction from that provider, not from `dir`, so inside an `rtl`
-provider <kbd>ArrowLeft</kbd> moves to the next tab. A `dir` attribute alone
-mirrors the layout, but the arrow keys keep their left-to-right meaning.
-
-<ComponentPreview name="direction" />
-
-<ComponentPreview name="direction" variant="tabs" />
 
 ## How it works [#how]
 
 Two mechanisms, and only two.
 
 **Logical properties.** The physical ones do not appear anywhere in the
-registry. The mapping, if you are converting code of your own:
+library. The mapping, if you are converting code of your own:
 
 | Physical                       | Logical                         |
 | ------------------------------ | ------------------------------- | --------- | ----- | --- | ------ | ---------- | --- | --- | --- | --- | ------ |
@@ -115,7 +76,7 @@ branching:
 transform: translateX(calc(var(--newt-dir) * 16px));
 ```
 
-The switch thumb in `form-fields` is the worked example.
+The switch thumb of `<newt-switch>` is the worked example.
 
 ## Fonts [#fonts]
 
@@ -136,7 +97,7 @@ component.
 
 ## Icons [#icons]
 
-Most glyphs in the registry are symmetric and need nothing. The ones that point
+Most glyphs in the elements are symmetric and need nothing. The ones that point
 — a reply arrow, a chevron, a send glyph — should mirror:
 
 ```css
@@ -149,36 +110,9 @@ In Tailwind that is `rtl:-scale-x-100`. A clock, a checkmark or a logo must
 **not** mirror: they are not directional, and a reversed checkmark reads as
 broken.
 
-## Migrating [#migrating]
-
-Components installed before the registry moved to logical properties still carry
-the physical ones. The CLI rewrites them in place:
-
-```bash
-npx newtui@latest migrate rtl --dry-run
-npx newtui@latest migrate rtl
-```
-
-It walks the `ui` directory, applies the mapping above, prints every
-substitution per file, and writes only without `--dry-run`. It is idempotent:
-running it on already-converted files reports nothing.
-
-One case it flags rather than fixes silently: `space-x-*` is not
-direction-safe on Tailwind v3, so it becomes `gap-*` — which applies to the
-container rather than between children, and is worth looking at.
-
-Afterwards, take a pass through your own markup for the two things the CLI
-cannot see: physical properties in your stylesheets, and directional icons.
-
-<Callout type="warning">
-  `migrate rtl` edits files you own. Commit first, then run it, then read the
-  diff.
-</Callout>
-
 ## Checking it [#checking]
 
 Every preview on this site has an LTR/RTL toggle in its corner — flipping it
 renders the same component in the other direction, which is the fastest check
 there is. In your own project, set `dir="rtl"` on `<html>` and walk the pages:
-what breaks is almost always a physical property in code that is not from the
-registry.
+what breaks is almost always a physical property in your own code.

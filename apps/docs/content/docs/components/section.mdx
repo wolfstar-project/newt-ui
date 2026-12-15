@@ -3,70 +3,19 @@ title: "Section"
 description: "A block of text with one accessory beside it — a thumbnail, or a button."
 ---
 
-A block of text with one accessory beside it — a thumbnail, or a button. Compose it from the exported registry parts so local content and behaviour stay in the application while the visual contract stays token-driven.
-
 <ComponentPreview name="section" />
 
 ## Installation
 
 <Installation name="section" />
 
-## Usage
-
-<Usage name="section" />
-
 ## API reference
 
-<PropsTable
-  of="Section"
-  rows={[
-    {
-      name: "children / default slot",
-      type: "React.ReactNode / Vue slot",
-      description: "Content rendered inside the component.",
-    },
-    {
-      name: "className / class",
-      type: "string",
-      description: "Additional classes merged with the component defaults.",
-    },
-  ]}
-/>
-
-<PropsTable
-  of="SectionThumbnail"
-  rows={[
-    {
-      name: "as",
-      type: "React.ElementType (React) / string | Component (Vue)",
-      default: '"img"',
-      description:
-        "The image element or component to render, such as `NuxtImg`. It gets `src`, `alt`, the classes and the spoiler attributes and handlers, so the spoiler still works.",
-    },
-    {
-      name: "spoiler",
-      type: "boolean",
-      default: "false",
-      description:
-        "Blurs the thumbnail until it is clicked or activated with `Enter` or `Space`.",
-    },
-    {
-      name: "spoilerLabel",
-      type: "string",
-      default: '"Spoiler, click to reveal"',
-      description:
-        "Accessible name of a hidden spoiler, read in place of the image.",
-    },
-  ]}
-/>
-
-The thumbnail is 85px square. Use `TextDisplay` in `SectionContent` for the text beside it. `SectionHeading` has the size of `TextDisplay size="heading-2"`.
+<ElementApi name="section" />
 
 ## Accessibility
 
-Preserve the native semantics of the rendered elements and pass through ARIA attributes when the surrounding context needs a label or description. Any interactive child needs a visible focus indicator, and meaning must not rely on colour alone.
-
-A spoilered thumbnail takes its name from `spoilerLabel`. [Translating labels](/docs/translating-labels) lists every English default.
+The element adds no behaviour of its own. Keep interactive content focusable and named, and do not let colour alone carry meaning.
 
 ## Tokens
 

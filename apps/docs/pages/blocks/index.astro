@@ -1,13 +1,12 @@
 ---
 import BlockViewer from "../../src/components/site/BlockViewer.astro"
 import { COMPONENTS } from "../../src/lib/registry"
-import { SITE } from "../../src/lib/site"
 import SiteLayout from "../_site/SiteLayout.astro"
 
 /*
- * Blocks are registry items like any other — `newtui add chat-window` writes
- * them — so this gallery reads the same meta the component pages do rather
- * than keeping a list of its own. The filter is the `categories` each block's
+ * Blocks are plain HTML arrangements of the elements (`demos/<name>.html`).
+ * This gallery reads the same meta the component pages do rather than
+ * keeping a list of its own. The filter is the `categories` each block's
  * meta file declares, in the order they first appear.
  */
 const blocks = COMPONENTS.filter((item) => item.type === "registry:block")
@@ -20,7 +19,7 @@ function label(category: string): string {
 
 <SiteLayout
   title="Blocks"
-  description="Whole sections, composed from the registry and installed the same way a component is."
+  description="Whole sections, composed from the elements and copied as plain HTML."
   route={Astro.url.pathname}
 >
   <div class="blocks">
@@ -28,13 +27,13 @@ function label(category: string): string {
       <h1>Building blocks for a chat app</h1>
       <p>
         Whole sections, already assembled. A block is an arrangement of
-        components, not new markup: the parts are the ones documented under
+        elements, not new components: the parts are the ones documented under
         Components, and restyling one is still a matter of overriding a token.
-        Install a block and you get every component it is built from.
+        Copy a block's HTML into your page and change what you need.
       </p>
       <div class="blocks-actions">
         <a class="button-primary" href="#blocks">Browse blocks</a>
-        <a class="button-secondary" href="/docs/registry">Publish your own</a>
+        <a class="button-secondary" href="/docs/installation">Install the elements</a>
       </div>
     </header>
 
@@ -60,7 +59,7 @@ function label(category: string): string {
           </button>
         ))
       }
-      <code class="blocks-filter-hint">{SITE.cli} add &lt;block&gt;</code>
+      <code class="blocks-filter-hint">npm install @newtui/elements</code>
     </nav>
 
     <div class="blocks-list" id="blocks">

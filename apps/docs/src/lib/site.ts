@@ -6,7 +6,7 @@
  */
 export const SITE = {
   name: "newt/ui",
-  tagline: "Discord-inspired components for React and Vue",
+  tagline: "Discord-inspired custom elements for any framework",
   /*
    * Tracks the registry release, not the npm version of the CLIs — the
    * registry is what a reader actually copies from, and it is cut separately

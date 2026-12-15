@@ -11,6 +11,18 @@ export const sheet = (text: string): CSSResult => unsafeCSS(text)
  */
 export class NewtElement extends LitElement {}
 
+/**
+ * The attributes of an element that is not a `LitElement`, for the generated
+ * manifest and the types packages built from it. A Lit element needs none:
+ * its `static properties` already say what each attribute holds.
+ */
+export interface ElementMeta {
+  /** Attributes that hold a string. */
+  readonly attributes?: readonly string[]
+  /** Boolean attributes: present or absent. */
+  readonly flags?: readonly string[]
+}
+
 /** Defines the element unless something already did; safe to import twice. */
 export function define(name: string, ctor: CustomElementConstructor) {
   if (!customElements.get(name)) customElements.define(name, ctor)

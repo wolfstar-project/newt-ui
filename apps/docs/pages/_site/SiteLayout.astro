@@ -5,7 +5,6 @@ import data from "blume:data"
 import Footer from "../../src/components/layout/Footer.astro"
 import Header from "../../src/components/layout/Header.astro"
 import Blank from "../../src/components/layout/NoBreadcrumbs.astro"
-import FrameworkPrePaint from "../../src/components/site/FrameworkPrePaint.astro"
 import { SITE } from "../../src/lib/site"
 
 /*
@@ -79,10 +78,6 @@ const ogImage =
   pageMode="custom"
   layout={{ Header: bare ? Blank : Header }}
 >
-  {
-    /* The header runs this on every other page; a bare one has no header. */
-    bare && <FrameworkPrePaint />
-  }
   <div class="not-prose site-page">
     <slot />
   </div>

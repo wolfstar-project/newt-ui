@@ -1,4 +1,4 @@
-import { html } from "lit"
+import { html, nothing } from "lit"
 
 import { oneOf } from "./base"
 import { bem, defineStatic, rewrite } from "./static"
@@ -46,7 +46,7 @@ export const NewtTimelineItem = defineStatic({
       <div class="newt-timeline__content">
         <div part="title" class="newt-timeline__title">${el.heading}</div>
         <div part="meta" class="newt-timeline__meta">
-          ${el.meta}<slot></slot>
+          ${el.meta ? html`<div>${el.meta}</div>` : nothing}<slot></slot>
         </div>
       </div>
     </div>`,

@@ -3,57 +3,19 @@ title: "Badge"
 description: "A small pill used to label status, counts or categories."
 ---
 
-A small pill for a count, a state or a label. The `dot` variant puts a filled circle before the text, which is how a status reads at a glance without relying on the pill's colour alone.
-
 <ComponentPreview name="badge" />
 
 ## Installation
 
 <Installation name="badge" />
 
-## Usage
-
-<Usage name="badge" />
-
-## Examples
-
-### Variants
-
-The five variants without the dot. Pick one for what the badge reports, and let the word say it too, so the state survives without its colour.
-
-<ComponentPreview name="badge" variant="variants" />
-
-### Counts
-
-A badge at the end of a row carries an unread count. The number alone says nothing to a screen reader, so each one holds a visually hidden word for what it counts.
-
-<ComponentPreview name="badge" variant="counts" />
-
 ## API reference
 
-<PropsTable
-  of="Badge"
-  rows={[
-    {
-      name: "variant",
-      type: '"default" | "brand" | "success" | "warning" | "danger"',
-      description: "What the badge is reporting.",
-      default: '"default"',
-    },
-    {
-      name: "dot",
-      type: "boolean",
-      description: "Renders a leading dot in the current text colour.",
-      default: "false",
-    },
-  ]}
-/>
-
-Every part also accepts the native attributes of the element it renders, and a `className` that is merged rather than replaced.
+<ElementApi name="badge" />
 
 ## Accessibility
 
-A badge is text, not a control. If it reports something that changes — an unread count, a build status — put it in a container with `aria-live="polite"` so the change is announced. Never let the colour be the only difference between two states: the words in the badge should differ too.
+The element adds no behaviour of its own. Keep interactive content focusable and named, and do not let colour alone carry meaning.
 
 ## Tokens
 

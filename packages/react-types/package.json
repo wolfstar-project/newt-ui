@@ -1,0 +1,28 @@
+{
+  "name": "@newtui/react-types",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Types for the newt/ui Custom Elements in React JSX. Types only, no runtime code. Not published.",
+  "license": "Apache-2.0",
+  "author": "@wolfstar",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wolfstar-project/newt-ui.git",
+    "directory": "packages/react-types"
+  },
+  "files": [
+    "index.d.ts",
+    "README.md"
+  ],
+  "types": "./index.d.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "typescript": "^5.7.2"
+  },
+  "peerDependencies": {
+    "@types/react": "^19.0.0"
+  }
+}

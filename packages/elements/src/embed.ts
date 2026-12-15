@@ -10,7 +10,10 @@ import css from "../../cli/registry/html/components/embed.css?raw"
  */
 export const NewtEmbed = defineStatic({
   tag: "newt-embed",
-  css: [css],
+  css: [
+    css,
+    ".newt-embed__title a{color:var(--newt-text-link);text-decoration:none}.newt-embed__title a:hover{text-decoration:underline}",
+  ],
   display: "block",
   properties: {
     color: {},

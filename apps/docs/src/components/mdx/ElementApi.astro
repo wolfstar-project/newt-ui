@@ -1,0 +1,106 @@
+---
+import CodeBlock from "blume/components/content/CodeBlock.astro"
+
+import { elementNotes, elementsOf, pageEntries } from "../../lib/elements"
+import { demoSource } from "../../lib/registry"
+
+/*
+ * The public surface of a page's elements, read from the generated manifest:
+ * attributes, events, slots and CSS parts, under each element's doc comment.
+ */
+interface Props {
+  readonly name: string
+}
+
+const { name } = Astro.props
+
+type Block = { readonly code: string } | { readonly text: readonly string[] }
+
+/* A doc comment is prose, with the odd fenced example. */
+function noteBlocks(notes: string): Block[] {
+  return notes.split(/```(?:html|js|ts)?\n/).flatMap((chunk, index): Block[] => {
+    if (index % 2 === 1) return [{ code: chunk.trimEnd() }]
+    return chunk
+      .split(/\n{2,}/)
+      .filter((text) => text.trim() !== "")
+      .map((text) => ({ text: text.split(/`([^`]+)`/) }))
+  })
+}
+
+const elements = pageEntries(name, demoSource(name)).flatMap((entry) =>
+  elementsOf(entry).map((element) =>
+    Object.assign({}, element, {
+      blocks: noteBlocks(elementNotes(entry, element.className) ?? ""),
+    })
+  )
+)
+---
+
+{
+  elements.map((element) => (
+    <section class="element-api">
+      <h3 id={element.tag}>
+        <code>&lt;{element.tag}&gt;</code>
+      </h3>
+      {element.blocks.map((block) =>
+        "code" in block ? (
+          <CodeBlock code={block.code} lang="html" />
+        ) : (
+          <p>
+            {block.text.map((part, index) =>
+              index % 2 === 1 ? <code>{part}</code> : part
+            )}
+          </p>
+        )
+      )}
+      {element.attributes.length > 0 && (
+        <table>
+          <thead>
+            <tr>
+              <th>Attribute</th>
+              <th>Type</th>
+            </tr>
+          </thead>
+          <tbody>
+            {element.attributes.map((attribute) => (
+              <tr>
+                <td>
+                  <code>{attribute.name}</code>
+                </td>
+                <td>
+                  <code>{attribute.type}</code>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      <ul>
+        {element.events.length > 0 && (
+          <li>
+            Events:{" "}
+            {element.events.map((event) => (
+              <code>{event}</code>
+            ))}
+          </li>
+        )}
+        {element.slots.length > 0 && (
+          <li>
+            Slots:{" "}
+            {element.slots.map((slot) => (
+              <code>{slot === "" ? "(default)" : slot}</code>
+            ))}
+          </li>
+        )}
+        {element.parts.length > 0 && (
+          <li>
+            CSS parts:{" "}
+            {element.parts.map((part) => (
+              <code>::part({part})</code>
+            ))}
+          </li>
+        )}
+      </ul>
+    </section>
+  ))
+}

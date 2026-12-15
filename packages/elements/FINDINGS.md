@@ -165,6 +165,71 @@ Simplified in this port, and worth a look before those registries are removed:
 - `calendar`, `command-palette`, `pagination`: nav glyphs are text characters
   and the palette's footer hints are fixed English.
 
+## Phase 4: manifest and types packages
+
+- **The analyzer is not used.** It cannot see the `defineStatic` classes (above),
+  so `custom-elements.json` is built by loading every entry point in jsdom and
+  asking each element what it declares: Lit's `static properties`, `static
+  events`, and the slots and parts of the shadow tree it renders. The three
+  data-only elements (`newt-option`, `newt-palette-group`,
+  `newt-palette-item`) are not Lit elements, so they carry a `static meta`.
+  The output follows the manifest schema 2.1.0, but holds only what the types
+  need: attributes, events, slots and CSS parts. No descriptions, no
+  properties, no methods.
+- **One source, checked by the test run.** `src/gen/gen.test.ts` snapshots the
+  manifest and the three `index.d.ts` files with `toMatchFileSnapshot`. `pnpm
+  test` fails when one is stale; `pnpm --filter @newtui/elements gen` rewrites
+  them. The test reads the entry list from the package's `exports` and fails
+  when a defined element is exported by none of them.
+- **`@newtui/react-types`, `@newtui/vue-types`, `@newtui/svelte-types`** each
+  have a `check.ts(x)` that `tsc --noEmit` compiles with `@ts-expect-error` on
+  a wrong value. That runs against the real `@types/react`, `vue` and `svelte`,
+  but not in a real project.
+- **Events are typed for Vue and Svelte, not React.** React 19 attaches an `on*`
+  prop of a custom element as a listener under the exact name after `on`, which
+  the type cannot express safely for names such as `change`, so React code adds
+  listeners through a `ref`. This was read from the React 19 release notes, not
+  tried. Every event is typed as `Event`; its `detail` is not.
+- **`static events` is written by hand.** Nothing checks it against what an
+  element dispatches.
+- **JavaScript-only properties are not typed** (for example `items` or
+  `categories`): only attributes and events are.
+- **Kebab attribute names** (`no-line` on `newt-divider`) are emitted as written.
+  Vue may expect `noLine` for a prop key; not checked in an SFC.
+- **Turbo.** The `gen` test reads the three `index.d.ts` files outside the
+  package, so `turbo.jsonc` lists them as inputs of `@newtui/elements#test`.
+
+## Phase 4: documentation site
+
+- **One demo per page.** Each component and block has one HTML file in
+  `apps/docs/demos/`, shown live and as code. The React and Vue variant
+  examples are gone.
+- **Component pages are generated.** `pnpm --filter docs docs:gen --force`
+  rewrote all 97 pages: a preview, installation, the API read from the
+  manifest and doc comments, tokens and accessibility notes. The hand-written
+  React and Vue prose on the old pages was removed, not ported.
+- **Guides are only partly rewritten.** `rtl` and `theming` describe the
+  elements; installation, CLI, registry, forms and framework guides still
+  describe the React and Vue copies and belong to phase 5.
+- **Open Graph images were not built locally**: the renderer fetches Google
+  Fonts, which the build environment blocks. The rest of the build and its
+  checks pass with them turned off.
+
+## Gaps against the React components
+
+Most differences are names (`variant` became `tone`, `pill`, `narrow`,
+`sheet` or `type`) or content that is now slotted. These are missing
+behaviour, found by comparing React props with element attributes; the
+comparison was not exhaustive:
+
+- **Translation.** Many strings are fixed English (close and dismiss buttons,
+  previous and next in calendar and pagination, the steppers in number input,
+  reveal and copy in token field, the composer and palette names). The React
+  components took `*Label` props for them.
+- `newt-gallery` has no spoiler or "+N" count, and `newt-section` no spoiler.
+- `newt-table` only styles a native table: no sort or selection helpers.
+- Also see the phase 3 list above.
+
 ## Suggested next steps
 
 1. Add a browser test runner to CI and run these tests there.

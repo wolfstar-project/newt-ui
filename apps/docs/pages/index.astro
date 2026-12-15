@@ -3,9 +3,15 @@ import Card from "blume/components/content/Card.astro"
 import CardGroup from "blume/components/content/CardGroup.astro"
 
 import FrameworkGrid from "../src/components/mdx/FrameworkGrid.astro"
+import CodeBlock from "blume/components/content/CodeBlock.astro"
 import PmTabs from "../src/components/mdx/PmTabs.astro"
 import ComponentThumb from "../src/components/site/ComponentThumb.astro"
-import { categories, COMPONENTS, findComponent } from "../src/lib/registry"
+import {
+  categories,
+  COMPONENTS,
+  findComponent,
+  PACKAGE,
+} from "../src/lib/registry"
 import { SITE } from "../src/lib/site"
 import SiteLayout from "./_site/SiteLayout.astro"
 
@@ -46,6 +52,10 @@ const WALL = [
   return meta === undefined ? [] : [meta]
 })
 
+const IMPORTS = `import "${PACKAGE}/tokens.css"
+import "${PACKAGE}/message-group"
+import "${PACKAGE}/poll"`
+
 /* The example hues `/create` offers; the first is the token's own value. */
 const BRANDS = [
   { name: "Blurple", value: "" },
@@ -58,20 +68,20 @@ const BRANDS = [
 const STATS = [
   { value: String(COMPONENTS.length), label: "components and blocks" },
   { value: String(categories.length), label: "categories" },
-  { value: "3", label: "flavours: React, Vue, HTML" },
-  { value: "0", label: "runtime dependencies" },
+  { value: "1", label: "package for every framework" },
+  { value: "1", label: "runtime dependency: Lit" },
 ] as const
 
 const PRINCIPLES = [
   {
     icon: "swatch-book",
-    title: "One token system, three targets",
-    body: "The tokens are declared once and every surface reads them: the plain HTML and CSS build, the React files, and the Vue single file components. Change a token and all three move together.",
+    title: "One token system, every framework",
+    body: "The tokens are declared once and every element reads them, in plain HTML, React, Vue or Svelte alike. Change a token and all of them move together.",
   },
   {
     icon: "code-xml",
-    title: "You own the code",
-    body: `The CLI writes component source into your project and stops there. A component you need to bend is a file you already have, under ${SITE.license}.`,
+    title: "Restyle from outside",
+    body: `Each element keeps its markup in a shadow root and names the parts you can reach: override a token for the whole library, or use ::part() for one element. Open source under ${SITE.license}.`,
   },
   {
     icon: "message-square",
@@ -91,7 +101,7 @@ const PRINCIPLES = [
   {
     icon: "languages",
     title: "Right-to-left ready",
-    body: "Logical properties throughout, so a component mirrors under dir=\"rtl\" without a second stylesheet. Every preview on this site can be flipped to check.",
+    body: "Logical properties throughout, so a component mirrors under dir=\"rtl\" without a second stylesheet.",
   },
 ] as const
 
@@ -125,11 +135,11 @@ const AGENTS = [
         <span>See what changed</span>
         <span aria-hidden="true">→</span>
       </a>
-      <h1>Discord-inspired UI, copy-pasted into your project.</h1>
+      <h1>Discord-inspired UI for any framework.</h1>
       <p class="hero-lead">
         {COMPONENTS.length} components for bots, dashboards and community tools that should
-        look at home beside a chat client. Each one ships as a React file, a Vue single file
-        component and plain HTML and CSS, all reading one set of tokens.
+        look at home beside a chat client. They are custom elements: write them in plain HTML,
+        React, Vue or Svelte, all reading one set of tokens.
       </p>
       <div class="hero-actions">
         <a class="button-primary" href="/docs/installation">Get started</a>
@@ -196,13 +206,13 @@ const AGENTS = [
     <section class="home-section" id="install">
       <div class="home-split">
         <div>
-          <h2>One command to start</h2>
+          <h2>One package to install</h2>
           <p>
-            One CLI for both frameworks. It reads your project during <code>init</code>, then
-            writes component source into it. There is no package between you and the markup.
+            Install it once, import the tokens and the elements you use, then write the tags.
+            No build step is required from your framework.
           </p>
-          <PmTabs cmd="newtui@latest init" />
-          <PmTabs cmd="newtui@latest add message-group poll" />
+          <PmTabs install={PACKAGE} />
+          <CodeBlock code={IMPORTS} lang="js" />
         </div>
         <div>
           <h2>Wherever you build</h2>

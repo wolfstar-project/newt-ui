@@ -16,7 +16,7 @@ export const NewtProgress = defineStatic({
   tag: "newt-progress",
   css: [css],
   display: "block",
-  properties: { value: {}, tone: { values: TONES }, label: {} },
+  properties: { value: { numeric: true }, tone: { values: TONES }, label: {} },
   render: (el) => {
     // No usable `value` is an indeterminate bar: empty, and no `aria-valuenow`.
     const raw = el.value?.trim()

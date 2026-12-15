@@ -3,128 +3,19 @@ title: "Message Group"
 description: "A grouped chat message with author, timestamp, reply preview, reactions and an ephemeral state."
 ---
 
-A grouped chat message with author, timestamp, reply preview, reactions and an ephemeral state. Compose it from the exported registry parts so local content and behaviour stay in the application while the visual contract stays token-driven.
-
 <ComponentPreview name="message-group" />
 
 ## Installation
 
 <Installation name="message-group" />
 
-## Usage
-
-<Usage name="message-group" />
-
-## Examples
-
-### Message list
-
-Set `as="li"` to render each row as an item of the list that holds the channel, so assistive technology announces how many messages there are.
-
-<ComponentPreview name="message-group" variant="list" />
-
-### App tags
-
-`MessageGroupBotTag` marks an author as an application. On its own it reads "BOT", `verified` adds a check, and its content and `aria-label` replace the label and the accessible name.
-
-<ComponentPreview name="message-group" variant="app" />
-
-### Reply
-
-With `withReply`, the preview in `MessageGroupReply` sits 2px above the body. Its spine starts above the centre of the avatar and stops before the preview. The second row holds a smaller avatar, so it sets [the two custom properties](#custom-properties) of the row.
-
-<ComponentPreview name="message-group" variant="reply" />
-
 ## API reference
 
-<PropsTable
-  of="MessageGroup"
-  rows={[
-    {
-      name: "as",
-      type: "React.ElementType (React) / string | Component (Vue)",
-      default: '"div"',
-      description:
-        "The element to render: `article` when each message is a self-contained post, `li` inside a list.",
-    },
-    {
-      name: "withReply",
-      type: "boolean | undefined",
-      description:
-        "Lay the row out as a 2x2 grid so a `MessageGroupReply` can hook over the avatar, the way the client stacks a reply above the message it answers.",
-    },
-    {
-      name: "ephemeral",
-      type: "boolean | undefined",
-      description:
-        "Tint the row as an ephemeral (visible-to-you-only) response.",
-    },
-  ]}
-/>
-
-<PropsTable
-  of="MessageGroupBotTag"
-  rows={[
-    {
-      name: "verified",
-      type: "boolean | undefined",
-      description: "Add the check Discord puts on verified applications.",
-    },
-    {
-      name: "aria-label (React) / ariaLabel (Vue)",
-      type: "string | undefined",
-      default: '"Application" or "Verified application"',
-      description: "Accessible name of the tag. Pass a translation here.",
-    },
-    {
-      name: "label",
-      type: "string",
-      default: '"Application"',
-      description: "Accessible name of the tag. `aria-label` still wins.",
-    },
-    {
-      name: "verifiedLabel",
-      type: "string",
-      default: '"Verified application"',
-      description: "Accessible name with `verified`. `aria-label` still wins.",
-    },
-  ]}
-/>
-
-The registry exports `MessageGroup`, `MessageGroupAvatar`, `MessageGroupReply`, `MessageGroupBody`, `MessageGroupHeader`, `MessageGroupAuthor`, `MessageGroupBotTag`, `MessageGroupTime`, `MessageGroupContent`, `MessageGroupReactions`, `MessageGroupEphemeralNotice`, `MessageGroupEphemeralAction`. Parts without a table accept the native attributes for the element they render; React uses `className`, while Vue uses `class` and fallthrough attributes.
-
-## Custom properties [#custom-properties]
-
-Set these on the row. Each one is optional. A reply preview in the row reads both to place its spine.
-
-<PropsTable
-  rows={[
-    {
-      name: "--newt-message-group-avatar-size",
-      type: "length",
-      default: "40px",
-      description:
-        "Width of the avatar in the row. Set it when the avatar has another size.",
-    },
-    {
-      name: "--newt-message-group-gap",
-      type: "length",
-      default: "16px",
-      description:
-        "Gap between the avatar and the body. Set it in place of a `gap-*` class, so the spine follows.",
-    },
-  ]}
-/>
-
-## Message text colour [#text-colour]
-
-The row sets the colour of the message text from `--newt-text-message`. `MessageGroupContent` has no colour of its own, so it takes the colour of the row. To change the text colour of one message, put a colour class on `MessageGroup`. If your token file has no `--newt-text-message`, the row uses `--newt-text-secondary`.
+<ElementApi name="message-group" />
 
 ## Accessibility
 
-Preserve the native semantics of the rendered elements and pass through ARIA attributes when the surrounding context needs a label or description. Any interactive child needs a visible focus indicator, and meaning must not rely on colour alone.
-
-The bot tag's name comes from `label` and `verifiedLabel`. Its visible `BOT` is the children or the default slot. [Translating labels](/docs/translating-labels) lists every English default.
+The element adds no behaviour of its own. Keep interactive content focusable and named, and do not let colour alone carry meaning.
 
 ## Tokens
 

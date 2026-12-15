@@ -37,6 +37,15 @@
 - name: "packages:elements"
   color: "bfd4f2"
   description: Changes to the @newtui/elements Custom Elements spike
+- name: "packages:react-types"
+  color: "bfd4f2"
+  description: Changes to the @newtui/react-types package
+- name: "packages:vue-types"
+  color: "bfd4f2"
+  description: Changes to the @newtui/vue-types package
+- name: "packages:svelte-types"
+  color: "bfd4f2"
+  description: Changes to the @newtui/svelte-types package
 - name: "packages:mcp"
   color: "bfd4f2"
   description: Changes to the @newtui/mcp docs MCP server

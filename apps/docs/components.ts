@@ -5,15 +5,13 @@ import { defineComponents } from "blume"
  * chrome this site replaces.
  *
  * Every `mdx` entry is a name the content files use as a tag. The
- * registry-driven ones (`ComponentPreview`, `Installation`, `Usage`,
- * `TokensNote`) read `apps/www/registry/meta`; the rest are the site's own
- * primitives. `Callout` replaces Blume's with the one the site always had.
- * `ReactDemo` and `VueDemo` are registered as islands so Blume wires up both
- * renderers — `ComponentPreview` mounts them itself, and nothing else about a
- * `.vue` file would tell Blume the site needs Vue.
+ * component ones (`ComponentPreview`, `Installation`, `ElementApi`,
+ * `TokensNote`) read the meta files, the demos and the elements' manifest; the
+ * rest are the site's own primitives. `Callout` replaces Blume's with the one
+ * the site always had.
  *
  * The `layout` slots put back the chrome the site had before the Lotus port:
- * its header (wordmark, primary links, search, the React/Vue switch, the
+ * its header (wordmark, primary links, search, the
  * theme toggle), its sidebar, its table of contents, its pager, the row
  * above the title (where the page is, its source and the copy-page menu), the
  * component changelog under the article, and its footer with the trademark
@@ -28,19 +26,13 @@ export default defineComponents({
     Callout: "./src/components/mdx/Callout.astro",
     ComponentIndex: "./src/components/mdx/ComponentIndex.astro",
     ComponentPreview: "./src/components/mdx/ComponentPreview.astro",
+    ElementApi: "./src/components/mdx/ElementApi.astro",
     FrameworkGrid: "./src/components/mdx/FrameworkGrid.astro",
     Installation: "./src/components/mdx/Installation.astro",
     PathTabs: "./src/components/mdx/PathTabs.astro",
     PmTabs: "./src/components/mdx/PmTabs.astro",
-    PropsTable: "./src/components/mdx/PropsTable.astro",
     TokenReference: "./src/components/mdx/TokenReference.astro",
     TokensNote: "./src/components/mdx/TokensNote.astro",
-    Usage: "./src/components/mdx/Usage.astro",
-    ReactDemo: {
-      component: "./src/components/demo/ReactDemo.tsx",
-      client: "only",
-    },
-    VueDemo: { component: "./src/components/demo/VueDemo.vue", client: "only" },
   },
   layout: {
     Breadcrumbs: "./src/components/layout/NoBreadcrumbs.astro",

@@ -1,150 +1,59 @@
-import { rootClasses } from "@/registry/registry-root-classes"
-
-import {
-  buildComponentPrompt,
-  registryClosure,
-  type PromptItem,
-} from "./component-prompt"
-import { findComponent, targetPaths, type ComponentMeta } from "./registry-meta"
+import { pageEntries } from "./elements"
+import type { ComponentMeta } from "./registry-meta"
 import { SITE } from "./site"
 
 /*
- * The source text the component pages show: the demo for the Code tab and the
- * registry file for the Manual installation tab. The component list itself is
- * `registry-meta.ts`, which `blume.config.ts` reads too; this module is
- * Vite-only, because `?raw` globs are.
- *
- * Sources are eager and `?raw`: pages are rendered once at build time, so the
- * text is inlined into the HTML rather than fetched by the reader. The demo
- * loaders live in `registry-client.ts` because islands import those.
+ * The demos the component pages render and show. Each is a plain HTML file in
+ * `demos/`, named after the registry item, and it is both the live example and
+ * the source in the Code tab. The component list itself is `registry-meta.ts`,
+ * which `blume.config.ts` reads too; this module is Vite-only, because `?raw`
+ * globs are.
  */
 
 export type { ComponentMeta } from "./registry-meta"
 export { categories, COMPONENTS, findComponent } from "./registry-meta"
-export { rootClasses }
 
-const reactDemoSources = import.meta.glob<string>(
-  "../../../www/registry/bases/newt/examples/*-demo.tsx",
-  { query: "?raw", import: "default", eager: true }
-)
+const demos = import.meta.glob<string>("../../demos/*.html", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+})
 
-const vueDemoSources = import.meta.glob<string>(
-  "../../../vue/registry/bases/newt/examples/*Demo.vue",
-  { query: "?raw", import: "default", eager: true }
-)
-
-const reactSources = import.meta.glob<string>(
-  "../../../www/registry/bases/newt/{ui,blocks}/**/*.{ts,tsx}",
-  { query: "?raw", import: "default", eager: true }
-)
-
-const vueSources = import.meta.glob<string>(
-  "../../../vue/registry/bases/newt/{ui,blocks}/**/*.{vue,ts}",
-  { query: "?raw", import: "default", eager: true }
-)
-
-function findSource(
-  sources: Record<string, string>,
-  suffix: string
-): string | undefined {
-  const path = Object.keys(sources).find((key) => key.endsWith(suffix))
-  return path === undefined ? undefined : sources[path]
+export function demoSource(name: string): string {
+  const source = demos[`../../demos/${name}.html`]
+  /* A page with no demo is a gap in the docs; fail the build on it. */
+  if (source === undefined) throw new Error(`No demo at demos/${name}.html.`)
+  return source.trim()
 }
 
-/**
- * The demo's own source — the short file that shows the component in use,
- * which is what the Code tab displays.
- */
-export function demoSource(
-  framework: "react" | "vue",
-  demo: string
-): string | undefined {
-  return framework === "react"
-    ? findSource(reactDemoSources, `/${demo}.tsx`)
-    : findSource(vueDemoSources, `/${demo}.vue`)
-}
+export const PACKAGE = "@newtui/elements"
 
-/** One file of a registry item, at the path `newtui add` writes it to. */
-export interface RegistryFile {
-  readonly path: string
-  /** `undefined` when the meta file names a source that does not exist. */
-  readonly source: string | undefined
-}
-
-/**
- * Every file a registry item installs, for the Manual installation tab and the
- * copyable prompt. React lists its files in `reactFiles` (`ui/markdown.tsx`,
- * `ui/markdown-syntax.ts`); Vue names them inside the item's own directory.
- */
-export function registryFiles(
-  framework: "react" | "vue",
-  meta: ComponentMeta
-): readonly RegistryFile[] {
-  const paths = targetPaths(framework, meta)
-  if (framework === "react") {
-    return meta.reactFiles.map((file, index) => ({
-      path: paths[index] ?? file,
-      source: findSource(reactSources, `/bases/newt/${file}`),
-    }))
-  }
-  const root = meta.type === "registry:block" ? "blocks" : "ui"
-  return meta.vueFiles.map((file, index) => ({
-    path: paths[index] ?? file,
-    source: findSource(vueSources, `/bases/newt/${root}/${meta.name}/${file}`),
-  }))
-}
-
-function promptItem(
-  framework: "react" | "vue",
-  meta: ComponentMeta
-): PromptItem {
-  return {
-    name: meta.name,
-    title: meta.title,
-    files: registryFiles(framework, meta).map(({ path, source }) => {
-      /* A meta file naming a missing source is a registry bug; fail loudly. */
-      if (source === undefined) {
-        throw new Error(`${meta.name}: no ${framework} source for ${path}.`)
-      }
-      return { path, source }
-    }),
-  }
-}
-
-/** The npm packages one framework's port of a component needs. */
-export function npmPackages(
-  framework: "react" | "vue",
-  meta: ComponentMeta
-): readonly string[] {
-  return framework === "vue" ? meta.vueDependencies : meta.dependencies
-}
-
-/**
- * The "copy prompt" text of a component page: the component, every registry
- * item it builds on and the npm packages all of them need, for an assistant
- * to install without the CLI.
- */
-export function componentPrompt(
-  framework: "react" | "vue",
-  meta: ComponentMeta
-): string {
-  const dependencies = registryClosure(
-    meta.name,
-    (name) => findComponent(name)?.registryDependencies,
-    findComponent
-  )
-  const packages = [
-    ...new Set(
-      [meta, ...dependencies].flatMap((item) => npmPackages(framework, item))
+/** The import lines a project needs for one page's elements. */
+export function importLines(name: string): string {
+  return [
+    `import "${PACKAGE}/tokens.css"`,
+    ...pageEntries(name, demoSource(name)).map(
+      (entry) => `import "${PACKAGE}/${entry}"`
     ),
-  ]
-  return buildComponentPrompt({
-    framework,
-    item: { ...promptItem(framework, meta), description: meta.description },
-    dependencies: dependencies.map((item) => promptItem(framework, item)),
-    packages,
-    siteUrl: SITE.url,
-    siteName: SITE.name,
-    utilsAlias: SITE.utilsAlias,
-  })
+  ].join("\n")
+}
+
+/**
+ * The "copy prompt" text of a component page: what to install, what to import
+ * and the example, for an assistant to add it without the CLI.
+ */
+export function componentPrompt(meta: ComponentMeta): string {
+  return [
+    `Add the ${meta.title} from ${SITE.name} (${SITE.url}) to this project. ${meta.description}`,
+    `${SITE.name} is a set of Custom Elements: install the package \`${PACKAGE}\`, do not copy or rewrite the components.`,
+    "Import:",
+    "```js",
+    importLines(meta.name),
+    "```",
+    "Example markup:",
+    "```html",
+    demoSource(meta.name),
+    "```",
+    "In React, Vue or Svelte, also add the matching types package (`@newtui/react-types`, `@newtui/vue-types` or `@newtui/svelte-types`).",
+  ].join("\n\n")
 }

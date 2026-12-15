@@ -1,0 +1,15 @@
+<newt-button id="modal-open" variant="danger">Delete channel</newt-button>
+<newt-modal id="modal" size="sm">
+  <span slot="title">Delete #general</span>
+  <span slot="description">This cannot be undone.</span>
+  The whole message history goes with it.
+  <newt-button slot="footer" variant="link" data-newt-close>Cancel</newt-button>
+  <newt-button slot="footer" variant="danger" data-newt-close
+    >Delete</newt-button
+  >
+</newt-modal>
+<script>
+  document.getElementById("modal-open").addEventListener("click", () => {
+    document.getElementById("modal").open = true
+  })
+</script>

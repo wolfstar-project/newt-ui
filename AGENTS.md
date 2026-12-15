@@ -29,6 +29,9 @@ packages/
   mcp/       `@newtui/mcp` MCP server over the documentation site
   elements/  `@newtui/elements`, private spike: newt/ui as Custom Elements
              (#140). Not published, not consumed by anything.
+  react-types/, vue-types/, svelte-types/   `@newtui/*-types`, private: types
+             only (no runtime code) for the elements in each framework,
+             generated from `packages/elements/custom-elements.json`
 templates/
   next-template/, nuxt-template/   Starter apps preconfigured with newt/ui
 tooling/oxc/   Shared oxlint + oxfmt configuration
@@ -36,7 +39,7 @@ scripts/       Cross-workspace scripts (registry generation, release)
 ```
 
 Only `packages/*` are published to npm, except the private `packages/elements`
-spike; every app and template is private.
+spike and its three types packages; every app and template is private.
 See `CONTRIBUTING.md` for the full breakdown and `README.md` for the
 quick-start and design-token overview.
 
