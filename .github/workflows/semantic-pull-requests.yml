@@ -46,6 +46,7 @@ jobs:
             newt-ui
             cli
             mcp
+            elements
             module
             registry
             templates

@@ -429,6 +429,21 @@ importers:
         specifier: ^5.1.1
         version: 5.1.1(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.3.8(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
 
+  packages/elements:
+    devDependencies:
+      jsdom:
+        specifier: ^31.3.0
+        version: 31.3.0
+      tsdown:
+        specifier: ^0.23.7
+        version: 0.23.7(@volar/typescript@2.4.31(typescript-native-bridge@6.0.3-bridge.13.tsgo.7.0.2))(@vue/language-core@3.3.14)(oxc-resolver@11.24.2)(tsx@4.23.15)(typescript-native-bridge@6.0.3-bridge.13.tsgo.7.0.2)(unrun@0.3.1)(vue-tsc@3.3.14(typescript-native-bridge@6.0.3-bridge.13.tsgo.7.0.2))
+      typescript:
+        specifier: npm:typescript-native-bridge@6.0.3-bridge.13.tsgo.7.0.2
+        version: typescript-native-bridge@6.0.3-bridge.13.tsgo.7.0.2
+      vitest:
+        specifier: ^5.1.1
+        version: 5.1.1(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.3.8(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
+
   packages/mcp:
     dependencies:
       '@modelcontextprotocol/sdk':

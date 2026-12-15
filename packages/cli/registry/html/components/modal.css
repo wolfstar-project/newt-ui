@@ -179,3 +179,31 @@
     animation: none;
   }
 }
+
+/*
+ * The frame `<newt-modal>` puts around the overlay. A `<dialog>` brings UA
+ * styles of its own (border, padding, `max-width`, a backdrop); this makes it
+ * a transparent, full-size frame so `.newt-modal-overlay` does the work.
+ */
+.newt-modal-frame {
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overflow: visible;
+}
+
+.newt-modal-frame::backdrop {
+  background: transparent;
+}
+
+/* An empty region (`hidden`) must not keep the display its class gives it. */
+.newt-modal [hidden] {
+  display: none;
+}

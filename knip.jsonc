@@ -72,6 +72,11 @@
       "entry": ["src/index.ts", "cli/index.js"],
       "project": ["src/**/*.ts"],
     },
+    "packages/elements": {
+      // The `exports` map points at `dist`, which knip does not scan.
+      "entry": ["src/button.ts", "src/modal.ts", "src/select-menu.ts"],
+      "project": ["src/**/*.ts"],
+    },
     "packages/mcp": {
       "entry": ["src/index.ts"],
       "project": ["src/**/*.ts"],
