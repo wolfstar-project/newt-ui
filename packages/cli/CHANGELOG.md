@@ -1,5 +1,11 @@
 # newtui
 
+## 2.10.1
+
+### Patch Changes
+
+- [#136](https://github.com/wolfstar-project/newt-ui/pull/136) [`f57bc6d`](https://github.com/wolfstar-project/newt-ui/commit/f57bc6d993726f28390f474bb7b378ed3753b6a3) - fix(deps): resolve stale dependency upgrades
+
 ## 2.10.0
 
 ### Minor Changes
