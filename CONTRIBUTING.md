@@ -26,6 +26,7 @@ templates
 | `apps/vue/registry/bases/newt` | Vue components, blocks, and examples                 |
 | `packages/cli/src`             | Published multi-framework CLI implementation         |
 | `packages/cli/registry/html`   | Original HTML/CSS sources and `tokens.css`           |
+| `packages/elements`            | Private spike: Custom Elements (#140), not published |
 
 ## Development
 

@@ -334,6 +334,37 @@ When porting a component to React/Vue/etc.:
   general artifact conventions — but document required props clearly in a
   comment block at the top of the file.
 
+## 9b. Custom Elements (spike, `packages/elements`)
+
+`packages/elements` is a private spike for rebuilding newt/ui as Custom Elements
+(issue #140). Nothing consumes it and it is not released; the React, Vue and
+HTML forms stay the source of truth. If you touch it, the conventions so far
+(see `packages/elements/FINDINGS.md` for the reasoning and what is unproven):
+
+- One element per file in `src/`, one build entry per element, tag `newt-<name>`
+  (`newt-select-menu`), registered with `define()` so a double import is safe.
+- Extend `NewtElement` (a `LitElement`), or `NewtFormElement` for a form
+  control. Put the registry's own
+  `packages/cli/registry/html/components/<name>.css` (imported with `?raw`) in
+  `static styles` through `sheet()`, and render the same `.newt-*` classes. Do
+  not fork the CSS.
+- Declare the API in `static properties` and give each field with `declare`,
+  set in the constructor: a class field initialiser would overwrite Lit's
+  accessor. Attributes are the API. An enum lists its `values` in the property
+  declaration and is narrowed with `oneOf()`, never with an assertion.
+- Anything a consumer might restyle gets a `part` name. Tokens inherit through
+  the shadow root, so `--newt-*` needs no work.
+- ARIA ID references (`aria-labelledby`, `aria-controls`) only work inside one
+  shadow root. Keep the pair on the same side, or use `ariaLabelledByElements`
+  with a text fallback, as `newt-modal` does.
+- Never read a child element's class API while upgrading: the parent upgrades
+  first. Read attributes (see `optionValue` in `select-menu.ts`).
+- A form control implements `formValue()` and `validate()`; `NewtFormElement`
+  pushes both to `ElementInternals` as soon as a property changes.
+- Tests are jsdom (`pnpm --filter @newtui/elements test`) with stand-ins for
+  `<dialog>` and form association, and `await` the render (`src/test-utils.ts`).
+  They cover logic, not browser behaviour: check that in a real browser.
+
 ## 10. What not to do
 
 - Don't introduce a second color system "for this one component."

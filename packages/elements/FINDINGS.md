@@ -1,0 +1,111 @@
+# Spike findings: `button`, `modal`, `select-menu`
+
+Issue #140, Phase 1.
+
+## Phase 0 decisions
+
+Settled by the maintainer on 2026-12-14:
+
+| Question           | Decision                                                                     |
+| ------------------ | ---------------------------------------------------------------------------- |
+| Distribution       | npm only: `@newtui/elements`. `newtui add` stops copying component source.   |
+| Rendering          | Shadow DOM.                                                                  |
+| Base class         | Lit.                                                                         |
+| wolfstar.rocks#658 | Waits. It is looked at only after this rebuild is approved (by @RedStar071). |
+| Types packages     | In this monorepo (assumed from the plan's recommendation; not asked).        |
+
+Still open: whether the old React and Vue registries stay installable from a
+final tag once they are removed.
+
+## What exists
+
+- `NewtElement` (`src/base.ts`): a `LitElement`, plus `define()`, `oneOf()`,
+  `sheet()` and `part()` helpers. `NewtFormElement` (`src/form.ts`) adds form
+  association: value, validity, disabled fieldsets, reset and restore.
+- `<newt-button>`: shadow DOM around the registry's `.newt-btn` markup,
+  form-associated, with `type="submit|reset"`, the loading state of `button.js`
+  and `disabled` handling.
+- `<newt-modal>`: a native `<dialog>` opened with `showModal()` inside the
+  shadow root, wrapped in the registry's overlay and panel. Slots `title`,
+  `description`, default and `footer`. Escape, overlay press and
+  `[data-newt-modal-close]` close it, with the exit animation, and focus returns
+  to the opener.
+- `<newt-select-menu>` with `<newt-option>`: combobox and listbox in the shadow
+  root, options as light DOM children. Arrow keys, Home and End, Enter and Space,
+  Escape, Tab, typeahead, outside press, flip above when there is no room below.
+  Form-associated: value, `required` validity, reset and restore.
+- All three adopt the registry's existing `button.css`, `modal.css` and
+  `select-menu.css` **unchanged**. The only extra CSS is a short reset in
+  `modal` that turns the `<dialog>` into a transparent frame, and
+  `:host { display: block }` plus `slot { display: none }` in `select-menu`.
+- 29 jsdom tests.
+
+## Measured
+
+`pnpm --filter @newtui/elements build` (tsdown, minified, CSS embedded as an
+unminified string), sizes as printed by the build. `lit` is a dependency and is
+not included: it is loaded once for the whole library.
+
+| Entry         | Size    | gzip   |
+| ------------- | ------- | ------ |
+| `button`      | 8.6 kB  | 2.9 kB |
+| `modal`       | 8.8 kB  | 3.1 kB |
+| `select-menu` | 17.3 kB | 5.5 kB |
+
+Most of each file is the component stylesheet, so a CSS minifier would help
+more than anything else.
+
+## Learned while building
+
+- **Parents upgrade before children.** `newt-select-menu` read
+  `newt-option.value` in `connectedCallback`, but when a whole subtree is
+  inserted or upgraded at once (`innerHTML`, a framework mount, a late
+  `define()`), elements upgrade in tree order, so the option was still a plain
+  `HTMLElement` and every value was `undefined`. The menu now reads attributes
+  through helpers. The opposite order also exists: if the elements are already
+  defined while the parser runs, the menu connects before its options are parsed,
+  so it re-reads its options from a `MutationObserver` until the user picks
+  something. Any composite element will hit both.
+- **Native `<dialog>` initial focus does not reach slotted content.** The HTML
+  spec's focus delegate looks at the dialog's descendants, not at shadow-including
+  ones, and the slotted controls are light DOM children of the host. `newt-modal`
+  therefore focuses the first control itself. That is `modal.js` logic again, only
+  smaller than the focus trap it does not need to reimplement.
+- **ARIA references stop at the shadow boundary.** `aria-labelledby` from the
+  dialog to a slotted title cannot work. `newt-modal` uses a `label` attribute,
+  else `ariaLabelledByElements` where the browser has it, else the title's text
+  copied into `aria-label`. The copy goes stale if the title changes later, and
+  `ariaLabelledByElements` was not exercised in a real browser. This is the
+  strongest argument for deciding shadow vs light DOM per component class:
+  `select-menu` keeps `aria-controls` and `aria-activedescendant` inside one
+  root and has no such problem; `modal` does.
+- **The native `<dialog>` removes the part of `modal.js` that was hardest to
+  get right** (focus trap, `inert`, Escape, top layer) on paper. Whether it
+  matches Radix's behaviour for nested overlays, scroll lock and focus return was
+  not tested.
+- **Form association has no jsdom support** (`setFormValue`, `setValidity` and
+  `showModal` are all missing). `src/test-setup.ts` stubs them, so those tests
+  prove the element's logic, not the browser behaviour. Phase 2 should run
+  element tests in a real browser (Playwright browser mode).
+- A shadow-root `<button>` is outside the page's form, so `newt-button` has to
+  submit and reset the form itself through `ElementInternals.form`.
+
+## Not tested
+
+| Criterion                                  | Status                                                                                                                                                                                                |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Screen readers (VoiceOver, NVDA, JAWS)     | Not tested. Roles and states follow the registry markup, but `aria-describedby` (modal), the listbox label and `aria-invalid` (select-menu) are not carried over, and none of it was verified by ear. |
+| Real focus trap / `inert` / Escape         | Not tested: relies on the browser's `<dialog>`. Server-rendered roots need `@lit-labs/ssr-client` hydration support.                                                                                  |
+| Popover API, anchor positioning            | Not used. `select-menu` still uses the registry's absolute positioning plus a manual flip.                                                                                                            |
+| Collision-aware positioning                | Only above/below; no horizontal flip, no scroll-parent handling.                                                                                                                                      |
+| SSR / Declarative Shadow DOM in Nuxt, Next | Not tested. The base class tolerates a pre-attached root, but no server renders one yet.                                                                                                              |
+| `::part()` surface                         | Part names are set; no consumer styling was tried.                                                                                                                                                    |
+| Form submission, `FormData`, autofill      | Only against stubs.                                                                                                                                                                                   |
+| Framework interop (React 19, Vue, Svelte)  | Not tried; no types package exists yet.                                                                                                                                                               |
+
+## Suggested next steps
+
+1. Add a browser test runner to CI and run these tests there.
+2. Test the overlays and form controls with a screen reader on at least one
+   platform.
+3. Verify server rendering with `@lit-labs/ssr` and its hydration support.
