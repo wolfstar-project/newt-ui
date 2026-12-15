@@ -5,7 +5,41 @@ import { defineStatic } from "./static"
 
 import css from "../../cli/registry/html/components/timestamp.css?raw"
 
-const FORMATS = ["relative", "short", "long"] as const
+const STYLES = {
+  shortTime: { hour: "numeric", minute: "2-digit" },
+  longTime: { hour: "numeric", minute: "2-digit", second: "2-digit" },
+  shortDate: { day: "2-digit", month: "2-digit", year: "numeric" },
+  longDate: { day: "numeric", month: "long", year: "numeric" },
+  shortDateTime: {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  },
+  longDateTime: {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  },
+  short: { dateStyle: "short", timeStyle: "short" },
+  long: { dateStyle: "full", timeStyle: "short" },
+} as const
+
+const FORMATS = [
+  "relative",
+  "short",
+  "long",
+  "shortTime",
+  "longTime",
+  "shortDate",
+  "longDate",
+  "shortDateTime",
+  "longDateTime",
+] as const
 const UNITS = [
   ["year", 31_536_000],
   ["month", 2_592_000],
@@ -47,12 +81,7 @@ export const NewtTimestamp = defineStatic({
     const text =
       format === "relative"
         ? relativeTime(date, new Date(), locale)
-        : format === "long"
-          ? full
-          : date.toLocaleString(locale, {
-              dateStyle: "short",
-              timeStyle: "short",
-            })
+        : date.toLocaleString(locale, STYLES[format])
     return html`<time
       part="time"
       class="newt-timestamp"
