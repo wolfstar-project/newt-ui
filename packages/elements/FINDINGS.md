@@ -103,6 +103,29 @@ more than anything else.
 | Form submission, `FormData`, autofill      | Only against stubs.                                                                                                                                                                                   |
 | Framework interop (React 19, Vue, Svelte)  | Not tried; no types package exists yet.                                                                                                                                                               |
 
+## Phase 2: static components
+
+Every registry component without behaviour is an element, built on
+`defineStatic()` (`src/static.ts`) over the registry's own `.css`.
+
+- **Compound components** (`.newt-x__title`, `.newt-x__body`) are rendered
+  inside the shadow tree from attributes and named slots; repeated parts are
+  child elements (`newt-member`, `newt-step`, `newt-audit-entry`).
+- **Sibling selectors** (`:last-child`, `+`) cannot work on a single node in a
+  shadow root. `rewrite()` turns them into `:host(...)` selectors, so the
+  registry file stays the only source of the declarations.
+- **Two elements have no shadow root**: `newt-table` and `newt-typeset`. A
+  native table and rendered Markdown keep their semantics only in one tree, and
+  a shadow stylesheet cannot reach them (`src/light.ts`).
+- **`direction` has no element**: `dir` is native.
+- **`<details name>` does not group across shadow roots**, so `newt-accordion`
+  implements `exclusive` itself.
+- **Layout styles on a `display: contents` host do nothing.** Elements a
+  consumer sizes or positions get a real box; the rest are styled through
+  `::part()`.
+- Attribute names avoid the global HTML ones: a heading is `heading`, never
+  `title`.
+
 ## Suggested next steps
 
 1. Add a browser test runner to CI and run these tests there.
